@@ -80,7 +80,7 @@ theorem art26_upheld_flag_preserved (b b' : BillState) (sDay : Day) (ext : Bool)
     exact ⟨sDay, ext, Or.inl hEnacted⟩
   | step hStep hRest ih =>
     cases hStep with
-    | bothHousesExtendArt24 _ hSt _ =>
+    | bothHousesExtendArt24 _ hSt _ _ =>
       rw [hEnacted] at hSt
       injection hSt with h1 h2 _
       subst h1; subst h2
@@ -190,5 +190,98 @@ theorem art26_27_timeline_collision_exists :
       decisionDay ≤ referDay + 60 ∧
       decisionDay > deemedDay + 11 := by
   exact ⟨0, 5, 45, by decide, by decide, by decide, by decide⟩
+
+/-- T13 (Art. 24.3° Temporal Soundness): An urgent Act cannot be extended on a day earlier
+    than the day the President signed it. -/
+theorem art24_extension_cannot_predate_enactment (b b' : BillState) (sDay day : Day) (u : Bool)
+    (hEn : b.stage = .enacted sDay u false)
+    (hBefore : day < sDay) :
+    ¬ BillStep b (.bothHousesExtendArt24 day) b' := by
+  intro hStep
+  cases hStep with
+  | bothHousesExtendArt24 _ hSt hGe _ =>
+    rw [hEn] at hSt
+    injection hSt with hS _
+    subst hS
+    exact Nat.not_le.mpr hBefore hGe
+
+/-- T14 (Art. 27.5.1° Veto Terminal): Once an ordinary Bill is vetoed by the people under
+    Articles 27 & 47.2°, no subsequent lawful step can revive or enact it. -/
+theorem art27_vetoed_is_terminal (b b' : BillState) (a : BillAction)
+    (hVeto : b.stage = .vetoedArt27) :
+    ¬ BillStep b a b' := by
+  intro hStep
+  cases hStep <;> simp_all
+
+/-- T15 (End-to-end Reachability — Ordinary Bill): Non-vacuous witness from `.inDail` to `.enacted`. -/
+theorem reachable_ordinary_bill_enacted :
+    let b0 : BillState := { id := 101, kind := .ordinary, originatedInDail := true, stage := .inDail }
+    ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 16 false false := by
+  dsimp only
+  refine ⟨_,
+    Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
+    Reachable.step (BillStep.bothHousesPassAgreed (day := 10) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
+    Reachable.step (BillStep.presentToPresident (day := 10) rfl (by decide)) <|
+    Reachable.step (BillStep.signBill (day := 16) (by decide) rfl (Or.inl ⟨by decide, by decide⟩)) <|
+    Reachable.refl _, rfl⟩
+
+/-- T16 (End-to-end Reachability — Urgent Art. 24 Bill): Reachable from `.inDail` to same-day
+    enactment and extension before the 90-day sunset. -/
+theorem reachable_urgent_art24_extended :
+    let b0 : BillState := { id := 102, kind := .urgentArt24, originatedInDail := true, stage := .inDail }
+    ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 5 false true := by
+  dsimp only
+  refine ⟨_,
+    Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
+    Reachable.step (BillStep.bothHousesPassAgreed (day := 5) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
+    Reachable.step (BillStep.presentToPresident (day := 5) rfl (by decide)) <|
+    Reachable.step (BillStep.signBill (day := 5) (by decide) rfl rfl) <|
+    Reachable.step (BillStep.bothHousesExtendArt24 (day := 60) rfl rfl (by decide) (by decide)) <|
+    Reachable.refl _, rfl⟩
+
+/-- T17 (End-to-end Reachability — Art. 26 Clearance → Permanent Art. 34.3.3° Immunity): -/
+theorem reachable_art26_upheld_and_immune (c : Court) :
+    let b0 : BillState := { id := 103, kind := .ordinary, originatedInDail := true, stage := .inDail }
+    ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 50 true false ∧
+      ¬ courtMayQuestionValidity c bFinal := by
+  dsimp only
+  refine ⟨_,
+    Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
+    Reachable.step (BillStep.bothHousesPassAgreed (day := 10) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
+    Reachable.step (BillStep.presentToPresident (day := 10) rfl (by decide)) <|
+    Reachable.step (BillStep.consultCouncilOfState rfl) <|
+    Reachable.step (BillStep.referToSupremeCourt (day := 15) rfl rfl rfl (by decide) (by decide)) <|
+    Reachable.step (BillStep.supremeCourtUpheld (day := 45) (bench := 5) rfl (by decide) (by decide) (by decide)) <|
+    Reachable.step (BillStep.signAfterArt26Clearance (day := 50) rfl (by decide)) <|
+    Reachable.refl _, rfl, by simp [courtMayQuestionValidity]⟩
+
+/-- T18 (End-to-end Reachability — Art. 27 Petition → Art. 47.2° Referendum Veto): -/
+theorem reachable_art27_vetoed_by_referendum :
+    let b0 : BillState := { id := 104, kind := .ordinary, originatedInDail := true, stage := .inDail }
+    ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .vetoedArt27 := by
+  dsimp only
+  let vetoTally : ReferendumTally := { inFavour := 400000, against := 1300000, register := 3600000 }
+  refine ⟨_,
+    Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
+    Reachable.step (BillStep.dailArt23DeemPassed (day := 100) (Or.inl rfl) rfl (by decide) (by decide)) <|
+    Reachable.step (BillStep.fileArt27Petition (day := 102) (sYes := 31) (sTot := 60) (dYes := 60) (dTot := 174)
+      rfl rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)) <|
+    Reachable.step (BillStep.consultCouncilOfStateArt27 rfl) <|
+    Reachable.step (BillStep.presidentReferArt27ToPeople (day := 108) rfl rfl (by decide) (by decide)) <|
+    Reachable.step (BillStep.art27ReferendumVetoed (day := 200) (tally := vetoTally) rfl (by decide) (by decide) (by decide)) <|
+    Reachable.refl _, rfl⟩
+
+/-- T19 (End-to-end Reachability — Art. 46–47 Constitutional Amendment): -/
+theorem reachable_amendment_bill_enacted :
+    let b0 : BillState := { id := 105, kind := .amendmentBill, originatedInDail := true, stage := .inDail }
+    ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 120 false false := by
+  dsimp only
+  let yesTally : ReferendumTally := { inFavour := 1429981, against := 723632, register := 3367556 }
+  refine ⟨_,
+    Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
+    Reachable.step (BillStep.bothHousesPassAgreed (day := 30) rfl (by decide) (by intro _; rfl)) <|
+    Reachable.step (BillStep.presentToPresident (day := 35) rfl (by decide)) <|
+    Reachable.step (BillStep.signAmendmentAfterReferendum (day := 120) (tally := yesTally) rfl rfl rfl (by decide) (by decide)) <|
+    Reachable.refl _, rfl⟩
 
 end IeLaw.Constitution

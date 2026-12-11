@@ -20,19 +20,33 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.ActDoc.refValidWitnessed_sound", "Kernel", "O(1) witnessed cross-reference lookup is sound against full section array."),
     ("IeLaw.CompactAct.refValid_sound", "Kernel", "CompactAct O(1) witness soundness across all 587 consolidated Revised Acts."),
+    ("IeLaw.CompactAct.refTargetsRepealed_sound", "Kernel", "Witnessed soundness proving a reference hits an explicit inForce=false repealed section with no in-force counterpart."),
     ("IeLaw.CrossAct.Graph.edgeValidInForce_sound", "Cross-Act", "Soundness of Cross-Act in-force target resolution across all 587 Acts."),
     ("IeLaw.CrossAct.Graph.edgeTargetsRepealed_sound", "Cross-Act", "Soundness of Cross-Act repealed target fault proofs."),
     ("IeLaw.CrossAct.Graph.all_valid_cross_act_edges_proved", "Cross-Act", "All 2,381 valid Cross-Act citations verified against live target tables."),
     ("IeLaw.CrossAct.Graph.all_repealed_cross_act_edges_proved", "Cross-Act", "All 119 live Cross-Act citations pointing to repealed sections proved broken."),
+    ("IeLaw.Bills.AmendmentLint.targetInForce_sound", "2026 Bill Diff", "Soundness of live 2026 Bill -> Consolidated Revised Act section target checks."),
+    ("IeLaw.Bills.AmendmentLint.all_bill_amendment_targets_in_force_proved", "2026 Bill Diff", "All 20 live 2026 Bill amendment targets verified in-force across 587 Revised Acts."),
     ("IeLaw.Tax.IncomeTax2026.usc_13000_cliff_edge", "TCA 1997 / FA 2025", "2026 USC cliff: +€1 raise (€13,000 → €13,001) cuts net take-home pay by €78.84."),
-    ("IeLaw.Tax.IncomeTax2026.usc_dead_zone_persists_at_13081", "TCA 1997 / FA 2025", "Even +€81 raise (€13,081) still yields strictly less net pay than €13,000."),
+    ("IeLaw.Tax.IncomeTax2026.usc_dead_zone_every_cent_1300001_to_1308143", "TCA 1997 / FA 2025", "Universal proof: EVERY cent from €13,000.01 to €13,081.43 yields strictly less net pay than €13,000.00."),
+    ("IeLaw.Tax.IncomeTax2026.usc_first_recovery_cent_is_1308144", "TCA 1997 / FA 2025", "Exact recovery threshold: €13,081.44 is the first cent recovering to ≥ €13,000.00 net."),
     ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_oct2026", "PRSI Class A (Oct 2026)", "At 4.35%, +€0.01/wk (€352.00 → €352.01) cuts weekly net pay by €3.30/wk."),
+    ("IeLaw.Tax.IncomeTax2026.prsi_dept_worked_example_377", "PRSI Class A (DSP)", "Exact match to Dept. of Social Protection worked example: €377/wk @ 4.35% yields €8.57 PRSI."),
     ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_jan2026", "PRSI Class A (Jan 2026)", "At 4.20%, +€0.01/wk (€352.00 → €352.01) cuts weekly net pay by €2.77/wk."),
-    ("IeLaw.Tax.IncomeTax2026.prsi_credit_exhausted_at_424", "PRSI Class A", "Tapered €12/wk PRSI credit reaches €0 at exactly €424.00/week."),
+    ("IeLaw.Tax.IncomeTax2026.prsi_credit_exhausted_at_42401", "PRSI Class A", "Tapered €12/wk PRSI credit reaches €0 at €424.01/week."),
     ("IeLaw.Tax.IncomeTax2026.paye_net_is_globally_monotonic", "PAYE 2026", "PAYE income tax alone is globally monotonic (zero cliff-edges for all incomes)."),
+    ("IeLaw.Statutes.WorkingTime1997.s19_1365h_cliff", "OWTA 1997 s.19", "Working +1 minute (1,364h 59m → 1,365h) increases paid annual leave by +50h 48m."),
+    ("IeLaw.Statutes.WorkingTime1997.s19_methods_diverge_1365h_to_2000h", "OWTA 1997 s.19", "Between 1,365h and 2,000h/yr, s.19(1)(a) (4 weeks) strictly beats s.19(1)(c) (8%)."),
+    ("IeLaw.Statutes.WorkingTime1997.s13_weekly_rest_plus_daily_rest_is_35h", "OWTA 1997 ss.11,13", "Combined weekly + daily consecutive rest entitlement is 35 hours (2,100 minutes)."),
+    ("IeLaw.Statutes.WorkingTime1997.s15_max_13h_days_in_4_month_reference_period", "OWTA 1997 ss.11,15", "Max lawful 13-hour days in a 4-month reference period is 62 days (48h/wk cap)."),
+    ("IeLaw.Statutes.WorkingTime1997.s12_end_of_day_break_does_not_count", "OWTA 1997 s.12(4)", "Mandatory statutory rest breaks can never be satisfied at the end of the working day."),
+    ("IeLaw.Statutes.TenancyNotice.landlord_notice_strictly_exceeds_tenant", "RTA 2004 s.66", "For every tenancy duration, statutory tenant notice is strictly shorter than landlord notice."),
+    ("IeLaw.Statutes.TenancyNotice.landlord_notice_monotone", "RTA 2004 s.66 T1", "Landlord termination notice (90–224 days) is globally monotone in tenancy duration."),
+    ("IeLaw.Statutes.TenancyNotice.tenant_notice_monotone", "RTA 2004 s.66 T2", "Tenant termination notice (28–112 days) is globally monotone in tenancy duration."),
+    ("IeLaw.Statutes.TenancyNotice.at_8_years_landlord_notice_is_double_tenant", "RTA 2004 s.66", "At 8+ years' duration, landlord notice (224d) is exactly double tenant notice (112d)."),
     ("IeLaw.Constitution.Registry.registry_matches_official_corpus_100_percent", "Arts. 1–50", "100% clause accounting: all 52 current Bunreacht articles match official eISB text."),
     ("IeLaw.Constitution.Amendments.historical_progression_1937_to_current", "1937–2026", "Historical constitutional timeline flips across 2nd, 3rd, 19th, 21st, 33rd Amendments."),
-    ("IeLaw.Constitution.Amendments.seanad_abolition_impact_diff", "What-If 2013", "Rejected 2013 Seanad Abolition patch breaks 4 bicameral constitutional locks."),
+    ("IeLaw.Constitution.Amendments.seanad_abolition_impact_diff", "What-If 2013", "Rejected 2013 Seanad Abolition patch removes 3 bicameral checks and shifts removal to ⅔ Dáil."),
     ("IeLaw.Constitution.art12_4_1_texts_diverge_at_34", "Art. 12.4.1°", "English 'reached his thirty-fifth year' admits age 34 while Irish excludes 34."),
     ("IeLaw.Constitution.art12_4_1_primacy_excludes_34", "Art. 25.5.4°", "Under Irish-text primacy, a 34-year-old is ineligible for President."),
     ("IeLaw.Constitution.president_two_term_cap", "Art. 12.3.2°", "No person who has served two presidential terms is eligible for a third."),
@@ -58,6 +72,13 @@ CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.Constitution.art26_upheld_confers_permanent_art34_3_3_immunity", "Art. 34.3.3°", "An Art. 26-upheld Act is permanently immune from court validity challenge."),
     ("IeLaw.Constitution.ordinary_signing_window_5_to_7", "Art. 25.2.1°", "Ordinary Bills without earlier Seanad consent must be signed on days 5–7."),
     ("IeLaw.Constitution.art24_cannot_expire_before_90", "Art. 24.3°", "An urgent Art. 24 Act cannot expire before day 90."),
+    ("IeLaw.Constitution.art24_extension_cannot_predate_enactment", "Art. 24.3°", "An urgent Art. 24 extension cannot be dated earlier than the Bill's signing day."),
+    ("IeLaw.Constitution.art27_vetoed_is_terminal", "Arts. 27 & 47.2°", "Once vetoed by referendum under Art. 27/47.2°, a Bill can never be enacted."),
+    ("IeLaw.Constitution.reachable_ordinary_bill_enacted", "Arts. 20 & 25", "Non-vacuous reachability witness: ordinary Bill from Dáil introduction to enactment."),
+    ("IeLaw.Constitution.reachable_urgent_art24_extended", "Arts. 24 & 25.3°", "Non-vacuous reachability witness: Art. 24 urgent Bill enacted same-day and extended."),
+    ("IeLaw.Constitution.reachable_art26_upheld_and_immune", "Arts. 26 & 34.3.3°", "End-to-end witness: ordinary Bill cleared by Supreme Court → permanent Art. 34.3.3° immunity."),
+    ("IeLaw.Constitution.reachable_art27_vetoed_by_referendum", "Arts. 23, 27, 47.2°", "End-to-end witness: Art. 23 deemed passage → Art. 27 petition → Art. 47.2° veto."),
+    ("IeLaw.Constitution.reachable_amendment_bill_enacted", "Arts. 46–47.1°", "End-to-end witness: Constitutional Amendment from Dáil initiation to referendum enactment."),
     ("IeLaw.Constitution.amendment_requires_dail_and_majority", "Arts. 46–47", "Constitutional Amendment enactment requires Dáil initiation and majority Yes."),
     ("IeLaw.Constitution.art14_commission_survives_single_vacancy", "Art. 14.3°", "Presidential Commission can act even if any single member is absent."),
     ("IeLaw.Constitution.art45_never_cognisable", "Art. 45", "Directive Principles of Social Policy are never cognisable by any court."),
@@ -122,6 +143,12 @@ def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
     return axiom_map
 
 
+def sec_anchor_url(url: str, sec_num: str) -> str:
+    if "revisedacts.lawreform.ie" in url and "#" not in url:
+        return f"{url}#SEC{sec_num}"
+    return url
+
+
 def export_results(
     axiom_map: dict[str, list[str]],
     acts_summary: list[dict],
@@ -130,6 +157,7 @@ def export_results(
     bilingual_audit: dict,
     bills_summary: dict,
     pdf_bills_summary: list[dict],
+    amendment_lint: dict,
     logic_findings: list[dict],
 ) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -167,8 +195,8 @@ def export_results(
             "family": "logic",
             "kind": "tax_cliff_edge",
             "certainty": "proved",
-            "detail": "Proved in Lean 4: earning €13,001 (+€1 raise over €13,000) drops net annual take-home pay from €13,000.00 to €12,921.16 (−€78.84 loss; €81 dead zone).",
-            "quote": "usc_13000_cliff_edge & usc_dead_zone_persists_at_13081",
+            "detail": "Proved in Lean 4: EVERY cent from €13,000.01 to €13,081.43 yields strictly less net annual pay than €13,000.00 (−€78.84 at €13,001; first recovery at €13,081.44).",
+            "quote": "usc_dead_zone_every_cent_1300001_to_1308143 & usc_first_recovery_cent_is_1308144",
         },
         {
             "corpus": "social_welfare_prsi_2026",
@@ -178,8 +206,19 @@ def export_results(
             "family": "logic",
             "kind": "tax_cliff_edge",
             "certainty": "proved",
-            "detail": "Proved in Lean 4: at Oct 2026 4.35% rate, +€0.01/wk (€352.00 → €352.01) triggers €3.31/wk PRSI after the €12 credit (−€3.30/wk = −€171.60/yr).",
-            "quote": "prsi_352_cliff_edge_oct2026 & prsi_352_cliff_edge_jan2026",
+            "detail": "Proved in Lean 4 (matching DSP worked example €8.57 at €377/wk): at Oct 2026 4.35%, +€0.01/wk (€352.00 → €352.01) cuts weekly net pay by €3.30/wk (−€171.60/yr).",
+            "quote": "prsi_352_cliff_edge_oct2026 & prsi_dept_worked_example_377",
+        },
+        {
+            "corpus": "act_1997_20_rev",
+            "title": "Organisation of Working Time Act 1997",
+            "url": "https://revisedacts.lawreform.ie/eli/1997/act/20/front/revised/en/html#SEC19",
+            "provision": "s.19(1)(a) vs s.19(1)(c)",
+            "family": "logic",
+            "kind": "statutory_cliff_edge",
+            "certainty": "proved",
+            "detail": "Proved in Lean 4: working +1 minute (1,364h 59m → 1,365h) jumps statutory paid annual leave from 109h 11m (8% rule) to 160h 00m (4 workweeks) — a +50h 48m cliff.",
+            "quote": "s19_1365h_cliff & s19_methods_diverge_1365h_to_2000h",
         },
     ]
 
@@ -191,7 +230,7 @@ def export_results(
             {
                 "corpus": e["src_slug"],
                 "title": e["src_title"],
-                "url": e["src_url"],
+                "url": sec_anchor_url(e["src_url"], e["src_section"]),
                 "provision": f"s.{e['src_section']} → {e['tgt_title']} s.{e['tgt_section']}",
                 "family": "cross-act",
                 "kind": "cross_act_cites_repealed",
@@ -241,6 +280,8 @@ def export_results(
         + cross_act["valid_cross_act_edges"]
         + cross_act["repealed_cross_act_edges"]
         + sum(b["valid_ref_count"] for b in pdf_bills_summary)
+        + amendment_lint["valid_targets"]
+        + amendment_lint["repealed_targets"]
     )
 
     summary = {
@@ -251,8 +292,8 @@ def export_results(
         "revised_acts_verified_in_lean": len(revised_corpus),
         "revised_sections_verified": total_rev_sections,
         "revised_repealed_sections": total_rev_repealed,
-        "revised_valid_refs_proved": total_rev_valid,
-        "revised_live_to_repealed_refs_proved": total_rev_rep_refs,
+        "revised_valid_refs_proved_unique": total_rev_valid,
+        "revised_live_to_repealed_refs_proved_unique": total_rev_rep_refs,
         "cross_act_valid_edges_proved": cross_act["valid_cross_act_edges"],
         "cross_act_repealed_edges_proved": cross_act["repealed_cross_act_edges"],
         "enacted_acts_verified": len(acts_summary),
@@ -261,7 +302,9 @@ def export_results(
         "live_bills_procedure_linted": bills_summary["total_bills_linted"],
         "live_bill_pdfs_linted": len(pdf_bills_summary),
         "live_bill_pdf_refs_proved": sum(b["valid_ref_count"] for b in pdf_bills_summary),
-        "total_cross_refs_checked_in_lean": total_refs_checked,
+        "live_bill_amendment_targets_verified": amendment_lint["valid_targets"],
+        "live_bill_amendment_targets_repealed": amendment_lint["repealed_targets"],
+        "total_unique_cross_refs_checked_in_lean": total_refs_checked,
         "verified_faults_total": len(verified_faults),
         "unverified_missing_candidates_separate": len(candidates),
         "verified_faults_by_family": by_family,
@@ -277,11 +320,19 @@ def export_results(
     )
 
     cross_rows = "\n".join(
-        f"<tr><td><a href='{html.escape(e['src_url'])}' target='_blank'>{html.escape(e['src_title'])}</a> <code>s.{html.escape(e['src_section'])}</code></td>"
-        f"<td><a href='{html.escape(e['tgt_url'])}' target='_blank'>{html.escape(e['tgt_title'])}</a> <code>s.{html.escape(e['tgt_section'])}</code></td>"
+        f"<tr><td><a href='{html.escape(sec_anchor_url(e['src_url'], e['src_section']))}' target='_blank'>{html.escape(e['src_title'])}</a> <code>s.{html.escape(e['src_section'])}</code></td>"
+        f"<td><a href='{html.escape(sec_anchor_url(e['tgt_url'], e['tgt_section']))}' target='_blank'>{html.escape(e['tgt_title'])}</a> <code>s.{html.escape(e['tgt_section'])}</code></td>"
         f"<td><span class='pill ok'>proved</span></td>"
         f"<td>{html.escape(e.get('repeal_note') or 'Repealed in consolidated target Act')}<br><small class='muted'>{html.escape(e['quote'])}</small></td></tr>"
         for e in cross_act.get("repealed_findings", [])
+    )
+
+    amend_rows = "\n".join(
+        f"<tr><td><a href='{html.escape(r['bill_url'])}' target='_blank'><code>{html.escape(r['bill_id'])}</code></a> {html.escape(r['bill_title'][:42])}</td>"
+        f"<td><a href='{html.escape(sec_anchor_url(r['target_act_url'], r['target_section']))}' target='_blank'>{html.escape(r['target_act_title'])}</a> <code>s.{html.escape(r['target_section'])}</code></td>"
+        f"<td><span class='pill ok'>inForce (proved)</span></td>"
+        f"<td><small class='muted'>{html.escape(r['quote'])}</small></td></tr>"
+        for r in amendment_lint.get("valid_details", [])
     )
 
     rev_sorted = sorted(revised_corpus, key=lambda a: (-a["repealed_refs"], -a["sections"]))
@@ -384,18 +435,19 @@ def export_results(
     and <strong>live 2026 Oireachtas Bills</strong> — built directly from official Irish State open data with zero custom axioms.
   </p>
   <div class="disclaimer">
-    <strong>Methodology &amp; Disclaimer:</strong> Research and software-engineering formalization — not legal advice.
-    Every theorem passes Lean 4's <code>#print axioms</code> audit (only standard axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
-    Verified findings ({summary['verified_faults_total']:,}) are kept strictly separate from unresolved missing-section parser candidates ({summary['unverified_missing_candidates_separate']:,}, exported in <code>missing_section_candidates.csv</code>).
+    <strong>Methodology, Proven-vs-Extracted Boundary &amp; Disclaimer:</strong> Research and software-engineering formalization — not legal advice.
+    Every declaration under <code>IeLaw.*</code> passes an automated full-environment Lean 4 axiom gate (<code>tools/ci_check_all_axioms.lean</code>: 0 custom axioms, 0 <code>sorryAx</code>; only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+    <strong>What Lean proves vs. extracts:</strong> Lean's kernel proves constitutional, tax, working-time, tenancy, and cross-reference theorems over the extracted data; official Irish State HTML/XML/PDF texts are parsed deterministically with SHA-256 provenance.
+    <strong>Legal caveat (Interpretation Act 2005 ss. 26(2)(f) &amp; 27):</strong> Some live references to repealed provisions may remain legally operative via statutory saving or re-enactment substitution; explicit transitional savings are tagged and verified findings ({summary['verified_faults_total']:,}, deduplicated 1:1 with Lean) are kept strictly separate from unresolved missing-section candidates ({summary['unverified_missing_candidates_separate']:,} in <code>missing_section_candidates.csv</code>).
   </div>
 
   <div class="stats">
     <div class="stat"><div class="n">{summary['theorems_verified_zero_custom_axioms']:,}</div><div class="k">Zero-Axiom Lean Theorems</div></div>
-    <div class="stat"><div class="n">{summary['total_cross_refs_checked_in_lean']:,}</div><div class="k">Cross-Refs Checked in Lean</div></div>
+    <div class="stat"><div class="n">{summary['total_unique_cross_refs_checked_in_lean']:,}</div><div class="k">Unique Cross-Refs Proved</div></div>
     <div class="stat"><div class="n">{summary['revised_acts_verified_in_lean']}</div><div class="k">Consolidated Acts (1924–2025)</div></div>
-    <div class="stat"><div class="n">{summary['revised_live_to_repealed_refs_proved'] + summary['cross_act_repealed_edges_proved']:,}</div><div class="k">Proved Live→Repealed Bugs</div></div>
+    <div class="stat"><div class="n">{summary['revised_live_to_repealed_refs_proved_unique'] + summary['cross_act_repealed_edges_proved']:,}</div><div class="k">Unique Live→Repealed Bugs</div></div>
     <div class="stat"><div class="n">{summary['verified_faults_total']:,}</div><div class="k">Verified Findings</div></div>
-    <div class="stat"><div class="n">{summary['live_bills_procedure_linted']}</div><div class="k">Live 2026 Bills Linted</div></div>
+    <div class="stat"><div class="n">{summary['live_bill_amendment_targets_verified']}</div><div class="k">2026 Bill Targets Verified</div></div>
   </div>
 
   <h2>Interactive Proof Explorers (Exact Formulas Verified in Lean 4)</h2>
@@ -418,7 +470,7 @@ def export_results(
     <div class="widget">
       <div class="tag">Taxes Consolidation Act 1997 · 2026 USC Cliff</div>
       <h3>Earning €1 More Makes You €78.84 Poorer</h3>
-      <p>At €13,000 gross, USC is €0. Crossing €13,001 applies USC to your <em>entire</em> income (proved in <code>usc_13000_cliff_edge</code>).</p>
+      <p>Every cent from €13,000.01 to €13,081.43 leaves you strictly worse off than €13,000.00 (proved in <code>usc_dead_zone_every_cent_1300001_to_1308143</code>).</p>
       <div class="ctrl">
         <label for="grossSlider">Annual Gross: <strong id="grossVal">€13,001</strong></label>
         <input id="grossSlider" type="range" min="12950" max="13120" value="13001" oninput="updateTax()">
@@ -435,6 +487,17 @@ def export_results(
         <input id="noSlider" type="range" min="200000" max="1200000" step="25000" value="900000" oninput="updateRef()">
       </div>
       <div id="refOut" class="out bad"></div>
+    </div>
+
+    <div class="widget">
+      <div class="tag">OWTA 1997 s.19 &amp; RTA 2004 s.66</div>
+      <h3>+1 Minute Worked → +50.8 Hours Paid Leave</h3>
+      <p>Crossing 1,365h/yr switches statutory leave from 8% (109h 11m) to 4 workweeks (160h) (<code>s19_1365h_cliff</code>), plus exact tenancy notice (<code>landlord_notice_strictly_exceeds_tenant</code>).</p>
+      <div class="ctrl">
+        <label for="hrsSlider">Annual hours worked: <strong id="hrsVal">1,365h</strong></label>
+        <input id="hrsSlider" type="range" min="1300" max="1450" value="1365" oninput="updateWork()">
+      </div>
+      <div id="workOut" class="out good"></div>
     </div>
   </div>
 
@@ -500,7 +563,13 @@ def export_results(
   </div>
 
   <div id="bills" class="panel">
-    <h3>Live 2026 Bill PDF Pre-Enactment Proofs (<code>IeLaw/Bills/PdfLint.lean</code>)</h3>
+    <h3>Live 2026 Bill → Consolidated Revised Act Section Verification (<code>IeLaw/Bills/AmendmentLint.lean</code>)</h3>
+    <p class="muted">Cross-checks every explicit Act &amp; Principal-Act amendment target in live 2026 Bill PDFs against Ireland's 587 consolidated Revised Acts: <strong>{amendment_lint['valid_targets']}</strong> verified in-force, <strong>{amendment_lint['repealed_targets']}</strong> targeting repealed sections.</p>
+    <table>
+      <thead><tr><th>Live 2026 Bill</th><th>Consolidated Target Act &amp; Section</th><th>Status</th><th>Bill Excerpt</th></tr></thead>
+      <tbody>{amend_rows}</tbody>
+    </table>
+    <h3>Live 2026 Bill PDF Internal Cross-Reference Proofs (<code>IeLaw/Bills/PdfLint.lean</code>)</h3>
     <table>
       <thead><tr><th>Bill</th><th>Title</th><th>Pages</th><th>Sections</th><th>Valid Refs</th><th>Broken Refs</th></tr></thead>
       <tbody>{pdf_bill_rows}</tbody>
@@ -556,6 +625,17 @@ def export_results(
       el.innerHTML = `Vote: <strong>${{(no/(no+yes)*100).toFixed(1)}}% No</strong> (${{(no/reg*100).toFixed(1)}}% of register). ` +
         `Art. 47.1 Amendment: <strong>REJECTED</strong> · Art. 47.2 Ordinary Bill: <strong>${{vetoed ? 'VETOED' : 'LEGALLY APPROVED'}}</strong>`;
     }}
+    function updateWork() {{
+      const h = Number(document.getElementById('hrsSlider').value);
+      document.getElementById('hrsVal').textContent = h.toLocaleString() + 'h';
+      const mins = h * 60;
+      const leaveMins = h >= 1365 ? 160 * 60 : Math.floor((mins * 8) / 100);
+      const lh = Math.floor(leaveMins / 60), lm = leaveMins % 60;
+      const el = document.getElementById('workOut');
+      el.className = 'out ' + (h < 1365 ? 'bad' : 'good');
+      el.innerHTML = `Statutory Leave: <strong>${{lh}}h ${{String(lm).padStart(2,'0')}}m</strong> (${{h >= 1365 ? 's.19(1)(a) 4 workweeks' : 's.19(1)(c) 8% of hours'}}). ` +
+        (h < 1365 ? `<strong>CLIFF:</strong> ${{1365 - h}}h short of a +${{Math.floor((9600 - leaveMins)/60)}}h jump!` : 'Full 4-workweek entitlement unlocked.');
+    }}
     function showTab(id, btn) {{
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -571,7 +651,7 @@ def export_results(
         tr.style.display = (famOk && textOk) ? '' : 'none';
       }});
     }}
-    renderAge(); updateTax(); updateRef();
+    renderAge(); updateTax(); updateRef(); updateWork();
   </script>
 </body>
 </html>
@@ -593,6 +673,7 @@ def main() -> None:
     bills_summary = json.loads((DATA_DIR / "bills" / "lint_summary.json").read_text(encoding="utf-8"))
     pdf_bills_summary = json.loads((DATA_DIR / "bills" / "pdf_lint_summary.json").read_text(encoding="utf-8"))
     pdf_bill_thms = json.loads((DATA_DIR / "bills" / "pdf_lint_theorems.json").read_text(encoding="utf-8"))
+    amendment_lint = json.loads((DATA_DIR / "bills" / "amendment_lint_summary.json").read_text(encoding="utf-8"))
     logic_findings = json.loads((DATA_DIR / "logic_findings.json").read_text(encoding="utf-8"))
 
     extra = list(pdf_bill_thms) + list(revised_thms)
@@ -616,6 +697,7 @@ def main() -> None:
         bilingual_audit,
         bills_summary,
         pdf_bills_summary,
+        amendment_lint,
         logic_findings,
     )
 

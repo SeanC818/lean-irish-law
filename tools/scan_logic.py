@@ -39,6 +39,17 @@ REVERSED_BOUND_RE = re.compile(
 )
 
 PUNT_RE = re.compile(r"£\s*\d[\d,]*(?:\.\d+)?")
+IRISH_PROPER_AN_RE = re.compile(r"\ban\s+An\s+[A-ZÁÉÍÓÚ]")
+SAVING_REPEAL_RE = re.compile(
+    r"\b(?:notwithstanding\s+the\s+repeal|prior\s+to\s+(?:its|the)\s+repeal|before\s+(?:its|the)\s+repeal|repealed\s+by)\b",
+    re.IGNORECASE,
+)
+
+
+def sec_anchor_url(url: str, sec_num: str) -> str:
+    if "revisedacts.lawreform.ie" in url and "#" not in url:
+        return f"{url}#SEC{sec_num}"
+    return url
 
 
 def scan_revised_acts() -> list[dict]:
@@ -54,16 +65,24 @@ def scan_revised_acts() -> list[dict]:
         slug = act["slug"]
         url = act["url"]
 
-        status_map = {s["number"]: s["status"] for s in act["sections"]}
-        repeal_notes = {s["number"]: s.get("repeal_note", "") for s in act["sections"]}
+        status_map: dict[str, str] = {}
+        repeal_notes: dict[str, str] = {}
+        for s in act["sections"]:
+            num = s["number"]
+            if num not in status_map or s["status"] == "inForce":
+                status_map[num] = s["status"]
+            if s.get("repeal_note"):
+                repeal_notes[num] = s["repeal_note"]
 
         for nf in act.get("numbering_faults", []):
+            prov = nf["provision"]
+            sec_id = prov.lstrip("s.").strip()
             findings.append(
                 {
                     "corpus": slug,
                     "title": title,
-                    "url": url,
-                    "provision": nf["provision"],
+                    "url": sec_anchor_url(url, sec_id),
+                    "provision": prov,
                     "family": "numbering",
                     "kind": nf["kind"],
                     "certainty": "mechanical",
@@ -72,37 +91,49 @@ def scan_revised_acts() -> list[dict]:
                 }
             )
 
+        seen_rep_pairs: set[tuple[str, str]] = set()
+        seen_miss_pairs: set[tuple[str, str]] = set()
+
         for s in act["sections"]:
             if s["status"] != "inForce":
                 continue
             sec_num = s["number"]
+            sec_url = sec_anchor_url(url, sec_num)
             text = s.get("text", "")
 
-            # 1. Live references to REPEALED or MISSING sections
+            # 1. Live references to REPEALED or MISSING sections (deduplicated per (src, tgt) to match Lean!)
             for r in s["refs"]:
                 tgt = r["target_section"]
                 if tgt in status_map and status_map[tgt] == "repealed":
+                    if (sec_num, tgt) in seen_rep_pairs:
+                        continue
+                    seen_rep_pairs.add((sec_num, tgt))
                     note = repeal_notes.get(tgt, "")
                     extra = f" ({note})" if note else ""
+                    is_saving = bool(SAVING_REPEAL_RE.search(r["quote"]))
+                    prefix = "[Transitional saving] " if is_saving else ""
                     findings.append(
                         {
                             "corpus": slug,
                             "title": title,
-                            "url": url,
+                            "url": sec_url,
                             "provision": f"s.{sec_num}",
                             "family": "reference",
                             "kind": "cites_repealed_section",
                             "certainty": "proved",
-                            "detail": f"In-force s.{sec_num} cites repealed s.{tgt}{extra}.",
+                            "detail": f"{prefix}In-force s.{sec_num} cites repealed s.{tgt}{extra}.",
                             "quote": r["quote"],
                         }
                     )
                 elif tgt not in status_map:
+                    if (sec_num, tgt) in seen_miss_pairs:
+                        continue
+                    seen_miss_pairs.add((sec_num, tgt))
                     findings.append(
                         {
                             "corpus": slug,
                             "title": title,
-                            "url": url,
+                            "url": sec_url,
                             "provision": f"s.{sec_num}",
                             "family": "reference",
                             "kind": "cites_missing_section",
@@ -134,7 +165,7 @@ def scan_revised_acts() -> list[dict]:
                             {
                                 "corpus": slug,
                                 "title": title,
-                                "url": url,
+                                "url": sec_url,
                                 "provision": f"s.{sec_num}({sub_id})",
                                 "family": "logic",
                                 "kind": "self_negating_applicability",
@@ -151,7 +182,7 @@ def scan_revised_acts() -> list[dict]:
                             {
                                 "corpus": slug,
                                 "title": title,
-                                "url": url,
+                                "url": sec_url,
                                 "provision": f"s.{sec_num}({sub_id})",
                                 "family": "logic",
                                 "kind": "circular_self_reference",
@@ -170,7 +201,7 @@ def scan_revised_acts() -> list[dict]:
                         {
                             "corpus": slug,
                             "title": title,
-                            "url": url,
+                            "url": sec_url,
                             "provision": f"s.{sec_num}",
                             "family": "logic",
                             "kind": "reversed_numeric_range",
@@ -180,14 +211,17 @@ def scan_revised_acts() -> list[dict]:
                         }
                     )
 
-            # 4. Repeated consecutive words
+            # 4. Repeated consecutive words (excluding valid Irish proper nouns like "an An Post")
             for wm in REPEATED_WORD_RE.finditer(text):
+                ctx_ahead = text[wm.start() : min(len(text), wm.end() + 25)]
+                if IRISH_PROPER_AN_RE.match(ctx_ahead):
+                    continue
                 q = text[max(0, wm.start() - 35) : min(len(text), wm.end() + 45)].strip()
                 findings.append(
                     {
                         "corpus": slug,
                         "title": title,
-                        "url": url,
+                        "url": sec_url,
                         "provision": f"s.{sec_num}",
                         "family": "wording",
                         "kind": "repeated_word",
@@ -205,7 +239,7 @@ def scan_revised_acts() -> list[dict]:
                     {
                         "corpus": slug,
                         "title": title,
-                        "url": url,
+                        "url": sec_url,
                         "provision": f"s.{sec_num}",
                         "family": "outdated",
                         "kind": "pre_euro_currency_punt",

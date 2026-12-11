@@ -199,8 +199,26 @@ theorem CompactAct.allRefsValid_append (a : CompactAct) (xs ys : List CompactRef
   unfold CompactAct.allRefsValid at *
   simp [List.all_append, hx, hy]
 
+def CompactAct.hasInForceSec (a : CompactAct) (num : String) : Bool :=
+  a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == num && s.inForce))
+
 def CompactAct.refMissingOrRepealed (a : CompactAct) (r : CompactRef) : Bool :=
-  !(a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == r.tgt && s.inForce)))
+  !(a.hasInForceSec r.tgt)
+
+/-- Kernel predicate proving that a reference targets a section that genuinely exists in the
+    consolidated Revised Act with `inForce = false` (repealed) and has no in-force counterpart. -/
+def CompactAct.refTargetsRepealed (a : CompactAct) (r : CompactRef) : Bool :=
+  match r.tgtIdx with
+  | none => false
+  | some i =>
+    match a.getSec i with
+    | none => false
+    | some sec => sec.num == r.tgt && !sec.inForce && !(a.hasInForceSec r.tgt)
+
+/-- Kernel predicate proving that a target section number does not appear anywhere in the Act
+    (missing / uncommenced / parser-unresolved candidate). -/
+def CompactAct.refAbsent (a : CompactAct) (r : CompactRef) : Bool :=
+  !(a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == r.tgt)))
 
 /-- Soundness theorem for `CompactAct`: every witnessed valid reference genuinely points
     to an in-force section of the consolidated Revised Act. -/
@@ -217,5 +235,23 @@ theorem CompactAct.refValid_sound (a : CompactAct) (r : CompactRef)
     | some sec =>
       simp only [hGet, Bool.and_eq_true, beq_iff_eq] at h
       exact ⟨i, sec, hGet, h.1, h.2⟩
+
+/-- Soundness theorem for `CompactAct.refTargetsRepealed`: every witnessed repealed reference
+    genuinely points to a repealed section (`inForce = false`) with no in-force counterpart. -/
+theorem CompactAct.refTargetsRepealed_sound (a : CompactAct) (r : CompactRef)
+    (h : a.refTargetsRepealed r = true) :
+    ∃ (i : Nat) (sec : CompactSec),
+      a.getSec i = some sec ∧ sec.num = r.tgt ∧ sec.inForce = false ∧
+      a.hasInForceSec r.tgt = false := by
+  unfold CompactAct.refTargetsRepealed at h
+  cases hIdx : r.tgtIdx with
+  | none => simp [hIdx] at h
+  | some i =>
+    simp only [hIdx] at h
+    cases hGet : a.getSec i with
+    | none => simp [hGet] at h
+    | some sec =>
+      simp only [hGet, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at h
+      exact ⟨i, sec, hGet, h.1.1, h.1.2, h.2⟩
 
 end IeLaw

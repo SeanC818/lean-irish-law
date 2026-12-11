@@ -70,6 +70,9 @@ inductive BillStage where
   | referredArt26 (presentDay : Day) (referDay : Day) (viaArt23 : Bool)
   | art26Upheld (decisionDay : Day) (viaArt23 : Bool)
   | petitionedArt27 (deemedDay : Day) (petitionDay : Day)
+  | art27Declined (deemedDay : Day) (decisionDay : Day)
+  | referredArt27ToPeople (deemedDay : Day) (decisionDay : Day)
+  | art27Approved (approveDay : Day)
   | enacted (signDay : Day) (upheldArt26 : Bool) (extendedBeyond90 : Bool)
   | declinedArt26 (decisionDay : Day)
   | vetoedArt27
@@ -112,6 +115,7 @@ instance (k : BillKind) (c : Bool) (p s : Day) : Decidable (validSigningDay k c 
 /-- Actions driving transitions of a Bill's constitutional lifecycle. -/
 inductive BillAction where
   | sendToSeanad (day : Day)
+  | bothHousesPassAgreed (day : Day)
   | seanadMoneyTimeout21 (day : Day)
   | dailArt23DeemPassed (day : Day)
   | presentToPresident (day : Day)
@@ -122,6 +126,12 @@ inductive BillAction where
   | supremeCourtDecide (day : Day) (benchSize : Nat) (ruling : Art26Ruling)
   | signAfterArt26Clearance (day : Day)
   | fileArt27Petition (day : Day) (seanadYes seanadTotal dailYes dailTotal : Nat)
+  | presidentDeclineArt27Petition (day : Day)
+  | signAfterArt27Declined (day : Day)
+  | presidentReferArt27ToPeople (day : Day)
+  | art27ReferendumDecides (day : Day) (tally : ReferendumTally)
+  | dailResolutionAfterDissolution (day : Day)
+  | signAfterArt27Approval (day : Day)
   | bothHousesExtendArt24 (day : Day)
   | expireArt24 (day : Day)
   | signAmendmentAfterReferendum (day : Day) (tally : ReferendumTally)
@@ -133,17 +143,27 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       b.stage = .inDail →
       BillStep b (.sendToSeanad day) { b with stage := .inSeanad day }
 
-  -- Art. 21.2.1°: Money Bill not returned (or recommendations rejected) deemed passed at day + 21
+  -- Art. 20 / 21 / 24 / 46: Both Houses agree on the Bill text (ordinary, Money, urgent, or amendment).
+  -- Money Bills (Art. 21.1.1°) and Amendment Bills (Art. 46.2°) must originate in Dáil Éireann.
+  | bothHousesPassAgreed {b sentDay day} :
+      b.stage = .inSeanad sentDay →
+      sentDay ≤ day →
+      ((b.kind = .moneyBill ∨ b.kind = .amendmentBill) → b.originatedInDail = true) →
+      BillStep b (.bothHousesPassAgreed day) { b with stage := .deemedPassed day false }
+
+  -- Art. 21.1.1° & 21.2.1°: Money Bill originated in Dáil, not returned (or recommendations rejected),
+  -- deemed passed at day + 21
   | seanadMoneyTimeout21 {b sentDay day} :
       b.kind = .moneyBill →
+      b.originatedInDail = true →
       b.stage = .inSeanad sentDay →
       day = sentDay + 21 →
       BillStep b (.seanadMoneyTimeout21 day) { b with stage := .deemedPassed day false }
 
-  -- Art. 23.1.1°–2°: Non-Money, non-Amendment, non-Art.24 Bill deemed passed by Dáil resolution
-  -- after 90-day stated period and within 180 days thereafter
+  -- Art. 23.1.1°–2° & Art. 46.2°: Ordinary Bill (or Amendment Bill originated in Dáil) deemed passed
+  -- by Dáil resolution after 90-day stated period and within 180 days thereafter
   | dailArt23DeemPassed {b sentDay day} :
-      b.kind = .ordinary →
+      (b.kind = .ordinary ∨ (b.kind = .amendmentBill ∧ b.originatedInDail = true)) →
       b.stage = .inSeanad sentDay →
       sentDay + 90 ≤ day →
       day ≤ sentDay + 90 + 180 →
@@ -160,6 +180,10 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
 
   | consultCouncilOfState {b p via23} :
       b.stage = .presented p via23 →
+      BillStep b .consultCouncilOfState { b with councilConsulted := true }
+
+  | consultCouncilOfStateArt27 {b d p} :
+      b.stage = .petitionedArt27 d p →
       BillStep b .consultCouncilOfState { b with councilConsulted := true }
 
   -- Art. 25.2 / 25.3: Direct presidential signature (non-amendment Bills)
@@ -217,15 +241,75 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       b.stage = .deemedPassed passDay true →
       passDay ≤ day →
       day ≤ passDay + 4 →
+      sTot > 0 →
+      sYes ≤ sTot →
+      dTot > 0 →
+      dYes ≤ dTot →
       2 * sYes > sTot →
       3 * dYes ≥ dTot →
       BillStep b (.fileArt27Petition day sYes sTot dYes dTot)
         { b with stage := .petitionedArt27 passDay day }
 
+  -- Art. 27.4.1°–2° & 27.6°: After consulting Council of State, President declines within 10 days
+  | presidentDeclineArt27Petition {b deemedDay pDay day} :
+      b.stage = .petitionedArt27 deemedDay pDay →
+      b.councilConsulted = true →
+      pDay ≤ day →
+      day ≤ deemedDay + 10 →
+      BillStep b (.presidentDeclineArt27Petition day)
+        { b with stage := .art27Declined deemedDay day }
+
+  -- Art. 27.6°: After declining Art. 27 petition, President signs within 11 days of deemed passage
+  | signAfterArt27Declined {b deemedDay decDay day} :
+      b.stage = .art27Declined deemedDay decDay →
+      decDay ≤ day →
+      day ≤ deemedDay + 11 →
+      BillStep b (.signAfterArt27Declined day) { b with stage := .enacted day false false }
+
+  -- Art. 27.4.1°–2°: After consulting Council of State, President decides Bill is of national importance
+  -- and declines to sign until the will of the people is ascertained (within 10 days of deemed passage)
+  | presidentReferArt27ToPeople {b deemedDay pDay day} :
+      b.stage = .petitionedArt27 deemedDay pDay →
+      b.councilConsulted = true →
+      pDay ≤ day →
+      day ≤ deemedDay + 10 →
+      BillStep b (.presidentReferArt27ToPeople day)
+        { b with stage := .referredArt27ToPeople deemedDay day }
+
+  -- Art. 27.5.1°(i) & Art. 47.2°: Referendum within 18 months (548 days) vetoes Bill
+  | art27ReferendumVetoed {b deemedDay decDay day tally} :
+      b.stage = .referredArt27ToPeople deemedDay decDay →
+      decDay ≤ day →
+      day ≤ decDay + 548 →
+      ordinaryBillVetoed tally →
+      BillStep b (.art27ReferendumDecides day tally) { b with stage := .vetoedArt27 }
+
+  -- Art. 27.5.1°(i) & Art. 47.2°: Referendum within 18 months does NOT meet veto threshold → approved
+  | art27ReferendumApproved {b deemedDay decDay day tally} :
+      b.stage = .referredArt27ToPeople deemedDay decDay →
+      decDay ≤ day →
+      day ≤ decDay + 548 →
+      ¬ ordinaryBillVetoed tally →
+      BillStep b (.art27ReferendumDecides day tally) { b with stage := .art27Approved day }
+
+  -- Art. 27.5.1°(ii): Resolution of newly reassembled Dáil after dissolution within 18 months → approved
+  | dailResolutionAfterDissolution {b deemedDay decDay day} :
+      b.stage = .referredArt27ToPeople deemedDay decDay →
+      decDay ≤ day →
+      day ≤ decDay + 548 →
+      BillStep b (.dailResolutionAfterDissolution day) { b with stage := .art27Approved day }
+
+  -- Art. 27.5.2°: Once the will of the people is ascertained in favour, President signs as soon as may be
+  | signAfterArt27Approval {b approveDay day} :
+      b.stage = .art27Approved approveDay →
+      approveDay ≤ day →
+      BillStep b (.signAfterArt27Approval day) { b with stage := .enacted day false false }
+
   -- Art. 24.3°: Extension of urgent Act before 90-day sunset by resolutions of both Houses
   | bothHousesExtendArt24 {b sDay day u} :
       b.kind = .urgentArt24 →
       b.stage = .enacted sDay u false →
+      sDay ≤ day →
       day < sDay + 90 →
       BillStep b (.bothHousesExtendArt24 day) { b with stage := .enacted sDay u true }
 
