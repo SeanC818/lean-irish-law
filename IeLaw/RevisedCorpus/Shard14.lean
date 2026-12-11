@@ -8,25 +8,25 @@ open IeLaw
 set_option maxRecDepth 50000
 set_option maxHeartbeats 4000000
 
-namespace act_1934_17_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", false⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", false⟩, ⟨"11", false⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩]
-def doc : CompactAct := ⟨"act_1934_17_rev", 1934, 17, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"6", "3", some 2⟩]
+namespace act_1926_45_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"2A", true⟩, ⟨"3", true⟩, ⟨"3A", false⟩, ⟨"3B", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"10A", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"12A", true⟩, ⟨"12B", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", false⟩, ⟨"18", false⟩, ⟨"19", false⟩, ⟨"20", false⟩]
+def doc : CompactAct := ⟨"act_1926_45_rev", 1926, 45, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "9", some 11⟩, ⟨"5", "6", some 8⟩, ⟨"5", "6", some 8⟩, ⟨"6", "5", some 7⟩, ⟨"6", "5", some 7⟩, ⟨"7", "5", some 7⟩, ⟨"10A", "3", some 3⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_1934_17_rev
+end act_1926_45_rev
 
-namespace act_1945_3_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"3A", true⟩, ⟨"4", true⟩, ⟨"4A", true⟩, ⟨"4B", true⟩, ⟨"4C", true⟩, ⟨"4D", true⟩, ⟨"4E", true⟩, ⟨"4F", true⟩, ⟨"5", true⟩, ⟨"5A", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"7A", true⟩, ⟨"7B", true⟩, ⟨"7C", true⟩, ⟨"7D", true⟩, ⟨"7E", true⟩, ⟨"7F", true⟩, ⟨"7G", true⟩, ⟨"7H", true⟩, ⟨"7I", true⟩, ⟨"7J", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"12A", true⟩, ⟨"13", true⟩, ⟨"13A", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", false⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", false⟩, ⟨"41", false⟩, ⟨"42", false⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩]
-def doc : CompactAct := ⟨"act_1945_3_rev", 1945, 3, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"3A", "7B", some 16⟩, ⟨"3A", "4C", some 7⟩, ⟨"3A", "4A", some 5⟩, ⟨"3A", "4E", some 9⟩, ⟨"4A", "7B", some 16⟩, ⟨"4A", "7E", some 19⟩, ⟨"4C", "7E", some 19⟩, ⟨"4C", "7E", some 19⟩, ⟨"4C", "4B", some 6⟩, ⟨"4D", "4C", some 7⟩, ⟨"4E", "4F", some 10⟩, ⟨"4F", "4E", some 9⟩, ⟨"5A", "5", some 11⟩, ⟨"7", "5", some 11⟩, ⟨"7", "6", some 13⟩, ⟨"7A", "7", some 14⟩, ⟨"7A", "4B", some 6⟩, ⟨"7A", "4B", some 6⟩, ⟨"7A", "4B", some 6⟩, ⟨"7A", "4A", some 5⟩, ⟨"7A", "7C", some 17⟩, ⟨"7A", "7D", some 18⟩, ⟨"7A", "7C", some 17⟩, ⟨"7A", "7D", some 18⟩, ⟨"7A", "7B", some 16⟩, ⟨"7A", "7C", some 17⟩, ⟨"7A", "7B", some 16⟩, ⟨"7A", "7B", some 16⟩, ⟨"7A", "7E", some 19⟩, ⟨"7A", "7B", some 16⟩, ⟨"7A", "7B", some 16⟩, ⟨"7A", "4B", some 6⟩, ⟨"7A", "7", some 14⟩, ⟨"7A", "4B", some 6⟩, ⟨"7A", "7", some 14⟩, ⟨"7B", "5", some 11⟩, ⟨"7C", "7B", some 16⟩, ⟨"7C", "5", some 11⟩, ⟨"7C", "5", some 11⟩, ⟨"7C", "7B", some 16⟩, ⟨"7C", "7B", some 16⟩, ⟨"7D", "7C", some 17⟩, ⟨"7D", "7C", some 17⟩, ⟨"7E", "7B", some 16⟩, ⟨"7E", "7B", some 16⟩, ⟨"7F", "7E", some 19⟩, ⟨"7F", "7C", some 17⟩, ⟨"7F", "7D", some 18⟩, ⟨"7F", "7D", some 18⟩, ⟨"7G", "7E", some 19⟩, ⟨"7H", "7E", some 19⟩, ⟨"7H", "7E", some 19⟩, ⟨"7H", "7E", some 19⟩, ⟨"7H", "7E", some 19⟩, ⟨"7H", "7E", some 19⟩, ⟨"7I", "7E", some 19⟩, ⟨"7I", "7E", some 19⟩, ⟨"7I", "7H", some 22⟩, ⟨"7J", "7E", some 19⟩, ⟨"7J", "4B", some 6⟩, ⟨"7J", "4A", some 5⟩, ⟨"7J", "7C", some 17⟩, ⟨"7J", "7D", some 18⟩, ⟨"7J", "7C", some 17⟩, ⟨"7J", "7D", some 18⟩, ⟨"7J", "7B", some 16⟩, ⟨"7J", "7C", some 17⟩, ⟨"7J", "7B", some 16⟩, ⟨"7J", "7B", some 16⟩, ⟨"7J", "7E", some 19⟩, ⟨"7J", "7B", some 16⟩, ⟨"7J", "7B", some 16⟩, ⟨"9", "12A", some 30⟩, ⟨"9", "12A", some 30⟩, ⟨"12A", "4B", some 6⟩, ⟨"12A", "9", some 26⟩, ⟨"12A", "12", some 29⟩, ⟨"12A", "7", some 14⟩, ⟨"12A", "4B", some 6⟩, ⟨"12A", "4B", some 6⟩, ⟨"12A", "4A", some 5⟩, ⟨"12A", "7D", some 18⟩, ⟨"12A", "7C", some 17⟩, ⟨"12A", "7D", some 18⟩, ⟨"12A", "7B", some 16⟩, ⟨"12A", "7C", some 17⟩, ⟨"12A", "7B", some 16⟩, ⟨"12A", "7B", some 16⟩, ⟨"12A", "7E", some 19⟩, ⟨"12A", "7B", some 16⟩, ⟨"12A", "7B", some 16⟩, ⟨"12A", "4B", some 6⟩, ⟨"12A", "7", some 14⟩, ⟨"12A", "4B", some 6⟩, ⟨"12A", "7", some 14⟩, ⟨"27", "20", some 39⟩, ⟨"27", "20", some 39⟩, ⟨"27", "20", some 39⟩, ⟨"36", "44", some 63⟩, ⟨"36", "45", some 64⟩, ⟨"36", "44", some 63⟩, ⟨"36", "45", some 64⟩, ⟨"36", "44", some 63⟩, ⟨"36", "45", some 64⟩, ⟨"55", "7", some 14⟩, ⟨"58", "14", some 33⟩]
+namespace act_1952_24_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩]
+def doc : CompactAct := ⟨"act_1952_24_rev", 1952, 24, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_1945_3_rev
+end act_1952_24_rev
 
 namespace act_1954_25_rev
 def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩]
@@ -40,257 +40,223 @@ private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
 end act_1954_25_rev
 
-namespace act_1964_7_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"2A", true⟩, ⟨"3", true⟩, ⟨"3A", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"6A", true⟩, ⟨"6B", true⟩, ⟨"6BA", false⟩, ⟨"6BB", false⟩, ⟨"6C", true⟩, ⟨"6D", true⟩, ⟨"6E", true⟩, ⟨"6F", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"8A", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"11A", true⟩, ⟨"11B", true⟩, ⟨"11C", true⟩, ⟨"11D", true⟩, ⟨"11E", true⟩, ⟨"12", true⟩, ⟨"12A", true⟩, ⟨"12B", false⟩, ⟨"12C", false⟩, ⟨"12D", false⟩, ⟨"12E", false⟩, ⟨"12F", false⟩, ⟨"12G", false⟩, ⟨"12H", false⟩, ⟨"12I", false⟩, ⟨"12J", false⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"18A", true⟩, ⟨"18B", true⟩, ⟨"18C", true⟩, ⟨"18D", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", false⟩, ⟨"27", true⟩, ⟨"28", false⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩]
-def doc : CompactAct := ⟨"act_1964_7_rev", 1964, 7, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "18A", some 44⟩, ⟨"2", "11", some 21⟩, ⟨"2", "6A", some 8⟩, ⟨"2", "6D", some 13⟩, ⟨"2A", "6C", some 12⟩, ⟨"2A", "6E", some 14⟩, ⟨"8", "2", some 1⟩, ⟨"8", "6B", some 9⟩, ⟨"8", "6D", some 13⟩, ⟨"8", "2", some 1⟩, ⟨"8", "6B", some 9⟩, ⟨"8", "6D", some 13⟩, ⟨"8A", "8", some 17⟩, ⟨"11A", "11", some 21⟩, ⟨"11B", "11", some 21⟩, ⟨"11D", "6A", some 8⟩, ⟨"15", "4", some 5⟩, ⟨"18D", "18A", some 44⟩, ⟨"20", "6A", some 8⟩, ⟨"20", "6A", some 8⟩, ⟨"20", "6A", some 8⟩, ⟨"20", "6A", some 8⟩, ⟨"21", "6A", some 8⟩, ⟨"21", "6A", some 8⟩, ⟨"21", "6A", some 8⟩, ⟨"21", "6A", some 8⟩, ⟨"22", "6A", some 8⟩, ⟨"24", "11", some 21⟩, ⟨"25", "3", some 3⟩, ⟨"27", "6A", some 8⟩, ⟨"30", "24", some 53⟩, ⟨"30", "24", some 53⟩, ⟨"30", "24", some 53⟩, ⟨"31", "32", some 61⟩, ⟨"31", "3", some 3⟩, ⟨"31", "32", some 61⟩, ⟨"32", "3", some 3⟩]
+namespace act_1956_2_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", false⟩, ⟨"6", false⟩, ⟨"7", false⟩, ⟨"8", false⟩, ⟨"9", false⟩, ⟨"9A", true⟩, ⟨"10", false⟩, ⟨"11", false⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"19A", true⟩, ⟨"20", true⟩, ⟨"21", false⟩, ⟨"22", false⟩, ⟨"22A", false⟩, ⟨"23", false⟩, ⟨"24", false⟩, ⟨"25", false⟩, ⟨"26", true⟩, ⟨"26A", true⟩, ⟨"27", false⟩, ⟨"27A", true⟩, ⟨"27B", true⟩, ⟨"28", true⟩, ⟨"28A", false⟩, ⟨"29", false⟩, ⟨"30", true⟩, ⟨"31", false⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", false⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", false⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"50A", true⟩, ⟨"51", true⟩]
+def doc : CompactAct := ⟨"act_1956_2_rev", 1956, 2, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "19", some 19⟩, ⟨"2", "28", some 33⟩, ⟨"12", "13", some 13⟩, ⟨"15", "13", some 13⟩, ⟨"26A", "26", some 28⟩, ⟨"27A", "26", some 28⟩, ⟨"44", "4", some 3⟩, ⟨"44", "30", some 36⟩, ⟨"44", "41", some 47⟩, ⟨"47", "4", some 3⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_1964_7_rev
+end act_1956_2_rev
 
-namespace act_1967_5_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", false⟩, ⟨"9", false⟩, ⟨"10", false⟩, ⟨"11", false⟩, ⟨"12", false⟩, ⟨"13", false⟩, ⟨"14", false⟩, ⟨"15", false⟩, ⟨"16", false⟩, ⟨"17", false⟩, ⟨"18", false⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", false⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", false⟩, ⟨"25", false⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩]
-def doc : CompactAct := ⟨"act_1967_5_rev", 1967, 5, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"20", "7", some 6⟩, ⟨"20", "5", some 4⟩, ⟨"29", "27", some 26⟩, ⟨"35", "27", some 26⟩, ⟨"39", "27", some 26⟩, ⟨"44", "27", some 26⟩, ⟨"45", "26", some 25⟩, ⟨"45", "27", some 26⟩, ⟨"45", "31", some 30⟩, ⟨"45", "35", some 34⟩, ⟨"49", "22", some 21⟩, ⟨"49", "22", some 21⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"2", "11", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1967_5_rev
-
-namespace act_1971_28_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩]
-def doc : CompactAct := ⟨"act_1971_28_rev", 1971, 28, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"7", "6", some 5⟩, ⟨"14", "16", some 15⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"1", "20A", none⟩, ⟨"5", "20C", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1971_28_rev
-
-namespace act_1976_32_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩]
-def doc : CompactAct := ⟨"act_1976_32_rev", 1976, 32, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"8", "7", some 6⟩]
+namespace act_1958_19_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", false⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", false⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", false⟩, ⟨"24", false⟩, ⟨"25", false⟩, ⟨"26", false⟩, ⟨"27", true⟩, ⟨"28", false⟩, ⟨"29", true⟩]
+def doc : CompactAct := ⟨"act_1958_19_rev", 1958, 19, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"8", "22", some 21⟩, ⟨"15", "14", some 13⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_1976_32_rev
+end act_1958_19_rev
 
-namespace act_1977_12_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", false⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"15A", true⟩, ⟨"15B", true⟩, ⟨"15C", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩]
-def doc : CompactAct := ⟨"act_1977_12_rev", 1977, 12, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "16", some 18⟩, ⟨"1", "18", some 20⟩, ⟨"5", "13", some 12⟩, ⟨"11", "6", some 5⟩, ⟨"11", "6", some 5⟩, ⟨"11", "6", some 5⟩, ⟨"13", "5", some 4⟩, ⟨"17", "14", some 13⟩, ⟨"21", "24", some 26⟩, ⟨"22", "2", some 1⟩, ⟨"22", "4", some 3⟩, ⟨"25", "15", some 14⟩, ⟨"27", "3", some 2⟩, ⟨"27", "5", some 4⟩, ⟨"28", "27", some 29⟩, ⟨"28", "27", some 29⟩, ⟨"29", "15", some 14⟩, ⟨"29", "15C", some 17⟩, ⟨"29", "15", some 14⟩, ⟨"29", "15C", some 17⟩, ⟨"38", "8", some 7⟩, ⟨"38", "11", some 10⟩, ⟨"38", "28", some 30⟩]
+namespace act_1960_44_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", false⟩, ⟨"4", true⟩, ⟨"5", false⟩, ⟨"6", false⟩, ⟨"7", true⟩, ⟨"8", true⟩]
+def doc : CompactAct := ⟨"act_1960_44_rev", 1960, 44, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := []
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"42", "78", none⟩]
+def br_0 : List CompactRef := [⟨"2", "86A", none⟩]
 private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1977_12_rev
+end act_1960_44_rev
 
-namespace act_1979_27_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", false⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", false⟩, ⟨"9", false⟩, ⟨"10", false⟩, ⟨"11", true⟩, ⟨"12", false⟩, ⟨"13", false⟩, ⟨"14", true⟩, ⟨"15", false⟩, ⟨"16", false⟩, ⟨"17", false⟩, ⟨"18", true⟩, ⟨"19", false⟩, ⟨"20", false⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩]
-def doc : CompactAct := ⟨"act_1979_27_rev", 1979, 27, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"22", "2", some 1⟩, ⟨"22", "4", some 3⟩, ⟨"22", "5", some 4⟩, ⟨"22", "6", some 5⟩, ⟨"22", "7", some 6⟩, ⟨"22", "11", some 10⟩, ⟨"23", "2", some 1⟩]
+namespace act_1964_16_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", false⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", false⟩, ⟨"10", false⟩, ⟨"11", false⟩, ⟨"12", false⟩, ⟨"13", false⟩, ⟨"14", false⟩, ⟨"15", false⟩, ⟨"16", true⟩, ⟨"17", false⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", false⟩, ⟨"28", false⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"49A", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", false⟩, ⟨"100", true⟩, ⟨"101", false⟩, ⟨"102", true⟩, ⟨"103", true⟩, ⟨"104", true⟩, ⟨"105", true⟩, ⟨"106", true⟩, ⟨"107", true⟩, ⟨"108", true⟩, ⟨"109", false⟩, ⟨"110", false⟩, ⟨"111", false⟩, ⟨"112", false⟩, ⟨"113", false⟩, ⟨"114", false⟩, ⟨"115", true⟩, ⟨"116", true⟩, ⟨"117", true⟩, ⟨"118", true⟩, ⟨"119", true⟩, ⟨"120", true⟩, ⟨"121", true⟩, ⟨"122", true⟩, ⟨"123", true⟩, ⟨"124", true⟩, ⟨"125", true⟩, ⟨"126", true⟩, ⟨"127", true⟩]
+def doc : CompactAct := ⟨"act_1964_16_rev", 1964, 16, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"3", "24", some 23⟩, ⟨"3", "24", some 23⟩, ⟨"3", "18", some 17⟩, ⟨"3", "126", some 126⟩, ⟨"3", "7", some 6⟩, ⟨"3", "84", some 84⟩, ⟨"3", "84", some 84⟩, ⟨"23", "24", some 23⟩, ⟨"23", "24", some 23⟩, ⟨"25", "23", some 22⟩, ⟨"26", "23", some 22⟩, ⟨"34", "72", some 72⟩, ⟨"35", "36", some 35⟩, ⟨"37", "72", some 72⟩, ⟨"41", "72", some 72⟩, ⟨"42", "43", some 42⟩, ⟨"44", "72", some 72⟩, ⟨"49A", "69", some 69⟩, ⟨"49A", "8", some 7⟩, ⟨"50", "120", some 120⟩, ⟨"52", "72", some 72⟩, ⟨"55", "72", some 72⟩, ⟨"59", "72", some 72⟩, ⟨"68", "72", some 72⟩, ⟨"69", "72", some 72⟩, ⟨"69", "72", some 72⟩, ⟨"70", "69", some 69⟩, ⟨"71", "72", some 72⟩, ⟨"72", "59", some 59⟩, ⟨"73", "72", some 72⟩, ⟨"74", "72", some 72⟩, ⟨"80", "120", some 120⟩, ⟨"83", "8", some 7⟩, ⟨"115", "72", some 72⟩, ⟨"120", "32", some 31⟩, ⟨"120", "32", some 31⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"18", "96", none⟩, ⟨"22", "10", none⟩, ⟨"22", "12", none⟩]
+def br_0 : List CompactRef := [⟨"3", "28", none⟩]
 private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1979_27_rev
+end act_1964_16_rev
 
-namespace act_1980_11_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", false⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", false⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩]
-def doc : CompactAct := ⟨"act_1980_11_rev", 1980, 11, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "3", some 2⟩, ⟨"2", "3", some 2⟩, ⟨"3", "9", some 8⟩, ⟨"8", "3", some 2⟩, ⟨"9", "8", some 7⟩, ⟨"10", "8", some 7⟩, ⟨"10", "2", some 1⟩, ⟨"11", "3", some 2⟩, ⟨"14", "8", some 7⟩, ⟨"17", "9", some 8⟩, ⟨"17", "9", some 8⟩, ⟨"17", "9", some 8⟩, ⟨"18", "9", some 8⟩, ⟨"19", "17", some 16⟩]
+namespace act_1971_8_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", false⟩, ⟨"5", false⟩, ⟨"6", true⟩, ⟨"7", false⟩, ⟨"8", false⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩]
+def doc : CompactAct := ⟨"act_1971_8_rev", 1971, 8, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := []
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_1980_11_rev
+end act_1971_8_rev
 
-namespace act_1993_29_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"28A", true⟩, ⟨"29", true⟩, ⟨"29A", true⟩, ⟨"29B", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"32A", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"42A", true⟩, ⟨"43", false⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"45A", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57A", true⟩, ⟨"57B", true⟩, ⟨"57C", true⟩, ⟨"58", true⟩, ⟨"58A", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"63A", true⟩, ⟨"63B", true⟩, ⟨"63C", true⟩, ⟨"63D", true⟩, ⟨"63E", true⟩, ⟨"63F", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"65A", true⟩, ⟨"65B", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"69A", true⟩, ⟨"71", true⟩, ⟨"71A", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"74A", true⟩, ⟨"74B", true⟩, ⟨"74C", true⟩, ⟨"74D", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩]
-def doc : CompactAct := ⟨"act_1993_29_rev", 1993, 29, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "10", some 9⟩, ⟨"2", "38", some 41⟩, ⟨"2", "11", some 10⟩, ⟨"2", "60", some 68⟩, ⟨"2", "60", some 68⟩, ⟨"2", "11", some 10⟩, ⟨"3", "68", some 84⟩, ⟨"3", "68", some 84⟩, ⟨"3", "60", some 68⟩, ⟨"5", "15", some 14⟩, ⟨"6", "15", some 14⟩, ⟨"7", "60", some 68⟩, ⟨"14", "68", some 84⟩, ⟨"14", "69A", some 86⟩, ⟨"16", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "38", some 41⟩, ⟨"19", "77", some 98⟩, ⟨"24", "21", some 20⟩, ⟨"24", "23", some 22⟩, ⟨"27", "26", some 25⟩, ⟨"29", "27", some 26⟩, ⟨"29B", "29A", some 30⟩, ⟨"34", "33", some 36⟩, ⟨"36", "32", some 34⟩, ⟨"37", "15", some 14⟩, ⟨"38", "32", some 34⟩, ⟨"41", "40", some 43⟩, ⟨"41", "40", some 43⟩, ⟨"42", "17", some 16⟩, ⟨"45", "60", some 68⟩, ⟨"45A", "39", some 42⟩, ⟨"46", "5", some 4⟩, ⟨"54", "49", some 54⟩, ⟨"60", "58", some 65⟩, ⟨"60", "45", some 49⟩, ⟨"60", "12", some 11⟩, ⟨"63B", "2", some 1⟩, ⟨"63C", "63D", some 75⟩, ⟨"63C", "63D", some 75⟩, ⟨"63D", "63C", some 74⟩, ⟨"67", "41", some 44⟩, ⟨"67", "41", some 44⟩, ⟨"69A", "32A", some 35⟩, ⟨"71A", "32A", some 35⟩, ⟨"72", "13", some 12⟩, ⟨"73", "74", some 91⟩, ⟨"73", "74", some 91⟩, ⟨"73", "33", some 36⟩, ⟨"73", "74", some 91⟩, ⟨"74", "33", some 36⟩, ⟨"74", "56", some 61⟩, ⟨"74", "57B", some 63⟩, ⟨"74", "65", some 79⟩, ⟨"74A", "74B", some 93⟩, ⟨"74A", "11", some 10⟩, ⟨"74B", "74C", some 94⟩, ⟨"74B", "74C", some 94⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"45", "43", none⟩, ⟨"45A", "43", none⟩, ⟨"74", "43", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1993_29_rev
-
-namespace act_1994_12_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", false⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩]
-def doc : CompactAct := ⟨"act_1994_12_rev", 1994, 12, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "24", some 23⟩, ⟨"2", "18", some 17⟩, ⟨"2", "15", some 14⟩, ⟨"2", "25", some 24⟩, ⟨"2", "26", some 25⟩, ⟨"2", "23", some 22⟩, ⟨"2", "42", some 41⟩, ⟨"2", "14", some 13⟩, ⟨"2", "26", some 25⟩, ⟨"2", "38", some 37⟩, ⟨"2", "28", some 27⟩, ⟨"2", "29", some 28⟩, ⟨"2", "31", some 30⟩, ⟨"2", "13", some 12⟩, ⟨"2", "31", some 30⟩, ⟨"2", "28", some 27⟩, ⟨"2", "31", some 30⟩, ⟨"2", "13", some 12⟩, ⟨"2", "39", some 38⟩, ⟨"2", "49", some 48⟩, ⟨"3", "23", some 22⟩, ⟨"6", "2", some 1⟩, ⟨"10", "11", some 10⟩, ⟨"11", "10", some 9⟩, ⟨"11", "10", some 9⟩, ⟨"13", "10", some 9⟩, ⟨"14", "13", some 12⟩, ⟨"15", "37", some 36⟩, ⟨"16", "42", some 41⟩, ⟨"23", "32", some 31⟩, ⟨"23", "32", some 31⟩, ⟨"26", "32", some 31⟩, ⟨"28", "2", some 1⟩, ⟨"29", "2", some 1⟩, ⟨"30", "2", some 1⟩, ⟨"31", "14", some 13⟩, ⟨"31", "14", some 13⟩, ⟨"31", "31", some 30⟩, ⟨"32", "2", some 1⟩, ⟨"33", "2", some 1⟩, ⟨"35", "33", some 32⟩, ⟨"36", "26", some 25⟩, ⟨"36", "40", some 39⟩, ⟨"37", "34", some 33⟩, ⟨"38", "34", some 33⟩, ⟨"38", "33", some 32⟩, ⟨"38", "39", some 38⟩, ⟨"39", "28", some 27⟩, ⟨"39", "29", some 28⟩, ⟨"39", "28", some 27⟩, ⟨"39", "38", some 37⟩, ⟨"39", "6", some 5⟩, ⟨"41", "58", some 57⟩, ⟨"41", "42", some 41⟩, ⟨"41", "44", some 43⟩, ⟨"41", "44", some 43⟩, ⟨"43", "6", some 5⟩, ⟨"44", "42", some 41⟩, ⟨"44", "45", some 44⟩, ⟨"47", "34", some 33⟩, ⟨"47", "16", some 15⟩, ⟨"53", "47", some 46⟩, ⟨"53", "48", some 47⟩, ⟨"53", "47", some 46⟩, ⟨"53", "48", some 47⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"2", "60", none⟩, ⟨"2", "129", none⟩, ⟨"2", "76", none⟩, ⟨"2", "79", none⟩, ⟨"2", "96", none⟩, ⟨"2", "68", none⟩, ⟨"2", "130", none⟩, ⟨"2", "133", none⟩, ⟨"30", "86", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1994_12_rev
-
-namespace act_1996_1_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"8A", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩]
-def doc : CompactAct := ⟨"act_1996_1_rev", 1996, 1, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩, ⟨"1", "3", some 2⟩, ⟨"1", "4", some 3⟩, ⟨"1", "5", some 4⟩, ⟨"1", "2", some 1⟩, ⟨"1", "2", some 1⟩, ⟨"2", "6", some 5⟩, ⟨"2", "7", some 6⟩, ⟨"2", "6", some 5⟩, ⟨"2", "6", some 5⟩, ⟨"2", "13", some 13⟩, ⟨"3", "6", some 5⟩, ⟨"3", "7", some 6⟩, ⟨"3", "9", some 9⟩, ⟨"3", "22", some 22⟩, ⟨"3", "6", some 5⟩, ⟨"3", "6", some 5⟩, ⟨"3", "13", some 13⟩, ⟨"4", "7", some 6⟩, ⟨"4", "9", some 9⟩, ⟨"4", "3", some 2⟩, ⟨"5", "6", some 5⟩, ⟨"5", "6", some 5⟩, ⟨"6", "2", some 1⟩, ⟨"7", "6", some 5⟩, ⟨"8", "9", some 9⟩, ⟨"9", "11", some 11⟩, ⟨"11", "6", some 5⟩, ⟨"11", "6", some 5⟩, ⟨"13", "6", some 5⟩, ⟨"13", "6", some 5⟩, ⟨"15", "7", some 6⟩, ⟨"16", "9", some 9⟩, ⟨"18", "17", some 17⟩, ⟨"18", "20", some 20⟩, ⟨"23", "3", some 2⟩, ⟨"23", "3", some 2⟩, ⟨"23", "3", some 2⟩, ⟨"23", "5", some 4⟩, ⟨"25", "6", some 5⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"8A", "34", none⟩, ⟨"16", "32", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_1996_1_rev
-
-namespace act_2000_8_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"7A", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", false⟩, ⟨"18", false⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"21A", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"25A", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"37A", true⟩, ⟨"38", true⟩, ⟨"38A", true⟩, ⟨"39", false⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩]
-def doc : CompactAct := ⟨"act_2000_8_rev", 2000, 8, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "3", some 2⟩, ⟨"2", "3", some 2⟩, ⟨"3", "3", some 2⟩, ⟨"3", "6", some 5⟩, ⟨"3", "6", some 5⟩, ⟨"4", "5", some 4⟩, ⟨"4", "5", some 4⟩, ⟨"4", "6", some 5⟩, ⟨"4", "6", some 5⟩, ⟨"5", "7", some 6⟩, ⟨"5", "6", some 5⟩, ⟨"5", "8", some 8⟩, ⟨"5", "41", some 45⟩, ⟨"7", "10", some 10⟩, ⟨"7A", "2", some 1⟩, ⟨"7A", "7", some 6⟩, ⟨"8", "4", some 3⟩, ⟨"8", "10", some 10⟩, ⟨"9", "8", some 8⟩, ⟨"9", "8", some 8⟩, ⟨"10", "8", some 8⟩, ⟨"10", "8", some 8⟩, ⟨"10", "8", some 8⟩, ⟨"10", "8", some 8⟩, ⟨"11", "7", some 6⟩, ⟨"15", "34", some 36⟩, ⟨"16", "5", some 4⟩, ⟨"16", "8", some 8⟩, ⟨"20", "21", some 21⟩, ⟨"20", "21", some 21⟩, ⟨"21A", "21", some 21⟩, ⟨"21A", "28", some 30⟩, ⟨"21A", "31", some 33⟩, ⟨"23", "12", some 12⟩, ⟨"23", "21", some 21⟩, ⟨"23", "12", some 12⟩, ⟨"24", "21", some 21⟩, ⟨"24", "25", some 26⟩, ⟨"24", "21", some 21⟩, ⟨"24", "25", some 26⟩, ⟨"25", "21", some 21⟩, ⟨"25", "24", some 25⟩, ⟨"25", "24", some 25⟩, ⟨"25", "27", some 29⟩, ⟨"25A", "24", some 25⟩, ⟨"26", "25", some 26⟩, ⟨"26", "21", some 21⟩, ⟨"26", "21", some 21⟩, ⟨"27", "25", some 26⟩, ⟨"27", "23", some 24⟩, ⟨"27", "21", some 21⟩, ⟨"28", "25", some 26⟩, ⟨"30", "29", some 31⟩, ⟨"31", "25", some 26⟩, ⟨"31", "41", some 45⟩, ⟨"35", "33", some 35⟩, ⟨"35", "34", some 36⟩, ⟨"36", "30", some 32⟩, ⟨"36", "35", some 37⟩, ⟨"37", "33", some 35⟩, ⟨"37A", "37", some 39⟩, ⟨"38A", "23", some 24⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"23", "17", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2000_8_rev
-
-namespace act_2000_20_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩]
-def doc : CompactAct := ⟨"act_2000_20_rev", 2000, 20, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩, ⟨"1", "2", some 1⟩, ⟨"8", "4", some 3⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"1", "2B", none⟩, ⟨"2", "29", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2000_20_rev
-
-namespace act_2000_22_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", false⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", false⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", false⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", false⟩, ⟨"34", false⟩, ⟨"35", false⟩, ⟨"36", false⟩, ⟨"37", false⟩, ⟨"38", false⟩, ⟨"39", false⟩, ⟨"40", true⟩, ⟨"41", false⟩]
-def doc : CompactAct := ⟨"act_2000_22_rev", 2000, 22, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "14", some 13⟩, ⟨"2", "11", some 10⟩, ⟨"2", "10", some 9⟩, ⟨"14", "15", some 14⟩, ⟨"14", "16", some 15⟩, ⟨"15", "14", some 13⟩, ⟨"15", "14", some 13⟩, ⟨"15", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "15", some 14⟩, ⟨"17", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "27", some 26⟩, ⟨"18", "23", some 22⟩, ⟨"20", "14", some 13⟩, ⟨"21", "20", some 19⟩, ⟨"21", "20", some 19⟩, ⟨"23", "20", some 19⟩, ⟨"25", "17", some 16⟩, ⟨"25", "7", some 6⟩, ⟨"30", "29", some 28⟩, ⟨"30", "29", some 28⟩, ⟨"30", "29", some 28⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"11", "37", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2000_22_rev
-
-namespace act_2001_27_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"2A", true⟩, ⟨"2B", true⟩, ⟨"2C", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"8A", true⟩, ⟨"9", true⟩, ⟨"10", true⟩]
-def doc : CompactAct := ⟨"act_2001_27_rev", 2001, 27, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2A", "1", some 0⟩, ⟨"2A", "2B", some 3⟩, ⟨"2C", "2A", some 2⟩, ⟨"2C", "2B", some 3⟩]
+namespace act_1986_32_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", false⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", false⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", false⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩]
+def doc : CompactAct := ⟨"act_1986_32_rev", 1986, 32, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"13", "2", some 1⟩, ⟨"17", "27", some 26⟩, ⟨"17", "30", some 29⟩, ⟨"27", "9", some 8⟩, ⟨"28", "27", some 26⟩, ⟨"28", "27", some 26⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2001_27_rev
+end act_1986_32_rev
 
-namespace act_2001_42_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩]
-def doc : CompactAct := ⟨"act_2001_42_rev", 2001, 42, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "17", some 16⟩, ⟨"2", "16", some 15⟩, ⟨"2", "16", some 15⟩, ⟨"2", "25", some 24⟩, ⟨"2", "29", some 28⟩, ⟨"2", "13", some 12⟩, ⟨"2", "4", some 3⟩, ⟨"2", "21", some 20⟩, ⟨"2", "32", some 31⟩, ⟨"2", "19", some 18⟩, ⟨"5", "1", some 0⟩, ⟨"8", "16", some 15⟩, ⟨"8", "34", some 33⟩, ⟨"8", "16", some 15⟩, ⟨"8", "9", some 8⟩, ⟨"8", "16", some 15⟩, ⟨"8", "11", some 10⟩, ⟨"8", "17", some 16⟩, ⟨"9", "8", some 7⟩, ⟨"9", "13", some 12⟩, ⟨"10", "9", some 8⟩, ⟨"10", "9", some 8⟩, ⟨"10", "8", some 7⟩, ⟨"10", "10", some 9⟩, ⟨"10", "9", some 8⟩, ⟨"16", "8", some 7⟩, ⟨"16", "8", some 7⟩, ⟨"17", "18", some 17⟩, ⟨"17", "8", some 7⟩, ⟨"17", "9", some 8⟩, ⟨"17", "29", some 28⟩, ⟨"18", "24", some 23⟩, ⟨"18", "25", some 24⟩, ⟨"19", "20", some 19⟩, ⟨"19", "20", some 19⟩, ⟨"21", "22", some 21⟩, ⟨"21", "20", some 19⟩, ⟨"24", "18", some 17⟩, ⟨"28", "26", some 25⟩, ⟨"30", "29", some 28⟩, ⟨"33", "32", some 31⟩, ⟨"33", "32", some 31⟩, ⟨"33", "32", some 31⟩, ⟨"35", "34", some 33⟩, ⟨"35", "34", some 33⟩, ⟨"35", "8", some 7⟩, ⟨"35", "34", some 33⟩]
+namespace act_1995_26_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"15A", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", false⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", false⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", false⟩, ⟨"50", false⟩, ⟨"51", false⟩, ⟨"52", false⟩, ⟨"53", false⟩, ⟨"54", true⟩, ⟨"55", true⟩]
+def doc : CompactAct := ⟨"act_1995_26_rev", 1995, 26, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "38", some 38⟩, ⟨"2", "11", some 10⟩, ⟨"2", "8", some 7⟩, ⟨"2", "7", some 6⟩, ⟨"2", "24", some 24⟩, ⟨"2", "12", some 11⟩, ⟨"2", "8", some 7⟩, ⟨"2", "9", some 8⟩, ⟨"2", "23", some 23⟩, ⟨"8", "18", some 18⟩, ⟨"10", "36", some 36⟩, ⟨"12", "10", some 9⟩, ⟨"12", "40", some 40⟩, ⟨"12", "8", some 7⟩, ⟨"13", "40", some 40⟩, ⟨"14", "8", some 7⟩, ⟨"14", "8", some 7⟩, ⟨"14", "8", some 7⟩, ⟨"15", "9", some 8⟩, ⟨"15A", "8", some 7⟩, ⟨"15A", "8", some 7⟩, ⟨"15A", "14", some 13⟩, ⟨"16", "7", some 6⟩, ⟨"17", "8", some 7⟩, ⟨"18", "10", some 9⟩, ⟨"18", "12", some 11⟩, ⟨"18", "12", some 11⟩, ⟨"18", "13", some 12⟩, ⟨"18", "16", some 16⟩, ⟨"18", "11", some 10⟩, ⟨"18", "7", some 6⟩, ⟨"18", "15", some 14⟩, ⟨"18", "9", some 8⟩, ⟨"19", "7", some 6⟩, ⟨"19", "8", some 7⟩, ⟨"19", "18", some 18⟩, ⟨"19", "16", some 16⟩, ⟨"20", "18", some 18⟩, ⟨"20", "9", some 8⟩, ⟨"20", "9", some 8⟩, ⟨"20", "9", some 8⟩, ⟨"23", "6", some 5⟩, ⟨"23", "8", some 7⟩, ⟨"23", "10", some 9⟩, ⟨"23", "13", some 12⟩, ⟨"23", "15", some 14⟩, ⟨"23", "16", some 16⟩, ⟨"23", "27", some 27⟩, ⟨"23", "8", some 7⟩, ⟨"23", "18", some 18⟩, ⟨"23", "18", some 18⟩, ⟨"24", "23", some 23⟩, ⟨"24", "27", some 27⟩, ⟨"25", "16", some 16⟩, ⟨"25", "8", some 7⟩, ⟨"28", "27", some 27⟩, ⟨"28", "9", some 8⟩, ⟨"28", "14", some 13⟩, ⟨"28", "25", some 25⟩, ⟨"30", "29", some 29⟩, ⟨"30", "29", some 29⟩, ⟨"30", "29", some 29⟩, ⟨"35", "7", some 6⟩, ⟨"35", "10", some 9⟩, ⟨"35", "11", some 10⟩, ⟨"35", "11", some 10⟩, ⟨"35", "18", some 18⟩, ⟨"35", "23", some 23⟩, ⟨"35", "27", some 27⟩, ⟨"36", "2", some 1⟩, ⟨"38", "8", some 7⟩, ⟨"42", "41", some 41⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"1", "32", none⟩, ⟨"2", "235", none⟩, ⟨"2", "235A", none⟩, ⟨"21", "98", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_1995_26_rev
+
+namespace act_1996_17_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"7A", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"9A", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"11A", true⟩, ⟨"11B", true⟩, ⟨"11C", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"28A", true⟩, ⟨"29", true⟩, ⟨"30", true⟩]
+def doc : CompactAct := ⟨"act_1996_17_rev", 1996, 17, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "15", some 19⟩, ⟨"1", "8", some 8⟩, ⟨"1", "6", some 5⟩, ⟨"1", "22", some 26⟩, ⟨"1", "17", some 21⟩, ⟨"1", "14", some 18⟩, ⟨"3", "17", some 21⟩, ⟨"3", "4", some 3⟩, ⟨"9", "8", some 8⟩, ⟨"9", "8", some 8⟩, ⟨"9", "11", some 12⟩, ⟨"9", "8", some 8⟩, ⟨"9A", "8", some 8⟩, ⟨"9A", "9", some 9⟩, ⟨"9A", "11C", some 15⟩, ⟨"9A", "22", some 26⟩, ⟨"10", "9", some 9⟩, ⟨"10", "8", some 8⟩, ⟨"10", "9", some 9⟩, ⟨"10", "9", some 9⟩, ⟨"10", "9", some 9⟩, ⟨"11", "8", some 8⟩, ⟨"11", "9", some 9⟩, ⟨"11", "9", some 9⟩, ⟨"11", "9", some 9⟩, ⟨"11A", "11", some 12⟩, ⟨"11A", "12", some 16⟩, ⟨"11A", "22", some 26⟩, ⟨"11A", "13", some 17⟩, ⟨"11B", "17", some 21⟩, ⟨"11B", "8", some 8⟩, ⟨"11B", "3", some 2⟩, ⟨"11B", "11C", some 15⟩, ⟨"11B", "9", some 9⟩, ⟨"11B", "9", some 9⟩, ⟨"11B", "9", some 9⟩, ⟨"11B", "16", some 20⟩, ⟨"12", "8", some 8⟩, ⟨"12", "8", some 8⟩, ⟨"12", "2", some 1⟩, ⟨"12", "2", some 1⟩, ⟨"13", "11", some 12⟩, ⟨"13", "11", some 12⟩, ⟨"13", "11", some 12⟩, ⟨"13", "16", some 20⟩, ⟨"13", "16", some 20⟩, ⟨"13", "16", some 20⟩, ⟨"13", "12", some 16⟩, ⟨"13", "11", some 12⟩, ⟨"13", "11", some 12⟩, ⟨"13", "16", some 20⟩, ⟨"13", "11", some 12⟩, ⟨"13", "8", some 8⟩, ⟨"16", "13", some 17⟩, ⟨"16", "9", some 9⟩, ⟨"16", "13", some 17⟩, ⟨"16", "13", some 17⟩, ⟨"16", "11", some 12⟩, ⟨"16", "13", some 17⟩, ⟨"16", "13", some 17⟩, ⟨"16", "13", some 17⟩, ⟨"17", "13", some 17⟩, ⟨"17", "16", some 20⟩, ⟨"17", "16", some 20⟩, ⟨"17", "16", some 20⟩, ⟨"17", "16", some 20⟩, ⟨"18", "17", some 21⟩, ⟨"18", "3", some 2⟩, ⟨"18", "3", some 2⟩, ⟨"19", "16", some 20⟩, ⟨"20", "8", some 8⟩, ⟨"24", "2", some 1⟩, ⟨"24", "3", some 2⟩, ⟨"27", "17", some 21⟩, ⟨"28", "8", some 8⟩, ⟨"28A", "8", some 8⟩, ⟨"28A", "11", some 12⟩, ⟨"28A", "7", some 6⟩, ⟨"28A", "7", some 6⟩, ⟨"28A", "11", some 12⟩, ⟨"28A", "7", some 6⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2001_42_rev
+end act_1996_17_rev
 
-namespace act_2001_55_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", false⟩, ⟨"9", false⟩, ⟨"10", false⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", false⟩, ⟨"15", false⟩, ⟨"16", false⟩, ⟨"17", false⟩, ⟨"18", false⟩, ⟨"19", false⟩, ⟨"20", false⟩, ⟨"21", false⟩, ⟨"22", false⟩, ⟨"23", false⟩, ⟨"24", false⟩, ⟨"25", true⟩, ⟨"26", false⟩, ⟨"27", false⟩, ⟨"28", false⟩, ⟨"29", false⟩, ⟨"30", false⟩, ⟨"31", false⟩, ⟨"32", false⟩, ⟨"33", false⟩, ⟨"34", false⟩, ⟨"35", false⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"39A", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"42A", true⟩, ⟨"42B", true⟩, ⟨"43", true⟩, ⟨"43A", true⟩, ⟨"43B", true⟩, ⟨"43C", true⟩, ⟨"43D", true⟩, ⟨"43E", true⟩, ⟨"43F", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"46A", false⟩, ⟨"47", true⟩, ⟨"47A", true⟩, ⟨"47B", true⟩, ⟨"47C", true⟩, ⟨"47D", true⟩, ⟨"47E", true⟩, ⟨"47F", true⟩, ⟨"47G", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", false⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", false⟩, ⟨"56", true⟩, ⟨"57", false⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"66A", true⟩, ⟨"66B", true⟩, ⟨"66C", true⟩, ⟨"66D", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩]
-def doc : CompactAct := ⟨"act_2001_55_rev", 2001, 55, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "36", some 35⟩, ⟨"2", "39A", some 39⟩, ⟨"2", "39", some 38⟩, ⟨"2", "41", some 41⟩, ⟨"2", "47D", some 60⟩, ⟨"2", "40", some 40⟩, ⟨"2", "41", some 41⟩, ⟨"2", "47D", some 60⟩, ⟨"2", "42B", some 44⟩, ⟨"2", "43", some 45⟩, ⟨"2", "39", some 38⟩, ⟨"2", "43", some 45⟩, ⟨"2", "43", some 45⟩, ⟨"2", "43", some 45⟩, ⟨"2", "43", some 45⟩, ⟨"4", "43", some 45⟩, ⟨"37", "43", some 45⟩, ⟨"39", "42B", some 44⟩, ⟨"40", "37", some 36⟩, ⟨"41", "37", some 36⟩, ⟨"41", "39", some 38⟩, ⟨"42A", "37", some 36⟩, ⟨"42B", "37", some 36⟩, ⟨"42B", "37", some 36⟩, ⟨"42B", "47D", some 60⟩, ⟨"42B", "41", some 41⟩, ⟨"42B", "47D", some 60⟩, ⟨"42B", "40", some 40⟩, ⟨"42B", "40", some 40⟩, ⟨"42B", "47D", some 60⟩, ⟨"42B", "47D", some 60⟩, ⟨"43", "37", some 36⟩, ⟨"43", "42", some 42⟩, ⟨"43", "42B", some 44⟩, ⟨"43", "42B", some 44⟩, ⟨"43", "40", some 40⟩, ⟨"43", "40", some 40⟩, ⟨"43", "41", some 41⟩, ⟨"43", "47D", some 60⟩, ⟨"43", "40", some 40⟩, ⟨"43", "47", some 56⟩, ⟨"43C", "43B", some 47⟩, ⟨"43E", "43B", some 47⟩, ⟨"43F", "43D", some 49⟩, ⟨"43F", "43E", some 50⟩, ⟨"43F", "43C", some 48⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47A", "47", some 56⟩, ⟨"47B", "37", some 36⟩, ⟨"47B", "47C", some 59⟩, ⟨"47C", "47B", some 58⟩, ⟨"47C", "47B", some 58⟩, ⟨"47D", "41", some 41⟩, ⟨"47E", "47B", some 58⟩, ⟨"47E", "43", some 45⟩, ⟨"47E", "43", some 45⟩, ⟨"47E", "40", some 40⟩, ⟨"47F", "3", some 2⟩, ⟨"47F", "43", some 45⟩, ⟨"47F", "47", some 56⟩, ⟨"47G", "37", some 36⟩, ⟨"47G", "47A", some 57⟩, ⟨"48", "45", some 53⟩, ⟨"49", "36", some 35⟩, ⟨"66A", "66", some 82⟩, ⟨"66B", "66", some 82⟩, ⟨"66B", "64", some 80⟩, ⟨"66B", "66A", some 83⟩, ⟨"66B", "66", some 82⟩, ⟨"66B", "66A", some 83⟩, ⟨"66B", "66", some 82⟩, ⟨"66C", "64", some 80⟩, ⟨"66C", "54", some 70⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"2", "9", none⟩, ⟨"2", "8", none⟩, ⟨"5", "8", none⟩, ⟨"25", "24", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2001_55_rev
-
-namespace act_2005_2_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"3A", true⟩, ⟨"4", true⟩, ⟨"4A", true⟩, ⟨"4B", true⟩, ⟨"4C", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", false⟩, ⟨"62", false⟩, ⟨"63", false⟩, ⟨"64", false⟩, ⟨"65", false⟩, ⟨"66", false⟩, ⟨"67", false⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩]
-def doc : CompactAct := ⟨"act_2005_2_rev", 2005, 2, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "32", some 35⟩, ⟨"3", "6", some 9⟩, ⟨"4", "4C", some 7⟩, ⟨"4", "4A", some 5⟩, ⟨"4", "4C", some 7⟩, ⟨"4", "4B", some 6⟩, ⟨"4", "6", some 9⟩, ⟨"6", "43", some 46⟩, ⟨"6", "43", some 46⟩, ⟨"7", "6", some 9⟩, ⟨"7", "4", some 4⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"7", "6", some 9⟩, ⟨"9", "43", some 46⟩, ⟨"9", "43", some 46⟩, ⟨"10", "43", some 46⟩, ⟨"10", "43", some 46⟩, ⟨"11", "43", some 46⟩, ⟨"11", "43", some 46⟩, ⟨"12", "16", some 19⟩, ⟨"12", "14", some 17⟩, ⟨"12", "15", some 18⟩, ⟨"13", "4", some 4⟩, ⟨"13", "6", some 9⟩, ⟨"13", "43", some 46⟩, ⟨"13", "43", some 46⟩, ⟨"13", "6", some 9⟩, ⟨"14", "6", some 9⟩, ⟨"14", "6", some 9⟩, ⟨"15", "6", some 9⟩, ⟨"15", "6", some 9⟩, ⟨"15", "18", some 21⟩, ⟨"15", "6", some 9⟩, ⟨"16", "6", some 9⟩, ⟨"18", "14", some 17⟩, ⟨"18", "15", some 18⟩, ⟨"18", "6", some 9⟩, ⟨"18", "14", some 17⟩, ⟨"18", "15", some 18⟩, ⟨"18", "14", some 17⟩, ⟨"19", "6", some 9⟩, ⟨"43", "6", some 9⟩, ⟨"43", "13", some 16⟩, ⟨"43", "6", some 9⟩, ⟨"43", "13", some 16⟩, ⟨"43", "6", some 9⟩, ⟨"43", "6", some 9⟩, ⟨"43", "13", some 16⟩, ⟨"43", "9", some 12⟩, ⟨"43", "6", some 9⟩, ⟨"43", "13", some 16⟩, ⟨"43", "9", some 12⟩, ⟨"43", "8", some 11⟩, ⟨"43", "10", some 13⟩, ⟨"43", "8", some 11⟩, ⟨"43", "11", some 14⟩, ⟨"43", "8", some 11⟩, ⟨"43", "13", some 16⟩, ⟨"43", "12", some 15⟩, ⟨"44", "6", some 9⟩, ⟨"44", "43", some 46⟩, ⟨"68", "83", some 86⟩, ⟨"68", "13", some 16⟩, ⟨"68", "14", some 17⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"4", "4E", none⟩, ⟨"4", "4D", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2005_2_rev
-
-namespace act_2005_27_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"27A", true⟩, ⟨"28", true⟩, ⟨"28A", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"36A", true⟩, ⟨"36B", false⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"40A", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"42A", true⟩, ⟨"42B", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"44A", true⟩, ⟨"45", true⟩, ⟨"45A", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"53A", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", false⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"78A", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"81A", true⟩, ⟨"81B", true⟩, ⟨"81C", true⟩, ⟨"81D", true⟩, ⟨"81E", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"91A", true⟩, ⟨"91B", true⟩, ⟨"91C", true⟩, ⟨"91D", true⟩, ⟨"91E", true⟩, ⟨"91F", true⟩, ⟨"91G", true⟩, ⟨"91H", true⟩, ⟨"91I", true⟩, ⟨"91J", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"100", true⟩]
-def doc : CompactAct := ⟨"act_2005_27_rev", 2005, 27, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"3", "31", some 32⟩, ⟨"3", "6", some 5⟩, ⟨"3", "4", some 3⟩, ⟨"3", "4", some 3⟩, ⟨"3", "6", some 5⟩, ⟨"3", "26", some 25⟩, ⟨"3", "18", some 17⟩, ⟨"3", "4", some 3⟩, ⟨"3", "26", some 25⟩, ⟨"3", "4", some 3⟩, ⟨"3", "38", some 41⟩, ⟨"3", "91", some 106⟩, ⟨"3", "91", some 106⟩, ⟨"3", "95", some 120⟩, ⟨"3", "36", some 37⟩, ⟨"3", "26", some 25⟩, ⟨"3", "4", some 3⟩, ⟨"3", "22", some 21⟩, ⟨"4", "26", some 25⟩, ⟨"4", "28A", some 29⟩, ⟨"4", "9", some 8⟩, ⟨"8", "91", some 106⟩, ⟨"9", "4", some 3⟩, ⟨"9", "4", some 3⟩, ⟨"9", "28", some 28⟩, ⟨"10", "51", some 59⟩, ⟨"16", "15", some 14⟩, ⟨"17", "12", some 11⟩, ⟨"18", "39", some 42⟩, ⟨"18", "39", some 42⟩, ⟨"18", "48", some 56⟩, ⟨"18", "48", some 56⟩, ⟨"22", "95", some 120⟩, ⟨"23", "42B", some 48⟩, ⟨"24", "11", some 10⟩, ⟨"26", "4", some 3⟩, ⟨"26", "4", some 3⟩, ⟨"27", "41", some 45⟩, ⟨"27", "49", some 57⟩, ⟨"27", "11", some 10⟩, ⟨"27A", "36", some 37⟩, ⟨"27A", "36", some 37⟩, ⟨"27A", "38", some 41⟩, ⟨"27A", "31", some 32⟩, ⟨"27A", "36", some 37⟩, ⟨"27A", "36", some 37⟩, ⟨"27A", "95", some 120⟩, ⟨"27A", "95", some 120⟩, ⟨"28", "90", some 105⟩, ⟨"28A", "90", some 105⟩, ⟨"28A", "4", some 3⟩, ⟨"28A", "3", some 2⟩, ⟨"28A", "26", some 25⟩, ⟨"28A", "90", some 105⟩, ⟨"28A", "28", some 28⟩, ⟨"28A", "28", some 28⟩, ⟨"31", "32", some 33⟩, ⟨"31", "28", some 28⟩, ⟨"31", "38", some 41⟩, ⟨"31", "38", some 41⟩, ⟨"31", "38", some 41⟩, ⟨"31", "91", some 106⟩, ⟨"31", "81C", some 94⟩, ⟨"31", "22", some 21⟩, ⟨"32", "95", some 120⟩, ⟨"33", "22", some 21⟩, ⟨"33", "31", some 32⟩, ⟨"33", "22", some 21⟩, ⟨"35", "25", some 24⟩, ⟨"36", "38", some 41⟩, ⟨"36", "79", some 89⟩, ⟨"36", "79", some 89⟩, ⟨"38", "37", some 40⟩, ⟨"38", "40A", some 44⟩, ⟨"38", "38", some 41⟩, ⟨"38", "3", some 2⟩, ⟨"38", "95", some 120⟩, ⟨"38", "31", some 32⟩, ⟨"38", "31", some 32⟩, ⟨"38", "3", some 2⟩, ⟨"38", "31", some 32⟩, ⟨"38", "90", some 105⟩, ⟨"38", "36", some 37⟩, ⟨"40A", "52", some 60⟩, ⟨"42", "27A", some 27⟩, ⟨"42", "43", some 49⟩, ⟨"42", "44", some 50⟩, ⟨"42", "42B", some 48⟩, ⟨"42A", "27A", some 27⟩, ⟨"42B", "27A", some 27⟩, ⟨"42B", "38", some 41⟩, ⟨"42B", "38", some 41⟩, ⟨"42B", "27A", some 27⟩, ⟨"42B", "42A", some 47⟩, ⟨"42B", "42A", some 47⟩, ⟨"42B", "27A", some 27⟩, ⟨"42B", "42A", some 47⟩, ⟨"42B", "42A", some 47⟩, ⟨"42B", "42A", some 47⟩, ⟨"42B", "42A", some 47⟩, ⟨"44", "42B", some 48⟩, ⟨"44", "42B", some 48⟩, ⟨"44A", "18", some 17⟩, ⟨"44A", "52", some 60⟩, ⟨"45A", "37", some 40⟩, ⟨"47", "46", some 54⟩, ⟨"48", "18", some 17⟩, ⟨"48", "49", some 57⟩, ⟨"50", "52", some 60⟩, ⟨"50", "52", some 60⟩, ⟨"50", "66", some 75⟩, ⟨"50", "51", some 59⟩, ⟨"50", "51", some 59⟩, ⟨"50", "51", some 59⟩, ⟨"52", "61", some 70⟩, ⟨"53", "52", some 60⟩, ⟨"53", "66", some 75⟩, ⟨"53", "60", some 69⟩, ⟨"53", "59", some 68⟩, ⟨"53", "59", some 68⟩, ⟨"54", "56", some 65⟩, ⟨"56", "55", some 64⟩, ⟨"56", "55", some 64⟩, ⟨"57", "56", some 65⟩, ⟨"58", "56", some 65⟩, ⟨"58", "56", some 65⟩, ⟨"59", "22", some 21⟩, ⟨"66", "53", some 61⟩, ⟨"66", "52", some 60⟩, ⟨"67", "66", some 75⟩, ⟨"68", "66", some 75⟩, ⟨"68", "69", some 78⟩, ⟨"68", "66", some 75⟩, ⟨"68", "69", some 78⟩, ⟨"68", "69", some 78⟩, ⟨"70", "69", some 78⟩, ⟨"71", "69", some 78⟩, ⟨"71", "69", some 78⟩, ⟨"73", "75", some 84⟩, ⟨"74", "75", some 84⟩, ⟨"75", "73", some 82⟩, ⟨"75", "74", some 83⟩, ⟨"76", "63", some 72⟩, ⟨"77", "76", some 85⟩, ⟨"77", "69", some 78⟩, ⟨"78", "61", some 70⟩, ⟨"78", "63", some 72⟩, ⟨"79", "4", some 3⟩, ⟨"79", "4", some 3⟩, ⟨"79", "95", some 120⟩, ⟨"79", "4", some 3⟩, ⟨"79", "4", some 3⟩, ⟨"80", "79", some 89⟩, ⟨"81C", "81B", some 93⟩, ⟨"82", "83", some 98⟩, ⟨"88", "21", some 20⟩, ⟨"90", "95", some 120⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "37", some 40⟩, ⟨"91", "95", some 120⟩, ⟨"91", "95", some 120⟩, ⟨"91", "37", some 40⟩, ⟨"91A", "79", some 89⟩, ⟨"91A", "79", some 89⟩, ⟨"91A", "79", some 89⟩, ⟨"91A", "91", some 106⟩, ⟨"91A", "91", some 106⟩, ⟨"91H", "21", some 20⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩, ⟨"95", "4", some 3⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def vr_1 : List CompactRef := [⟨"96", "24", some 23⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "95", some 120⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"98", "98", some 123⟩, ⟨"100", "37", some 40⟩, ⟨"100", "18", some 17⟩]
-private theorem vr_ok_1 : doc.allRefsValid vr_1 = true := by decide
-def validRefs : List CompactRef := vr_0 ++ vr_1
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := doc.allRefsValid_append vr_0 (vr_1) vr_ok_0 (vr_ok_1)
-def br_0 : List CompactRef := [⟨"28", "36B", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2005_27_rev
-
-namespace act_2006_40_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩]
-def doc : CompactAct := ⟨"act_2006_40_rev", 2006, 40, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"23", "24", some 23⟩, ⟨"24", "26", some 25⟩, ⟨"24", "26", some 25⟩, ⟨"27", "24", some 23⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"22", "181B", none⟩, ⟨"22", "182B", none⟩, ⟨"22", "182D", none⟩, ⟨"22", "181A", none⟩, ⟨"22", "181", none⟩, ⟨"22", "182A", none⟩, ⟨"22", "182C", none⟩, ⟨"25", "46", none⟩]
-private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
-theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2006_40_rev
-
-namespace act_2007_10_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", false⟩, ⟨"18", false⟩, ⟨"19", false⟩, ⟨"20", false⟩, ⟨"21", false⟩, ⟨"22", false⟩, ⟨"23", false⟩, ⟨"24", false⟩, ⟨"25", false⟩, ⟨"26", false⟩, ⟨"27", false⟩, ⟨"28", false⟩, ⟨"29", false⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", false⟩, ⟨"34", false⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩]
-def doc : CompactAct := ⟨"act_2007_10_rev", 2007, 10, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "35", some 34⟩, ⟨"4", "5", some 4⟩, ⟨"4", "6", some 5⟩, ⟨"4", "5", some 4⟩, ⟨"4", "6", some 5⟩, ⟨"4", "5", some 4⟩, ⟨"6", "5", some 4⟩, ⟨"11", "16", some 15⟩, ⟨"12", "13", some 12⟩, ⟨"13", "14", some 13⟩, ⟨"13", "15", some 14⟩, ⟨"14", "13", some 12⟩, ⟨"15", "14", some 13⟩, ⟨"15", "16", some 15⟩, ⟨"15", "13", some 12⟩, ⟨"16", "15", some 14⟩, ⟨"32", "31", some 30⟩, ⟨"40", "39", some 38⟩]
+namespace act_1996_30_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"1A", true⟩, ⟨"1B", true⟩, ⟨"1C", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"4A", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"16A", true⟩, ⟨"16B", true⟩, ⟨"17", true⟩, ⟨"18", true⟩]
+def doc : CompactAct := ⟨"act_1996_30_rev", 1996, 30, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "1A", some 1⟩, ⟨"1", "3", some 5⟩, ⟨"1", "4", some 6⟩, ⟨"1", "2", some 4⟩, ⟨"1", "3", some 5⟩, ⟨"1A", "1B", some 2⟩, ⟨"3", "8", some 11⟩, ⟨"3", "4A", some 7⟩, ⟨"3", "6", some 9⟩, ⟨"4A", "3", some 5⟩, ⟨"8", "2", some 4⟩, ⟨"8", "3", some 5⟩, ⟨"9", "2", some 4⟩, ⟨"11", "2", some 4⟩, ⟨"13", "2", some 4⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2007_10_rev
+end act_1996_30_rev
 
-namespace act_2007_12_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩]
-def doc : CompactAct := ⟨"act_2007_12_rev", 2007, 12, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩, ⟨"3", "2", some 1⟩]
+namespace act_1998_21_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"13A", true⟩, ⟨"14", true⟩, ⟨"14A", true⟩, ⟨"14B", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"20A", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", false⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", false⟩, ⟨"39", false⟩, ⟨"40", false⟩, ⟨"41", false⟩, ⟨"42", false⟩, ⟨"43", false⟩, ⟨"44", false⟩, ⟨"45", false⟩, ⟨"46", false⟩, ⟨"47", false⟩, ⟨"48", false⟩, ⟨"49", false⟩, ⟨"50", false⟩, ⟨"51", false⟩, ⟨"52", false⟩, ⟨"53", false⟩, ⟨"54", false⟩, ⟨"55", false⟩, ⟨"56", false⟩, ⟨"57", false⟩, ⟨"58", false⟩, ⟨"59", false⟩, ⟨"60", false⟩, ⟨"61", false⟩, ⟨"62", false⟩, ⟨"63", false⟩, ⟨"64", false⟩, ⟨"65", false⟩, ⟨"66", false⟩, ⟨"67", false⟩, ⟨"68", false⟩, ⟨"69", false⟩, ⟨"70", false⟩, ⟨"71", false⟩, ⟨"72", false⟩, ⟨"73", false⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"77A", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"85A", true⟩, ⟨"85B", true⟩, ⟨"85C", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", false⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"99A", true⟩, ⟨"100", true⟩, ⟨"101", true⟩, ⟨"101A", true⟩, ⟨"102", true⟩, ⟨"103", true⟩, ⟨"104", true⟩, ⟨"105", true⟩, ⟨"106", true⟩]
+def doc : CompactAct := ⟨"act_1998_21_rev", 1998, 21, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "6", some 5⟩, ⟨"2", "21", some 24⟩, ⟨"2", "30", some 33⟩, ⟨"2", "19", some 21⟩, ⟨"2", "7", some 6⟩, ⟨"2", "13", some 12⟩, ⟨"2", "12", some 11⟩, ⟨"3", "1", some 0⟩, ⟨"3", "1", some 0⟩, ⟨"5", "4", some 3⟩, ⟨"6", "37", some 40⟩, ⟨"9", "8", some 7⟩, ⟨"10", "85", some 89⟩, ⟨"12", "76", some 79⟩, ⟨"12", "3", some 2⟩, ⟨"14A", "12", some 11⟩, ⟨"14A", "11", some 10⟩, ⟨"14A", "12", some 11⟩, ⟨"14B", "14A", some 15⟩, ⟨"14B", "74", some 77⟩, ⟨"16", "12", some 11⟩, ⟨"16", "12", some 11⟩, ⟨"18", "6", some 5⟩, ⟨"20", "19", some 21⟩, ⟨"20", "19", some 21⟩, ⟨"21", "8", some 7⟩, ⟨"22", "11", some 10⟩, ⟨"22", "8", some 7⟩, ⟨"22", "11", some 10⟩, ⟨"22", "12", some 11⟩, ⟨"22", "8", some 7⟩, ⟨"22", "12", some 11⟩, ⟨"22", "8", some 7⟩, ⟨"22", "12", some 11⟩, ⟨"22", "8", some 7⟩, ⟨"27", "25", some 28⟩, ⟨"29", "19", some 21⟩, ⟨"29", "28", some 31⟩, ⟨"30", "28", some 31⟩, ⟨"30", "8", some 7⟩, ⟨"31", "22", some 25⟩, ⟨"31", "28", some 31⟩, ⟨"31", "11", some 10⟩, ⟨"31", "12", some 11⟩, ⟨"31", "8", some 7⟩, ⟨"31", "22", some 25⟩, ⟨"34", "28", some 31⟩, ⟨"34", "2", some 1⟩, ⟨"34", "12", some 11⟩, ⟨"34", "12", some 11⟩, ⟨"34", "29", some 32⟩, ⟨"74", "77", some 80⟩, ⟨"74", "75", some 78⟩, ⟨"74", "77", some 80⟩, ⟨"75", "77", some 80⟩, ⟨"76", "77", some 80⟩, ⟨"76", "28", some 31⟩, ⟨"77", "76", some 79⟩, ⟨"77", "104", some 113⟩, ⟨"77", "104", some 113⟩, ⟨"77", "104", some 113⟩, ⟨"77", "104", some 113⟩, ⟨"77", "104", some 113⟩, ⟨"79", "77", some 80⟩, ⟨"79", "78", some 82⟩, ⟨"79", "78", some 82⟩, ⟨"79", "19", some 21⟩, ⟨"79", "77", some 80⟩, ⟨"79", "76", some 79⟩, ⟨"79", "82", some 86⟩, ⟨"80", "77", some 80⟩, ⟨"80", "79", some 83⟩, ⟨"81", "77", some 80⟩, ⟨"81", "79", some 83⟩, ⟨"81", "76", some 79⟩, ⟨"81", "76", some 79⟩, ⟨"82", "79", some 83⟩, ⟨"82", "77", some 80⟩, ⟨"82", "77", some 80⟩, ⟨"82", "77", some 80⟩, ⟨"82", "77", some 80⟩, ⟨"82", "85", some 89⟩, ⟨"83", "79", some 83⟩, ⟨"84", "83", some 87⟩, ⟨"84", "83", some 87⟩, ⟨"84", "79", some 83⟩, ⟨"85", "8", some 7⟩, ⟨"85", "10", some 9⟩, ⟨"85", "14", some 14⟩, ⟨"85", "77", some 80⟩, ⟨"85", "79", some 83⟩, ⟨"85", "82", some 86⟩, ⟨"85", "10", some 9⟩, ⟨"85", "79", some 83⟩, ⟨"85", "10", some 9⟩, ⟨"85A", "85", some 89⟩, ⟨"85A", "9", some 8⟩, ⟨"85B", "20A", some 23⟩, ⟨"85B", "20A", some 23⟩, ⟨"85C", "20A", some 23⟩, ⟨"85C", "77A", some 81⟩, ⟨"85C", "79", some 83⟩, ⟨"85C", "79", some 83⟩, ⟨"85C", "20A", some 23⟩, ⟨"85C", "79", some 83⟩, ⟨"85C", "89", some 96⟩, ⟨"86", "9", some 8⟩, ⟨"86", "87", some 94⟩, ⟨"86", "87", some 94⟩, ⟨"86", "9", some 8⟩, ⟨"86", "87", some 94⟩, ⟨"86", "78", some 82⟩, ⟨"86", "87", some 94⟩, ⟨"86", "79", some 83⟩, ⟨"86", "78", some 82⟩, ⟨"86", "78", some 82⟩, ⟨"86", "78", some 82⟩, ⟨"87", "86", some 93⟩, ⟨"87", "9", some 8⟩, ⟨"87", "83", some 87⟩, ⟨"87", "83", some 87⟩, ⟨"87", "86", some 93⟩, ⟨"88", "79", some 83⟩, ⟨"88", "77", some 80⟩, ⟨"88", "83", some 87⟩, ⟨"88", "85", some 89⟩, ⟨"88", "85C", some 92⟩, ⟨"88", "86", some 93⟩, ⟨"88", "87", some 94⟩, ⟨"88", "86", some 93⟩, ⟨"88", "79", some 83⟩, ⟨"89", "88", some 95⟩, ⟨"89", "88", some 95⟩, ⟨"91", "79", some 83⟩, ⟨"91", "79", some 83⟩, ⟨"93", "91", some 98⟩, ⟨"93", "77", some 80⟩, ⟨"94", "80", some 84⟩, ⟨"95", "80", some 84⟩, ⟨"96", "94", some 101⟩, ⟨"96", "95", some 102⟩, ⟨"97", "89", some 96⟩, ⟨"97", "96", some 103⟩, ⟨"98", "74", some 77⟩, ⟨"98", "82", some 86⟩, ⟨"98", "81", some 85⟩, ⟨"98", "82", some 86⟩, ⟨"99", "94", some 101⟩, ⟨"99A", "99", some 106⟩, ⟨"101", "77", some 80⟩, ⟨"101", "79", some 83⟩, ⟨"101", "77", some 80⟩, ⟨"102", "77", some 80⟩, ⟨"102", "86", some 93⟩, ⟨"102", "77", some 80⟩, ⟨"103", "83", some 87⟩, ⟨"103", "83", some 87⟩, ⟨"103", "79", some 83⟩, ⟨"103", "85", some 89⟩, ⟨"103", "77", some 80⟩, ⟨"103", "83", some 87⟩, ⟨"103", "6", some 5⟩, ⟨"104", "77", some 80⟩, ⟨"104", "77", some 80⟩, ⟨"106", "77", some 80⟩, ⟨"106", "75", some 78⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"3", "56", none⟩, ⟨"24", "289", none⟩, ⟨"78", "39", none⟩, ⟨"85", "67", none⟩, ⟨"91", "41", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_1998_21_rev
+
+namespace act_1998_51_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"29A", true⟩, ⟨"29B", true⟩, ⟨"29C", true⟩, ⟨"29D", true⟩, ⟨"29E", true⟩, ⟨"29F", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", false⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"37A", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩]
+def doc : CompactAct := ⟨"act_1998_51_rev", 1998, 51, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "14", some 13⟩, ⟨"2", "10", some 9⟩, ⟨"2", "15", some 14⟩, ⟨"2", "39", some 45⟩, ⟨"2", "30", some 35⟩, ⟨"2", "49", some 55⟩, ⟨"2", "13", some 12⟩, ⟨"2", "39", some 45⟩, ⟨"2", "26", some 25⟩, ⟨"2", "8", some 7⟩, ⟨"2", "10", some 9⟩, ⟨"2", "21", some 20⟩, ⟨"2", "7", some 6⟩, ⟨"7", "6", some 5⟩, ⟨"7", "10", some 9⟩, ⟨"8", "37A", some 43⟩, ⟨"9", "30", some 35⟩, ⟨"9", "37A", some 43⟩, ⟨"9", "67", some 73⟩, ⟨"10", "30", some 35⟩, ⟨"11", "10", some 9⟩, ⟨"11", "10", some 9⟩, ⟨"11", "10", some 9⟩, ⟨"15", "37A", some 43⟩, ⟨"15", "67", some 73⟩, ⟨"15", "12", some 11⟩, ⟨"16", "14", some 13⟩, ⟨"16", "14", some 13⟩, ⟨"17", "16", some 15⟩, ⟨"18", "12", some 11⟩, ⟨"20", "21", some 20⟩, ⟨"23", "22", some 21⟩, ⟨"24", "33", some 38⟩, ⟨"29", "29B", some 30⟩, ⟨"29", "29C", some 31⟩, ⟨"29A", "29", some 28⟩, ⟨"29A", "29", some 28⟩, ⟨"29A", "29", some 28⟩, ⟨"29A", "29", some 28⟩, ⟨"29A", "29B", some 30⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29C", some 31⟩, ⟨"29B", "29", some 28⟩, ⟨"29B", "29C", some 31⟩, ⟨"29B", "29C", some 31⟩, ⟨"29B", "29F", some 34⟩, ⟨"29C", "29", some 28⟩, ⟨"29C", "29", some 28⟩, ⟨"29C", "29", some 28⟩, ⟨"29D", "29B", some 30⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29B", some 30⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29", some 28⟩, ⟨"29D", "29", some 28⟩, ⟨"29E", "29B", some 30⟩, ⟨"29E", "29", some 28⟩, ⟨"29E", "29", some 28⟩, ⟨"29E", "29", some 28⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29B", some 30⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29A", some 29⟩, ⟨"29F", "29B", some 30⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "67", some 73⟩, ⟨"29F", "29", some 28⟩, ⟨"29F", "29B", some 30⟩, ⟨"49", "50", some 56⟩, ⟨"54", "5", some 4⟩, ⟨"55", "54", some 60⟩, ⟨"58", "54", some 60⟩, ⟨"60", "61", some 67⟩, ⟨"60", "63", some 69⟩, ⟨"60", "62", some 68⟩, ⟨"61", "37A", some 43⟩, ⟨"61", "67", some 73⟩, ⟨"61", "7", some 6⟩, ⟨"62", "10", some 9⟩, ⟨"62", "64", some 70⟩, ⟨"62", "29", some 28⟩, ⟨"62", "64", some 70⟩, ⟨"62", "65", some 71⟩, ⟨"63", "65", some 71⟩, ⟨"63", "65", some 71⟩, ⟨"65", "62", some 68⟩, ⟨"65", "62", some 68⟩, ⟨"67", "37A", some 43⟩, ⟨"68", "64", some 70⟩, ⟨"68", "29D", some 32⟩, ⟨"68", "69", some 75⟩, ⟨"69", "64", some 70⟩, ⟨"69", "29D", some 32⟩, ⟨"69", "64", some 70⟩, ⟨"69", "29D", some 32⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩, ⟨"70", "69", some 75⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2007_12_rev
+end act_1998_51_rev
 
-namespace act_2009_30_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", false⟩, ⟨"4", false⟩, ⟨"5", false⟩, ⟨"6", false⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"8A", true⟩, ⟨"8B", true⟩, ⟨"9", false⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", false⟩, ⟨"15", false⟩, ⟨"16", true⟩]
-def doc : CompactAct := ⟨"act_2009_30_rev", 2009, 30, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "8", some 7⟩]
+namespace act_2002_22_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩]
+def doc : CompactAct := ⟨"act_2002_22_rev", 2002, 22, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"7", "13", some 12⟩, ⟨"10", "8", some 7⟩, ⟨"10", "8", some 7⟩, ⟨"13", "11", some 10⟩, ⟨"13", "8", some 7⟩, ⟨"13", "9", some 8⟩, ⟨"13", "11", some 10⟩, ⟨"14", "10", some 9⟩, ⟨"19", "18", some 17⟩, ⟨"21", "13", some 12⟩, ⟨"21", "18", some 17⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"1", "3", none⟩, ⟨"1", "6", none⟩, ⟨"8", "4", none⟩, ⟨"12", "5", none⟩]
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2002_22_rev
+
+namespace act_2004_44_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"7A", false⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"9A", true⟩, ⟨"10", true⟩, ⟨"10A", true⟩, ⟨"10B", true⟩, ⟨"10C", true⟩, ⟨"10D", true⟩, ⟨"10E", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", false⟩, ⟨"14", true⟩, ⟨"15", false⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", false⟩, ⟨"19", false⟩, ⟨"20", false⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", false⟩, ⟨"28", false⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", false⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", false⟩]
+def doc : CompactAct := ⟨"act_2004_44_rev", 2004, 44, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "10", some 11⟩, ⟨"2", "10A", some 12⟩, ⟨"2", "10", some 11⟩, ⟨"2", "10A", some 12⟩, ⟨"2", "9", some 9⟩, ⟨"2", "9A", some 10⟩, ⟨"2", "9", some 9⟩, ⟨"2", "9A", some 10⟩, ⟨"9", "10D", some 15⟩, ⟨"9", "10D", some 15⟩, ⟨"9", "9A", some 10⟩, ⟨"10A", "10C", some 14⟩, ⟨"10D", "9", some 9⟩, ⟨"12", "9", some 9⟩, ⟨"12", "9", some 9⟩, ⟨"12", "9", some 9⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"1", "36", none⟩, ⟨"12", "95", none⟩]
 private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2009_30_rev
+end act_2004_44_rev
+
+namespace act_2005_9_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩]
+def doc : CompactAct := ⟨"act_2005_9_rev", 2005, 9, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "28", some 27⟩, ⟨"1", "29", some 28⟩, ⟨"2", "17", some 16⟩, ⟨"2", "23", some 22⟩, ⟨"2", "9", some 8⟩, ⟨"3", "1", some 0⟩, ⟨"4", "1", some 0⟩, ⟨"6", "15", some 14⟩, ⟨"6", "15", some 14⟩, ⟨"6", "15", some 14⟩, ⟨"6", "13", some 12⟩, ⟨"6", "15", some 14⟩, ⟨"6", "13", some 12⟩, ⟨"19", "18", some 17⟩, ⟨"19", "18", some 17⟩, ⟨"20", "18", some 17⟩, ⟨"21", "18", some 17⟩, ⟨"23", "15", some 14⟩, ⟨"24", "15", some 14⟩, ⟨"24", "15", some 14⟩, ⟨"24", "15", some 14⟩, ⟨"25", "24", some 23⟩, ⟨"25", "24", some 23⟩, ⟨"28", "7", some 6⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2005_9_rev
+
+namespace act_2005_28_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"9A", true⟩, ⟨"10", true⟩, ⟨"10A", true⟩, ⟨"10B", true⟩, ⟨"10C", true⟩, ⟨"10D", true⟩, ⟨"10E", true⟩, ⟨"11", false⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩]
+def doc : CompactAct := ⟨"act_2005_28_rev", 2005, 28, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "10", some 10⟩, ⟨"1", "8", some 7⟩, ⟨"1", "5", some 4⟩, ⟨"7", "8", some 7⟩, ⟨"8", "7", some 6⟩, ⟨"8", "7", some 6⟩, ⟨"8", "10B", some 12⟩, ⟨"8", "7", some 6⟩, ⟨"9", "8", some 7⟩, ⟨"9", "8", some 7⟩, ⟨"9", "7", some 6⟩, ⟨"9", "8", some 7⟩, ⟨"9A", "6", some 5⟩, ⟨"9A", "7", some 6⟩, ⟨"10", "8", some 7⟩, ⟨"10", "9", some 8⟩, ⟨"10", "7", some 6⟩, ⟨"10A", "10B", some 12⟩, ⟨"10A", "8", some 7⟩, ⟨"10A", "8", some 7⟩, ⟨"10A", "8", some 7⟩, ⟨"10B", "8", some 7⟩, ⟨"10B", "8", some 7⟩, ⟨"10C", "10", some 10⟩, ⟨"10E", "10B", some 12⟩, ⟨"10E", "8", some 7⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"10", "38", none⟩, ⟨"10", "11", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2005_28_rev
+
+namespace act_2006_14_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩]
+def doc : CompactAct := ⟨"act_2006_14_rev", 2006, 14, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "3", some 2⟩, ⟨"1", "2", some 1⟩, ⟨"1", "11", some 10⟩, ⟨"19", "18", some 17⟩, ⟨"20", "18", some 17⟩, ⟨"20", "18", some 17⟩, ⟨"20", "18", some 17⟩, ⟨"26", "26", some 25⟩, ⟨"28", "4", some 3⟩, ⟨"28", "6", some 5⟩, ⟨"28", "4", some 3⟩, ⟨"28", "27", some 26⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2006_14_rev
+
+namespace act_2006_20_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩]
+def doc : CompactAct := ⟨"act_2006_20_rev", 2006, 20, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := []
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"3", "86A", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2006_20_rev
+
+namespace act_2006_30_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"50A", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"64A", true⟩, ⟨"65", true⟩, ⟨"66", true⟩]
+def doc : CompactAct := ⟨"act_2006_30_rev", 2006, 30, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"2", "8", some 7⟩, ⟨"2", "6", some 5⟩, ⟨"2", "6", some 5⟩, ⟨"2", "6", some 5⟩, ⟨"2", "64A", some 65⟩, ⟨"2", "9", some 8⟩, ⟨"2", "64A", some 65⟩, ⟨"2", "64A", some 65⟩, ⟨"2", "25", some 24⟩, ⟨"2", "18", some 17⟩, ⟨"8", "7", some 6⟩, ⟨"9", "7", some 6⟩, ⟨"12", "11", some 10⟩, ⟨"12", "3", some 2⟩, ⟨"13", "3", some 2⟩, ⟨"15", "22", some 21⟩, ⟨"18", "26", some 25⟩, ⟨"18", "25", some 24⟩, ⟨"18", "30", some 29⟩, ⟨"20", "19", some 18⟩, ⟨"21", "22", some 21⟩, ⟨"23", "20", some 19⟩, ⟨"24", "26", some 25⟩, ⟨"24", "19", some 18⟩, ⟨"25", "23", some 22⟩, ⟨"25", "19", some 18⟩, ⟨"25", "26", some 25⟩, ⟨"25", "23", some 22⟩, ⟨"25", "26", some 25⟩, ⟨"27", "29", some 28⟩, ⟨"29", "20", some 19⟩, ⟨"29", "30", some 29⟩, ⟨"31", "30", some 29⟩, ⟨"33", "31", some 30⟩, ⟨"33", "35", some 34⟩, ⟨"34", "24", some 23⟩, ⟨"37", "40", some 39⟩, ⟨"37", "38", some 37⟩, ⟨"37", "40", some 39⟩, ⟨"37", "30", some 29⟩, ⟨"38", "4", some 3⟩, ⟨"38", "40", some 39⟩, ⟨"38", "60", some 60⟩, ⟨"40", "4", some 3⟩, ⟨"40", "60", some 60⟩, ⟨"40", "49", some 48⟩, ⟨"40", "39", some 38⟩, ⟨"42", "38", some 37⟩, ⟨"44", "38", some 37⟩, ⟨"45", "49", some 48⟩, ⟨"50", "50A", some 50⟩, ⟨"50", "50A", some 50⟩, ⟨"50", "50A", some 50⟩, ⟨"50", "50A", some 50⟩, ⟨"50", "4", some 3⟩, ⟨"50", "3", some 2⟩, ⟨"50A", "50", some 49⟩, ⟨"50A", "50", some 49⟩, ⟨"50A", "50", some 49⟩, ⟨"50A", "50", some 49⟩, ⟨"50A", "50", some 49⟩, ⟨"50A", "50", some 49⟩, ⟨"51", "4", some 3⟩, ⟨"51", "4", some 3⟩, ⟨"52", "4", some 3⟩, ⟨"53", "4", some 3⟩, ⟨"54", "4", some 3⟩, ⟨"55", "4", some 3⟩, ⟨"59", "4", some 3⟩, ⟨"62", "11", some 10⟩, ⟨"63", "38", some 37⟩, ⟨"64A", "3", some 2⟩, ⟨"64A", "4", some 3⟩, ⟨"64A", "63", some 63⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"50", "97", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2006_30_rev
+
+namespace act_2007_34_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", false⟩, ⟨"14", true⟩]
+def doc : CompactAct := ⟨"act_2007_34_rev", 2007, 34, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := []
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"12", "35", none⟩, ⟨"14", "215", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2007_34_rev
+
+namespace act_2008_2_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", false⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩]
+def doc : CompactAct := ⟨"act_2008_2_rev", 2008, 2, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"9", "28", some 27⟩, ⟨"10", "4", some 3⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2008_2_rev
 
 namespace act_2009_34_rev
 def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"100", true⟩, ⟨"101", true⟩, ⟨"102", true⟩, ⟨"103", true⟩, ⟨"104", true⟩, ⟨"105", true⟩, ⟨"106", true⟩, ⟨"107", true⟩, ⟨"108", true⟩, ⟨"109", true⟩, ⟨"110", true⟩, ⟨"111", true⟩, ⟨"112", true⟩, ⟨"113", true⟩, ⟨"114", true⟩, ⟨"115", true⟩, ⟨"116", true⟩, ⟨"117", true⟩, ⟨"118", true⟩, ⟨"119", true⟩, ⟨"120", true⟩, ⟨"121", true⟩, ⟨"122", true⟩, ⟨"123", true⟩, ⟨"124", true⟩, ⟨"125", true⟩, ⟨"126", true⟩, ⟨"127", true⟩, ⟨"128", true⟩, ⟨"129", true⟩, ⟨"130", true⟩, ⟨"131", true⟩, ⟨"132", true⟩, ⟨"133", true⟩, ⟨"134", true⟩, ⟨"135", true⟩, ⟨"136", true⟩, ⟨"137", true⟩, ⟨"138", true⟩, ⟨"139", true⟩, ⟨"140", true⟩, ⟨"141", true⟩, ⟨"142", true⟩, ⟨"143", true⟩, ⟨"144", true⟩, ⟨"145", true⟩, ⟨"146", true⟩, ⟨"147", true⟩, ⟨"148", true⟩, ⟨"149", true⟩, ⟨"150", true⟩, ⟨"151", true⟩, ⟨"152", true⟩, ⟨"153", true⟩, ⟨"154", true⟩, ⟨"155", true⟩, ⟨"156", true⟩, ⟨"157", true⟩, ⟨"158", true⟩, ⟨"159", true⟩, ⟨"160", true⟩, ⟨"161", true⟩, ⟨"162", true⟩, ⟨"163", true⟩, ⟨"164", true⟩, ⟨"165", true⟩, ⟨"166", true⟩, ⟨"167", true⟩, ⟨"168", true⟩, ⟨"169", true⟩, ⟨"170", true⟩, ⟨"171", true⟩, ⟨"172", true⟩, ⟨"173", true⟩, ⟨"174", true⟩, ⟨"175", true⟩, ⟨"176", true⟩, ⟨"177", true⟩, ⟨"178", true⟩, ⟨"179", true⟩, ⟨"180", true⟩]
@@ -305,15 +271,29 @@ private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
 end act_2009_34_rev
 
-namespace act_2011_22_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩]
-def doc : CompactAct := ⟨"act_2011_22_rev", 2011, 22, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "2", some 1⟩, ⟨"2", "3", some 2⟩, ⟨"4", "3", some 2⟩, ⟨"16", "15", some 14⟩, ⟨"16", "15", some 14⟩, ⟨"16", "15", some 14⟩, ⟨"20", "21", some 20⟩, ⟨"21", "20", some 19⟩]
+namespace act_2011_20_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"37A", true⟩, ⟨"38", true⟩, ⟨"38A", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", false⟩]
+def doc : CompactAct := ⟨"act_2011_20_rev", 2011, 20, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"4", "3", some 2⟩, ⟨"4", "3", some 2⟩, ⟨"4", "2", some 1⟩, ⟨"4", "8", some 7⟩, ⟨"4", "22", some 21⟩, ⟨"4", "40", some 41⟩, ⟨"4", "8", some 7⟩, ⟨"4", "9", some 8⟩, ⟨"4", "19", some 18⟩, ⟨"4", "26", some 25⟩, ⟨"5", "3", some 2⟩, ⟨"5", "3", some 2⟩, ⟨"6", "3", some 2⟩, ⟨"6", "4", some 3⟩, ⟨"6", "4", some 3⟩, ⟨"6", "4", some 3⟩, ⟨"7", "3", some 2⟩, ⟨"7", "3", some 2⟩, ⟨"37A", "37", some 36⟩, ⟨"38A", "38", some 38⟩, ⟨"47", "12", some 11⟩, ⟨"47", "13", some 12⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2011_22_rev
+def br_0 : List CompactRef := [⟨"4", "63", none⟩, ⟨"4", "81", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2011_20_rev
+
+namespace act_2011_40_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"100", true⟩, ⟨"101", true⟩]
+def doc : CompactAct := ⟨"act_2011_40_rev", 2011, 40, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩, ⟨"1", "28", some 27⟩, ⟨"1", "2", some 1⟩, ⟨"2", "46", some 45⟩, ⟨"2", "14", some 13⟩, ⟨"2", "74", some 73⟩, ⟨"2", "9", some 8⟩, ⟨"2", "10", some 9⟩, ⟨"2", "19", some 18⟩, ⟨"2", "18", some 17⟩, ⟨"2", "87", some 86⟩, ⟨"2", "63", some 62⟩, ⟨"2", "8", some 7⟩, ⟨"2", "2", some 1⟩, ⟨"2", "77", some 76⟩, ⟨"2", "28", some 27⟩, ⟨"2", "46", some 45⟩, ⟨"2", "27", some 26⟩, ⟨"2", "65", some 64⟩, ⟨"2", "65", some 64⟩, ⟨"2", "31", some 30⟩, ⟨"2", "79", some 78⟩, ⟨"2", "43", some 42⟩, ⟨"2", "43", some 42⟩, ⟨"2", "29", some 28⟩, ⟨"2", "87", some 86⟩, ⟨"2", "97", some 96⟩, ⟨"2", "2", some 1⟩, ⟨"2", "11", some 10⟩, ⟨"2", "2", some 1⟩, ⟨"3", "96", some 95⟩, ⟨"5", "11", some 10⟩, ⟨"10", "12", some 11⟩, ⟨"10", "12", some 11⟩, ⟨"10", "12", some 11⟩, ⟨"10", "12", some 11⟩, ⟨"10", "13", some 12⟩, ⟨"10", "12", some 11⟩, ⟨"13", "21", some 20⟩, ⟨"15", "96", some 95⟩, ⟨"20", "19", some 18⟩, ⟨"23", "22", some 21⟩, ⟨"24", "23", some 22⟩, ⟨"30", "2", some 1⟩, ⟨"30", "38", some 37⟩, ⟨"30", "97", some 96⟩, ⟨"30", "31", some 30⟩, ⟨"31", "34", some 33⟩, ⟨"31", "30", some 29⟩, ⟨"31", "95", some 94⟩, ⟨"33", "16", some 15⟩, ⟨"34", "31", some 30⟩, ⟨"35", "36", some 35⟩, ⟨"41", "95", some 94⟩, ⟨"43", "2", some 1⟩, ⟨"45", "4", some 3⟩, ⟨"46", "48", some 47⟩, ⟨"52", "49", some 48⟩, ⟨"52", "48", some 47⟩, ⟨"53", "46", some 45⟩, ⟨"56", "55", some 54⟩, ⟨"56", "55", some 54⟩, ⟨"59", "96", some 95⟩, ⟨"61", "46", some 45⟩, ⟨"64", "72", some 71⟩, ⟨"64", "70", some 69⟩, ⟨"65", "63", some 62⟩, ⟨"65", "2", some 1⟩, ⟨"65", "68", some 67⟩, ⟨"65", "66", some 65⟩, ⟨"65", "66", some 65⟩, ⟨"68", "66", some 65⟩, ⟨"68", "66", some 65⟩, ⟨"68", "69", some 68⟩, ⟨"68", "65", some 64⟩, ⟨"68", "73", some 72⟩, ⟨"68", "2", some 1⟩, ⟨"69", "64", some 63⟩, ⟨"69", "68", some 67⟩, ⟨"69", "70", some 69⟩, ⟨"70", "68", some 67⟩, ⟨"70", "73", some 72⟩, ⟨"71", "70", some 69⟩, ⟨"71", "68", some 67⟩, ⟨"71", "68", some 67⟩, ⟨"72", "70", some 69⟩, ⟨"72", "71", some 70⟩, ⟨"72", "70", some 69⟩, ⟨"72", "2", some 1⟩, ⟨"72", "70", some 69⟩, ⟨"72", "70", some 69⟩, ⟨"72", "70", some 69⟩, ⟨"72", "70", some 69⟩, ⟨"73", "70", some 69⟩, ⟨"73", "2", some 1⟩, ⟨"76", "74", some 73⟩, ⟨"76", "75", some 74⟩, ⟨"77", "96", some 95⟩, ⟨"78", "2", some 1⟩, ⟨"82", "2", some 1⟩, ⟨"82", "2", some 1⟩, ⟨"87", "95", some 94⟩, ⟨"88", "87", some 86⟩, ⟨"88", "95", some 94⟩, ⟨"88", "95", some 94⟩, ⟨"88", "95", some 94⟩, ⟨"89", "28", some 27⟩, ⟨"89", "66", some 65⟩, ⟨"89", "66", some 65⟩, ⟨"89", "66", some 65⟩, ⟨"89", "28", some 27⟩, ⟨"89", "94", some 93⟩, ⟨"89", "28", some 27⟩, ⟨"89", "28", some 27⟩, ⟨"89", "28", some 27⟩, ⟨"89", "28", some 27⟩, ⟨"89", "28", some 27⟩, ⟨"89", "28", some 27⟩, ⟨"91", "28", some 27⟩, ⟨"91", "70", some 69⟩, ⟨"91", "68", some 67⟩, ⟨"91", "70", some 69⟩, ⟨"92", "95", some 94⟩, ⟨"94", "28", some 27⟩, ⟨"95", "31", some 30⟩, ⟨"95", "41", some 40⟩, ⟨"96", "3", some 2⟩, ⟨"96", "77", some 76⟩, ⟨"98", "30", some 29⟩, ⟨"98", "99", some 98⟩, ⟨"98", "31", some 30⟩, ⟨"98", "31", some 30⟩, ⟨"98", "31", some 30⟩, ⟨"98", "76", some 75⟩, ⟨"98", "99", some 98⟩, ⟨"98", "99", some 98⟩, ⟨"99", "100", some 99⟩, ⟨"99", "30", some 29⟩, ⟨"99", "100", some 99⟩, ⟨"99", "30", some 29⟩, ⟨"99", "7", some 6⟩, ⟨"99", "30", some 29⟩, ⟨"100", "99", some 98⟩, ⟨"100", "30", some 29⟩, ⟨"100", "99", some 98⟩, ⟨"100", "30", some 29⟩, ⟨"100", "99", some 98⟩, ⟨"100", "99", some 98⟩, ⟨"100", "30", some 29⟩, ⟨"100", "99", some 98⟩, ⟨"100", "30", some 29⟩, ⟨"100", "99", some 98⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"32", "127", none⟩, ⟨"32", "1094", none⟩, ⟨"33", "370", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2011_40_rev
 
 namespace act_2012_44_rev
 def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", false⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"21A", false⟩, ⟨"22", false⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"49A", true⟩, ⟨"49B", true⟩, ⟨"49C", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"54A", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"74A", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"100", true⟩, ⟨"101", true⟩, ⟨"102", true⟩, ⟨"103", true⟩, ⟨"104", true⟩, ⟨"105", true⟩, ⟨"106", true⟩, ⟨"107", true⟩, ⟨"108", true⟩, ⟨"109", true⟩, ⟨"110", true⟩, ⟨"111", true⟩, ⟨"111A", true⟩, ⟨"112", true⟩, ⟨"113", true⟩, ⟨"114", true⟩, ⟨"115", true⟩, ⟨"115A", true⟩, ⟨"116", true⟩, ⟨"117", true⟩, ⟨"118", true⟩, ⟨"119", true⟩, ⟨"119A", true⟩, ⟨"120", true⟩, ⟨"121", true⟩, ⟨"122", true⟩, ⟨"123", true⟩, ⟨"124", true⟩, ⟨"125", true⟩, ⟨"126", true⟩, ⟨"127", true⟩, ⟨"128", true⟩, ⟨"129", true⟩, ⟨"130", true⟩, ⟨"131", true⟩, ⟨"132", true⟩, ⟨"133", true⟩, ⟨"134", true⟩, ⟨"135", true⟩, ⟨"136", true⟩, ⟨"137", true⟩, ⟨"138", true⟩, ⟨"139", true⟩, ⟨"140", true⟩, ⟨"140A", false⟩, ⟨"141", true⟩, ⟨"142", true⟩, ⟨"143", true⟩, ⟨"144", true⟩, ⟨"145", true⟩, ⟨"146", true⟩, ⟨"147", true⟩, ⟨"148", true⟩, ⟨"149", true⟩, ⟨"150", true⟩, ⟨"151", true⟩, ⟨"152", true⟩, ⟨"153", true⟩, ⟨"154", true⟩, ⟨"155", true⟩, ⟨"156", true⟩, ⟨"157", true⟩, ⟨"158", true⟩, ⟨"159", true⟩, ⟨"160", true⟩, ⟨"161", true⟩, ⟨"162", true⟩, ⟨"163", true⟩, ⟨"164", true⟩, ⟨"165", true⟩, ⟨"166", true⟩, ⟨"167", true⟩, ⟨"168", true⟩, ⟨"169", true⟩, ⟨"170", true⟩]
@@ -332,57 +312,59 @@ private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
 end act_2012_44_rev
 
-namespace act_2013_18_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩]
-def doc : CompactAct := ⟨"act_2013_18_rev", 2013, 18, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"5", "2", some 1⟩, ⟨"7", "8", some 7⟩, ⟨"7", "2", some 1⟩, ⟨"8", "7", some 6⟩, ⟨"8", "7", some 6⟩, ⟨"8", "7", some 6⟩, ⟨"8", "7", some 6⟩, ⟨"9", "2", some 1⟩, ⟨"9", "7", some 6⟩, ⟨"9", "7", some 6⟩]
+namespace act_2013_39_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", false⟩, ⟨"7A", true⟩, ⟨"7B", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", false⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", false⟩, ⟨"42", false⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩]
+def doc : CompactAct := ⟨"act_2013_39_rev", 2013, 39, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "47", some 48⟩, ⟨"2", "7A", some 7⟩, ⟨"2", "7B", some 8⟩, ⟨"2", "7A", some 7⟩, ⟨"2", "21", some 22⟩, ⟨"2", "5", some 4⟩, ⟨"2", "15", some 16⟩, ⟨"2", "13", some 14⟩, ⟨"2", "25", some 26⟩, ⟨"2", "21", some 22⟩, ⟨"5", "3", some 2⟩, ⟨"7A", "7B", some 8⟩, ⟨"7A", "10", some 11⟩, ⟨"7A", "7B", some 8⟩, ⟨"7B", "7A", some 7⟩, ⟨"15", "14", some 15⟩, ⟨"19", "16", some 17⟩, ⟨"29", "26", some 27⟩, ⟨"31", "26", some 27⟩, ⟨"31", "30", some 31⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2013_18_rev
+def br_0 : List CompactRef := [⟨"10", "194", none⟩]
+private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
+theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
+end act_2013_39_rev
 
-namespace act_2013_45_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩]
-def doc : CompactAct := ⟨"act_2013_45_rev", 2013, 45, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"2", "5", some 4⟩, ⟨"2", "7", some 6⟩, ⟨"2", "6", some 5⟩, ⟨"2", "11", some 10⟩, ⟨"2", "11", some 10⟩, ⟨"2", "5", some 4⟩, ⟨"2", "14", some 13⟩, ⟨"3", "1", some 0⟩, ⟨"8", "7", some 6⟩, ⟨"8", "5", some 4⟩, ⟨"10", "9", some 8⟩, ⟨"10", "9", some 8⟩, ⟨"12", "2", some 1⟩, ⟨"14", "16", some 15⟩, ⟨"15", "16", some 15⟩, ⟨"17", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"17", "14", some 13⟩, ⟨"26", "15", some 14⟩, ⟨"28", "27", some 26⟩, ⟨"28", "27", some 26⟩, ⟨"28", "27", some 26⟩, ⟨"31", "32", some 31⟩, ⟨"33", "29", some 28⟩]
-private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
-def validRefs : List CompactRef := vr_0
-theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2013_45_rev
-
-namespace act_2015_8_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩]
-def doc : CompactAct := ⟨"act_2015_8_rev", 2015, 8, 180, #[sc_0]⟩
+namespace act_2014_16_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", false⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩]
+def doc : CompactAct := ⟨"act_2014_16_rev", 2014, 16, 180, #[sc_0]⟩
 def vr_0 : List CompactRef := []
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2015_8_rev
+end act_2014_16_rev
 
-namespace act_2016_4_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩]
-def doc : CompactAct := ⟨"act_2016_4_rev", 2016, 4, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"4", "8", some 7⟩, ⟨"4", "8", some 7⟩, ⟨"4", "5", some 4⟩, ⟨"5", "4", some 3⟩, ⟨"8", "6", some 5⟩, ⟨"8", "6", some 5⟩, ⟨"10", "6", some 5⟩, ⟨"10", "6", some 5⟩, ⟨"11", "6", some 5⟩]
+namespace act_2015_27_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩]
+def doc : CompactAct := ⟨"act_2015_27_rev", 2015, 27, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "36", some 35⟩, ⟨"1", "39", some 38⟩, ⟨"6", "7", some 6⟩, ⟨"7", "8", some 7⟩, ⟨"7", "9", some 8⟩, ⟨"7", "10", some 9⟩, ⟨"9", "8", some 7⟩, ⟨"9", "8", some 7⟩, ⟨"10", "8", some 7⟩, ⟨"13", "17", some 16⟩, ⟨"15", "14", some 13⟩, ⟨"15", "14", some 13⟩, ⟨"16", "15", some 14⟩, ⟨"17", "16", some 15⟩, ⟨"17", "16", some 15⟩, ⟨"18", "14", some 13⟩, ⟨"19", "14", some 13⟩, ⟨"20", "23", some 22⟩, ⟨"23", "20", some 19⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
-end act_2016_4_rev
+end act_2015_27_rev
 
-namespace act_2019_47_rev
-def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"2A", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"26A", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩]
-def doc : CompactAct := ⟨"act_2019_47_rev", 2019, 47, 180, #[sc_0]⟩
-def vr_0 : List CompactRef := [⟨"1", "67", some 68⟩, ⟨"2", "62", some 63⟩, ⟨"2", "61", some 62⟩, ⟨"2", "28", some 29⟩, ⟨"2", "37", some 38⟩, ⟨"2", "11", some 11⟩, ⟨"2", "39", some 40⟩, ⟨"2", "25", some 25⟩, ⟨"2", "7", some 7⟩, ⟨"2", "39", some 40⟩, ⟨"2", "42", some 43⟩, ⟨"2", "2A", some 2⟩, ⟨"2", "26", some 26⟩, ⟨"2", "8", some 8⟩, ⟨"2", "38", some 39⟩, ⟨"6", "35", some 36⟩, ⟨"6", "35", some 36⟩, ⟨"9", "37", some 38⟩, ⟨"15", "14", some 14⟩, ⟨"20", "9", some 9⟩, ⟨"22", "20", some 20⟩, ⟨"22", "38", some 39⟩, ⟨"22", "39", some 40⟩, ⟨"22", "40", some 41⟩, ⟨"24", "65", some 66⟩, ⟨"25", "27", some 28⟩, ⟨"26A", "28", some 29⟩, ⟨"26A", "34", some 35⟩, ⟨"26A", "27", some 28⟩, ⟨"27", "25", some 25⟩, ⟨"27", "25", some 25⟩, ⟨"27", "25", some 25⟩, ⟨"28", "27", some 28⟩, ⟨"28", "29", some 30⟩, ⟨"29", "28", some 29⟩, ⟨"30", "29", some 30⟩, ⟨"30", "29", some 30⟩, ⟨"31", "29", some 30⟩, ⟨"34", "27", some 28⟩, ⟨"35", "27", some 28⟩, ⟨"35", "27", some 28⟩, ⟨"39", "38", some 39⟩, ⟨"40", "39", some 40⟩, ⟨"40", "39", some 40⟩, ⟨"40", "39", some 40⟩, ⟨"40", "39", some 40⟩, ⟨"40", "39", some 40⟩, ⟨"40", "39", some 40⟩, ⟨"41", "42", some 43⟩, ⟨"41", "39", some 40⟩, ⟨"44", "45", some 46⟩, ⟨"44", "46", some 47⟩, ⟨"47", "46", some 47⟩, ⟨"51", "52", some 53⟩, ⟨"52", "48", some 49⟩, ⟨"52", "51", some 52⟩, ⟨"53", "57", some 58⟩, ⟨"53", "58", some 59⟩, ⟨"53", "57", some 58⟩, ⟨"53", "54", some 55⟩, ⟨"57", "38", some 39⟩, ⟨"58", "26A", some 27⟩, ⟨"58", "27", some 28⟩, ⟨"60", "57", some 58⟩, ⟨"60", "57", some 58⟩, ⟨"60", "27", some 28⟩, ⟨"62", "31", some 32⟩, ⟨"62", "31", some 32⟩, ⟨"65", "45", some 46⟩, ⟨"66", "25", some 25⟩, ⟨"69", "58", some 59⟩, ⟨"69", "58", some 59⟩, ⟨"70", "57", some 58⟩, ⟨"70", "57", some 58⟩]
+namespace act_2017_36_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩]
+def doc : CompactAct := ⟨"act_2017_36_rev", 2017, 36, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "8", some 7⟩, ⟨"3", "2", some 1⟩, ⟨"3", "2", some 1⟩, ⟨"4", "2", some 1⟩, ⟨"4", "3", some 2⟩, ⟨"4", "2", some 1⟩, ⟨"4", "3", some 2⟩, ⟨"5", "2", some 1⟩, ⟨"5", "2", some 1⟩]
 private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
 def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
-def br_0 : List CompactRef := [⟨"56", "508", none⟩, ⟨"56", "510", none⟩, ⟨"56", "516", none⟩, ⟨"56", "533", none⟩, ⟨"56", "534", none⟩, ⟨"56", "539", none⟩, ⟨"56", "540", none⟩, ⟨"56", "541", none⟩, ⟨"56", "553", none⟩]
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2017_36_rev
+
+namespace act_2021_13_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩]
+def doc : CompactAct := ⟨"act_2021_13_rev", 2021, 13, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"1", "2", some 1⟩, ⟨"1", "3", some 2⟩, ⟨"17", "16", some 15⟩, ⟨"17", "16", some 15⟩, ⟨"17", "16", some 15⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+def br_0 : List CompactRef := [⟨"1", "77", none⟩, ⟨"2", "77", none⟩, ⟨"6", "77", none⟩]
 private theorem br_ok_0 : br_0.all doc.refMissingOrRepealed = true := by decide
 theorem broken_refs_proved : br_0.all doc.refMissingOrRepealed = true := br_ok_0
-end act_2019_47_rev
+end act_2021_13_rev
 
 namespace act_2022_31_rev
 def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩, ⟨"85", true⟩, ⟨"86", true⟩, ⟨"87", true⟩, ⟨"88", true⟩, ⟨"89", true⟩, ⟨"90", true⟩, ⟨"91", true⟩, ⟨"92", true⟩, ⟨"93", true⟩, ⟨"94", true⟩, ⟨"95", true⟩, ⟨"96", true⟩, ⟨"97", true⟩, ⟨"98", true⟩, ⟨"99", true⟩, ⟨"100", true⟩, ⟨"101", true⟩, ⟨"102", true⟩, ⟨"103", true⟩, ⟨"104", true⟩, ⟨"105", true⟩, ⟨"106", true⟩, ⟨"107", true⟩, ⟨"108", true⟩, ⟨"109", true⟩, ⟨"110", true⟩, ⟨"111", true⟩, ⟨"112", true⟩, ⟨"113", true⟩, ⟨"114", true⟩, ⟨"115", true⟩, ⟨"116", true⟩, ⟨"117", true⟩, ⟨"118", true⟩, ⟨"119", true⟩, ⟨"120", true⟩, ⟨"121", true⟩, ⟨"122", true⟩, ⟨"123", true⟩, ⟨"124", true⟩, ⟨"125", true⟩, ⟨"126", true⟩, ⟨"127", true⟩, ⟨"128", true⟩, ⟨"129", true⟩, ⟨"130", true⟩, ⟨"131", true⟩, ⟨"132", true⟩, ⟨"133", true⟩, ⟨"134", true⟩, ⟨"135", true⟩, ⟨"136", true⟩, ⟨"137", true⟩, ⟨"138", true⟩, ⟨"139", true⟩, ⟨"140", true⟩, ⟨"141", true⟩, ⟨"142", true⟩, ⟨"143", true⟩, ⟨"144", true⟩, ⟨"145", true⟩]
@@ -393,5 +375,15 @@ def validRefs : List CompactRef := vr_0
 theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
 theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
 end act_2022_31_rev
+
+namespace act_2024_2_rev
+def sc_0 : Array CompactSec := #[⟨"1", true⟩, ⟨"2", true⟩, ⟨"3", true⟩, ⟨"4", true⟩, ⟨"5", true⟩, ⟨"6", true⟩, ⟨"7", true⟩, ⟨"8", true⟩, ⟨"9", true⟩, ⟨"10", true⟩, ⟨"11", true⟩, ⟨"12", true⟩, ⟨"13", true⟩, ⟨"14", true⟩, ⟨"15", true⟩, ⟨"16", true⟩, ⟨"17", true⟩, ⟨"18", true⟩, ⟨"19", true⟩, ⟨"20", true⟩, ⟨"21", true⟩, ⟨"22", true⟩, ⟨"23", true⟩, ⟨"24", true⟩, ⟨"25", true⟩, ⟨"26", true⟩, ⟨"27", true⟩, ⟨"28", true⟩, ⟨"29", true⟩, ⟨"30", true⟩, ⟨"31", true⟩, ⟨"32", true⟩, ⟨"33", true⟩, ⟨"34", true⟩, ⟨"35", true⟩, ⟨"36", true⟩, ⟨"37", true⟩, ⟨"38", true⟩, ⟨"39", true⟩, ⟨"40", true⟩, ⟨"41", true⟩, ⟨"42", true⟩, ⟨"43", true⟩, ⟨"44", true⟩, ⟨"45", true⟩, ⟨"45A", true⟩, ⟨"45B", true⟩, ⟨"45C", true⟩, ⟨"46", true⟩, ⟨"47", true⟩, ⟨"48", true⟩, ⟨"49", true⟩, ⟨"50", true⟩, ⟨"51", true⟩, ⟨"52", true⟩, ⟨"53", true⟩, ⟨"54", true⟩, ⟨"55", true⟩, ⟨"56", true⟩, ⟨"57", true⟩, ⟨"58", true⟩, ⟨"59", true⟩, ⟨"60", true⟩, ⟨"61", true⟩, ⟨"62", true⟩, ⟨"63", true⟩, ⟨"64", true⟩, ⟨"65", true⟩, ⟨"66", true⟩, ⟨"67", true⟩, ⟨"68", true⟩, ⟨"69", true⟩, ⟨"70", true⟩, ⟨"71", true⟩, ⟨"72", true⟩, ⟨"73", true⟩, ⟨"74", true⟩, ⟨"75", true⟩, ⟨"76", true⟩, ⟨"77", true⟩, ⟨"78", true⟩, ⟨"79", true⟩, ⟨"80", true⟩, ⟨"81", true⟩, ⟨"82", true⟩, ⟨"83", true⟩, ⟨"84", true⟩]
+def doc : CompactAct := ⟨"act_2024_2_rev", 2024, 2, 180, #[sc_0]⟩
+def vr_0 : List CompactRef := [⟨"43", "80", some 82⟩, ⟨"43", "80", some 82⟩, ⟨"43", "52", some 54⟩, ⟨"43", "61", some 63⟩, ⟨"43", "54", some 56⟩, ⟨"43", "79", some 81⟩, ⟨"43", "49", some 51⟩, ⟨"45A", "44", some 43⟩, ⟨"45B", "45A", some 45⟩, ⟨"45C", "45A", some 45⟩, ⟨"46", "10", some 9⟩, ⟨"46", "18", some 17⟩, ⟨"46", "36", some 35⟩, ⟨"47", "48", some 50⟩, ⟨"48", "78", some 80⟩, ⟨"48", "49", some 51⟩, ⟨"49", "43", some 42⟩, ⟨"50", "49", some 51⟩, ⟨"50", "57", some 59⟩, ⟨"51", "46", some 48⟩, ⟨"52", "62", some 64⟩, ⟨"53", "46", some 48⟩, ⟨"53", "49", some 51⟩, ⟨"53", "68", some 70⟩, ⟨"53", "69", some 71⟩, ⟨"53", "72", some 74⟩, ⟨"54", "62", some 64⟩, ⟨"54", "62", some 64⟩, ⟨"54", "49", some 51⟩, ⟨"55", "49", some 51⟩, ⟨"55", "49", some 51⟩, ⟨"56", "49", some 51⟩, ⟨"56", "55", some 57⟩, ⟨"56", "63", some 65⟩, ⟨"57", "51", some 53⟩, ⟨"57", "51", some 53⟩, ⟨"58", "57", some 59⟩, ⟨"59", "57", some 59⟩, ⟨"59", "58", some 60⟩, ⟨"59", "51", some 53⟩, ⟨"60", "49", some 51⟩, ⟨"61", "55", some 57⟩, ⟨"61", "55", some 57⟩, ⟨"61", "55", some 57⟩, ⟨"61", "55", some 57⟩, ⟨"61", "55", some 57⟩, ⟨"61", "62", some 64⟩, ⟨"61", "55", some 57⟩, ⟨"62", "55", some 57⟩, ⟨"62", "68", some 70⟩, ⟨"62", "69", some 71⟩, ⟨"62", "55", some 57⟩, ⟨"62", "61", some 63⟩, ⟨"62", "61", some 63⟩, ⟨"62", "61", some 63⟩, ⟨"62", "67", some 69⟩, ⟨"63", "62", some 64⟩, ⟨"63", "49", some 51⟩, ⟨"64", "62", some 64⟩, ⟨"64", "68", some 70⟩, ⟨"64", "69", some 71⟩, ⟨"64", "68", some 70⟩, ⟨"64", "68", some 70⟩, ⟨"64", "69", some 71⟩, ⟨"64", "67", some 69⟩, ⟨"64", "65", some 67⟩, ⟨"64", "65", some 67⟩, ⟨"64", "65", some 67⟩, ⟨"64", "62", some 64⟩, ⟨"64", "43", some 42⟩, ⟨"64", "43", some 42⟩, ⟨"65", "62", some 64⟩, ⟨"65", "67", some 69⟩, ⟨"65", "64", some 66⟩, ⟨"66", "62", some 64⟩, ⟨"66", "67", some 69⟩, ⟨"66", "65", some 67⟩, ⟨"66", "65", some 67⟩, ⟨"66", "65", some 67⟩, ⟨"67", "43", some 42⟩, ⟨"67", "62", some 64⟩, ⟨"67", "62", some 64⟩, ⟨"67", "62", some 64⟩, ⟨"67", "62", some 64⟩, ⟨"67", "62", some 64⟩, ⟨"67", "68", some 70⟩, ⟨"67", "68", some 70⟩, ⟨"67", "69", some 71⟩, ⟨"67", "65", some 67⟩, ⟨"67", "68", some 70⟩, ⟨"67", "68", some 70⟩, ⟨"67", "69", some 71⟩, ⟨"67", "62", some 64⟩, ⟨"68", "62", some 64⟩, ⟨"68", "64", some 66⟩, ⟨"68", "66", some 68⟩, ⟨"68", "66", some 68⟩, ⟨"68", "69", some 71⟩, ⟨"68", "62", some 64⟩, ⟨"69", "62", some 64⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"69", "68", some 70⟩, ⟨"70", "68", some 70⟩, ⟨"70", "69", some 71⟩, ⟨"71", "62", some 64⟩, ⟨"71", "66", some 68⟩, ⟨"72", "53", some 55⟩, ⟨"72", "68", some 70⟩, ⟨"72", "53", some 55⟩, ⟨"72", "53", some 55⟩, ⟨"72", "69", some 71⟩, ⟨"72", "53", some 55⟩, ⟨"72", "68", some 70⟩, ⟨"72", "69", some 71⟩, ⟨"73", "62", some 64⟩, ⟨"73", "68", some 70⟩, ⟨"73", "68", some 70⟩, ⟨"73", "68", some 70⟩, ⟨"73", "68", some 70⟩, ⟨"74", "73", some 75⟩, ⟨"74", "73", some 75⟩, ⟨"74", "73", some 75⟩, ⟨"74", "73", some 75⟩, ⟨"74", "68", some 70⟩, ⟨"74", "69", some 71⟩, ⟨"74", "75", some 77⟩, ⟨"75", "74", some 76⟩, ⟨"75", "68", some 70⟩, ⟨"75", "74", some 76⟩, ⟨"75", "74", some 76⟩, ⟨"75", "69", some 71⟩, ⟨"75", "74", some 76⟩, ⟨"75", "68", some 70⟩, ⟨"75", "69", some 71⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"76", "73", some 75⟩, ⟨"77", "76", some 78⟩, ⟨"77", "76", some 78⟩, ⟨"77", "76", some 78⟩]
+private theorem vr_ok_0 : doc.allRefsValid vr_0 = true := by decide
+def validRefs : List CompactRef := vr_0
+theorem valid_refs_proved : doc.allRefsValid validRefs = true := vr_ok_0
+theorem broken_refs_proved : ([] : List CompactRef).all doc.refMissingOrRepealed = true := by decide
+end act_2024_2_rev
 
 end IeLaw.RevisedCorpus.Shard14

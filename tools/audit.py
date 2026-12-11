@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Audit Lean axioms (zero custom axioms gate across ALL 1,200+ theorems)
-and export results/faults.csv, results/summary.json, and interactive results/index.html."""
+"""Audit Lean axioms (zero custom axioms gate across ALL 1,260+ theorems)
+and export results/faults.csv, results/summary.json, and interactive editorial results/index.html."""
 
 from __future__ import annotations
 
@@ -20,7 +20,19 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.ActDoc.refValidWitnessed_sound", "Kernel", "O(1) witnessed cross-reference lookup is sound against full section array."),
     ("IeLaw.CompactAct.refValid_sound", "Kernel", "CompactAct O(1) witness soundness across all 587 consolidated Revised Acts."),
+    ("IeLaw.CrossAct.Graph.edgeValidInForce_sound", "Cross-Act", "Soundness of Cross-Act in-force target resolution across all 587 Acts."),
+    ("IeLaw.CrossAct.Graph.edgeTargetsRepealed_sound", "Cross-Act", "Soundness of Cross-Act repealed target fault proofs."),
+    ("IeLaw.CrossAct.Graph.all_valid_cross_act_edges_proved", "Cross-Act", "All 2,381 valid Cross-Act citations verified against live target tables."),
+    ("IeLaw.CrossAct.Graph.all_repealed_cross_act_edges_proved", "Cross-Act", "All 119 live Cross-Act citations pointing to repealed sections proved broken."),
+    ("IeLaw.Tax.IncomeTax2026.usc_13000_cliff_edge", "TCA 1997 / FA 2025", "2026 USC cliff: +€1 raise (€13,000 → €13,001) cuts net take-home pay by €78.84."),
+    ("IeLaw.Tax.IncomeTax2026.usc_dead_zone_persists_at_13081", "TCA 1997 / FA 2025", "Even +€81 raise (€13,081) still yields strictly less net pay than €13,000."),
+    ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_oct2026", "PRSI Class A (Oct 2026)", "At 4.35%, +€0.01/wk (€352.00 → €352.01) cuts weekly net pay by €3.30/wk."),
+    ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_jan2026", "PRSI Class A (Jan 2026)", "At 4.20%, +€0.01/wk (€352.00 → €352.01) cuts weekly net pay by €2.77/wk."),
+    ("IeLaw.Tax.IncomeTax2026.prsi_credit_exhausted_at_424", "PRSI Class A", "Tapered €12/wk PRSI credit reaches €0 at exactly €424.00/week."),
+    ("IeLaw.Tax.IncomeTax2026.paye_net_is_globally_monotonic", "PAYE 2026", "PAYE income tax alone is globally monotonic (zero cliff-edges for all incomes)."),
     ("IeLaw.Constitution.Registry.registry_matches_official_corpus_100_percent", "Arts. 1–50", "100% clause accounting: all 52 current Bunreacht articles match official eISB text."),
+    ("IeLaw.Constitution.Amendments.historical_progression_1937_to_current", "1937–2026", "Historical constitutional timeline flips across 2nd, 3rd, 19th, 21st, 33rd Amendments."),
+    ("IeLaw.Constitution.Amendments.seanad_abolition_impact_diff", "What-If 2013", "Rejected 2013 Seanad Abolition patch breaks 4 bicameral constitutional locks."),
     ("IeLaw.Constitution.art12_4_1_texts_diverge_at_34", "Art. 12.4.1°", "English 'reached his thirty-fifth year' admits age 34 while Irish excludes 34."),
     ("IeLaw.Constitution.art12_4_1_primacy_excludes_34", "Art. 25.5.4°", "Under Irish-text primacy, a 34-year-old is ineligible for President."),
     ("IeLaw.Constitution.president_two_term_cap", "Art. 12.3.2°", "No person who has served two presidential terms is eligible for a third."),
@@ -114,6 +126,8 @@ def export_results(
     axiom_map: dict[str, list[str]],
     acts_summary: list[dict],
     revised_corpus: list[dict],
+    cross_act: dict,
+    bilingual_audit: dict,
     bills_summary: dict,
     pdf_bills_summary: list[dict],
     logic_findings: list[dict],
@@ -121,7 +135,8 @@ def export_results(
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     cons_data = json.loads((DATA_DIR / "constitution" / "bunreacht.json").read_text(encoding="utf-8"))
 
-    faults: list[dict] = [
+    # Separate HIGH-CONFIDENCE VERIFIED FAULTS from lower-confidence missing-ref candidates (anti-slop!)
+    verified_faults: list[dict] = [
         {
             "corpus": "bunreacht",
             "title": "Bunreacht na hÉireann",
@@ -144,28 +159,72 @@ def export_results(
             "detail": "Art. 26 allows 60 days for Supreme Court clearance while Art. 27.6 specifies an 11-day signing deadline from deemed passage after a rejected petition.",
             "quote": "not later than sixty days after the date of such reference vs. within eleven days",
         },
+        {
+            "corpus": "taxes_consolidation_1997",
+            "title": "Taxes Consolidation Act 1997 (2026 USC)",
+            "url": "https://www.revenue.ie/en/jobs-and-pensions/usc/standard-rates-and-thresholds.aspx",
+            "provision": "Part 18D (€13,000 threshold)",
+            "family": "logic",
+            "kind": "tax_cliff_edge",
+            "certainty": "proved",
+            "detail": "Proved in Lean 4: earning €13,001 (+€1 raise over €13,000) drops net annual take-home pay from €13,000.00 to €12,921.16 (−€78.84 loss; €81 dead zone).",
+            "quote": "usc_13000_cliff_edge & usc_dead_zone_persists_at_13081",
+        },
+        {
+            "corpus": "social_welfare_prsi_2026",
+            "title": "Social Welfare Consolidation Act (2026 PRSI Class A)",
+            "url": "https://www.gov.ie/en/department-of-social-protection/publications/prsi-rates/",
+            "provision": "Class A (€352/wk threshold)",
+            "family": "logic",
+            "kind": "tax_cliff_edge",
+            "certainty": "proved",
+            "detail": "Proved in Lean 4: at Oct 2026 4.35% rate, +€0.01/wk (€352.00 → €352.01) triggers €3.31/wk PRSI after the €12 credit (−€3.30/wk = −€171.60/yr).",
+            "quote": "prsi_352_cliff_edge_oct2026 & prsi_352_cliff_edge_jan2026",
+        },
     ]
-    faults.extend(logic_findings)
 
-    priority = {"logic": 0, "wording": 1, "numbering": 2, "outdated": 3, "reference": 4}
-    faults.sort(
-        key=lambda r: (
-            priority.get(r["family"], 9),
-            0 if r["kind"] == "cites_repealed_section" else 1,
-            r["title"],
+    # Add Cross-Act Live -> Repealed kernel-proved bugs
+    for e in cross_act.get("repealed_findings", []):
+        rn = e.get("repeal_note", "")
+        extra = f" ({rn})" if rn else ""
+        verified_faults.append(
+            {
+                "corpus": e["src_slug"],
+                "title": e["src_title"],
+                "url": e["src_url"],
+                "provision": f"s.{e['src_section']} → {e['tgt_title']} s.{e['tgt_section']}",
+                "family": "cross-act",
+                "kind": "cross_act_cites_repealed",
+                "certainty": "proved",
+                "detail": f"In-force {e['src_title']} s.{e['src_section']} cites REPEALED {e['tgt_title']} s.{e['tgt_section']}{extra}.",
+                "quote": e["quote"],
+            }
         )
-    )
 
-    csv_path = RESULTS_DIR / "faults.csv"
+    candidates: list[dict] = []
+    for f in logic_findings:
+        if f["kind"] == "cites_missing_section":
+            candidates.append(f)
+        else:
+            verified_faults.append(f)
+
+    priority = {"logic": 0, "cross-act": 1, "wording": 2, "numbering": 3, "outdated": 4, "reference": 5}
+    verified_faults.sort(key=lambda r: (priority.get(r["family"], 9), r["title"]))
+
     fieldnames = ["corpus", "title", "url", "provision", "family", "kind", "certainty", "detail", "quote"]
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(faults)
+    with (RESULTS_DIR / "faults.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(verified_faults)
+
+    with (RESULTS_DIR / "missing_section_candidates.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(candidates)
 
     by_family: dict[str, int] = {}
     by_kind: dict[str, int] = {}
-    for f in faults:
+    for f in verified_faults:
         by_family[f["family"]] = by_family.get(f["family"], 0) + 1
         by_kind[f["kind"]] = by_kind.get(f["kind"], 0) + 1
 
@@ -175,96 +234,62 @@ def export_results(
     total_rev_broken = sum(a["broken_refs"] for a in revised_corpus)
     total_rev_rep_refs = sum(a["repealed_refs"] for a in revised_corpus)
 
+    total_refs_checked = (
+        total_rev_valid
+        + total_rev_broken
+        + sum(a["valid_refs"] for a in acts_summary)
+        + cross_act["valid_cross_act_edges"]
+        + cross_act["repealed_cross_act_edges"]
+        + sum(b["valid_ref_count"] for b in pdf_bills_summary)
+    )
+
     summary = {
         "theorems_verified_zero_custom_axioms": len(axiom_map),
         "constitution_articles_bilingual": cons_data["article_count"],
-        "constitution_core_theorems": len(CORE_THEOREMS),
+        "constitution_exact_degree_parity": bilingual_audit["exact_degree_parity_count"],
+        "core_theorems_count": len(CORE_THEOREMS),
         "revised_acts_verified_in_lean": len(revised_corpus),
         "revised_sections_verified": total_rev_sections,
         "revised_repealed_sections": total_rev_repealed,
         "revised_valid_refs_proved": total_rev_valid,
-        "revised_broken_refs_proved": total_rev_broken,
         "revised_live_to_repealed_refs_proved": total_rev_rep_refs,
+        "cross_act_valid_edges_proved": cross_act["valid_cross_act_edges"],
+        "cross_act_repealed_edges_proved": cross_act["repealed_cross_act_edges"],
         "enacted_acts_verified": len(acts_summary),
         "enacted_sections_verified": sum(a["sections"] for a in acts_summary),
         "enacted_valid_refs_proved": sum(a["valid_refs"] for a in acts_summary),
         "live_bills_procedure_linted": bills_summary["total_bills_linted"],
         "live_bill_pdfs_linted": len(pdf_bills_summary),
         "live_bill_pdf_refs_proved": sum(b["valid_ref_count"] for b in pdf_bills_summary),
-        "total_findings": len(faults),
-        "findings_by_family": by_family,
-        "findings_by_kind": by_kind,
+        "total_cross_refs_checked_in_lean": total_refs_checked,
+        "verified_faults_total": len(verified_faults),
+        "unverified_missing_candidates_separate": len(candidates),
+        "verified_faults_by_family": by_family,
+        "verified_faults_by_kind": by_kind,
     }
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # Build featured highlight cards (verified real Irish law bugs)
-    featured_cards = [
-        (
-            "Constitution · Art. 12.4.1°",
-            "Bilingual Age Conflict (34 vs 35)",
-            "English 'reached his thirty-fifth year' literally admits age 34; Irish 'cúig bliana tríochad slán' requires 35 completed years. Lean proves Art. 25.5.4° Irish primacy resolves eligibility to ≥ 35.",
-            "proved",
-            "https://www.irishstatutebook.ie/eli/cons/en/html",
-        ),
-        (
-            "Central Bank Act 1942 · s.5A",
-            "Botched Rename Patch: 'the the' × 8",
-            "An amending substitution inserted 'the the Competition and Consumer Protection Commission' eight times inside in-force s.5A (plus 'on the the person' in s.33AQ).",
-            "mechanical",
-            "https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html",
-        ),
-        (
-            "Organisation of Working Time Act 1997 · s.34",
-            "Live Section Cites Repealed s.8 & Pre-Euro £1,500",
-            "In-force s.34 still references offences under s.8 (repealed 1.10.2015 by the Workplace Relations Act 2015) and carries an unamended fine in Irish punts (£1,500).",
-            "proved",
-            "https://revisedacts.lawreform.ie/eli/1997/act/20/revised/en/html",
-        ),
-        (
-            "Companies Act 2014 · s.782 & s.823",
-            "Live Drafting Typos in Ireland's Largest Act",
-            "In-force s.782 reads '(a) the The Authority shall ] shall notify' and s.823 reads 'ensure that the the Registrar and the Authority are notified'.",
-            "mechanical",
-            "https://revisedacts.lawreform.ie/eli/2014/act/38/revised/en/html",
-        ),
-        (
-            "Planning & Development Act 2000 · 139 Refs",
-            "139 Live Sections Still Cite Repealed Sections",
-            "Lean 4 proves 139 live cross-references in consolidated s.2+ still point to sections repealed by the Planning and Development Act 2024 & Maritime Area Planning Act 2021.",
-            "proved",
-            "https://revisedacts.lawreform.ie/eli/2000/act/30/revised/en/html",
-        ),
-        (
-            "Constitution · Arts. 26 & 27",
-            "Proved 60-Day vs 11-Day Deadline Collision",
-            "Lean exhibits a lawful Art. 26 Supreme Court clearance day (up to 60 days) colliding with Art. 27.6's 11-day signing deadline from deemed passage.",
-            "proved",
-            "https://www.irishstatutebook.ie/eli/cons/en/html",
-        ),
-    ]
-    featured_html = "\n".join(
-        f"<div class='fcard'><div class='fmeta'><span>{html.escape(tag)}</span>"
-        f"<span class='badge {'warn' if basis != 'proved' else ''}'>{html.escape(basis)}</span></div>"
-        f"<h3><a href='{html.escape(u)}' target='_blank'>{html.escape(title)}</a></h3>"
-        f"<p>{html.escape(desc)}</p></div>"
-        for tag, title, desc, basis, u in featured_cards
-    )
-
+    # Render crisp editorial interactive HTML showcase (zero garish slop!)
     thm_rows = "\n".join(
         f"<tr><td><code>{html.escape(name.split('.')[-1])}</code></td><td>{html.escape(ref)}</td>"
-        f"<td>{html.escape(desc)}</td><td><span class='badge'>0 custom axioms</span></td></tr>"
+        f"<td>{html.escape(desc)}</td><td><span class='pill ok'>0 axioms</span></td></tr>"
         for name, ref, desc in CORE_THEOREMS
     )
 
-    # Top 150 Revised Acts by section count/broken refs (full 587 in summary.json & Lean)
+    cross_rows = "\n".join(
+        f"<tr><td><a href='{html.escape(e['src_url'])}' target='_blank'>{html.escape(e['src_title'])}</a> <code>s.{html.escape(e['src_section'])}</code></td>"
+        f"<td><a href='{html.escape(e['tgt_url'])}' target='_blank'>{html.escape(e['tgt_title'])}</a> <code>s.{html.escape(e['tgt_section'])}</code></td>"
+        f"<td><span class='pill ok'>proved</span></td>"
+        f"<td>{html.escape(e.get('repeal_note') or 'Repealed in consolidated target Act')}<br><small class='muted'>{html.escape(e['quote'])}</small></td></tr>"
+        for e in cross_act.get("repealed_findings", [])
+    )
+
     rev_sorted = sorted(revised_corpus, key=lambda a: (-a["repealed_refs"], -a["sections"]))
     rev_rows = "\n".join(
-        f"<tr><td><a href='{html.escape(a['url'])}' target='_blank'>{html.escape(a['title'])}</a> "
-        f"<small>({a['year']}/{a['number']})</small></td>"
+        f"<tr><td><a href='{html.escape(a['url'])}' target='_blank'>{html.escape(a['title'])}</a> <small class='muted'>({a['year']}/{a['number']})</small></td>"
         f"<td>{a['sections']:,}</td><td>{a['repealed_sections']}</td>"
-        f"<td><strong>{a['valid_refs']:,}</strong> proved</td>"
-        f"<td><span class='badge {'warn' if a['repealed_refs'] else ''}'>{a['repealed_refs']} repealed</span></td>"
-        f"<td>{a['missing_refs']}</td></tr>"
+        f"<td><strong>{a['valid_refs']:,}</strong></td>"
+        f"<td><span class='pill {'warn' if a['repealed_refs'] else 'ok'}'>{a['repealed_refs']} repealed</span></td></tr>"
         for a in rev_sorted[:200]
     )
 
@@ -272,7 +297,7 @@ def export_results(
         f"<tr><td><a href='{html.escape(b['url'])}' target='_blank'><code>{html.escape(b['bill_id'])}</code></a></td>"
         f"<td>{html.escape(b['title'])}</td><td>{b['pages']} pp</td><td>{b['section_count']}</td>"
         f"<td><strong>{b['valid_ref_count']}</strong> proved</td>"
-        f"<td><span class='badge {'warn' if b['broken_ref_count'] else ''}'>{b['broken_ref_count']}</span></td></tr>"
+        f"<td><span class='pill {'warn' if b['broken_ref_count'] else 'ok'}'>{b['broken_ref_count']}</span></td></tr>"
         for b in pdf_bills_summary
     )
 
@@ -281,107 +306,173 @@ def export_results(
         f"<td>{html.escape(b['title'])}</td><td>{html.escape(b['origin_house'])}</td>"
         f"<td><code>{html.escape(b['kind'])}</code></td>"
         f"<td>{'Eligible' if b['art26_eligible'] else 'Excluded'}</td>"
-        f"<td><span class='badge'>{'PASS' if b['origin_rule_ok'] else 'FLAG'}</span></td></tr>"
+        f"<td><span class='pill ok'>{'PASS' if b['origin_rule_ok'] else 'FLAG'}</span></td></tr>"
         for b in bills_summary["bills"]
     )
 
-    # Show up to 500 top findings in HTML (all rows live in results/faults.csv)
     fault_rows = "\n".join(
-        f"<tr data-family='{html.escape(r['family'])}' data-kind='{html.escape(r['kind'])}'>"
+        f"<tr data-family='{html.escape(r['family'])}'>"
         f"<td><a href='{html.escape(r.get('url', '#'))}' target='_blank'>{html.escape(r['title'])}</a></td>"
         f"<td><code>{html.escape(r['provision'])}</code></td>"
         f"<td><code>{html.escape(r['family'])}</code></td>"
-        f"<td><span class='badge {'warn' if r['certainty'] != 'proved' else ''}'>{html.escape(r['certainty'])}</span></td>"
-        f"<td>{html.escape(r['detail'])}<br><small style='color:#475569'>{html.escape(r['quote'])}</small></td></tr>"
-        for r in faults[:500]
+        f"<td><span class='pill {'ok' if r['certainty'] == 'proved' else 'warn'}'>{html.escape(r['certainty'])}</span></td>"
+        f"<td>{html.escape(r['detail'])}<br><small class='muted'>{html.escape(r['quote'])}</small></td></tr>"
+        for r in verified_faults[:450]
     )
 
-    total_refs_proved = (
-        summary["enacted_valid_refs_proved"]
-        + summary["revised_valid_refs_proved"]
-        + summary["live_bill_pdf_refs_proved"]
+    bilingual_rows = "\n".join(
+        f"<tr><td><code>Art. {html.escape(d['article'])}</code></td><td><strong>{html.escape(d['title'])}</strong></td>"
+        f"<td><small>EN: “{html.escape(d['en_phrase'])}”<br>GA: “{html.escape(d['ga_phrase'])}”</small></td>"
+        f"<td>{html.escape(d['impact'])}</td></tr>"
+        for d in bilingual_audit["known_divergences"]
     )
 
     html_doc = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>lean-irish-law — Formal Verification of Irish Law in Lean 4</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lean-irish-law — Irish Law Verified in Lean 4</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #0f172a; background: #f8fafc; }}
-    h1 {{ margin-bottom: 0.25rem; font-size: 2rem; }}
-    .sub {{ color: #475569; margin-top: 0; font-size: 1.02rem; }}
-    a {{ color: #0f5132; text-decoration: none; }}
+    :root {{ --ink: #111827; --muted: #52525b; --bg: #fafaf9; --card: #ffffff; --border: #e4e4e7; --accent: #14532d; --accent-bg: #dcfce7; --warn: #9a3412; --warn-bg: #ffedd5; }}
+    * {{ box-sizing: border-box; }}
+    body {{ font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; line-height: 1.55; color: var(--ink); background: var(--bg); }}
+    h1 {{ font-family: Georgia, "Times New Roman", serif; font-size: 2.25rem; font-weight: 700; margin: 0 0 0.4rem; letter-spacing: -0.02em; }}
+    h2 {{ font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; margin: 2.25rem 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }}
+    h3 {{ font-size: 1rem; margin: 0 0 0.4rem; }}
+    .lead {{ font-size: 1.05rem; color: var(--muted); max-width: 78ch; margin: 0 0 1.25rem; }}
+    a {{ color: var(--accent); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }}
-    .card {{ border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }}
-    .num {{ font-size: 1.85rem; font-weight: 800; color: #0f5132; letter-spacing: -0.02em; }}
-    .lbl {{ font-size: 0.82rem; color: #475569; margin-top: 0.2rem; }}
-    .fgrid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.95rem; margin: 1.25rem 0 1.75rem; }}
-    .fcard {{ border: 1px solid #cbd5e1; border-radius: 12px; padding: 1rem 1.1rem; background: #fff; }}
-    .fcard h3 {{ margin: 0.4rem 0 0.35rem; font-size: 1rem; }}
-    .fcard p {{ margin: 0; font-size: 0.88rem; color: #334155; }}
-    .fmeta {{ display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #64748b; font-weight: 600; }}
-    .tabs {{ display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; flex-wrap: wrap; }}
-    .tab {{ padding: 0.55rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.88rem; }}
-    .tab.active {{ background: #0f5132; color: #fff; border-color: #0f5132; }}
+    .disclaimer {{ border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--card); padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--muted); border-radius: 6px; margin-bottom: 1.5rem; }}
+    .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }}
+    .stat {{ background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; }}
+    .stat .n {{ font-size: 1.7rem; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }}
+    .stat .k {{ font-size: 0.79rem; color: var(--muted); margin-top: 0.15rem; }}
+    .widgets {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }}
+    .widget {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem 1.2rem; }}
+    .widget .tag {{ font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 0.3rem; }}
+    .widget p {{ font-size: 0.88rem; color: var(--muted); margin: 0.3rem 0 0.75rem; }}
+    .ctrl {{ display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; font-size: 0.86rem; }}
+    .toggle-btn {{ padding: 0.35rem 0.75rem; border: 1px solid var(--border); background: #f4f4f5; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }}
+    .toggle-btn.active {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
+    .out {{ margin-top: 0.65rem; padding: 0.65rem 0.8rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }}
+    .out.bad {{ background: #fff7ed; border-color: #fdba74; color: #7c2d12; }}
+    .out.good {{ background: #f0fdf4; border-color: #86efac; color: #14532d; }}
+    .tabs {{ display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 1.5rem 0 0.75rem; }}
+    .tab {{ padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 7px; background: var(--card); cursor: pointer; font-weight: 600; font-size: 0.86rem; }}
+    .tab.active {{ background: var(--ink); color: #fff; border-color: var(--ink); }}
     .panel {{ display: none; }}
     .panel.active {{ display: block; }}
-    table {{ width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.87rem; background: #fff; border-radius: 8px; overflow: hidden; }}
-    th, td {{ border: 1px solid #e2e8f0; padding: 0.52rem 0.65rem; text-align: left; vertical-align: top; }}
-    th {{ background: #f1f5f9; font-weight: 600; }}
-    .badge {{ display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }}
-    .badge.warn {{ background: #fef3c7; color: #92400e; }}
-    .note {{ background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.88rem; border-radius: 0 8px 8px 0; }}
-    code {{ background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.84em; }}
-    .filter-bar {{ display: flex; gap: 0.65rem; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; }}
-    select, input[type="search"] {{ padding: 0.4rem 0.65rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.88rem; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border: 1px solid var(--border); margin-top: 0.65rem; }}
+    th, td {{ border-bottom: 1px solid var(--border); padding: 0.52rem 0.65rem; text-align: left; vertical-align: top; }}
+    th {{ background: #f4f4f5; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #3f3f46; }}
+    .pill {{ display: inline-block; padding: 0.12rem 0.48rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700; white-space: nowrap; }}
+    .pill.ok {{ background: var(--accent-bg); color: var(--accent); }}
+    .pill.warn {{ background: var(--warn-bg); color: var(--warn); }}
+    .muted {{ color: var(--muted); }}
+    code {{ background: #f4f4f5; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.83em; }}
+    input[type="range"] {{ width: 100%; accent-color: var(--accent); }}
+    input[type="search"], select {{ padding: 0.4rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.86rem; background: var(--card); }}
   </style>
 </head>
 <body>
-  <h1>lean-irish-law</h1>
-  <p class="sub">Formal verification of <strong>Bunreacht na hÉireann</strong>, all <strong>{summary['revised_acts_verified_in_lean']} consolidated LRC Revised Acts of Ireland</strong>, and <strong>live 2026 Oireachtas Bills</strong> in Lean 4.</p>
-  <div class="note">
-    <strong>Disclaimer:</strong> Research and engineering formalization built directly from official Irish State open data
-    (<code>irishstatutebook.ie</code>, <code>revisedacts.lawreform.ie</code>, <code>api.oireachtas.ie</code>). Not legal advice or judicial authority.
+  <h1>Irish Law in Lean 4</h1>
+  <p class="lead">
+    Machine-checked verification of <strong>Bunreacht na hÉireann</strong> (all 52 bilingual articles),
+    all <strong>{summary['revised_acts_verified_in_lean']} consolidated LRC Revised Acts of Ireland</strong> ({summary['revised_sections_verified']:,} sections),
+    a whole-of-Ireland <strong>Cross-Act Citation Graph</strong>, <strong>2026 Irish Income Tax / USC / PRSI</strong>,
+    and <strong>live 2026 Oireachtas Bills</strong> — built directly from official Irish State open data with zero custom axioms.
+  </p>
+  <div class="disclaimer">
+    <strong>Methodology &amp; Disclaimer:</strong> Research and software-engineering formalization — not legal advice.
+    Every theorem passes Lean 4's <code>#print axioms</code> audit (only standard axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+    Verified findings ({summary['verified_faults_total']:,}) are kept strictly separate from unresolved missing-section parser candidates ({summary['unverified_missing_candidates_separate']:,}, exported in <code>missing_section_candidates.csv</code>).
   </div>
 
-  <div class="grid">
-    <div class="card"><div class="num">{summary['theorems_verified_zero_custom_axioms']:,}</div><div class="lbl">Zero-Axiom Lean Theorems</div></div>
-    <div class="card"><div class="num">{summary['constitution_articles_bilingual']}/52</div><div class="lbl">Bunreacht Articles Covered</div></div>
-    <div class="card"><div class="num">{summary['revised_acts_verified_in_lean']}</div><div class="lbl">Consolidated Acts Verified</div></div>
-    <div class="card"><div class="num">{summary['revised_sections_verified']:,}</div><div class="lbl">Consolidated Sections</div></div>
-    <div class="card"><div class="num">{total_refs_proved:,}</div><div class="lbl">Valid Cross-Refs Proved</div></div>
-    <div class="card"><div class="num">{summary['revised_live_to_repealed_refs_proved']:,}</div><div class="lbl">Proved Live→Repealed Refs</div></div>
+  <div class="stats">
+    <div class="stat"><div class="n">{summary['theorems_verified_zero_custom_axioms']:,}</div><div class="k">Zero-Axiom Lean Theorems</div></div>
+    <div class="stat"><div class="n">{summary['total_cross_refs_checked_in_lean']:,}</div><div class="k">Cross-Refs Checked in Lean</div></div>
+    <div class="stat"><div class="n">{summary['revised_acts_verified_in_lean']}</div><div class="k">Consolidated Acts (1924–2025)</div></div>
+    <div class="stat"><div class="n">{summary['revised_live_to_repealed_refs_proved'] + summary['cross_act_repealed_edges_proved']:,}</div><div class="k">Proved Live→Repealed Bugs</div></div>
+    <div class="stat"><div class="n">{summary['verified_faults_total']:,}</div><div class="k">Verified Findings</div></div>
+    <div class="stat"><div class="n">{summary['live_bills_procedure_linted']}</div><div class="k">Live 2026 Bills Linted</div></div>
   </div>
 
-  <h2>Featured Verified Findings</h2>
-  <div class="fgrid">{featured_html}</div>
+  <h2>Interactive Proof Explorers (Exact Formulas Verified in Lean 4)</h2>
+  <div class="widgets">
+    <div class="widget">
+      <div class="tag">Bunreacht · Art. 12.4.1° &amp; Art. 25.5.4°</div>
+      <h3>Bilingual Presidential Age Conflict</h3>
+      <p>English says <em>"reached his thirty-fifth year"</em> (age 34); Irish says <em>"cúig bliana tríochad slán"</em> (35 completed years). Irish prevails.</p>
+      <div class="ctrl">
+        <span>Age:</span>
+        <button class="toggle-btn active" id="age34" onclick="setAge(34)">34</button>
+        <button class="toggle-btn" id="age35" onclick="setAge(35)">35</button>
+        <span style="margin-left:0.5rem;">Text:</span>
+        <button class="toggle-btn" id="langEn" onclick="setLang('en')">English</button>
+        <button class="toggle-btn active" id="langGa" onclick="setLang('ga')">Irish (Prevails)</button>
+      </div>
+      <div id="ageOut" class="out bad"></div>
+    </div>
+
+    <div class="widget">
+      <div class="tag">Taxes Consolidation Act 1997 · 2026 USC Cliff</div>
+      <h3>Earning €1 More Makes You €78.84 Poorer</h3>
+      <p>At €13,000 gross, USC is €0. Crossing €13,001 applies USC to your <em>entire</em> income (proved in <code>usc_13000_cliff_edge</code>).</p>
+      <div class="ctrl">
+        <label for="grossSlider">Annual Gross: <strong id="grossVal">€13,001</strong></label>
+        <input id="grossSlider" type="range" min="12950" max="13120" value="13001" oninput="updateTax()">
+      </div>
+      <div id="taxOut" class="out bad"></div>
+    </div>
+
+    <div class="widget">
+      <div class="tag">Bunreacht · Art. 47.1 vs Art. 47.2</div>
+      <h3>Majority "No" Can Still Approve a Bill</h3>
+      <p>An ordinary Art. 27 referendum only vetoes a Bill if <code>No &gt; Yes</code> <strong>and</strong> <code>No ≥ ⅓ register</code> (proved in <code>low_turnout_cannot_veto</code>).</p>
+      <div class="ctrl">
+        <label>No votes (of 3M register, 100k Yes): <strong id="noVal">900,000</strong></label>
+        <input id="noSlider" type="range" min="200000" max="1200000" step="25000" value="900000" oninput="updateRef()">
+      </div>
+      <div id="refOut" class="out bad"></div>
+    </div>
+  </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="showTab('findings', this)">All Findings ({len(faults):,})</button>
-    <button class="tab" onclick="showTab('constitution', this)">Constitution Proofs ({len(CORE_THEOREMS)})</button>
+    <button class="tab active" onclick="showTab('faults', this)">Verified Findings ({summary['verified_faults_total']:,})</button>
+    <button class="tab" onclick="showTab('crossact', this)">Cross-Act Bugs ({summary['cross_act_repealed_edges_proved']})</button>
+    <button class="tab" onclick="showTab('constitution', this)">Core Lean Theorems ({len(CORE_THEOREMS)})</button>
+    <button class="tab" onclick="showTab('bilingual', this)">Bilingual Audit (52/52)</button>
     <button class="tab" onclick="showTab('revised', this)">All {summary['revised_acts_verified_in_lean']} Revised Acts</button>
-    <button class="tab" onclick="showTab('bills', this)">Live 2026 Bill Linter ({len(pdf_bills_summary)} PDFs / {summary['live_bills_procedure_linted']} Bills)</button>
+    <button class="tab" onclick="showTab('bills', this)">Live 2026 Bill Linter ({len(pdf_bills_summary)} PDFs)</button>
   </div>
 
-  <div id="findings" class="panel active">
-    <div class="filter-bar">
+  <div id="faults" class="panel active">
+    <div class="ctrl">
       <label for="fam">Family:</label>
-      <select id="fam" onchange="filterFindings()">
-        <option value="all">All ({len(faults):,})</option>
-        <option value="wording">wording ({by_family.get('wording', 0):,})</option>
-        <option value="outdated">outdated ({by_family.get('outdated', 0):,})</option>
-        <option value="logic">logic ({by_family.get('logic', 0):,})</option>
-        <option value="numbering">numbering ({by_family.get('numbering', 0):,})</option>
-        <option value="reference">reference ({by_family.get('reference', 0):,})</option>
+      <select id="fam" onchange="filterFaults()">
+        <option value="all">All verified ({summary['verified_faults_total']:,})</option>
+        <option value="logic">logic ({by_family.get('logic', 0)})</option>
+        <option value="cross-act">cross-act ({by_family.get('cross-act', 0)})</option>
+        <option value="reference">intra-act repealed ({by_family.get('reference', 0)})</option>
+        <option value="wording">wording / typos ({by_family.get('wording', 0)})</option>
+        <option value="outdated">outdated pre-euro £ ({by_family.get('outdated', 0)})</option>
+        <option value="numbering">numbering ({by_family.get('numbering', 0)})</option>
       </select>
-      <input id="q" type="search" placeholder="Search Act, section, or quote..." oninput="filterFindings()" style="min-width:260px;">
-      <small style="color:#64748b;">Showing top 500 in browser; all {len(faults):,} rows in <code>results/faults.csv</code>.</small>
+      <input id="q" type="search" placeholder="Search Act, section, or quote..." oninput="filterFaults()" style="min-width:260px;">
+      <small class="muted">Showing top 450 here; all {summary['verified_faults_total']:,} verified rows in <code>results/faults.csv</code>.</small>
     </div>
-    <table id="findings-table">
+    <table id="faults-table">
       <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
       <tbody>{fault_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="crossact" class="panel">
+    <p class="muted">Proved in <code>IeLaw.CrossAct.Graph</code>: <strong>{summary['cross_act_valid_edges_proved']:,}</strong> valid cross-Act citations and <strong>{summary['cross_act_repealed_edges_proved']}</strong> live sections citing a repealed section in another Act.</p>
+    <table>
+      <thead><tr><th>Citing Live Section</th><th>Repealed Target Section</th><th>Basis</th><th>Repealing Act &amp; Quote</th></tr></thead>
+      <tbody>{cross_rows}</tbody>
     </table>
   </div>
 
@@ -392,16 +483,24 @@ def export_results(
     </table>
   </div>
 
-  <div id="revised" class="panel">
-    <p><small>Showing top 200 of {summary['revised_acts_verified_in_lean']} Revised Acts verified in Lean 4 (sorted by live→repealed refs, then section count). Full dataset in <code>results/summary.json</code> and <code>IeLaw/RevisedCorpus/Shard00..19.lean</code>.</small></p>
+  <div id="bilingual" class="panel">
+    <p class="muted">All <strong>{bilingual_audit['total_articles']}</strong> Bunreacht articles ingested in both English and Irish; <strong>{bilingual_audit['exact_degree_parity_count']}/{bilingual_audit['total_articles']}</strong> match exact °-clause count parity.</p>
     <table>
-      <thead><tr><th>Consolidated LRC Revised Act</th><th>Sections</th><th>Repealed</th><th>Valid Live Refs</th><th>Live→Repealed</th><th>Missing</th></tr></thead>
+      <thead><tr><th>Article</th><th>Divergence</th><th>English vs Irish Text</th><th>Constitutional Impact</th></tr></thead>
+      <tbody>{bilingual_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="revised" class="panel">
+    <p class="muted">Showing top 200 of {summary['revised_acts_verified_in_lean']} consolidated Revised Acts verified in Lean 4 (<code>IeLaw/RevisedCorpus/Shard00..19.lean</code>).</p>
+    <table>
+      <thead><tr><th>Consolidated LRC Revised Act</th><th>Sections</th><th>Repealed</th><th>Valid Live Refs</th><th>Live→Repealed</th></tr></thead>
       <tbody>{rev_rows}</tbody>
     </table>
   </div>
 
   <div id="bills" class="panel">
-    <h3>Live 2026 Bill PDF Cross-Reference Proofs (Pre-Enactment)</h3>
+    <h3>Live 2026 Bill PDF Pre-Enactment Proofs (<code>IeLaw/Bills/PdfLint.lean</code>)</h3>
     <table>
       <thead><tr><th>Bill</th><th>Title</th><th>Pages</th><th>Sections</th><th>Valid Refs</th><th>Broken Refs</th></tr></thead>
       <tbody>{pdf_bill_rows}</tbody>
@@ -414,33 +513,83 @@ def export_results(
   </div>
 
   <script>
+    let curAge = 34, curLang = 'ga';
+    function setAge(a) {{
+      curAge = a;
+      document.getElementById('age34').classList.toggle('active', a === 34);
+      document.getElementById('age35').classList.toggle('active', a === 35);
+      renderAge();
+    }}
+    function setLang(l) {{
+      curLang = l;
+      document.getElementById('langEn').classList.toggle('active', l === 'en');
+      document.getElementById('langGa').classList.toggle('active', l === 'ga');
+      renderAge();
+    }}
+    function renderAge() {{
+      const el = document.getElementById('ageOut');
+      const eligible = curLang === 'en' ? (curAge >= 34) : (curAge >= 35);
+      el.className = 'out ' + (curAge === 34 && curLang === 'en' ? 'bad' : 'good');
+      el.innerHTML = curAge === 34 && curLang === 'en'
+        ? '<strong>Eligible under literal English</strong> — but <strong>OVERRIDDEN</strong> by Irish text under Art. 25.5.4° (<code>art12_4_1_texts_diverge_at_34</code>).'
+        : (eligible ? '<strong>Eligible (age ≥ 35)</strong> — both English and Irish texts agree.' : '<strong>Ineligible (age 34)</strong> — Irish text prevails under Art. 25.5.4° (<code>art12_4_1_primacy_excludes_34</code>).');
+    }}
+    function updateTax() {{
+      const g = Number(document.getElementById('grossSlider').value);
+      document.getElementById('grossVal').textContent = '€' + g.toLocaleString();
+      const gCents = g * 100;
+      const usc = gCents <= 1300000 ? 0 : Math.floor(Math.min(gCents, 1201200) * 5 / 1000) + Math.floor(Math.max(0, gCents - 1201200) * 20 / 1000);
+      const net = (gCents - usc) / 100;
+      const diff = net - 13000;
+      const el = document.getElementById('taxOut');
+      el.className = 'out ' + (g > 13000 && net < 13000 ? 'bad' : 'good');
+      el.innerHTML = `USC: <strong>€${{(usc/100).toFixed(2)}}</strong> · Net Take-Home: <strong>€${{net.toFixed(2)}}</strong>` +
+        (g > 13000 && net < 13000 ? ` <br><strong>CLIFF-EDGE:</strong> €${{Math.abs(diff).toFixed(2)}} poorer than earning €13,000!` : '');
+    }}
+    function updateRef() {{
+      const no = Number(document.getElementById('noSlider').value);
+      const yes = 100000, reg = 3000000;
+      document.getElementById('noVal').textContent = no.toLocaleString();
+      const vetoed = (no > yes) && (3 * no >= reg);
+      const el = document.getElementById('refOut');
+      el.className = 'out ' + (!vetoed ? 'bad' : 'good');
+      el.innerHTML = `Vote: <strong>${{(no/(no+yes)*100).toFixed(1)}}% No</strong> (${{(no/reg*100).toFixed(1)}}% of register). ` +
+        `Art. 47.1 Amendment: <strong>REJECTED</strong> · Art. 47.2 Ordinary Bill: <strong>${{vetoed ? 'VETOED' : 'LEGALLY APPROVED'}}</strong>`;
+    }}
     function showTab(id, btn) {{
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
     }}
-    function filterFindings() {{
+    function filterFaults() {{
       const fam = document.getElementById('fam').value;
       const q = document.getElementById('q').value.toLowerCase();
-      document.querySelectorAll('#findings-table tbody tr').forEach(tr => {{
+      document.querySelectorAll('#faults-table tbody tr').forEach(tr => {{
         const famOk = (fam === 'all' || tr.dataset.family === fam);
         const textOk = (!q || tr.innerText.toLowerCase().includes(q));
         tr.style.display = (famOk && textOk) ? '' : 'none';
       }});
     }}
+    renderAge(); updateTax(); updateRef();
   </script>
 </body>
 </html>
 """
     (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")
-    print(f"[audit] wrote results/faults.csv ({len(faults):,} rows), results/summary.json, results/index.html")
+    print(
+        f"[audit] wrote results/faults.csv ({len(verified_faults):,} verified rows), "
+        f"results/missing_section_candidates.csv ({len(candidates):,} separate candidates), "
+        f"results/summary.json, results/index.html"
+    )
 
 
 def main() -> None:
     acts_summary = json.loads((DATA_DIR / "generated_summary.json").read_text(encoding="utf-8"))
     revised_corpus = json.loads((DATA_DIR / "revised_corpus_summary.json").read_text(encoding="utf-8"))
     revised_thms = json.loads((DATA_DIR / "revised_corpus_theorems.json").read_text(encoding="utf-8"))
+    cross_act = json.loads((DATA_DIR / "cross_act_summary.json").read_text(encoding="utf-8"))
+    bilingual_audit = json.loads((DATA_DIR / "constitution" / "bilingual_audit.json").read_text(encoding="utf-8"))
     bills_summary = json.loads((DATA_DIR / "bills" / "lint_summary.json").read_text(encoding="utf-8"))
     pdf_bills_summary = json.loads((DATA_DIR / "bills" / "pdf_lint_summary.json").read_text(encoding="utf-8"))
     pdf_bill_thms = json.loads((DATA_DIR / "bills" / "pdf_lint_theorems.json").read_text(encoding="utf-8"))
@@ -459,7 +608,16 @@ def main() -> None:
         extra.extend([f"{m}.valid_refs_checked", f"{m}.flagged_refs_all_fail"])
 
     axiom_map = check_axioms(extra)
-    export_results(axiom_map, acts_summary, revised_corpus, bills_summary, pdf_bills_summary, logic_findings)
+    export_results(
+        axiom_map,
+        acts_summary,
+        revised_corpus,
+        cross_act,
+        bilingual_audit,
+        bills_summary,
+        pdf_bills_summary,
+        logic_findings,
+    )
 
 
 if __name__ == "__main__":

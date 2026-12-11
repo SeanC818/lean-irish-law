@@ -6,30 +6,34 @@ export PATH="$HOME/.elan/bin:$PATH"
 
 cd "$ROOT"
 
-echo "==> 1/7 Fetching official Irish legislation (Bunreacht, eISB Acts, all 587 LRC Revised Acts, Live Bills)"
+echo "==> 1/8 Fetching official Irish legislation (Bunreacht, eISB Acts, all 587 LRC Revised Acts, Live Bills)"
 uv run --python 3.12 python tools/fetch_constitution.py
 uv run --python 3.12 python tools/fetch_acts.py
 uv run --python 3.12 python tools/fetch_revised.py
 uv run --python 3.12 python tools/fetch_bills.py
 
-echo "==> 2/7 Running live 2026 Oireachtas Bill procedure & PDF cross-ref linters"
+echo "==> 2/8 Auditing bilingual Bunreacht & linting live 2026 Oireachtas Bills (metadata + PDFs)"
+uv run --python 3.12 python tools/audit_bilingual.py
 uv run --python 3.12 python tools/lint_bill.py
 uv run --python 3.12 python tools/lint_bill_pdf.py
 
-echo "==> 3/7 Generating Lean 4 Constitution corpus & enacted Act modules"
+echo "==> 3/8 Generating Lean 4 Constitution corpus & enacted Act modules"
 uv run --python 3.12 python tools/gen_lean.py
 
-echo "==> 4/7 Generating 20 parallel Lean 4 shards covering all 587 LRC Revised Acts"
+echo "==> 4/8 Generating 20 parallel Lean 4 shards covering all 587 LRC Revised Acts"
 uv run --python 3.12 python tools/gen_revised_corpus.py
 
-echo "==> 5/7 Scanning all 587 consolidated Revised Acts for reference, logic, wording & outdated faults"
+echo "==> 5/8 Building whole-of-Ireland Cross-Act Citation Graph in Lean 4"
+uv run --python 3.12 python tools/scan_cross_act.py
+
+echo "==> 6/8 Scanning all 587 consolidated Revised Acts for reference, numbering, wording & outdated faults"
 uv run --python 3.12 python tools/scan_logic.py
 
-echo "==> 6/7 Building & verifying all proofs with Lean 4 (lake build)"
+echo "==> 7/8 Building & verifying all proofs with Lean 4 (lake build)"
 lake build
 
-echo "==> 7/7 Running #print axioms gate across every theorem & exporting results/"
+echo "==> 8/8 Running #print axioms gate across every theorem & exporting results/"
 uv run --python 3.12 python tools/audit.py
 
 echo ""
-echo "Done! Interactive report written to: $ROOT/results/index.html"
+echo "Done! Interactive demo written to: $ROOT/results/index.html"

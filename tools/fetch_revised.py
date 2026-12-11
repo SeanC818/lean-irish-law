@@ -122,7 +122,7 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
 
     sec_matches = list(
         re.finditer(
-            r'<section[^>]*class="sect"[^>]*data-number="([^"]+)"[^>]*>(.*?)</section>',
+            r'<section([^>]*class="sect"[^>]*)>(.*?)</section>',
             html_text,
             re.S,
         )
@@ -134,13 +134,20 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
     repealed_count = 0
 
     for m in sec_matches:
-        data_num = m.group(1).strip().rstrip(".")
+        attrs = m.group(1)
         inner = m.group(2)
-        # Prefer explicit <div class="number"> (some LRC HTML omits letter suffixes like 10A/10B in data-number)
+        id_m = re.search(r'id="SEC([^"]+)"', attrs)
+        dn_m = re.search(r'data-number="([^"]+)"', attrs)
         num_div_m = re.search(r'<div[^>]*class="number"[^>]*>(.*?)</div>', inner, re.S | re.I)
         div_num = strip_annotations_markers(strip_tags(num_div_m.group(1))).strip().rstrip(".") if num_div_m else ""
-        sec_num = div_num if (div_num and re.match(r"^\d+[A-Za-z]{0,4}$", div_num)) else data_num
-        if not sec_num:
+        # Priority: id="SEC..." (always includes letter suffixes like 10A/33AO), then <div class="number">, then data-number
+        if id_m and re.match(r"^\d+[A-Za-z]{0,5}$", id_m.group(1).strip()):
+            sec_num = id_m.group(1).strip()
+        elif div_num and re.match(r"^\d+[A-Za-z]{0,5}$", div_num):
+            sec_num = div_num
+        elif dn_m:
+            sec_num = dn_m.group(1).strip().rstrip(".")
+        else:
             continue
 
         ann_m = re.search(r'<div[^>]*class="[^"]*annotations[^"]*"[^>]*>(.*)$', inner, re.S | re.I)
@@ -215,6 +222,13 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
                         "quote": op_unquoted[s_idx:e_idx].strip(),
                     }
                 )
+
+        # Prefer explicit operative leading number (e.g. "16F.—") if LRC HTML id="SEC16E" has a markup typo
+        body_num_m = re.match(r"^(\d+[A-Za-z]{0,5})\.\s*[—–-]", op_clean)
+        if body_num_m:
+            sec_num = body_num_m.group(1)
+        if not op_clean:
+            continue
 
         seen_numbers[sec_num] = seen_numbers.get(sec_num, 0) + 1
         if seen_numbers[sec_num] > 1:

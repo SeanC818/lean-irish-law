@@ -1,34 +1,40 @@
 {
-  "theorems_verified_zero_custom_axioms": 1253,
+  "theorems_verified_zero_custom_axioms": 1265,
   "constitution_articles_bilingual": 52,
-  "constitution_core_theorems": 50,
+  "constitution_exact_degree_parity": 52,
+  "core_theorems_count": 62,
   "revised_acts_verified_in_lean": 587,
-  "revised_sections_verified": 35693,
-  "revised_repealed_sections": 3052,
-  "revised_valid_refs_proved": 38096,
-  "revised_broken_refs_proved": 1330,
-  "revised_live_to_repealed_refs_proved": 547,
+  "revised_sections_verified": 35962,
+  "revised_repealed_sections": 3084,
+  "revised_valid_refs_proved": 38360,
+  "revised_live_to_repealed_refs_proved": 552,
+  "cross_act_valid_edges_proved": 2381,
+  "cross_act_repealed_edges_proved": 119,
   "enacted_acts_verified": 6,
   "enacted_sections_verified": 2376,
   "enacted_valid_refs_proved": 4289,
   "live_bills_procedure_linted": 25,
   "live_bill_pdfs_linted": 10,
   "live_bill_pdf_refs_proved": 231,
-  "total_findings": 1830,
-  "findings_by_family": {
-    "logic": 1,
-    "wording": 69,
-    "numbering": 31,
-    "outdated": 399,
-    "reference": 1330
+  "total_cross_refs_checked_in_lean": 46609,
+  "verified_faults_total": 1150,
+  "unverified_missing_candidates_separate": 677,
+  "verified_faults_by_family": {
+    "logic": 3,
+    "cross-act": 119,
+    "wording": 71,
+    "numbering": 1,
+    "outdated": 404,
+    "reference": 552
   },
-  "findings_by_kind": {
+  "verified_faults_by_kind": {
     "procedural_deadline_tension": 1,
-    "repeated_word": 68,
+    "tax_cliff_edge": 2,
+    "cross_act_cites_repealed": 119,
+    "repeated_word": 70,
     "bilingual_text_divergence": 1,
-    "duplicate_section_number": 31,
-    "pre_euro_currency_punt": 399,
-    "cites_repealed_section": 547,
-    "cites_missing_section": 783
+    "duplicate_section_number": 1,
+    "pre_euro_currency_punt": 404,
+    "cites_repealed_section": 552
   }
 }
