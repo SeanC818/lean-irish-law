@@ -35,20 +35,27 @@ def fetch_cached(url: str, dest: Path, force: bool = False) -> bytes:
 
 def strip_html(fragment: str) -> str:
     text = re.sub(r"<br\s*/?>", "\n", fragment, flags=re.IGNORECASE)
-    text = re.sub(r"</p\s*>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"</(?:p|div|tr|h[1-6]|li)\s*>", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]+>", "", text)
+    # Clean occasional broken unclosed HTML fragments in eISB source (e.g. `a name="article19"...>` or stray `H5>`)
+    text = re.sub(r'(?:^|\n)\s*a\s+name="[^"]*"[^>]*>\s*', "\n", text)
+    text = re.sub(r'(?:^|\n)\s*H[1-6]>\s*', "\n", text)
     text = unescape(text)
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
     return "\n".join(ln for ln in lines if ln)
 
 
 def parse_articles(html_text: str, lang: str) -> dict[str, dict[str, str]]:
-    """Extract articles keyed by normalized ID ('1', '28a', '42a', ...)."""
-    # Isolate main article content where possible
-    body_match = re.search(r'<div[^>]+id="act"[^>]*>(.*)</div>', html_text, re.S | re.I)
-    chunk = body_match.group(1) if body_match else html_text
+    """Extract articles keyed by normalized ID ('1', '28a', '42a', ...),
+    bounded cleanly at the end of Article 50 (before the closing motto / index / footer)."""
+    # Cut cleanly before the closing motto ("Dochum Glóire Dé") so Article 50 never swallows the index/footer
+    end_marker = html_text.find("Dochum Glóire")
+    chunk = html_text[:end_marker] if end_marker != -1 else html_text
 
-    # Convert HTML to clean lines for deterministic article segmentation
+    body_match = re.search(r'<div[^>]+id="act"[^>]*>(.*)', chunk, re.S | re.I)
+    if body_match:
+        chunk = body_match.group(1)
+
     text = strip_html(chunk)
 
     heading_word = "ARTICLE" if lang == "en" else "AIRTEAGAL"
@@ -63,7 +70,6 @@ def parse_articles(html_text: str, lang: str) -> dict[str, dict[str, str]]:
         start = m.start()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
         body = text[start:end].strip()
-        # Keep the longest capture if an article number appears in a table of contents
         if art_key not in articles or len(body) > len(articles[art_key]["text"]):
             articles[art_key] = {
                 "id": art_key,
@@ -83,7 +89,8 @@ def main() -> None:
         raw_hashes[lang] = hashlib.sha256(raw).hexdigest()
         html_text = raw.decode("utf-8", errors="replace")
         parsed[lang] = parse_articles(html_text, lang)
-        print(f"[constitution:{lang}] cached {len(raw):,} bytes -> {len(parsed[lang])} articles")
+        art50_len = len(parsed[lang].get("50", {}).get("text", ""))
+        print(f"[constitution:{lang}] cached {len(raw):,} bytes -> {len(parsed[lang])} articles (Art. 50: {art50_len} chars)")
 
     all_keys = sorted(
         set(parsed["en"].keys()) | set(parsed["ga"].keys()),

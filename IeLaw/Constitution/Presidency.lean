@@ -58,16 +58,25 @@ structure ImpeachmentRecord where
   preferTotalMembers  : Nat
   sustainYes          : Nat
   sustainTotalMembers : Nat
+  distinctHouses      : Bool := true
   deriving DecidableEq, Repr
 
 def validImpeachment (r : ImpeachmentRecord) : Prop :=
+  r.distinctHouses = true ∧
+  r.preferTotalMembers > 0 ∧
+  r.sustainTotalMembers > 0 ∧
   r.noticeSigners ≥ 30 ∧
+  r.noticeSigners ≤ r.preferTotalMembers ∧
+  r.preferYes ≤ r.preferTotalMembers ∧
+  r.sustainYes ≤ r.sustainTotalMembers ∧
   3 * r.preferYes ≥ 2 * r.preferTotalMembers ∧
   3 * r.sustainYes ≥ 2 * r.sustainTotalMembers
 
-/-- Impeachment cannot succeed with a bare simple majority (50%+1) in a 174-seat Dáil or 60-seat Seanad. -/
+/-- Impeachment cannot succeed with a bare simple majority (50%+1) in a 174-seat Dáil or 60-seat Seanad,
+    nor with an empty (0-member) House. -/
 theorem simple_majority_cannot_impeach_president :
-    ¬ validImpeachment ⟨35, 88, 174, 31, 60⟩ := by
+    ¬ validImpeachment ⟨35, 88, 174, 31, 60, true⟩ ∧
+    ¬ validImpeachment ⟨30, 0, 0, 0, 0, true⟩ := by
   simp [validImpeachment]
 
 /-- Article 12.3.1°: Permanent incapacity must be established to the satisfaction of the

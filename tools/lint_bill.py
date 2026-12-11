@@ -18,6 +18,8 @@ def lean_str(s: str) -> str:
 
 
 def classify_bill_kind(title: str) -> str:
+    """Title-keyword heuristic ONLY (the Oireachtas Open Data API does not expose Art. 22.2.1°
+    Ceann Comhairle Money Bill certificates; this heuristic does not substitute for certification)."""
     t = title.lower()
     if "amendment of the constitution" in t:
         return "amendmentBill"
@@ -34,7 +36,7 @@ def main() -> None:
     records: list[dict] = []
     for item in results:
         b = item.get("bill", {})
-        title = b.get("shortTitleEn") or "Untitled Bill"
+        title = re.sub(r"\s+", " ", (b.get("shortTitleEn") or "Untitled Bill")).strip()
         origin_code = ((b.get("originHouse") or {}).get("uri") or "").rsplit("/", 1)[-1].lower()
         origin_dail = origin_code == "dail"
         kind = classify_bill_kind(title)
@@ -60,9 +62,10 @@ def main() -> None:
         "/-!",
         "# IeLaw.Bills.LiveLint (Generated)",
         "",
-        "Live Oireachtas Bill constitutional procedure linter.",
+        "Live Oireachtas Bill constitutional procedure linter (snapshot of first 25 current Bills).",
         "Checks active Bills fetched from `api.oireachtas.ie/v1/legislation` against:",
-        "- **Article 21.1.1°**: Money Bills must be initiated in Dáil Éireann only.",
+        "- **Article 21.1.1°**: Money Bills must be initiated in Dáil Éireann only (classified via",
+        "  short-title heuristic because the API does not expose Art. 22.2.1° Ceann Comhairle certificates).",
         "- **Article 46.2°**: Constitutional Amendment Bills must be initiated in Dáil Éireann only.",
         "- **Article 26**: Computes Supreme Court referral eligibility.",
         "-/",
@@ -96,7 +99,7 @@ def main() -> None:
         origin_b = "true" if r["origin_dail"] else "false"
         lines.append(
             f"    {{ billId := {lean_str(bill_id)}, "
-            f"title := {lean_str(r['title'][:90])}, "
+            f"title := {lean_str(r['title'][:120])}, "
             f"originatedInDail := {origin_b}, "
             f"kind := .{r['kind']}, "
             f"stage := {lean_str(r['stage'])} }}{sep}"

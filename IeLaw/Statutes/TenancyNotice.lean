@@ -73,7 +73,10 @@ theorem tenant_notice_monotone (a b : Nat) (h : a ≤ b) :
   (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;>
   (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
 
-/-- For EVERY tenancy duration, the landlord must give strictly more notice than the tenant. -/
+/-- For EVERY tenancy duration covered by standard s. 66 Tables 1 & 2 (non-default notice;
+    excluding s. 66(2B)–(2C) student-specific accommodation where both sides have a 28-day
+    minimum, s. 66(3)/s. 69 shorter agreed periods, and ss. 67/68 breach/default notices),
+    the landlord must give strictly more notice than the tenant. -/
 theorem landlord_notice_strictly_exceeds_tenant (m : Nat) :
     tenantNotice m < landlordNotice m := by
   unfold landlordNotice tenantNotice monthsPerYear

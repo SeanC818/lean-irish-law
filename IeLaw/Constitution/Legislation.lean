@@ -166,12 +166,12 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       BillStep b (.seanadMoneyTimeout21 day) { b with stage := .deemedPassed day false }
 
   -- Art. 23.1.1°–2° & Art. 46.2°: Ordinary Bill (or Amendment Bill originated in Dáil) deemed passed
-  -- by Dáil resolution after 90-day stated period and within 180 days thereafter
+  -- by Dáil resolution after 90-day stated period and within 180 days thereafter (exclusive upper bound)
   | dailArt23DeemPassed {b sentDay day} :
       (b.kind = .ordinary ∨ (b.kind = .amendmentBill ∧ b.originatedInDail = true)) →
       b.stage = .inSeanad sentDay →
       sentDay + 90 ≤ day →
-      day ≤ sentDay + 90 + 180 →
+      day < sentDay + 90 + 180 →
       BillStep b (.dailArt23DeemPassed day) { b with stage := .deemedPassed day true }
 
   -- Art. 25.1°: Non-amendment Bills are presented by the Taoiseach to the President after passage
@@ -342,12 +342,14 @@ inductive Reachable : BillState → BillState → Prop where
   | step {s₁ s₂ s₃ : BillState} {a : BillAction} :
       BillStep s₁ a s₂ → Reachable s₂ s₃ → Reachable s₁ s₃
 
-/-- Article 34.3.3° & *Riordan*/*Hanafin* Court Disability: no court may question the constitutional
-    validity of (i) a law enacted after clearance on an Article 26 reference (Art. 34.3.3°), or
-    (ii) an enacted Constitutional Amendment, which forms part of the Constitution itself. -/
+/-- Article 34.3.3° & *Riordan*/*Finn* Substantive Court Disability: no court may question the
+    substantive constitutional validity of (i) a law enacted after clearance on an Article 26
+    reference (Art. 34.3.3°), or (ii) a validly **enacted** Constitutional Amendment (which forms
+    part of the Constitution itself; procedural/referendum petitions remain separately reviewable
+    under *Hanafin v Minister for the Environment* [1996] 2 IR 321). -/
 def courtMayQuestionValidity (_c : Court) (b : BillState) : Prop :=
   match b.kind, b.stage with
-  | .amendmentBill, _                        => False
+  | .amendmentBill, .enacted _ _ _           => False
   | _,              .enacted _ upheldArt26 _ => upheldArt26 = false
   | _,              _                        => False
 

@@ -108,13 +108,15 @@ theorem art26_upheld_confers_permanent_art34_3_3_immunity
     unfold courtMayQuestionValidity
     cases b'.kind <;> simp [hExp]
 
-/-- T5b (*Riordan* / *Hanafin*): An enacted Constitutional Amendment forms part of the
-    Constitution itself and cannot be questioned for constitutional validity by any court. -/
-theorem enacted_amendment_not_questionable_by_courts (b : BillState) (c : Court)
-    (hAmend : b.kind = .amendmentBill) :
+/-- T5b (*Riordan v An Taoiseach* / *Finn v AG*): A validly **enacted** Constitutional Amendment
+    forms part of the Constitution itself and cannot be invalidated on substantive constitutional
+    grounds by any court (procedural/referendum-petition review under *Hanafin* is distinct). -/
+theorem enacted_amendment_not_questionable_by_courts (b : BillState) (sDay : Day) (u e : Bool) (c : Court)
+    (hAmend : b.kind = .amendmentBill)
+    (hEnacted : b.stage = .enacted sDay u e) :
     ¬ courtMayQuestionValidity c b := by
   unfold courtMayQuestionValidity
-  rw [hAmend]
+  rw [hAmend, hEnacted]
   exact id
 
 /-- T6 (Art. 25.2.1° / 25.2.2° / 25.3°): An ordinary Bill without earlier Seanad consent
@@ -200,11 +202,11 @@ theorem moneyBill_certificate_may_diverge_from_substance :
           rfl, ?_⟩
   exact False.elim
 
-/-- T12 (Art. 26 / Art. 27 Textual Deadline Observation — reading-level arithmetic note):
-    Article 26.2.1° gives the Supreme Court up to 60 days from referral (itself within 7 days of
-    presentation under Art. 26.1.2°) to pronounce its decision, while Article 27.6° specifies an
-    11-day signing deadline from deemed passage if the President declines an Art. 27 petition.
-    This arithmetic witness illustrates why the two windows do not fit sequentially inside 11 days. -/
+/-- T12 (Art. 26.3.2° / Art. 27.4.2° vs. Art. 27.6° Arithmetic Observation):
+    Note: Art. 26.3.2° and Art. 27.4.2° expressly toll the President's 10-day Art. 27 decision
+    window until 6 days after an Art. 26 clearance, whereas Art. 27.6°'s 11-day signing limit
+    omits an explicit cross-reference to Art. 27.4.2°. This arithmetic witness illustrates that
+    an Art. 26 clearance day (up to 60 days from referral) can exceed `deemedDay + 11`. -/
 theorem art26_27_timeline_collision_exists :
     ∃ (deemedDay referDay decisionDay : Day),
       deemedDay ≤ referDay ∧

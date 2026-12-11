@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Download initiated PDFs of live 2026 Oireachtas Bills from api.oireachtas.ie,
-parse their sections & internal cross-references, and generate IeLaw/Bills/PdfLint.lean
-to lint Bills in Lean 4 before they become law."""
+parse their sections & deduplicated internal cross-references, and generate
+`IeLaw/Bills/PdfLint.lean` (checking BOTH source and target sections, and emitting
+ONLY non-empty proof theorems — zero empty-list fillers)."""
 
 from __future__ import annotations
 
@@ -20,18 +21,19 @@ PDF_DIR = BILLS_DIR / "pdfs"
 OUT_LEAN = ROOT / "IeLaw" / "Bills" / "PdfLint.lean"
 USER_AGENT = "lean-irish-law/0.1 (research; https://github.com/SeanC818/lean-irish-law)"
 
-# Lint up to 10 live 2026 Bills with non-trivial body text
 MAX_BILLS = 10
 
-SEC_HEADER_RE = re.compile(r"^(\d+[A-Z]?)\.\s+(?:\(1\)\s+|[A-Z])")
+SEC_HEADER_RE = re.compile(r"^(\d+[A-Z]{0,4})\.\s+(?:\(1\)\s+|[A-Z])")
 SEC_REF_RE = re.compile(
-    r"\bsection\s+(\d+[A-Z]{0,3})(?:\((\d+[A-Za-z]?)\))?(?:\([a-z0-9]+\))*",
+    r"\bsection\s+(\d+[A-Z]{0,4})(?:\s*\(\s*(\d+[A-Za-z]?)\s*\))?(?:\s*\(\s*[a-z0-9]+\s*\))*",
     re.IGNORECASE,
 )
 EXTERNAL_AFTER_RE = re.compile(
-    r"^\s*(?:,\s*(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)*"
-    r"(?:(?:and|or)\s+(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)?"
-    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|(?:of|into|in)\s+(?:the\b|that\b|an?\b|any\b|each\b|[A-Z]))",
+    r"^\s*(?:[\]\)]\s*)?"
+    r"(?:,\s*(?:\(\s*[a-z0-9]+\s*\)|(?:section\s+)?\d+[A-Z]{0,4}(?:\s*\([^)]+\))*)\s*)*"
+    r"(?:(?:and|or)\s+(?:\(\s*[a-z0-9]+\s*\)|(?:section\s+)?\d+[A-Z]{0,4}(?:\s*\([^)]+\))*)\s*)?"
+    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|"
+    r"(?:of|into|in)\s+(?:the\s+(?:Act\b|Principal\b|(?-i:[A-Z]))|that\s+(?:Act\b|section\b|(?-i:[A-Z]))|(?:an?|any|each)\s+(?:Act\b|(?-i:[A-Z]))|(?-i:[A-Z])))",
     re.IGNORECASE,
 )
 
@@ -54,19 +56,19 @@ def fetch_pdf(url: str, dest: Path) -> bytes:
 
 
 def parse_bill_pdf(pdf_path: Path, bill_id: str, title: str, url: str) -> dict:
+    pdf_bytes = pdf_path.read_bytes()
+    pdf_sha = hashlib.sha256(pdf_bytes).hexdigest()
     reader = PdfReader(str(pdf_path))
     pages_text = [(p.extract_text() or "") for p in reader.pages]
     full_text = "\n".join(pages_text)
 
-    # Locate operative body after "Be it enacted by the Oireachtas as follows:"
+    # Locate operative body strictly AFTER "Be it enacted by the Oireachtas as follows:" (skip TOC!)
     enact_m = re.search(r"Be\s+it\s+enacted\s+by\s+the\s+Oireachtas\s+as\s+follows\s*:", full_text, re.I)
     body = full_text[enact_m.end() :] if enact_m else full_text
-    # Stop before Schedules if present
     sched_m = re.search(r"\n\s*SCHEDULE(?:\s+1)?\s*\n", body)
     if sched_m:
         body = body[: sched_m.start()]
 
-    # Segment into sections by lines beginning with "1. (1) ..." or "2. In this Act..."
     lines = [ln.strip() for ln in body.splitlines()]
     raw_sections: list[tuple[str, list[str]]] = []
     cur_num: str | None = None
@@ -74,13 +76,11 @@ def parse_bill_pdf(pdf_path: Path, bill_id: str, title: str, url: str) -> dict:
     expected_next = 1
 
     for ln in lines:
-        # Strip margin line numbers that appear alone on a line (5, 10, 15, 20, ...)
         if re.match(r"^\d{1,3}$", ln):
             continue
         m = SEC_HEADER_RE.match(ln)
         if m:
             cand = m.group(1)
-            # Guard against stray numbered items inside schedules/quotes: accept if numeric matches near expected_next
             if cand.isdigit():
                 c_int = int(cand)
                 if c_int == expected_next or (expected_next < c_int <= expected_next + 3):
@@ -101,19 +101,29 @@ def parse_bill_pdf(pdf_path: Path, bill_id: str, title: str, url: str) -> dict:
 
     for num, slines in raw_sections:
         stext = re.sub(r"\s+", " ", " ".join(slines)).strip()
-        is_amending = bool(re.search(r"\bAct\s+(?:of\s+)?\d{4}\s+is\s+amended\b", stext[:300], re.I))
+        is_amending = bool(
+            re.search(r"\b(?:Act\s+(?:of\s+)?\d{4}|Principal\s+Act)\s+is\s+(?:hereby\s+)?amended\b", stext[:350], re.I)
+            or re.search(r"\bAmendment\s+of\s+section\s+\d+[A-Z]{0,4}\s+of\b", stext[:140], re.I)
+        )
         refs: list[dict] = []
+        seen_tgt: set[str] = set()
         if not is_amending:
             for rm in SEC_REF_RE.finditer(stext):
                 before = stext[max(0, rm.start() - 60) : rm.start()]
-                after = stext[rm.end() : min(len(stext), rm.end() + 110)]
+                after = stext[rm.end() : min(len(stext), rm.end() + 130)]
+                if re.search(r"\b(?:Amendment|Repeal|Substitution)\s+of\s+$", before, re.I):
+                    continue
                 if re.search(r"\b(?:that|in\s+this)\s+$", before, re.I):
                     continue
-                if EXTERNAL_AFTER_RE.match(after):
-                    continue
+                if not re.match(r"^\s*(?:of|in)\s+this\s+Act\b", after, re.I):
+                    if EXTERNAL_AFTER_RE.match(after):
+                        continue
                 if re.match(r"^\s*,?\s*(?:\([a-z0-9]+\)\s*,?\s*)?by\s+(?:the\s+)?(?:insertion|deletion|substitution|repeal)\b", after, re.I):
                     continue
                 tgt = rm.group(1)
+                if tgt in seen_tgt:
+                    continue
+                seen_tgt.add(tgt)
                 s_idx = max(0, rm.start() - 30)
                 e_idx = min(len(stext), rm.end() + 45)
                 refs.append(
@@ -139,8 +149,9 @@ def parse_bill_pdf(pdf_path: Path, bill_id: str, title: str, url: str) -> dict:
     return {
         "bill_id": bill_id,
         "slug": "bill_" + bill_id.replace("/", "_"),
-        "title": title,
+        "title": re.sub(r"\s+", " ", title).strip(),
         "url": url,
+        "pdf_sha256": pdf_sha,
         "pages": len(reader.pages),
         "section_count": len(sections),
         "valid_ref_count": len(valid_refs),
@@ -164,8 +175,9 @@ def main() -> None:
         bill_year = str(b.get("billYear") or "")
         title = b.get("shortTitleEn") or "Untitled Bill"
         versions = b.get("versions") or []
+        # Prefer the latest published PDF version
         pdf_uri = None
-        for v in versions:
+        for v in reversed(versions):
             pdf_uri = ((v.get("version") or {}).get("formats") or {}).get("pdf", {}).get("uri")
             if pdf_uri:
                 break
@@ -180,9 +192,9 @@ def main() -> None:
                 continue
             linted.append(parsed)
             print(
-                f"[bill_pdf] Bill {bill_id} ({title[:45]}): "
+                f"[bill_pdf] Bill {bill_id} ({parsed['title'][:45]}): "
                 f"{parsed['pages']} pp, {parsed['section_count']} sections, "
-                f"{parsed['valid_ref_count']} valid refs, {parsed['broken_ref_count']} broken refs"
+                f"{parsed['valid_ref_count']} unique valid refs, {parsed['broken_ref_count']} broken refs"
             )
         except Exception as exc:
             print(f"[bill_pdf] WARN skipped {bill_id}: {exc}")
@@ -191,7 +203,6 @@ def main() -> None:
         json.dumps(linted, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    # Generate Lean 4 module proving live Bill cross-references
     lines = [
         "import IeLaw.Kernel",
         "",
@@ -199,7 +210,8 @@ def main() -> None:
         "# IeLaw.Bills.PdfLint (Generated)",
         "",
         "Pre-enactment Lean 4 cross-reference verification on live 2026 Oireachtas Bill PDFs",
-        "fetched directly from `api.oireachtas.ie`.",
+        "fetched from `api.oireachtas.ie`. Checks BOTH source and target sections (`sourceIdx` & `targetIdx`),",
+        "and emits proof theorems ONLY for Bills with non-empty internal references (zero empty-list fillers).",
         "-/",
         "",
         "namespace IeLaw.Bills.PdfLint",
@@ -224,11 +236,13 @@ def main() -> None:
         lines.append(f"def {slug}_validRefs : List CrossRef := [")
         for i, r in enumerate(b["valid_refs"]):
             sep = "," if i + 1 < len(b["valid_refs"]) else ""
-            idx = sec_idx[r["target_section"]]
+            s_idx = sec_idx[r["source_section"]]
+            t_idx = sec_idx[r["target_section"]]
             lines.append(
                 f"  {{ sourceSection := {lean_str(r['source_section'])}, "
+                f"sourceIdx := some {s_idx}, "
                 f"targetSection := {lean_str(r['target_section'])}, "
-                f"targetIdx := some {idx}, "
+                f"targetIdx := some {t_idx}, "
                 f"quote := {lean_str(r['quote'][:90])} }}{sep}"
             )
         lines.extend(["]", ""])
@@ -237,15 +251,18 @@ def main() -> None:
         lines.append(
             f"  {{ slug := {lean_str(slug)}, title := {lean_str(b['title'][:90])}, "
             f"year := 2026, number := 0, enacted := \"pending\", url := {lean_str(b['url'])}, "
-            f"sha256 := \"\", chunkSize := 500, sectionChunks := #[{slug}_sections], refs := {slug}_validRefs }}"
+            f"sha256 := {lean_str(b['pdf_sha256'][:16])}, chunkSize := 500, sectionChunks := #[{slug}_sections], refs := {slug}_validRefs }}"
         )
         lines.append("")
-        tname = f"{slug}_valid_refs_proved"
-        thm_names.append(f"IeLaw.Bills.PdfLint.{tname}")
-        lines.append(
-            f"theorem {tname} : {slug}_doc.allWitnessedRefsValid {slug}_validRefs = true := by decide"
-        )
-        lines.append("")
+
+        # Emit proof theorem ONLY when valid_refs is non-empty (zero empty-list fillers!)
+        if b["valid_refs"]:
+            tname = f"{slug}_valid_refs_proved"
+            thm_names.append(f"IeLaw.Bills.PdfLint.{tname}")
+            lines.append(
+                f"theorem {tname} : {slug}_doc.allWitnessedRefsValid {slug}_validRefs = true := by decide"
+            )
+            lines.append("")
 
     lines.append("end IeLaw.Bills.PdfLint")
     lines.append("")

@@ -45,8 +45,11 @@ def cfg1999 : ConstitutionalConfig :=
 def cfg2002 : ConstitutionalConfig :=
   { cfg1999 with label := "Post-21st Amendment / Death Penalty Ban (2002)", year := 2002, deathPenaltyCarvedOut := true }
 
+def cfg2013 : ConstitutionalConfig :=
+  { cfg2002 with label := "Post-33rd Amendment / Court of Appeal (2013)", year := 2013, hasCourtOfAppeal := true }
+
 def cfgCurrent : ConstitutionalConfig :=
-  { cfg2002 with label := "Current Consolidated Bunreacht (Post-38th)", year := 2019, hasCourtOfAppeal := true }
+  { cfg2013 with label := "Current Consolidated Bunreacht (Post-38th)", year := 2019 }
 
 /-- Accurate patch for the rejected 2013 32nd Amendment (Abolition of Seanad Éireann) Bill:
     deletes Seanad & Art. 27 petition, and substitutes a ⅔ Dáil supermajority for Art. 35.4. -/

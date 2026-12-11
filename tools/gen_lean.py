@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Lean 4 modules from cached official Irish Constitution & eISB Act JSON."""
+"""Generate Lean 4 modules from cached official Irish Constitution & enacted eISB Act XML JSON.
+Emits ONLY non-empty proof theorems (zero empty-list fillers), checks BOTH source and target
+section indices, and requires explicit subsection presence when a subsection is cited."""
 
 from __future__ import annotations
 
@@ -36,7 +38,7 @@ def module_name_from_slug(slug: str) -> str:
 
 
 def chunked(items: list, size: int) -> list[list]:
-    return [items[i : i + size] for i in range(0, len(items), size)] or [[]]
+    return [items[i : i + size] for i in range(0, len(items), size)]
 
 
 def gen_constitution_corpus() -> int:
@@ -50,9 +52,10 @@ def gen_constitution_corpus() -> int:
         "/-!",
         "# IeLaw.Constitution.Corpus (Generated)",
         "",
-        "Generated directly from official bilingual Bunreacht na hÉireann HTML:",
-        f"- EN: {data['sources']['en']} (sha256: `{data['source_sha256']['en'][:16]}...`)",
-        f"- GA: {data['sources']['ga']} (sha256: `{data['source_sha256']['ga'][:16]}...`)",
+        "Archival index of all 52 bilingual Bunreacht na hÉireann articles (240-char excerpts +",
+        "16-hex SHA-256 prefixes of the full official HTML-extracted text):",
+        f"- EN: {data['sources']['en']} (full HTML sha256: `{data['source_sha256']['en']}`)",
+        f"- GA: {data['sources']['ga']} (full HTML sha256: `{data['source_sha256']['ga']}`)",
         "-/",
         "",
         "namespace IeLaw.Constitution.Corpus",
@@ -89,7 +92,7 @@ def gen_constitution_corpus() -> int:
 
     out = IE_LAW_DIR / "Constitution" / "Corpus.lean"
     write_if_changed(out, "\n".join(lines))
-    print(f"[gen] wrote {out.relative_to(ROOT)} ({len(articles)} bilingual articles)")
+    print(f"[gen] wrote {out.relative_to(ROOT)} ({len(articles)} bilingual article excerpts + full-text SHA-256 prefixes)")
     return len(articles)
 
 
@@ -112,24 +115,35 @@ def gen_acts() -> list[dict]:
             if s["number"] not in sec_idx:
                 sec_idx[s["number"]] = (idx, set(s["subsections"]))
 
-        valid_refs: list[tuple[str, dict, int]] = []
+        valid_refs: list[tuple[str, int, dict, int]] = []
+        unresolved_sub_refs: list[tuple[str, dict]] = []
         failing_refs: list[tuple[str, dict]] = []
-        for s in act["sections"]:
+        seen_valid: set[tuple[str, str, str]] = set()
+
+        for s_i, s in enumerate(act["sections"]):
             for r in s["refs"]:
                 tgt = r["target_section"]
                 sub = r["target_subsection"]
                 if tgt in sec_idx:
-                    idx, subs = sec_idx[tgt]
-                    if sub == "" or len(subs) == 0 or sub in subs:
-                        valid_refs.append((s["number"], r, idx))
-                        continue
-                failing_refs.append((s["number"], r))
+                    t_i, subs = sec_idx[tgt]
+                    if sub == "" or sub in subs:
+                        k = (s["number"], tgt, sub)
+                        if k not in seen_valid:
+                            seen_valid.add(k)
+                            valid_refs.append((s["number"], s_i, r, t_i))
+                    elif len(subs) == 0:
+                        # Do NOT silently accept nonexistent subsections when XML had no parsed subsections!
+                        unresolved_sub_refs.append((s["number"], r))
+                    else:
+                        failing_refs.append((s["number"], r))
+                else:
+                    failing_refs.append((s["number"], r))
 
         is_sequential = all(
             s["number"] == str(i + 1) for i, s in enumerate(act["sections"])
         )
 
-        sec_chunks = chunked(act["sections"], SEC_CHUNK)
+        sec_chunks = chunked(act["sections"], SEC_CHUNK) or [[]]
         ref_chunks = chunked(valid_refs, REF_CHUNK)
 
         lines = [
@@ -140,7 +154,7 @@ def gen_acts() -> list[dict]:
             "",
             f"Official eISB XML: {act['url']}",
             f"Title: {act['title']} (No. {act['number']} of {act['year']})",
-            f"Sections: {len(act['sections'])} | Proved-valid internal refs: {len(valid_refs)} | Flagged refs: {len(failing_refs)}",
+            f"Sections: {len(act['sections'])} | Proved-valid unique internal refs (both endpoints): {len(valid_refs)} | Flagged refs: {len(failing_refs)}",
             "-/",
             "",
             f"namespace IeLaw.Acts.{mod}",
@@ -150,7 +164,6 @@ def gen_acts() -> list[dict]:
             "",
         ]
 
-        # Emit chunked section arrays so 1,400+ section Acts elaborate fast with default recursion depth
         for ci, sc in enumerate(sec_chunks):
             lines.append(f"def sections_{ci} : Array Section :=")
             lines.append("  #[")
@@ -168,14 +181,14 @@ def gen_acts() -> list[dict]:
         sec_chunks_expr = "#[" + ", ".join(f"sections_{ci}" for ci in range(len(sec_chunks))) + "]"
         lines.extend([f"def sectionChunks : Array (Array Section) := {sec_chunks_expr}", ""])
 
-        # Emit chunked validCrossRefs lists
         for ci, rc in enumerate(ref_chunks):
             lines.append(f"def validCrossRefs_{ci} : List CrossRef :=")
             lines.append("  [")
-            for i, (src_num, r, tgt_idx) in enumerate(rc):
+            for i, (src_num, src_idx, r, tgt_idx) in enumerate(rc):
                 sep = "," if i + 1 < len(rc) else ""
                 lines.append(
                     f"    {{ sourceSection := {lean_str(src_num)}, "
+                    f"sourceIdx := some {src_idx}, "
                     f"targetSection := {lean_str(r['target_section'])}, "
                     f"targetSubsection := {lean_str(r['target_subsection'])}, "
                     f"targetIdx := some {tgt_idx}, "
@@ -183,8 +196,7 @@ def gen_acts() -> list[dict]:
                 )
             lines.extend(["  ]", ""])
 
-        # Right-associated list append matches how we combine proofs below
-        ref_expr = " ++ ".join(f"validCrossRefs_{ci}" for ci in range(len(ref_chunks)))
+        ref_expr = " ++ ".join(f"validCrossRefs_{ci}" for ci in range(len(ref_chunks))) if ref_chunks else "[]"
         lines.extend([f"def validCrossRefs : List CrossRef := {ref_expr}", ""])
 
         lines.append("def flaggedCrossRefs : List CrossRef :=")
@@ -217,17 +229,14 @@ def gen_acts() -> list[dict]:
             ]
         )
 
-        # Sequential section numbering proved slice-by-slice (fast even at 1,448 sections)
         if is_sequential:
             offset = 0
             slice_names: list[str] = []
             for ci, sc in enumerate(sec_chunks):
                 sname = f"seq_slice_{ci}"
                 slice_names.append(sname)
-                lines.extend(
-                    [
-                        f"private theorem {sname} : doc.hasSequentialSlice {offset} {len(sc)} = true := by decide",
-                    ]
+                lines.append(
+                    f"private theorem {sname} : doc.hasSequentialSlice {offset} {len(sc)} = true := by decide"
                 )
                 offset += len(sc)
             conj_type = " ∧ ".join(
@@ -235,62 +244,61 @@ def gen_acts() -> list[dict]:
                 for ci, sc in enumerate(sec_chunks)
             )
             conj_term = ", ".join(slice_names)
-            if len(slice_names) == 1:
-                proof_body = slice_names[0]
-            else:
-                proof_body = f"⟨{conj_term}⟩"
+            proof_body = slice_names[0] if len(slice_names) == 1 else f"⟨{conj_term}⟩"
             lines.extend(
                 [
                     "",
-                    "/-- Lean kernel theorem: all section slices are numbered strictly 1..N with no duplicates or gaps. -/",
-                    f"theorem sequential_section_numbers : {conj_type} := {proof_body}",
+                    f"theorem sequential_section_numbers : doc.totalSections = {len(act['sections'])} ∧ ({conj_type}) := ⟨by decide, {proof_body}⟩",
                     "",
                 ]
             )
 
-        # Cross-reference validity proved chunk-by-chunk, then composed via `allWitnessedRefsValid_append`
-        for ci in range(len(ref_chunks)):
-            lines.append(
-                f"private theorem valid_refs_chunk_{ci} : doc.allWitnessedRefsValid validCrossRefs_{ci} = true := by decide"
+        if ref_chunks:
+            for ci in range(len(ref_chunks)):
+                lines.append(
+                    f"private theorem valid_refs_chunk_{ci} : doc.allWitnessedRefsValid validCrossRefs_{ci} = true := by decide"
+                )
+
+            def build_append_proof(indices: list[int]) -> str:
+                if len(indices) == 1:
+                    return f"valid_refs_chunk_{indices[0]}"
+                head = indices[0]
+                tail_expr = " ++ ".join(f"validCrossRefs_{i}" for i in indices[1:])
+                tail_proof = build_append_proof(indices[1:])
+                return (
+                    f"doc.allWitnessedRefsValid_append validCrossRefs_{head} ({tail_expr}) "
+                    f"valid_refs_chunk_{head} ({tail_proof})"
+                )
+
+            combined_proof = build_append_proof(list(range(len(ref_chunks))))
+            lines.extend(
+                [
+                    "",
+                    "theorem valid_refs_checked : doc.allWitnessedRefsValid validCrossRefs = true :=",
+                    f"  {combined_proof}",
+                    "",
+                ]
             )
 
-        # Build right-nested proof term matching Lean's right-associative `++`
-        def build_append_proof(indices: list[int]) -> str:
-            if len(indices) == 1:
-                return f"valid_refs_chunk_{indices[0]}"
-            head = indices[0]
-            tail_expr = " ++ ".join(f"validCrossRefs_{i}" for i in indices[1:])
-            tail_proof = build_append_proof(indices[1:])
-            return (
-                f"doc.allWitnessedRefsValid_append validCrossRefs_{head} ({tail_expr}) "
-                f"valid_refs_chunk_{head} ({tail_proof})"
+        # Emit `flagged_refs_all_fail` ONLY when non-empty (zero empty-list fillers!)
+        if failing_refs:
+            lines.extend(
+                [
+                    "set_option maxRecDepth 20000 in",
+                    "theorem flagged_refs_all_fail :",
+                    "    flaggedCrossRefs.all (fun r => !doc.refExistsAnywhere r) = true := by decide",
+                    "",
+                ]
             )
 
-        combined_proof = build_append_proof(list(range(len(ref_chunks))))
-        lines.extend(
-            [
-                "",
-                "/-- O(1)-witnessed Lean kernel theorem: EVERY internal cross-reference in `validCrossRefs`",
-                "    resolves to an existing in-force section (sound by `ActDoc.refValidWitnessed_sound`). -/",
-                "theorem valid_refs_checked : doc.allWitnessedRefsValid validCrossRefs = true :=",
-                f"  {combined_proof}",
-                "",
-                "set_option maxRecDepth 20000 in",
-                "/-- Lean kernel theorem: every reference in `flaggedCrossRefs` genuinely fails resolution",
-                "    across the entire section array of this Act. -/",
-                "theorem flagged_refs_all_fail :",
-                "    flaggedCrossRefs.all (fun r => !doc.refExistsAnywhere r) = true := by decide",
-                "",
-                f"end IeLaw.Acts.{mod}",
-                "",
-            ]
-        )
+        lines.extend([f"end IeLaw.Acts.{mod}", ""])
 
         out = acts_dir / f"{mod}.lean"
         write_if_changed(out, "\n".join(lines))
         print(
             f"[gen] wrote {out.relative_to(ROOT)} "
-            f"({len(act['sections'])} sections, {len(valid_refs)} proved-valid refs, {len(failing_refs)} kernel-flagged refs)"
+            f"({len(act['sections'])} sections, {len(valid_refs)} unique proved-valid refs, "
+            f"{len(failing_refs)} flagged, {len(unresolved_sub_refs)} unresolved-subsec skipped)"
         )
 
         summary.append(
@@ -304,6 +312,9 @@ def gen_acts() -> list[dict]:
                 "sections": len(act["sections"]),
                 "sequential": is_sequential,
                 "valid_refs": len(valid_refs),
+                "has_valid_thm": bool(ref_chunks),
+                "has_flagged_thm": bool(failing_refs),
+                "unresolved_subsection_refs": len(unresolved_sub_refs),
                 "external_refs_skipped": act.get("external_ref_count", 0),
                 "flagged_refs": [
                     {
@@ -321,239 +332,7 @@ def gen_acts() -> list[dict]:
     acts_root = [f"import IeLaw.Acts.{m}" for m in module_names] + [""]
     write_if_changed(IE_LAW_DIR / "Acts.lean", "\n".join(acts_root))
 
-    root_lean = "\n".join(
-        [
-            "import IeLaw.Kernel",
-            "import IeLaw.Constitution.Bilingual",
-            "import IeLaw.Constitution.Corpus",
-            "import IeLaw.Constitution.Referendum",
-            "import IeLaw.Constitution.Legislation",
-            "import IeLaw.Constitution.Emergency",
-            "import IeLaw.Constitution.Government",
-            "import IeLaw.Constitution.Theorems",
-            "import IeLaw.Acts",
-            "import IeLaw.Bills.LiveLint",
-            "import IeLaw.Sim",
-            "",
-        ]
-    )
-    write_if_changed((IE_LAW_DIR / ".." / "IeLaw.lean").resolve(), root_lean)
-
     (DATA_DIR / "generated_summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    return summary
-
-
-def gen_revised_acts() -> list[dict]:
-    """Generate Lean 4 modules for consolidated LRC Revised Acts with `.repealed` section statuses
-    so Lean's kernel proves both live valid references and live-to-repealed reference faults."""
-    index_path = DATA_DIR / "revised" / "index.json"
-    if not index_path.exists():
-        return []
-    index = json.loads(index_path.read_text(encoding="utf-8"))
-    rev_dir = IE_LAW_DIR / "Revised"
-    rev_dir.mkdir(parents=True, exist_ok=True)
-
-    summary: list[dict] = []
-    module_names: list[str] = []
-
-    for entry in index:
-        act = json.loads((ROOT / entry["json"]).read_text(encoding="utf-8"))
-        mod = module_name_from_slug(act["slug"])
-        module_names.append(mod)
-
-        # Map section number -> (array index, status)
-        sec_idx: dict[str, tuple[int, str]] = {}
-        for idx, s in enumerate(act["sections"]):
-            if s["number"] not in sec_idx:
-                sec_idx[s["number"]] = (idx, s["status"])
-
-        valid_refs: list[tuple[str, dict, int]] = []
-        broken_refs: list[tuple[str, dict]] = []
-        for s in act["sections"]:
-            if s["status"] != "inForce":
-                continue
-            for r in s["refs"]:
-                tgt = r["target_section"]
-                if tgt in sec_idx and sec_idx[tgt][1] == "inForce":
-                    valid_refs.append((s["number"], r, sec_idx[tgt][0]))
-                else:
-                    broken_refs.append((s["number"], r))
-
-        sec_chunks = chunked(act["sections"], SEC_CHUNK)
-        ref_chunks = chunked(valid_refs, REF_CHUNK)
-        broken_chunks = chunked(broken_refs, 40)
-
-        lines = [
-            "import IeLaw.Kernel",
-            "",
-            "/-!",
-            f"# IeLaw.Revised.{mod} (Generated)",
-            "",
-            f"Official LRC Revised Act: {act['url']}",
-            f"Title: {act['title']} (Updated to: {act.get('updated_to', '')})",
-            f"Sections: {len(act['sections'])} ({act['repealed_count']} repealed) | "
-            f"Proved-valid live refs: {len(valid_refs)} | Kernel-proved broken/repealed refs: {len(broken_refs)}",
-            "-/",
-            "",
-            f"namespace IeLaw.Revised.{mod}",
-            "",
-            "set_option maxRecDepth 50000",
-            "set_option maxHeartbeats 4000000",
-            "",
-        ]
-
-        for ci, sc in enumerate(sec_chunks):
-            lines.append(f"def sections_{ci} : Array Section :=")
-            lines.append("  #[")
-            for i, s in enumerate(sc):
-                sep = "," if i + 1 < len(sc) else ""
-                st = ".repealed" if s["status"] == "repealed" else ".inForce"
-                lines.append(
-                    f"    {{ number := {lean_str(s['number'])}, "
-                    f"title := {lean_str(s['title'][:80])}, "
-                    f"subsections := [], "
-                    f"status := {st}, "
-                    f"sha256 := {lean_str(s['sha256'])} }}{sep}"
-                )
-            lines.extend(["  ]", ""])
-
-        sec_chunks_expr = "#[" + ", ".join(f"sections_{ci}" for ci in range(len(sec_chunks))) + "]"
-        lines.extend([f"def sectionChunks : Array (Array Section) := {sec_chunks_expr}", ""])
-
-        for ci, rc in enumerate(ref_chunks):
-            lines.append(f"def validCrossRefs_{ci} : List CrossRef :=")
-            lines.append("  [")
-            for i, (src_num, r, tgt_idx) in enumerate(rc):
-                sep = "," if i + 1 < len(rc) else ""
-                lines.append(
-                    f"    {{ sourceSection := {lean_str(src_num)}, "
-                    f"targetSection := {lean_str(r['target_section'])}, "
-                    f"targetIdx := some {tgt_idx}, "
-                    f"quote := {lean_str(r['quote'][:90])} }}{sep}"
-                )
-            lines.extend(["  ]", ""])
-
-        ref_expr = " ++ ".join(f"validCrossRefs_{ci}" for ci in range(len(ref_chunks)))
-        lines.extend([f"def validCrossRefs : List CrossRef := {ref_expr}", ""])
-
-        for ci, bc in enumerate(broken_chunks):
-            lines.append(f"def brokenCrossRefs_{ci} : List CrossRef :=")
-            lines.append("  [")
-            for i, (src_num, r) in enumerate(bc):
-                sep = "," if i + 1 < len(bc) else ""
-                lines.append(
-                    f"    {{ sourceSection := {lean_str(src_num)}, "
-                    f"targetSection := {lean_str(r['target_section'])}, "
-                    f"targetIdx := none, "
-                    f"quote := {lean_str(r['quote'][:90])} }}{sep}"
-                )
-            lines.extend(["  ]", ""])
-
-        broken_expr = " ++ ".join(f"brokenCrossRefs_{ci}" for ci in range(len(broken_chunks)))
-        lines.extend([f"def brokenCrossRefs : List CrossRef := {broken_expr}", ""])
-
-        lines.extend(
-            [
-                "def doc : ActDoc :=",
-                f"  {{ slug := {lean_str(act['slug'])},",
-                f"    title := {lean_str(act['title'])},",
-                f"    year := {act['year']},",
-                f"    number := {act['number']},",
-                f"    enacted := {lean_str(act.get('updated_to', ''))},",
-                f"    url := {lean_str(act['url'])},",
-                f"    sha256 := {lean_str(act['sha256'][:16])},",
-                f"    chunkSize := {SEC_CHUNK},",
-                "    sectionChunks := sectionChunks,",
-                "    refs := validCrossRefs ++ brokenCrossRefs }",
-                "",
-            ]
-        )
-
-        for ci in range(len(ref_chunks)):
-            lines.append(
-                f"private theorem valid_refs_chunk_{ci} : doc.allWitnessedRefsValid validCrossRefs_{ci} = true := by decide"
-            )
-
-        def build_append_proof(indices: list[int]) -> str:
-            if len(indices) == 1:
-                return f"valid_refs_chunk_{indices[0]}"
-            head = indices[0]
-            tail_expr = " ++ ".join(f"validCrossRefs_{i}" for i in indices[1:])
-            tail_proof = build_append_proof(indices[1:])
-            return (
-                f"doc.allWitnessedRefsValid_append validCrossRefs_{head} ({tail_expr}) "
-                f"valid_refs_chunk_{head} ({tail_proof})"
-            )
-
-        combined_valid = build_append_proof(list(range(len(ref_chunks))))
-        lines.extend(
-            [
-                "",
-                "/-- O(1)-witnessed Lean kernel theorem: every live cross-reference in `validCrossRefs`",
-                "    resolves to an IN-FORCE section of the consolidated Revised Act. -/",
-                "theorem valid_refs_checked : doc.allWitnessedRefsValid validCrossRefs = true :=",
-                f"  {combined_valid}",
-                "",
-            ]
-        )
-
-        # Prove broken refs fail resolution chunk-by-chunk
-        broken_thm_names = []
-        for ci in range(len(broken_chunks)):
-            bname = f"broken_refs_chunk_{ci}"
-            broken_thm_names.append(bname)
-            lines.append(
-                f"private theorem {bname} : brokenCrossRefs_{ci}.all (fun r => !doc.refExistsAnywhere r) = true := by decide"
-            )
-
-        conj_type = " ∧ ".join(
-            f"brokenCrossRefs_{ci}.all (fun r => !doc.refExistsAnywhere r) = true"
-            for ci in range(len(broken_chunks))
-        )
-        conj_term = (
-            broken_thm_names[0]
-            if len(broken_thm_names) == 1
-            else "⟨" + ", ".join(broken_thm_names) + "⟩"
-        )
-        lines.extend(
-            [
-                "",
-                "/-- Lean kernel theorem: EVERY reference in `brokenCrossRefs` genuinely fails to resolve",
-                "    to any in-force section (either repealed/deleted or absent from the Revised Act). -/",
-                f"theorem broken_refs_proved : {conj_type} := {conj_term}",
-                "",
-                f"end IeLaw.Revised.{mod}",
-                "",
-            ]
-        )
-
-        out = rev_dir / f"{mod}.lean"
-        write_if_changed(out, "\n".join(lines))
-        print(
-            f"[gen:revised] wrote {out.relative_to(ROOT)} "
-            f"({len(act['sections'])} sections, {act['repealed_count']} repealed, "
-            f"{len(valid_refs)} valid refs, {len(broken_refs)} kernel-proved broken/repealed refs)"
-        )
-
-        summary.append(
-            {
-                "slug": act["slug"],
-                "module": f"IeLaw.Revised.{mod}",
-                "title": act["title"],
-                "updated_to": act.get("updated_to", ""),
-                "url": act["url"],
-                "sections": len(act["sections"]),
-                "repealed_sections": act["repealed_count"],
-                "valid_refs": len(valid_refs),
-                "broken_refs": len(broken_refs),
-            }
-        )
-
-    rev_root = [f"import IeLaw.Revised.{m}" for m in module_names] + [""]
-    write_if_changed(IE_LAW_DIR / "Revised.lean", "\n".join(rev_root))
-    (DATA_DIR / "revised_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return summary

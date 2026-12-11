@@ -76,17 +76,22 @@ theorem lower_courts_disabled_from_validity_review :
 /-- Article 35.4.1°: A judge of the Superior Courts shall not be removed from office except for
     stated misbehaviour or incapacity, and then ONLY upon resolutions passed by BOTH Houses. -/
 structure JudicialRemovalVote where
-  dailResolutionPassed   : Bool
-  seanadResolutionPassed : Bool
+  statedMisbehaviourOrIncapacity : Bool
+  dailResolutionPassed           : Bool
+  seanadResolutionPassed         : Bool
   deriving DecidableEq, Repr
 
 def validJudicialRemoval (v : JudicialRemovalVote) : Prop :=
-  v.dailResolutionPassed = true ∧ v.seanadResolutionPassed = true
+  v.statedMisbehaviourOrIncapacity = true ∧
+  v.dailResolutionPassed = true ∧
+  v.seanadResolutionPassed = true
 
 theorem single_house_cannot_remove_judge (b : Bool) :
-    ¬ validJudicialRemoval ⟨true, false⟩ ∧ ¬ validJudicialRemoval ⟨false, b⟩ := by
+    ¬ validJudicialRemoval ⟨true, true, false⟩ ∧
+    ¬ validJudicialRemoval ⟨true, false, b⟩ ∧
+    ¬ validJudicialRemoval ⟨false, true, true⟩ := by
   unfold validJudicialRemoval
-  constructor <;> intro ⟨h1, h2⟩ <;> contradiction
+  refine ⟨?_, ?_, ?_⟩ <;> intro h <;> simp_all
 
 /-! ### Article 40.3.1°: Open-World Rights & Heaney Proportionality Schema -/
 

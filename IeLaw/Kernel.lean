@@ -56,9 +56,10 @@ structure Section where
 
 structure CrossRef where
   sourceSection    : String
+  sourceIdx        : Option Nat := none -- O(1) source index witness into `ActDoc.sectionChunks`
   targetSection    : String
   targetSubsection : String := ""
-  targetIdx        : Option Nat := none -- O(1) index witness into `ActDoc.sections`
+  targetIdx        : Option Nat := none -- O(1) target index witness into `ActDoc.sectionChunks`
   quote            : String
   deriving DecidableEq, Repr
 
@@ -90,21 +91,28 @@ def ActDoc.getSection (doc : ActDoc) (i : Nat) : Option Section :=
   | none => none
   | some chunk => chunk[i % doc.chunkSize]?
 
-/-- Check a single section against a CrossRef's target designation & subsection. -/
+/-- Total number of sections stored across all chunks of `doc`. -/
+def ActDoc.totalSections (doc : ActDoc) : Nat :=
+  doc.sectionChunks.foldl (fun acc c => acc + c.size) 0
+
+/-- Check a single section against a CrossRef's target designation & subsection.
+    When `r.targetSubsection ≠ ""`, the section MUST explicitly contain that subsection
+    (never silently accepts nonexistent subsections when `sec.subsections` is empty). -/
 def Section.matchesRef (sec : Section) (r : CrossRef) : Bool :=
   sec.number == r.targetSection &&
   sec.status == .inForce &&
-  (r.targetSubsection == "" || sec.subsections.isEmpty || sec.subsections.contains r.targetSubsection)
+  (r.targetSubsection == "" || sec.subsections.contains r.targetSubsection)
 
-/-- O(1) kernel check using an explicit index witness `r.targetIdx` into `doc.sectionChunks`.
-    Scales to 1,400+ section Acts like the Companies Act 2014 with zero array copying and zero custom axioms. -/
+/-- O(1) kernel check using explicit source & target index witnesses into `doc.sectionChunks`,
+    proving BOTH that the citing source section exists in-force AND that the target resolves in-force. -/
 def ActDoc.refValidWitnessed (doc : ActDoc) (r : CrossRef) : Bool :=
-  match r.targetIdx with
-  | none => false
-  | some i =>
-    match doc.getSection i with
-    | none => false
-    | some sec => sec.matchesRef r
+  match r.sourceIdx, r.targetIdx with
+  | some si, some ti =>
+    match doc.getSection si, doc.getSection ti with
+    | some srcSec, some tgtSec =>
+      srcSec.number == r.sourceSection && srcSec.status == .inForce && tgtSec.matchesRef r
+    | _, _ => false
+  | _, _ => false
 
 /-- Exhaustive scan fallback for proving a reference does NOT exist anywhere in `doc.sectionChunks`. -/
 def ActDoc.refExistsAnywhere (doc : ActDoc) (r : CrossRef) : Bool :=
@@ -134,33 +142,41 @@ def ActDoc.hasSequentialSlice (doc : ActDoc) (start len : Nat) : Bool :=
       | some sec => (sec.number == toString (idx + 1)) && go (offset + 1) fuel'
   go 0 len
 
-/-- Soundness theorem: if `refValidWitnessed` returns `true`, then an in-force matching
-    section genuinely exists in `doc` via `getSection`. -/
+/-- Soundness theorem: if `refValidWitnessed` returns `true`, then BOTH an in-force source
+    section AND a matching in-force target section genuinely exist in `doc`. -/
 theorem ActDoc.refValidWitnessed_sound (doc : ActDoc) (r : CrossRef)
     (h : doc.refValidWitnessed r = true) :
-    ∃ (i : Nat) (sec : Section), doc.getSection i = some sec ∧ sec.matchesRef r = true := by
+    ∃ (si ti : Nat) (srcSec tgtSec : Section),
+      doc.getSection si = some srcSec ∧ srcSec.number = r.sourceSection ∧ srcSec.status = .inForce ∧
+      doc.getSection ti = some tgtSec ∧ tgtSec.matchesRef r = true := by
   unfold ActDoc.refValidWitnessed at h
-  cases hIdx : r.targetIdx with
-  | none => simp [hIdx] at h
-  | some i =>
-    simp only [hIdx] at h
-    cases hGet : doc.getSection i with
-    | none => simp [hGet] at h
-    | some sec =>
-      simp only [hGet] at h
-      exact ⟨i, sec, hGet, h⟩
+  cases hSIdx : r.sourceIdx with
+  | none => simp [hSIdx] at h
+  | some si =>
+    cases hTIdx : r.targetIdx with
+    | none => simp [hSIdx, hTIdx] at h
+    | some ti =>
+      simp only [hSIdx, hTIdx] at h
+      cases hSGet : doc.getSection si with
+      | none => simp [hSGet] at h
+      | some srcSec =>
+        cases hTGet : doc.getSection ti with
+        | none => simp [hSGet, hTGet] at h
+        | some tgtSec =>
+          simp only [hSGet, hTGet, Bool.and_eq_true, beq_iff_eq] at h
+          exact ⟨si, ti, srcSec, tgtSec, hSGet, h.1.1, h.1.2, hTGet, h.2⟩
 
 /-!
 ## Compact Full-Corpus Kernel (`CompactAct`)
 
-Ultra-compact representation designed to verify all 587+ consolidated LRC Revised Acts
-(35,000+ sections, 40,000+ cross-references) directly inside Lean 4's kernel in parallel
-shards with zero custom axioms.
+Ultra-compact 3-valued (`inForce` / `repealed` / `uncommenced`) representation designed to
+verify all 587 consolidated LRC Revised Acts directly inside Lean 4's kernel in parallel
+shards with standard axioms only.
 -/
 
 structure CompactSec where
-  num     : String
-  inForce : Bool
+  num    : String
+  status : ProvisionStatus
   deriving DecidableEq, Repr
 
 structure CompactRef where
@@ -184,13 +200,13 @@ def CompactAct.getSec (a : CompactAct) (i : Nat) : Option CompactSec :=
   | some c => c[i % a.chunkSize]?
 
 /-- Proves inside Lean's kernel that BOTH the citing source section AND the target section
-    exist and are `inForce = true` in the consolidated Revised Act. -/
+    exist with `status = .inForce` in the extracted Revised Act table. -/
 def CompactAct.refValid (a : CompactAct) (r : CompactRef) : Bool :=
   match a.getSec r.srcIdx, r.tgtIdx with
   | some s, some ti =>
     match a.getSec ti with
     | none => false
-    | some t => s.num == r.src && s.inForce && t.num == r.tgt && t.inForce
+    | some t => s.num == r.src && s.status == .inForce && t.num == r.tgt && t.status == .inForce
   | _, _ => false
 
 def CompactAct.allRefsValid (a : CompactAct) (rs : List CompactRef) : Bool :=
@@ -203,38 +219,41 @@ theorem CompactAct.allRefsValid_append (a : CompactAct) (xs ys : List CompactRef
   simp [List.all_append, hx, hy]
 
 def CompactAct.hasInForceSec (a : CompactAct) (num : String) : Bool :=
-  a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == num && s.inForce))
+  a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == num && s.status == .inForce))
 
 def CompactAct.refMissingOrRepealed (a : CompactAct) (r : CompactRef) : Bool :=
   !(a.hasInForceSec r.tgt)
 
-/-- Kernel predicate proving that the citing source section is `inForce = true` AND the target
-    section genuinely exists with `inForce = false` (repealed) and has no in-force counterpart. -/
+/-- Kernel predicate proving that the citing source section has `status = .inForce` AND the
+    target section exists with `status = .repealed` (strictly distinct from `.uncommenced`)
+    and has no `.inForce` counterpart. -/
 def CompactAct.refTargetsRepealed (a : CompactAct) (r : CompactRef) : Bool :=
   match a.getSec r.srcIdx, r.tgtIdx with
   | some s, some ti =>
     match a.getSec ti with
     | none => false
     | some t =>
-      s.num == r.src && s.inForce && t.num == r.tgt && !t.inForce && !(a.hasInForceSec r.tgt)
+      s.num == r.src && s.status == .inForce &&
+      t.num == r.tgt && t.status == .repealed &&
+      !(a.hasInForceSec r.tgt)
   | _, _ => false
 
-/-- Kernel predicate proving that the citing source section is `inForce = true` AND the target
-    section number does not appear anywhere in the Act. -/
+/-- Kernel predicate proving that the citing source section has `status = .inForce` AND the
+    target section number does not appear anywhere in the Act. -/
 def CompactAct.refAbsent (a : CompactAct) (r : CompactRef) : Bool :=
   match a.getSec r.srcIdx with
   | none => false
   | some s =>
-    s.num == r.src && s.inForce &&
+    s.num == r.src && s.status == .inForce &&
     !(a.sectionChunks.toList.any (fun c => c.toList.any (fun sec => sec.num == r.tgt)))
 
-/-- Soundness theorem for `CompactAct`: every witnessed valid reference genuinely links
-    an in-force source section to an in-force target section. -/
+/-- Soundness theorem for `CompactAct`: every witnessed valid reference links
+    an `.inForce` source section to an `.inForce` target section. -/
 theorem CompactAct.refValid_sound (a : CompactAct) (r : CompactRef)
     (h : a.refValid r = true) :
     ∃ (srcSec : CompactSec) (ti : Nat) (tgtSec : CompactSec),
-      a.getSec r.srcIdx = some srcSec ∧ srcSec.num = r.src ∧ srcSec.inForce = true ∧
-      a.getSec ti = some tgtSec ∧ tgtSec.num = r.tgt ∧ tgtSec.inForce = true := by
+      a.getSec r.srcIdx = some srcSec ∧ srcSec.num = r.src ∧ srcSec.status = .inForce ∧
+      a.getSec ti = some tgtSec ∧ tgtSec.num = r.tgt ∧ tgtSec.status = .inForce := by
   unfold CompactAct.refValid at h
   cases hs : a.getSec r.srcIdx with
   | none => simp [hs] at h
@@ -250,13 +269,12 @@ theorem CompactAct.refValid_sound (a : CompactAct) (r : CompactRef)
         exact ⟨srcSec, ti, tgtSec, rfl, h.1.1.1, h.1.1.2, ht, h.1.2, h.2⟩
 
 /-- Soundness theorem for `CompactAct.refTargetsRepealed`: every witnessed repealed reference
-    genuinely links an `inForce = true` source section to a repealed (`inForce = false`) target
-    section with no in-force counterpart. -/
+    links an `.inForce` source section to a `.repealed` target section with no `.inForce` counterpart. -/
 theorem CompactAct.refTargetsRepealed_sound (a : CompactAct) (r : CompactRef)
     (h : a.refTargetsRepealed r = true) :
     ∃ (srcSec : CompactSec) (ti : Nat) (tgtSec : CompactSec),
-      a.getSec r.srcIdx = some srcSec ∧ srcSec.num = r.src ∧ srcSec.inForce = true ∧
-      a.getSec ti = some tgtSec ∧ tgtSec.num = r.tgt ∧ tgtSec.inForce = false ∧
+      a.getSec r.srcIdx = some srcSec ∧ srcSec.num = r.src ∧ srcSec.status = .inForce ∧
+      a.getSec ti = some tgtSec ∧ tgtSec.num = r.tgt ∧ tgtSec.status = .repealed ∧
       a.hasInForceSec r.tgt = false := by
   unfold CompactAct.refTargetsRepealed at h
   cases hs : a.getSec r.srcIdx with

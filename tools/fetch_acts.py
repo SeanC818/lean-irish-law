@@ -11,6 +11,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from law_patterns import AMENDING_OR_REPEAL_TITLE_RE, HISTORY_PRECEDING_RE
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "acts"
 USER_AGENT = "lean-irish-law/0.1 (research; https://github.com/SeanC818/lean-irish-law)"
@@ -75,23 +77,19 @@ def elem_text(el: ET.Element) -> str:
     return re.sub(r"\s+", " ", raw).strip()
 
 
-# Sections whose entire purpose is amending/patching another Act
-AMENDING_SECTION_TITLE_RE = re.compile(
-    r"^(?:Amendment|Amendments|Insertion|Substitution|Repeal|Repeals|Revocation|Consequential\s+amendment)\s+of\b",
-    re.IGNORECASE,
-)
-
 # Match section citations: e.g. "section 17", "section 17(2)", "section 33AK(5)(b)"
 SEC_REF_RE = re.compile(
-    r"\bsection\s+(\d+[A-Z]{0,3})(?:\((\d+[A-Za-z]?)\))?(?:\([a-z0-9]+\))*",
+    r"\bsection\s+(\d+[A-Z]{0,3})(?:\s*\(\s*(\d+[A-Za-z]?)\s*\))?(?:\s*\(\s*[a-z0-9]+\s*\))*",
     re.IGNORECASE,
 )
 
-# Trailing context proving a citation refers to ANOTHER Act / Regulation
+# Trailing context proving a citation refers to ANOTHER Act / Regulation (case-sensitive uppercase!)
 EXTERNAL_AFTER_RE = re.compile(
-    r"^\s*(?:,\s*(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)*"
-    r"(?:(?:and|or)\s+(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)?"
-    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|(?:of|into|in)\s+(?:the\b|that\b|an?\b|any\b|each\b|[A-Z]))",
+    r"^\s*(?:[\]\)]\s*)?"
+    r"(?:,\s*(?:\(\s*[a-z0-9]+\s*\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\s*\([^)]+\))*)\s*)*"
+    r"(?:(?:and|or)\s+(?:\(\s*[a-z0-9]+\s*\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\s*\([^)]+\))*)\s*)?"
+    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|"
+    r"(?:of|into|in)\s+(?:the\s+(?:Act\b|Principal\b|(?-i:[A-Z]))|that\s+(?:Act\b|section\b|(?-i:[A-Z]))|(?:an?|any|each)\s+(?:Act\b|(?-i:[A-Z]))|(?-i:[A-Z])))",
     re.IGNORECASE,
 )
 
@@ -99,6 +97,7 @@ EXTERNAL_AFTER_RE = re.compile(
 EXTERNAL_BEFORE_RE = re.compile(
     r"(?:Act\s+\d{4}\s*\($|Act,?\s*\d{4}\s+is\s+amended|Principal\s+Act\s+is\s+amended|"
     r"Regulations\s+\d{4}|of\s+the\s+Act\s+of\s+\d{4}\s+is\s+amended|"
+    r"substituted\s+for\s+$|the\s+said\s+$|"
     r"\bthat\s+$|\bin\s+this\s+$)",
     re.IGNORECASE,
 )
@@ -106,13 +105,16 @@ EXTERNAL_BEFORE_RE = re.compile(
 
 def is_external_citation(full_text: str, start: int, end: int) -> bool:
     before = full_text[max(0, start - 90) : start]
-    after = full_text[end : min(len(full_text), end + 130)]
+    after = full_text[end : min(len(full_text), end + 150)]
     matched = full_text[start:end]
-    # "In this section 2010 Audits Regulations means..." -> year token, not a section number
+    # Keep internal "section N of this Act" / "in this Act"!
+    if re.match(r"^\s*(?:of|in)\s+this\s+Act\b", after, re.IGNORECASE):
+        return False
     if re.search(r"\bin\s+this\s+$", before, re.IGNORECASE):
         return True
-    # "that section 128(4)" -> refers back to an earlier external Act
     if re.search(r"\bthat\s+$", before, re.IGNORECASE):
+        return True
+    if HISTORY_PRECEDING_RE.search(before):
         return True
     if EXTERNAL_AFTER_RE.match(after):
         return True
@@ -120,11 +122,15 @@ def is_external_citation(full_text: str, start: int, end: int) -> bool:
         return True
     if re.match(r"^\s*\)\s*(?:\([^)]+\)\s*)?Regulations\b", after, re.IGNORECASE):
         return True
-    if re.match(r"^\s*,?\s*(?:\([a-z0-9]+\)\s*,?\s*)?by\s+(?:the\s+)?(?:insertion|deletion|substitution|repeal)\b", after, re.IGNORECASE):
+    if re.match(r"^\s*,?\s*(?:\(\s*[a-z0-9]+\s*\)\s*,?\s*)?by\s+(?:the\s+)?(?:insertion|deletion|substitution|repeal)\b", after, re.IGNORECASE):
         return True
-    # Sanity guard: 4-digit year followed by Capitalized Act/Regulations name
     if re.match(r"^section\s+(?:19|20)\d{2}$", matched, re.IGNORECASE) and re.match(r"^\s+[A-Z]", after):
         return True
+    # Also catch enumerated list citations followed by "of the 1988 Act" / "of the Act of YYYY" within the same sentence
+    sent_tail = after.split(".", 1)[0]
+    if re.search(r"\bof\s+the\s+(?:\d{4}\s+Act|Act\s+of\s+\d{4}|Principal\s+Act)\b", sent_tail, re.IGNORECASE):
+        if not re.search(r"\bof\s+this\s+Act\b", sent_tail, re.IGNORECASE):
+            return True
     return False
 
 
@@ -167,7 +173,7 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
                     subsecs.append(s_txt)
 
         full_text = elem_text(sec)
-        is_amending_section = bool(AMENDING_SECTION_TITLE_RE.match(sec_title)) or bool(
+        is_amending_section = bool(AMENDING_OR_REPEAL_TITLE_RE.match(sec_title)) or bool(
             re.search(r"\bAct\s+(?:of\s+)?\d{4}\s+is\s+amended\b", full_text[:300], re.IGNORECASE)
         )
 

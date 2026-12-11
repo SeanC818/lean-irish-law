@@ -6,7 +6,8 @@ import IeLaw.Constitution.Legislation
 Versioned formalization of:
 - **Article 28.3.3°** (Time of war / armed rebellion emergency shield, including the **1939 First
   Amendment** insertion of the non-participant armed-conflict two-House resolution route and the
-  **1941 Second Amendment** continuation rule until both Houses resolve the emergency has ceased).
+  **1941 Second Amendment** post-termination continuation rule until both Houses resolve the
+  emergency has ceased — strictly gated on a prior qualifying war, rebellion, or armed conflict).
 - **Article 15.5.1°** (Retroactive criminal offences — NOT carved out of Art. 28.3.3°).
 - **Article 15.5.2°** (Death penalty prohibition — carved out by the **21st Amendment, 2001**).
 - **Versioned Article 34.3.3°** (2nd Amendment, 1941 — inserted the Art. 26 jurisdictional bar).
@@ -33,26 +34,29 @@ structure EmergencyState where
   version                    : ConstVersion
   stateIsParticipantInWar    : Bool
   armedRebellion             : Bool
-  actualArmedConflictAbroad  : Bool -- Required predicate for non-participant route (1st Amendment 1939)
+  actualArmedConflictAbroad  : Bool -- Non-participant armed conflict (1st Amendment 1939)
   dailEmergencyResolution    : Bool
   seanadEmergencyResolution  : Bool
-  housesResolvedCeased       : Bool := false -- 2nd Amendment (1941) post-hostilities continuation rule
+  hadPriorQualifyingConflict : Bool := false -- Prior war, rebellion, or two-House armed conflict
+  housesResolvedCeased       : Bool := false -- 2nd Amendment (1941): both Houses resolved emergency ceased
   expressedForPublicSafety   : Bool := true  -- Art. 28.3.3°: law must be expressed to be for public safety
   deriving DecidableEq, Repr
 
 /-- Whether the constitutional Art. 28.3.3° emergency shield is active for a given version.
-    - In 1937: only direct war participation or armed rebellion qualified.
-    - Post-1939 (1st Amendment): added non-participant armed conflict + both Houses' resolutions.
-    - Post-1941 (2nd Amendment): emergency continues after hostilities until both Houses resolve it has ceased. -/
+    - 1937: only active direct war participation or armed rebellion.
+    - 1939 (1st Amendment): adds active non-participant armed conflict + both Houses' resolutions.
+    - Post-1941 (2nd Amendment): adds post-termination continuation strictly when a *prior*
+      qualifying war, armed rebellion, or resolved non-participant conflict occurred and both
+      Houses have not yet resolved that the emergency has ceased. -/
 def EmergencyState.shieldActive (e : EmergencyState) : Bool :=
+  let directNow := e.stateIsParticipantInWar || e.armedRebellion
+  let nonPartNow := e.actualArmedConflictAbroad && e.dailEmergencyResolution && e.seanadEmergencyResolution
+  let post1941Continuation := e.hadPriorQualifyingConflict && !e.housesResolvedCeased
   e.expressedForPublicSafety &&
-  (e.stateIsParticipantInWar ||
-   e.armedRebellion ||
-   (match e.version with
-    | .v1937 => false
-    | .v1939_1st => e.actualArmedConflictAbroad && e.dailEmergencyResolution && e.seanadEmergencyResolution
-    | _ => (e.actualArmedConflictAbroad || !e.housesResolvedCeased) &&
-           e.dailEmergencyResolution && e.seanadEmergencyResolution))
+  (match e.version with
+   | .v1937      => directNow
+   | .v1939_1st  => directNow || nonPartNow
+   | _           => directNow || nonPartNow || post1941Continuation)
 
 /-- Whether a constitutional challenge ground remains available against a law during an
     `EmergencyState` (uses `e.version` directly so version and state can never disagree). -/
@@ -65,20 +69,29 @@ def groundSurvivesEmergency (e : EmergencyState) (g : ChallengeGround) : Bool :=
     | .vCurrent,   .art15_5_2_deathPenalty => true
     | _,           _                       => false
 
-/-- Non-participant armed conflict cannot activate the emergency shield without resolutions of
-    BOTH Houses (Art. 28.3.3° post-1939). -/
+/-- Two-House resolutions alone, with NO active or prior war/rebellion/armed conflict,
+    can NEVER activate the Article 28.3.3° emergency shield. -/
+theorem resolutions_alone_without_conflict_cannot_activate_shield :
+    EmergencyState.shieldActive ⟨.vCurrent, false, false, false, true, true, false, false, true⟩ = false := by
+  decide
+
+/-- Non-participant armed conflict (without direct war, rebellion, or prior-conflict continuation)
+    cannot activate the emergency shield without public-safety recital, actual conflict, AND
+    resolutions of BOTH Houses. -/
 theorem non_participant_emergency_requires_both_houses (e : EmergencyState)
     (hPost : e.version = .vCurrent)
     (hNoDirect : e.stateIsParticipantInWar = false)
     (hNoReb : e.armedRebellion = false)
+    (hNoPrior : e.hadPriorQualifyingConflict = false)
     (hActive : e.shieldActive = true) :
     e.expressedForPublicSafety = true ∧
+    e.actualArmedConflictAbroad = true ∧
     e.dailEmergencyResolution = true ∧
     e.seanadEmergencyResolution = true := by
   unfold EmergencyState.shieldActive at hActive
-  rw [hNoDirect, hNoReb, hPost] at hActive
-  simp only [Bool.false_or, Bool.and_eq_true] at hActive
-  exact ⟨hActive.1, hActive.2.1.2, hActive.2.2⟩
+  rw [hNoDirect, hNoReb, hNoPrior, hPost] at hActive
+  simp only [Bool.false_or, Bool.or_false, Bool.false_and, Bool.and_eq_true] at hActive
+  exact ⟨hActive.1, hActive.2.1.1, hActive.2.1.2, hActive.2.2⟩
 
 /-- Post-21st Amendment (2001/current): the death penalty ban (Art. 15.5.2°) ALWAYS survives
     even when the Art. 28.3.3° emergency shield is active. -/
@@ -90,12 +103,11 @@ theorem death_penalty_ban_survives_emergency_current (e : EmergencyState)
   cases e.shieldActive <;> rfl
 
 /-- Historically accurate 1937 version counterexample (using direct war participation, since
-    the non-participant route did not exist until the 1939 First Amendment): prior to the
-    21st Amendment, an active Art. 28.3.3° emergency shielded laws even against death-penalty grounds. -/
+    the non-participant route did not exist until the 1939 First Amendment). -/
 theorem death_penalty_not_carved_out_in_1937 :
     ∃ e : EmergencyState, e.version = .v1937 ∧ e.shieldActive = true ∧
       groundSurvivesEmergency e .art15_5_2_deathPenalty = false := by
-  refine ⟨⟨.v1937, true, false, false, false, false, false, true⟩, rfl, ?_, ?_⟩ <;> decide
+  refine ⟨⟨.v1937, true, false, false, false, false, false, false, true⟩, rfl, ?_, ?_⟩ <;> decide
 
 /-- Sharp constitutional consequence: even in the current Constitution, Article 15.5.1°
     (prohibition on retroactive criminal offences) does NOT survive an active Art. 28.3.3°

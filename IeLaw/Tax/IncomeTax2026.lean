@@ -33,8 +33,11 @@ def payeAnnualCents (grossCents : Nat) : Nat :=
       (stdBand * 20) / 100 + ((grossCents - stdBand) * 40) / 100
   grossTax - credits
 
-/-- Annual Universal Social Charge (USC) in cents (2026 standard rates).
-    Exemption: ≤ €13,000.00 pays €0; above €13,000.00 pays on ENTIRE income from €0. -/
+/-- Annual Universal Social Charge (USC) in cents (2026 standard rates; reduced rates for
+    medical-card holders / age 70+ are outside this fragment).
+    Exemption: ≤ €13,000.00 pays €0; above €13,000.00 pays on ENTIRE income from €0.
+    Note: each band is floored to whole cents (`(b * rate) / 1000`), giving a model breakeven
+    of €13,081.44 (exact/half-up breakeven is €13,081.45). -/
 def uscAnnualCents (grossCents : Nat) : Nat :=
   if grossCents ≤ 1_300_000 then
     0
@@ -45,19 +48,24 @@ def uscAnnualCents (grossCents : Nat) : Nat :=
     let b4 := if grossCents > 7_004_400 then grossCents - 7_004_400 else 0
     (b1 * 5) / 1000 + (b2 * 20) / 1000 + (b3 * 30) / 1000 + (b4 * 80) / 1000
 
+/-- Tapered weekly PRSI Class A credit in cents (`max 0 (€12 − roundHalfUp((w − €352.01) / 6))`).
+    With half-up cent rounding, this hits €0 at €423.98/wk (one cent after €423.97/wk = €0.01). -/
+def prsiCreditWeeklyCents (weeklyCents : Nat) : Nat :=
+  if weeklyCents ≤ 35_200 then
+    0
+  else
+    1_200 - divRoundHalfUp (weeklyCents - 35_201) 6
+
 /-- Weekly PRSI Class A employee charge in cents given `rateBps` (420 = 4.20%, 435 = 4.35%).
     Matches Department of Social Protection worked-example rounding:
     - ≤ €352.00/wk: €0.
-    - > €352.00/wk: gross PRSI rounded half-up to nearest cent, minus tapered €12 credit
-      reduced by 1/6 of earnings over €352.01 (rounded half-up, reaching €0 at €424.01/wk). -/
+    - > €352.00/wk: gross PRSI rounded half-up to nearest cent, minus `prsiCreditWeeklyCents`. -/
 def prsiWeeklyCents (weeklyCents : Nat) (rateBps : Nat) : Nat :=
   if weeklyCents ≤ 35_200 then
     0
   else
     let grossPrsi := divRoundHalfUp (weeklyCents * rateBps) 10_000
-    let taperReduction := divRoundHalfUp (weeklyCents - 35_201) 6
-    let credit := 1_200 - taperReduction
-    grossPrsi - credit
+    grossPrsi - prsiCreditWeeklyCents weeklyCents
 
 /-- Net annual take-home pay in cents (single PAYE employee, assuming uniform weekly pay
     and a single effective PRSI rate `prsiRateBps` across 52 weeks). -/
@@ -125,9 +133,13 @@ theorem prsi_352_cliff_edge_jan2026 :
     (35_201 - prsiWeeklyCents 35_201 420) < (35_200 - prsiWeeklyCents 35_200 420) := by
   decide
 
-/-- **T5 (PRSI Credit Exhaustion):** At €424.01/week, the tapered €12 PRSI credit hits €0. -/
-theorem prsi_credit_exhausted_at_42401 :
-    prsiWeeklyCents 42_401 435 = divRoundHalfUp (42_401 * 435) 10_000 := by
+/-- **T5 (Exact First PRSI Credit Exhaustion Cent):**
+    Under half-up cent rounding of the 1/6 taper from €352.01, the €12/wk PRSI credit is €0.01
+    at €423.97/wk and first reaches **€0.00 at €423.98/wk** (exact unrounded zero is €424.01/wk). -/
+theorem prsi_credit_first_exhausted_at_42398 :
+    prsiCreditWeeklyCents 42_397 = 1 ∧
+    prsiCreditWeeklyCents 42_398 = 0 ∧
+    prsiWeeklyCents 42_398 435 = divRoundHalfUp (42_398 * 435) 10_000 := by
   decide
 
 /-- **T6 (Global Monotonicity of PAYE Alone):**
