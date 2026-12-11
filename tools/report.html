@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Irish law through checked examples of USC, PRSI, annual leave and the Constitution. Search cross-references to repealed sections in the Revised Acts.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#192b28">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20stroke%3D%22%2304614f%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2010Q12%205%202%206v22q10-1%2016%203%206-4%2016-3V6Q24%205%2018%2010v21%22/%3E%3Cpath%20d%3D%22m8%2017%206%201m-6%204%206%201m9-7%203%203%205-7%22/%3E%3C/svg%3E">
   <title>Irish law in Lean | Pay, rights and the statute book</title>
   <style>
     :root {
       color-scheme: light;
       --paper: #f5f7f3; --surface: #fff; --ink: #122e29; --sub: #425e56; --link: #04614f;
-      --border: #cddbd4; --control: #70877d; --tint: #e5f2eb; --hero: #073f36; --gold: #ffcb75;
+      --border: #cddbd4; --control: #70877d; --tint: #e5f2eb; --hero: #0b3b2e; --gold: #f2b24c;
       --focus: #af4800; --serif: Georgia, "Times New Roman", serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
       --paper: #101e1c; --surface: #192b28; --ink: #eff8f2; --sub: #bfd1ca; --link: #8fe6c5;
-      --border: #39534c; --control: #88a79d; --tint: #223f37; --hero: #06362f; --focus: #ffcb75;
+      --border: #58776f; --control: #88a79d; --tint: #223f37; --hero: #092f25; --focus: #f2b24c;
     }
     * { box-sizing: border-box }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.58 system-ui, sans-serif; overflow-wrap: anywhere }
@@ -32,26 +36,29 @@
     button,select,input[type=search] { border-radius: .45rem; border: 1px solid var(--control); background: var(--surface); padding: .55rem .85rem; min-height: 44px }
     button { font-weight: 600 }
     button:enabled:not(.active):hover { background: var(--tint) }
-    button[aria-pressed=true], button[aria-selected=true],button.active:hover { background: var(--link); color: var(--surface); border-color: var(--link) }
+    button[aria-pressed=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
     button:disabled { opacity: .55; cursor: default }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
     [id] { scroll-margin-top: 1.4rem }
     [hidden] { display: none !important }
     .wrap { width: min(91%, 74rem); margin-inline: auto }
+    .visually-hidden { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap }
     .skip { position: absolute; z-index: 1; background: var(--surface); padding: .7rem; left: 1rem; top: -10rem }
     .skip:focus { top: 1rem }
     header,footer { background: var(--surface) }
-    header .wrap,nav,.brand,.controls,.pager,.filters,.tabs { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+    header .wrap,nav,.brand,.controls,.pager { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
     header .wrap { padding-block: .9rem; justify-content: space-between }
     .brand { display: inline-flex; text-decoration: none; font-size: 1.5rem; font-weight: 700; color: var(--ink) }
     .brand svg { width: 2rem; color: var(--link) }
     nav { width: 100%; justify-content: space-between; font-size: .9rem; font-weight: 600; order: 1 }
-    nav a { text-decoration: none; color: var(--ink); padding: .25rem 0 }
-    #theme { display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%; border-color: var(--border) }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); padding: .25rem 0 }
+    #theme { display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%; border-color: var(--control) }
     [data-theme=dark] .moon, :root:not([data-theme=dark]) .sun { display: none }
+    .notice { padding-block: .35rem; background: var(--tint); color: var(--ink); font-size: .9rem }
     .hero { background: var(--hero); color: white; --focus: var(--gold) }
     .hero .wrap { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.3rem, 5vw, 4.6rem) }
     .hero p { color: #e0f0ea; margin-top: 1.25rem; font-size: clamp(1.05rem, 1.45vw, 1.2rem); max-width: 50ch }
+    .hero .explanation { color: #c4dfd3; font-size: 1rem; margin-top: .9rem; max-width: 57ch }
     .edition { display: flex; align-items: center; gap: .75rem; color: #c2e9db; margin-bottom: 1rem; font-weight: 550; font-size: .95rem }
     .edition::before { content: ""; height: 3px; width: 2rem; background: var(--gold) }
     .cta { display: inline-flex; gap: 1rem; align-items: center; padding: .8rem 1.2rem; color: #13382f; background: var(--gold); border-radius: .45rem; font-weight: 650; margin-top: 1.65rem; text-decoration: none }
@@ -62,11 +69,11 @@
     .findings,.examples { display: grid; gap: 1.2rem }
     .findings { padding-top: 1.75rem }
     .finding,.widget { background: var(--surface); padding: clamp(1.2rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: .85rem; min-width: 0 }
-    .finding h2 { font-size: 1.62rem; font-weight: 500; text-wrap: pretty }
+    .finding h3 { font-size: 1.62rem; font-weight: 500; text-wrap: pretty }
     .finding { display: flex; flex-direction: column; align-items: flex-start }
     .finding svg { display: block; color: var(--link); width: 2.15rem; margin-bottom: 1.25rem }
-    .finding p { margin-bottom: 1.2rem }
-    .finding a { margin-top: auto; font-weight: 600 }
+    .finding p { margin-bottom: .6rem }
+    .finding a { margin-top: auto; padding-block: .6rem; font-weight: 600 }
     .block { padding-block: clamp(2.7rem, 5.2vw, 4.8rem) }
     .block+.block { border-top: 1px solid var(--border) }
     .examples,.tabs,.stats,.method { margin-top: 1.65rem }
@@ -76,20 +83,33 @@
     .widget .source { color: var(--link); font-size: .93rem; font-weight: 600 }
     .controls span { flex-basis: 100%; font-weight: 600 }
     label { display: flex; justify-content: space-between; gap: .6rem }
-    input[type=range] { width: 100%; accent-color: var(--link); min-height: 36px; margin: 0 }
+    input[type=range] {
+      appearance: none; width: 100%; min-height: 44px; margin: 0; background: transparent;
+      accent-color: var(--link); --track: linear-gradient(to right, var(--link) var(--progress), var(--control) var(--progress));
+    }
+    input[type=range]:focus-visible { outline-offset: 1px }
+    input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track) }
+    input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track) }
+    input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--link); border: 2px solid var(--surface) }
+    input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--link); border: 2px solid var(--surface) }
+    @media (forced-colors: active) { input[type=range] { appearance: auto } }
     .out { margin-top: auto; padding: 1rem; color: var(--ink); background: var(--tint); border-left: 4px solid var(--link); border-radius: .25rem; font-variant-numeric: tabular-nums }
-    .tabs { align-items: stretch; gap: .5rem; margin-bottom: 1.65rem }
-    .tab { font-size: .95rem; flex: 1 1 42%; line-height: 1.35 }
+    .tabs { display: grid; align-items: stretch; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .5rem; margin-bottom: 1.65rem }
+    .tab { font-size: .95rem; line-height: 1.35; min-height: 3rem; padding-inline: .35rem }
+    .tab[aria-selected=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
     .panel h3:not(:first-child) { margin-top: 2.25rem }
-    .filters { margin-top: 1.4rem }
-    #q { flex: 1 1 16rem }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem .8rem; align-items: end; margin-top: 1.4rem }
+    .filters label { font-weight: 600; grid-row: 1 }
+    .filters a { grid-column: 1/-1; justify-self: start; padding-block: .5rem }
+    .filters select, #q { grid-row: 2; width: 100%; padding-inline: .5rem }
+    .badge { display: inline-block; font-size: .85rem; font-weight: 600; background: var(--tint); color: var(--ink); border-radius: .25rem; padding: .1rem .4rem }
     input::placeholder { color: var(--sub); opacity: 1 }
     small, .excerpt { font-size: .92rem; color: var(--sub) }
     table { width: 100%; border-spacing: 0; margin-top: 1.1rem; font-size: .95rem; font-variant-numeric: tabular-nums }
     thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden }
     table,tbody,tr,td { display: block }
-    tr { background: var(--surface); border-radius: .5rem; border: 1px solid var(--border); padding: .6rem 1rem; margin-bottom: 1rem }
-    td { padding-block: .4rem }
+    tr { background: var(--surface); border-radius: .5rem; border: 1px solid var(--border); padding: .55rem .8rem; margin-bottom: .8rem }
+    td { display: grid; grid-template-columns: min(32%, 7.5rem) minmax(0,1fr); column-gap: .6rem; padding-block: .22rem; line-height: 1.42 }
     td::before { display: block; content: attr(data-label); font-weight: 650; font-size: .9rem; color: var(--sub) }
     .excerpt,td small { display: block; margin-top: .4rem }
     code { font-size: .9rem }
@@ -104,19 +124,31 @@
     li+li { margin-top: .65rem }
     footer { border-top: 1px solid var(--border); padding-block: 2rem }
     footer p { font-size: .95rem; margin-bottom: .75rem }
+    @media (max-width: 24rem) {
+      .brand { font-size: 1.3rem; gap: .4rem }
+      .brand svg { width: 1.7rem }
+      nav { gap: .25rem; font-size: .86rem }
+      .tab { font-size: .9rem }
+    }
     @media (max-width: 29rem) {
       figure svg { font-size: 19px }
       .pager span { flex-basis: 100% }
       .stats { padding: 1rem }
     }
     @media (min-width: 44rem) {
-      nav { order: 0; margin-left: auto; width: auto; gap: 1.4rem; margin-right: 1rem; font-size: 1rem }
+      nav { order: 0; margin-left: auto; width: auto; gap: .9rem; margin-right: .4rem; font-size: .95rem }
       .examples,.method { grid-template-columns: repeat(2,minmax(0,1fr)) }
       .controls span { flex-basis: auto; margin-right: .4rem }
       .stats { grid-template-columns: repeat(3,1fr) }
-      .tab { flex: 1 1 auto }
+      .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); border-bottom: 1px solid var(--border); gap: 0 }
+      .tab { background: transparent; border: 0; border-radius: 0; border-bottom: 3px solid transparent }
+      .tab[aria-selected=true] { background: transparent; color: var(--link); border-bottom-color: var(--link) }
+      .filters { grid-template-columns: 14rem minmax(0,1fr) }
     }
     @media (min-width: 56rem) {
+      .filters { grid-template-columns: 14rem minmax(0,1fr) auto }
+      .filters a { grid-column: 3; grid-row: 2 }
+      nav { gap: 1.4rem; margin-right: 1rem; font-size: 1rem }
       .brand { font-size: 1.75rem }
       .hero .wrap { grid-template-columns: 1fr .95fr; gap: 6% }
       .findings { grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -136,16 +168,19 @@
   </style>
   <script>
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const themeKey = 'irish-law-theme';
+    let savedTheme;
+    try { savedTheme = localStorage.getItem(themeKey); } catch {}
     function setTheme(dark) {
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       const button = document.getElementById('theme');
       if (button) button.title = button.ariaLabel = dark ? 'Use light mode' : 'Use dark mode';
     }
-    setTheme(systemTheme.matches);
+    setTheme(savedTheme ? savedTheme === 'dark' : systemTheme.matches);
   </script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to findings</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <header>
     <div class="wrap">
       <a href="#top" class="brand">
@@ -153,7 +188,7 @@
         Irish law in Lean
       </a>
       <nav aria-label="Report">
-        <a href="#main">Findings</a><a href="#examples">Examples</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
+        <a href="#findings">Findings</a><a href="#examples">Examples</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
       </nav>
       <button id="theme" type="button" aria-label="Change colour scheme">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -163,59 +198,63 @@
       </button>
     </div>
   </header>
+  <div class="notice"><div class="wrap">Independent project. Not a government website.</div></div>
   <main id="main">
     <div class="hero">
       <div class="wrap">
         <div>
-          <div class="edition">Independent research on Irish law · 2026</div>
+          <div class="edition">Irish tax rules in 2026</div>
           <h1>How a €1 pay rise can cost you €78.84</h1>
           <p>Earn €13,000 a year and you pay no Universal Social Charge (USC). Earn €13,001 and the charge applies to your whole income. In our example, that leaves you with €12,921.16.</p>
+          <p class="explanation">We rewrote parts of Irish law in Lean, a language for proofs, so a computer can check what the rules imply. The figures below are checked results.</p>
           <a class="cta" href="#usc">Try the calculation <span aria-hidden="true">↓</span></a>
         </div>
         <figure>
           <figcaption>Annual pay after USC</figcaption>
-          <svg viewBox="0 0 480 375" role="img" aria-label="Pay after USC drops just above €13,000 gross. It recovers to €13,000 at €13,081.44 gross in this model.">
-            <g stroke="#508078" stroke-dasharray="4 5"><path d="M92 34H444M92 114H444M92 194H444"/></g>
-            <g text-anchor="end"><text x="80" y="40">€13,040</text><text x="80" y="120">€13,000</text><text x="80" y="200">€12,960</text></g>
+          <svg viewBox="0 0 480 375" role="img" aria-label="Annual pay before and after USC" aria-describedby="pay-desc">
+            <desc id="pay-desc">At €13,000 gross, pay after USC is €13,000. At €13,001 it falls to €12,921.16. It recovers to €13,000 at €13,081.44 gross.</desc>
+            <g stroke="#608f84" stroke-dasharray="4 5"><path d="M92 34H444M92 114H444M92 194H444M92 274H444"/></g>
+            <g text-anchor="end"><text x="80" y="40">€13,040</text><text x="80" y="120">€13,000</text><text x="80" y="200">€12,960</text><text x="80" y="280">€12,920</text></g>
             <path d="M92 194L180 114M359.17 114L444 38.4" stroke="#99ebc6" stroke-width="4" fill="none"/>
-            <path d="M180 114V273.64L359.17 114Z" fill="#ffcb75" opacity=".12"/>
-            <path d="M180 114V273.64L359.17 114" stroke="#ffcb75" stroke-width="4" fill="none" stroke-linejoin="round"/>
-            <g fill="#ffcb75"><circle cx="180" cy="114" r="6"/><circle cx="182.2" cy="271.68" r="6"/><circle cx="359.17" cy="114" r="6"/></g>
-            <g fill="#ffda98" font-weight="600"><text x="180" y="91" text-anchor="middle">€13,000</text><text x="205" y="280">€12,921.16</text></g>
-            <path d="M92 304H444" stroke="#81aaa0"/>
-            <g text-anchor="middle"><text x="92" y="330">€12,960</text><text x="268" y="330">€13,040</text><text x="444" y="330">€13,120</text><text x="268" y="364">Annual pay before USC</text></g>
+            <path d="M180 114V273.64L359.17 114Z" fill="#f2b24c" opacity=".12"/>
+            <path d="M180 114V273.64L359.17 114" stroke="#f2b24c" stroke-width="4" fill="none" stroke-linejoin="round"/>
+            <g fill="#f2b24c"><circle cx="180" cy="114" r="6"/><circle cx="182.2" cy="271.68" r="6"/><circle cx="359.17" cy="114" r="6"/></g>
+            <g fill="#ffda98" font-weight="600"><text x="180" y="91" text-anchor="middle">€13,000</text><text x="350" y="91" text-anchor="end">€13,081.44</text><text x="218" y="264">€12,921.16</text></g>
+            <path d="M92 304H444M92 304v6M180 304v6M356 304v6M444 304v6" stroke="#81aaa0"/>
+            <g text-anchor="middle"><text x="92" y="330">€12,960</text><text x="180" y="330">€13,000</text><text x="356" y="330">€13,080</text><text x="444" y="330">€13,120</text><text x="268" y="364">Annual pay before USC</text></g>
           </svg>
         </figure>
       </div>
     </div>
     <div class="wrap">
-      <div class="findings">
+      <section class="findings" id="findings" aria-labelledby="findings-h">
+        <h2 class="visually-hidden" id="findings-h">What we found</h2>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7l21-4v7M4 10h24v17H4z"/><path d="M28 15h-7a3.5 3.5 0 0 0 0 7h7"/><circle cx="22" cy="18.5" r=".7"/></svg>
-          <h2>One cent over €352 a week</h2>
+          <h3>One cent over €352 a week</h3>
           <p>At the October 2026 Class A rate, weekly pay of €352.01 triggers €3.31 in employee PRSI. That leaves €3.30 less than at €352.</p>
-          <a href="#evidence" data-panel="constitution">Compare the PRSI rates</a>
+          <a href="#evidence" data-panel="constitution">See the PRSI proofs</a>
         </article>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28H5V4h15l5 5v4M18 4v7h7M10 12h4m-4 5h4"/><circle cx="21" cy="21" r="6"/><path d="m25.5 25.5 4 4"/></svg>
-          <h2>Section 61 or section 6I?</h2>
+          <h3>Section 61 or section 6I?</h3>
           <p>Section 8J of the Consumer Credit Act 1995 deals with annual reports but cites a rule about coins. Did someone mistake a capital I for the digit 1?</p>
           <a href="#evidence" data-panel="crossact">Follow the cross-reference</a>
         </article>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 18a6 6 0 0 1 0-8l5-5a6.4 6.4 0 0 1 9 9l-5 5M19 14a6 6 0 0 1 0 8l-5 5a6.4 6.4 0 0 1-9-9l5-5"/></svg>
-          <h2>{{flagged_two_endpoint_repealed_candidates}} cross-references to repealed sections</h2>
-          <p>We found these in sections still in force across {{revised_acts_ingested}} Revised Acts. Some cross-references may still have legal effect.</p>
+          <h3>{{flagged_two_endpoint_repealed_candidates}} references to repealed sections</h3>
+          <p>Across the {{revised_acts_ingested}} Revised Acts we checked, sections still in force make {{flagged_two_endpoint_repealed_candidates}} references to repealed sections. Some may still have legal effect, so these are leads to check, not errors. With {{wording}} possible wording slips, that makes {{flagged_candidates_total}} candidates.</p>
           <a href="#evidence" data-panel="faults">Search the candidates</a>
         </article>
-      </div>
+      </section>
       <section id="examples" class="block">
         <h2>Try the rules yourself</h2>
         <p>Change the figures or compare readings of the Constitution. These examples use JavaScript to mirror the Lean definitions. They do not run Lean in your browser.</p>
         <div class="examples">
           <article class="widget" id="usc">
             <div class="source">Universal Social Charge, 2026</div>
-            <h3>When does take-home pay catch up?</h3>
+            <h3>When does take‑home pay catch up?</h3>
             <p>From €13,000.01 to €13,081.43, every salary leaves you below €13,000 after USC. The model rounds each band down to the cent, so you break even at €13,081.44.</p>
             <p>This example uses <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">standard USC rates</a> for a single employee paid evenly throughout the year. Move in steps of €1.</p>
             <div>
@@ -243,13 +282,13 @@
           </article>
           <article class="widget">
             <div class="source">Constitution, Articles 12.4.1° and 25.5.4°</div>
-            <h3>Can a 34-year-old run for President?</h3>
+            <h3>Is 34 old enough to be President?</h3>
             <p>At 34, you’ve reached your 35th year. The Irish phrase “<span lang="ga">cúig bliana tríochad slán</span>” requires 35 completed years. If the two texts conflict, the Irish text prevails.</p>
             <div class="controls" role="group" aria-label="Candidate’s age">
               <span>Age</span><button id="age34" onclick="setAge(34)">34</button><button id="age35" onclick="setAge(35)">35</button>
             </div>
             <div class="controls" role="group" aria-label="Reading of the Constitution">
-              <span>Reading</span><button id="langGa" onclick="setLang('ga')">Irish</button><button id="langEn" onclick="setLang('en')">Literal English</button>
+              <span>Reading</span><button id="langGa" onclick="setLang('ga')">Irish text</button><button id="langEn" onclick="setLang('en')">English text, read literally</button>
             </div>
             <div id="ageOut" class="out" role="status"></div>
           </article>
@@ -268,12 +307,12 @@
       </section>
       <section id="evidence" class="block">
         <h2>Explore the evidence</h2>
-        <p>Follow a link to read a section in context. The extracts are short fragments and may begin or end in the middle of a word.</p>
+        <p>Follow a link to read a section in context. An ellipsis (…) marks where an extract cuts into the text.</p>
         <div class="tabs" role="tablist" aria-label="Evidence">
           <button role="tab" class="tab active" aria-controls="faults" aria-selected="true">Candidates ({{flagged_candidates_total}})</button>
           <button role="tab" class="tab" aria-controls="crossact">Between Acts ({{cross-act}})</button>
           <button role="tab" class="tab" aria-controls="constitution">Proofs ({{handwritten_core_theorems}})</button>
-          <button role="tab" class="tab" aria-controls="bilingual">Irish and English ({{bilingual_examples}})</button>
+          <button role="tab" class="tab" aria-controls="bilingual">Bilingual ({{bilingual_examples}})</button>
           <button role="tab" class="tab" aria-controls="revised">Revised Acts</button>
           <button role="tab" class="tab" aria-controls="bills">Bills in 2026</button>
         </div>
@@ -284,12 +323,13 @@
           <div class="filters">
             <label for="fam">Category</label>
             <select id="fam" onchange="filterFaults()">
-              <option value="all">All candidates ({{flagged_candidates_total}})</option>
+              <option value="all">All ({{flagged_candidates_total}})</option>
               <option value="cross-act">Another Act ({{cross-act}})</option>
               <option value="reference">Same Act ({{reference}})</option>
               <option value="wording">Repeated words ({{wording}})</option>
             </select>
-            <input id="q" type="search" placeholder="Search by Act, section or wording" aria-label="Search by Act, section or wording" oninput="filterFaults()">
+            <label for="q">Search</label>
+            <input id="q" type="search" placeholder="Act or section" oninput="filterFaults()">
             <a href="faults.csv" download>Download all candidates (CSV)</a>
           </div>
           {{faults_table}}
@@ -307,11 +347,12 @@
         </div>
         <div id="constitution" class="panel" role="tabpanel" hidden>
           <h3>What the proofs establish</h3>
-          <p>These {{handwritten_core_theorems}} results follow from the rules we wrote in Lean. They cover tax, the Organisation of Working Time Act 1997, the Residential Tenancies Act 2004 and the Constitution, as well as the checks on cross-references. Expand a proof name to find it in the source code.</p>
+          <p>These {{handwritten_core_theorems}} results follow from the rules we wrote in Lean. They cover tax, the Organisation of Working Time Act 1997, the Residential Tenancies Act 2004 and the Constitution, as well as the checks on cross-references. Each proof uses only standard Lean axioms. Expand a proof name to find it in the source code.</p>
           {{proof_table}}
         </div>
         <div id="bilingual" class="panel" role="tabpanel" hidden>
           <h3>Reading Bunreacht na hÉireann in both languages</h3>
+          <p>Article 12.4.1° raises a question about age. A literal reading of the English could allow a 34-year-old to stand for President. The Irish text requires 35 completed years and prevails in a conflict.</p>
           <p>We checked these phrases against the Irish and English texts of the <a href="https://www.irishstatutebook.ie/eli/cons/en/html">Constitution</a>. A separate count found matching numbers of clauses marked ° in {{constitution_degree_parity_python_stat}} of {{constitution_articles_indexed}} articles. Counting clauses cannot tell us whether the words mean the same thing.</p>
           {{languages_table}}
         </div>
@@ -323,7 +364,7 @@
         <div id="bills" class="panel" role="tabpanel" hidden>
           <h3>Which sections do the Bills cite or propose to change?</h3>
           <p>In {{live_bill_pdfs_linted}} Bills, {{live_bill_in_corpus_targets_target_only}} cross-references point to sections in force, including {{live_bill_amendment_directives}} proposed amendments and {{live_bill_plain_citations}} other citations. We checked only the section cited. A further {{live_bill_out_of_corpus_targets}} cross-references point to Acts outside the collection.</p>
-          <p>Of the sections we could check, {{bill_repealed}} had been repealed and {{bill_uncommenced}} had yet to come into force.</p>
+          <p>{{bill_status}}</p>
           {{amendments_table}}
           <h3>Cross-references within Bills</h3>
           <p>In the downloaded PDFs, {{live_bill_pdf_unique_internal_refs_both_endpoints}} distinct cross-references matched a section at each end. These figures describe the versions linked here. Bills can change as they pass through the Oireachtas.</p>
@@ -349,7 +390,7 @@
             <h3>What we counted</h3>
             <p>We used the Law Reform Commission’s Revised Acts, which bring amendments together with the original text. We checked section numbers and whether each section was in force, repealed or yet to come into force at the time of revision.</p>
             <p>The {{valid_two_endpoint_refs_non_overlapping}} matches include {{revised_valid_refs_both_endpoints}} within Acts, {{cross_act_valid_edges_both_endpoints}} between Acts and {{live_bill_pdf_unique_internal_refs_both_endpoints}} within Bills. We counted {{enacted_xml_valid_refs_both_endpoints_separate}} matches in the original versions of {{enacted_xml_acts_verified_separately}} Acts separately to avoid counting the same material twice.</p>
-            <p>We indexed {{constitution_articles_indexed}} articles of the Constitution and modelled rules from {{constitution_articles_formalized_in_lean}}. The proofs use only Lean’s standard axioms.</p>
+            <p>We indexed {{constitution_articles_indexed}} articles of the Constitution and modelled rules from {{constitution_articles_formalized_in_lean}}.</p>
             <p><a href="summary.json">Download the figures (JSON)</a></p>
           </div>
           <div id="savings">
@@ -382,9 +423,15 @@
       byId(id).setAttribute('aria-pressed', on);
       byId(id).classList.toggle('active', on);
     };
-    setTheme(systemTheme.matches);
-    systemTheme.addEventListener('change', e => setTheme(e.matches));
-    byId('theme').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+    setTheme(document.documentElement.dataset.theme === 'dark');
+    systemTheme.addEventListener('change', e => {
+      if (!savedTheme) setTheme(e.matches);
+    });
+    byId('theme').onclick = () => {
+      setTheme(document.documentElement.dataset.theme !== 'dark');
+      savedTheme = document.documentElement.dataset.theme;
+      try { localStorage.setItem(themeKey, savedTheme); } catch {}
+    };
 
     let curAge = 34, curLang = 'ga', curWk = 40;
     function setAge(a) {
@@ -406,9 +453,17 @@
           ? 'This reading would allow a 34-year-old to stand. The Irish text prevails, so the candidate must still wait until 35.'
           : 'At 34, the candidate is a year too young under the Irish text.';
     }
+    function readSlider(id, label, prefix = '', suffix = '') {
+      const slider = byId(id);
+      const n = Number(slider.value);
+      const text = prefix + number(n);
+      byId(label).textContent = text;
+      slider.setAttribute('aria-valuetext', text + suffix);
+      slider.style.setProperty('--progress', (n - slider.min) / (slider.max - slider.min) * 100 + '%');
+      return n;
+    }
     function updateTax() {
-      const g = Number(byId('grossSlider').value);
-      byId('grossVal').textContent = '€' + number(g);
+      const g = readSlider('grossSlider', 'grossVal', '€');
       const cents = g * 100;
       const usc = g <= 13000 ? 0 : Math.floor(1201200 * 5 / 1000) + Math.floor((cents - 1201200) * 20 / 1000);
       const net = cents - usc;
@@ -416,13 +471,14 @@
         (g > 13000 && net < 1300000 ? ' That’s ' + euro(1300000 - net) + ' less than at €13,000.' : '');
     }
     function updateRef() {
-      const no = Number(byId('noSlider').value);
+      const no = readSlider('noSlider', 'noVal', '', ' No votes');
       const yes = 100000, reg = 3000000;
-      byId('noVal').textContent = number(no);
       const vetoed = no > yes && 3 * no >= reg;
-      byId('refOut').textContent = 'No wins ' + (no / (no + yes) * 100).toFixed(1) + '% of votes cast and ' +
-        (no / reg * 100).toFixed(1) + '% of the register. The amendment fails. The ordinary Bill ' +
-        (vetoed ? 'is rejected.' : 'is approved.');
+      const position = 3 * no === reg ? 'exactly' : 3 * no > reg ? 'above' : 'below';
+      byId('refOut').textContent = 'No has ' + (no / (no + yes) * 100).toFixed(1) + '% of votes cast and ' +
+        (no / reg * 100).toFixed(1) + '% of the register. As a constitutional amendment: rejected. ' +
+        'As an ordinary Bill put to the people: ' + (vetoed ? 'rejected' : 'approved') +
+        ' because No is ' + position + ' one third of the register (33.3%).';
     }
     function setWk(w) {
       curWk = w;
@@ -434,10 +490,8 @@
       return Math.floor(mins / 60) + ' hours' + (mins % 60 ? ' and ' + mins % 60 + ' minutes' : '');
     }
     function updateWork() {
-      const h = Number(byId('hrsSlider').value);
-      const m = Number(byId('moSlider').value);
-      byId('hrsVal').textContent = number(h);
-      byId('moVal').textContent = String(m);
+      const h = readSlider('hrsSlider', 'hrsVal', '', ' hours');
+      const m = readSlider('moSlider', 'moVal', '', byId('moSlider').value === '1' ? ' month' : ' months');
       const week = Math.round(curWk * 60), cap = 4 * week;
       const a = h >= 1365 ? cap : 0;
       const b = Math.min(Math.floor(m * week / 3), cap);
@@ -506,8 +560,9 @@
       byId('next').disabled = start + pageSize >= count;
       function changePage(n) {
         filterFaults(n);
-        byId('fam').focus();
-        byId('fam').scrollIntoView({block: 'start'});
+        const table = byId('faults-table');
+        table.focus({preventScroll: true});
+        table.scrollIntoView({block: 'start'});
       }
       byId('prev').onclick = () => changePage(page - 1);
       byId('next').onclick = () => changePage(page + 1);

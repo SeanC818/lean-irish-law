@@ -34,7 +34,7 @@ HANDWRITTEN_CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.CompactAct.refTargetsRepealed_sound", "Section checks", "A repeal candidate needs a section in force that cites a repealed section, with no matching section in force."),
     ("IeLaw.Tax.IncomeTax2026.usc_13000_cliff_edge", "Universal Social Charge, 2026", "At €13,001 a year, this employee takes home €12,921.16. That is €78.84 less than at €13,000."),
     ("IeLaw.Tax.IncomeTax2026.usc_dead_zone_every_cent_1300001_to_1308143", "Universal Social Charge, 2026", "Every annual salary from €13,000.01 to €13,081.43 leaves the employee with less than €13,000."),
-    ("IeLaw.Tax.IncomeTax2026.usc_first_recovery_cent_is_1308144", "Universal Social Charge, 2026", "Take-home pay first returns to €13,000 at €13,081.44 when the model rounds each band down to the cent. Rounding to the nearest cent gives €13,081.45."),
+    ("IeLaw.Tax.IncomeTax2026.usc_first_recovery_cent_is_1308144", "Universal Social Charge, 2026", "Take‑home pay first returns to €13,000 at €13,081.44 when the model rounds each band down to the cent. Rounding to the nearest cent gives €13,081.45."),
     ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_oct2026", "Class A PRSI, October 2026", "At 4.35%, a rise from €352 to €352.01 a week leaves the employee €3.30 worse off after PRSI."),
     ("IeLaw.Tax.IncomeTax2026.prsi_dept_worked_example_377", "Class A PRSI, October 2026", "An employee on €377 a week pays €8.57 in PRSI at 4.35% after the credit."),
     ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_jan2026", "Class A PRSI, January to September 2026", "At 4.20%, a rise from €352 to €352.01 a week leaves the employee €2.77 worse off after PRSI."),
@@ -172,6 +172,61 @@ def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
         f"({len(HANDWRITTEN_CORE_THEOREMS)} hand-written core + {len(all_thms) - len(HANDWRITTEN_CORE_THEOREMS)} generated; standard axioms only, 0 sorry)"
     )
     return axiom_map
+
+
+def act_title(title: str) -> str:
+    """Format the all-capitals titles supplied with the Revised Acts."""
+    minor = {"a", "an", "and", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"}
+    acronyms = {"COVID", "DNA", "EU", "EEA", "EC", "VAT", "PRSI", "USC", "UK", "UN", "ICT", "HSE", "EEC", "IMF"}
+
+    def word(match: re.Match) -> str:
+        value = match[0]
+        if value == "EIRGRID":
+            return "EirGrid"
+        if value in acronyms or re.fullmatch(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})", value):
+            return value
+        if match.start() and value.lower() in minor:
+            return value.lower()
+        return value.capitalize()
+
+    return re.sub(r"[^\W\d_]+(?:[’'][^\W\d_]+)*", word, title)
+
+
+def provision_label(provision: str) -> str:
+    source, arrow, target = provision.partition(" → ")
+    if not arrow:
+        return source
+    title, _, number = target.rpartition(" s.")
+    return f"{source} → {act_title(title)} s.{number}"
+
+
+def format_extract(text: str) -> str:
+    """The scanners return fixed character windows, often starting or ending mid-word."""
+    text = " ".join(text.split())
+    if not text:
+        return ""
+    # When a window cuts into prose, omit its uncertain outer tokens. Preserve
+    # numbered starts and terminal punctuation, including closed quotations.
+    if text[0].islower() and not text.startswith(("section ", "sections ", "subsection ")):
+        text = text.partition(" ")[2] or text
+    text = re.sub(r'^(?:\d{1,3}\)?[,;]?|[”"])\s+', '', text)
+    if not re.search(r'[.!?][”’"\]]*$', text):
+        if text[-1].isalnum() and not re.search(r"\b(?:19|20)\d{2}$", text):
+            text = text.rpartition(" ")[0] or text
+        text = re.sub(r"\s+\(in this section called[^)]*$", "", text)
+        text = text.rstrip(" ,;:([“—…") + "…"
+    text = re.sub(r"\s+([,.;:!?%)\]])", r"\1", text)
+    text = re.sub(r"([(\[])\s+", r"\1", text)
+    text = re.sub(r"\)\s+\(", ")(", text)
+    text = re.sub(r"\s+([”’])", r"\1", text)
+    return "…" + text.lstrip(" ,;:)…]")
+
+
+def bill_status(repealed: int, uncommenced: int) -> str:
+    if not repealed and not uncommenced:
+        return "None of the sections we could check had been repealed or was yet to come into force."
+    return (f"Of the sections we could check, {repealed:,} had been repealed "
+            f"and {uncommenced:,} had yet to come into force.")
 
 
 def export_results(
@@ -363,21 +418,21 @@ def export_results(
         for i, row in enumerate(rows):
             attrs = f' data-family="{html.escape(families[i])}"' if families else ""
             cells = "".join(
-                f'<td data-label="{html.escape(label)}">{value}</td>'
+                f'<td data-label="{html.escape(label)}"><div>{value}</div></td>'
                 for label, value in zip(headers, row, strict=True)
             )
             body.append(f"<tr{attrs}>{cells}</tr>")
-        identifier = f' id="{table_id}"' if table_id else ""
+        identifier = f' id="{table_id}" tabindex="-1"' if table_id else ""
         return f'<table{identifier}><thead><tr>{heading}</tr></thead><tbody>' + "\n".join(body) + "</tbody></table>"
 
     def link(url, label):
         return f'<a href="{html.escape(url)}">{html.escape(label)}</a>'
 
     def section(url, title, number):
-        return link(sec_anchor_url(url, number), f"{title}, section {number}")
+        return link(sec_anchor_url(url, number), f"{act_title(title)}, section {number}")
 
     def excerpt(text):
-        return f'<span class="excerpt">{html.escape(text)}</span>'
+        return f'<span class="excerpt">{html.escape(format_extract(text))}</span>'
 
     def repeal_note(text):
         # The source supplies fragments, often cut off at "s." or "S.I.".
@@ -405,33 +460,33 @@ def export_results(
     rev_sorted = sorted(revised_corpus, key=lambda a: (-a["repealed_refs"], -a["sections"]))[:200]
     tables = {
         "faults_table": table(
-            ["Act", "Section", "Category", "Check", "Finding and extract"],
-            [(link(r["url"], r["title"]), html.escape(r["provision"]), categories[r["family"]],
-              "Section status" if r["certainty"] == "graph_verified" else "Text search",
+            ["Act", "Section", "Category", "Finding and extract"],
+            [(link(r["url"], act_title(r["title"])), html.escape(provision_label(r["provision"])),
+              categories[r["family"]] + (' <small class="badge">Text search</small>' if r["certainty"] != "graph_verified" else ""),
               detail(r) + excerpt(r["quote"])) for r in verified_findings],
             table_id="faults-table", families=[r["family"] for r in verified_findings],
         ),
         "cross_table": table(
-            ["Section in force", "Repealed section", "Check", "Repeal note and extract"],
+            ["Section in force", "Repealed section", "Repeal note and extract"],
             [(section(e["src_url"], e["src_title"], e["src_section"]),
-              section(e["tgt_url"], e["tgt_title"], e["tgt_section"]), "Section status",
+              section(e["tgt_url"], e["tgt_title"], e["tgt_section"]),
               repeal_note(e.get("repeal_note")) + excerpt(e["quote"])) for e in cross_act["repealed_findings"]],
         ),
         "proof_table": table(
-            ["Rule", "What the model shows", "Proof", "Assumptions"],
+            ["Rule", "What the model shows", "Proof"],
             [(html.escape(ref), html.escape(desc),
-              f'<details><summary>Lean name</summary><code>{html.escape(name)}</code></details>',
-              "Standard Lean axioms") for name, ref, desc in HANDWRITTEN_CORE_THEOREMS],
+              f'<details><summary>Lean name</summary><code>{html.escape(name)}</code></details>') for name, ref, desc in HANDWRITTEN_CORE_THEOREMS],
         ),
         "languages_table": table(
             ["Article", "Subject", "English and Irish texts", "What to look for"],
             [(html.escape(d["article"]), html.escape(d["title"]),
               f'“{html.escape(d["en_phrase"])}”<br><span lang="ga">“{html.escape(d["ga_phrase"])}”</span>',
-              html.escape(d["impact"])) for d in bilingual_audit["known_divergences"]],
+              ('<span class="badge">Texts agree</span> ' if d["article_id"] in {"28", "34"} else "")
+              + html.escape(d["impact"])) for d in bilingual_audit["known_divergences"]],
         ),
         "acts_table": table(
             ["Revised Act", "Sections", "Repealed", "Yet to start", "Both in force", "Candidates"],
-            [(link(a["url"], a["title"]) + f' <small>No. {a["number"]} of {a["year"]}</small>',
+            [(link(a["url"], act_title(a["title"])) + f' <small>No. {a["number"]} of {a["year"]}</small>',
               f'{a["sections"]:,}', a["repealed_sections"], a.get("uncommenced_sections", 0),
               f'{a["valid_refs"]:,}', a["repealed_refs"]) for a in rev_sorted],
         ),
@@ -440,7 +495,7 @@ def export_results(
             [(link(r["bill_url"], r["bill_id"] + " " + r["bill_title"]),
               section(r["target_act_url"], r["target_act_title"], r["target_section"]),
               "Proposed amendment" if r["is_amendment_directive"] else "Citation",
-              html.escape(r["quote"])) for r in amendment_lint["valid_details"]],
+              html.escape(format_extract(r["quote"]))) for r in amendment_lint["valid_details"]],
         ),
         "pdf_table": table(
             ["Bill", "Title", "Pages", "Sections", "Matched", "Unmatched"],
@@ -458,12 +513,11 @@ def export_results(
               "bilingual_examples": len(bilingual_audit["known_divergences"]),
               "cross_savings": cross_act["saving_cross_act_edges"],
               "cross_replacements": cross_act["reenactment_resolved_cross_act_edges"],
-              "cross_uncommenced": cross_act["uncommenced_cross_act_edges"],
-              "bill_repealed": amendment_lint["repealed_targets"],
-              "bill_uncommenced": amendment_lint["uncommenced_targets"]}
+              "cross_uncommenced": cross_act["uncommenced_cross_act_edges"]}
     for kind in ("lrc_text_repeated_word", "lrc_splice_repeated_word"):
         counts.setdefault(kind, 0)
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
+    values["bill_status"] = bill_status(amendment_lint["repealed_targets"], amendment_lint["uncommenced_targets"])
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
     (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")
