@@ -1,0 +1,31 @@
+{
+  "constitution_articles_bilingual": 52,
+  "acts_checked": 3,
+  "sections_checked": 475,
+  "valid_internal_refs_proved": 800,
+  "flagged_findings_total": 39,
+  "theorems_verified_zero_custom_axioms": 28,
+  "acts": [
+    {
+      "slug": "organisation_of_working_time_1997",
+      "title": "ORGANISATION OF WORKING TIME ACT, 1997",
+      "sections": 41,
+      "valid_refs": 75,
+      "flagged_refs": 1
+    },
+    {
+      "slug": "residential_tenancies_2004",
+      "title": "Residential Tenancies Act 2004",
+      "sections": 202,
+      "valid_refs": 334,
+      "flagged_refs": 4
+    },
+    {
+      "slug": "data_protection_2018",
+      "title": "DATA PROTECTION ACT 2018",
+      "sections": 232,
+      "valid_refs": 391,
+      "flagged_refs": 33
+    }
+  ]
+}

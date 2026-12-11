@@ -1,0 +1,6 @@
+name = "lean-irish-law"
+version = "0.1.0"
+defaultTargets = ["IeLaw"]
+
+[[lean_lib]]
+name = "IeLaw"

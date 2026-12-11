@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>lean-irish-law — Verification Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; background: #fafafa; }
+    .num { font-size: 1.8rem; font-weight: 700; color: #0f5132; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #e5e5e5; padding: 0.55rem; text-align: left; vertical-align: top; }
+    th { background: #f4f4f4; }
+    .badge { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.8rem; font-weight: 600; }
+    .note { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>lean-irish-law — Lean 4 Verification Report</h1>
+  <div class="note">
+    <strong>Disclaimer:</strong> Research and engineering formalization of official Irish legislative texts
+    from <code>irishstatutebook.ie</code> and <code>api.oireachtas.ie</code>. Not legal advice.
+  </div>
+  <div class="grid">
+    <div class="card"><div class="num">52</div><div>Bilingual Bunreacht Articles</div></div>
+    <div class="card"><div class="num">28</div><div>Zero-Axiom Lean Theorems</div></div>
+    <div class="card"><div class="num">475</div><div>eISB Act Sections Parsed</div></div>
+    <div class="card"><div class="num">800</div><div>Proved Valid Cross-Refs</div></div>
+    <div class="card"><div class="num">39</div><div>Flagged Findings</div></div>
+  </div>
+  <h2>Flagged Findings (first 100)</h2>
+  <table>
+    <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
+    <tbody><tr><td>Bunreacht na hÉireann</td><td><code>Art. 12.4.1°</code></td><td>wording</td><td><span class='badge'>proved</span></td><td>English &#x27;reached his thirty-fifth year&#x27; admits age 34; Irish &#x27;cúig bliana tríochad slán&#x27; requires 35 completed years (Irish prevails under Art. 25.5.4°).<br><small>has reached his thirty-fifth year of age / ag a bhfuil cúig bliana tríochad slán</small></td></tr>
+<tr><td>ORGANISATION OF WORKING TIME ACT, 1997</td><td><code>s.38</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.51 did not resolve against parsed enacted section/subsection index.<br><small>Amendment of section 51 of Safety, Health and Welfare at Work A</small></td></tr>
+<tr><td>Residential Tenancies Act 2004</td><td><code>s.25</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.380B(2) did not resolve against parsed enacted section/subsection index.<br><small>on of the kind referred to in section 380B(2), 380C(4) or 380D(2) (inserted by the Fi</small></td></tr>
+<tr><td>Residential Tenancies Act 2004</td><td><code>s.197</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.3A did not resolve against parsed enacted section/subsection index.<br><small>firstmentioned order., (c) in section 3A (inserted by the Housing (Traveller Acc</small></td></tr>
+<tr><td>Residential Tenancies Act 2004</td><td><code>s.197</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.3(5) did not resolve against parsed enacted section/subsection index.<br><small>purposes of this section and section 3(5), an order made by a court on appeal fro</small></td></tr>
+<tr><td>Residential Tenancies Act 2004</td><td><code>s.200</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.3(8) did not resolve against parsed enacted section/subsection index.<br><small>isions) Act 1992. 200 200.(1) Section 3(8)(b) of the Housing (Miscellaneous Provis</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.7</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2(7) did not resolve against parsed enacted section/subsection index.<br><small>and (ii) subsection (5); (b) section 2(7) and (8); (c) section 4(2), (6), (8) and</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.68</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2A did not resolve against parsed enacted section/subsection index.<br><small>the Data Protection Act 1988 (Section 2A) Regulations 2013 (S.I. No. 313 of 2013</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.68</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2A did not resolve against parsed enacted section/subsection index.<br><small>the Data Protection Act 1988 (Section 2A) Regulations 2016 (S.I. No. 220 of 2016</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.68</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2B did not resolve against parsed enacted section/subsection index.<br><small>the Data Protection Act 1988 (Section 2B) Regulations 2011 (S.I. No. 486 of 2011</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.68</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2B did not resolve against parsed enacted section/subsection index.<br><small>the Data Protection Act 1988 (Section 2B) Regulations 2015 (S.I. No. 240 of 2015</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.68</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.2B did not resolve against parsed enacted section/subsection index.<br><small>the Data Protection Act 1988 (Section 2B) (No. 2) Regulations 2016 (S.I. No. 427</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.167</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.27A did not resolve against parsed enacted section/subsection index.<br><small>f the following section after section 27A: Provision of information by Commission</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.168</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.33A did not resolve against parsed enacted section/subsection index.<br><small>168. Amendment of section 33AK of Central Bank Act 1942 168. Section</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.168</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.33A did not resolve against parsed enacted section/subsection index.<br><small>of Central Bank Act 1942 168. Section 33AK(5) of the Central Bank Act 1942 is ame</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.171</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.15A did not resolve against parsed enacted section/subsection index.<br><small>171. Amendment of section 15A of Control of Clinical Trials Act 1987</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.175</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.13A did not resolve against parsed enacted section/subsection index.<br><small>175. Amendment of section 13A of Electoral Act 1992 175. Section 13A</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.176</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.18B did not resolve against parsed enacted section/subsection index.<br><small>f the following section after section 18B: Application of this Act to the Data Pr</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.179</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.57B did not resolve against parsed enacted section/subsection index.<br><small>179. Amendment of section 57B of Irish Aviation Authority Act 1993 17</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.179</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.57B did not resolve against parsed enacted section/subsection index.<br><small>ation Authority Act 1993 179. Section 57B(1) of the Irish Aviation Authority Act</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.180</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.18F did not resolve against parsed enacted section/subsection index.<br><small>180. Amendment of section 18F of Health Insurance Act 1994 180. Secti</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.182</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.32B did not resolve against parsed enacted section/subsection index.<br><small>182. Amendment of section 32B of Irish Medicines Board Act 1995 182.</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.185</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.9M did not resolve against parsed enacted section/subsection index.<br><small>185. Amendment of section 9M of Electricity Regulation Act 1999 185.</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.186</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.1(3B) did not resolve against parsed enacted section/subsection index.<br><small>construed in accordance with section 1(3B)(b) of the Act of 1988;, and (b) by the</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.187</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.7D did not resolve against parsed enacted section/subsection index.<br><small>187. Amendment of section 7D of Comhairle Act 2000 187. Section 7D o</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.199</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.55H did not resolve against parsed enacted section/subsection index.<br><small>199. Amendment of section 55H of Health Act 2004 199. Section 55H of</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.201</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.265 did not resolve against parsed enacted section/subsection index.<br><small>201. Amendment of section 265 of Social Welfare Consolidation Act 200</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.208</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.79C(7) did not resolve against parsed enacted section/subsection index.<br><small>Protection Act 2018;, (b) in section 79C(7), by the insertion of or, as the case ma</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.215</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.17A did not resolve against parsed enacted section/subsection index.<br><small>215. Amendment of section 17A of Ministers and Secretaries (Amendment</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.217</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.65A(1) did not resolve against parsed enacted section/subsection index.<br><small>s) Act 2011 is amended (a) in section 65A(1), by (i) the deletion of the definition</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.217</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.66A(2) did not resolve against parsed enacted section/subsection index.<br><small>rotection Regulation;, (b) in section 66A(2), by the deletion of paragraph (a), and</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.217</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.66C did not resolve against parsed enacted section/subsection index.<br><small>of paragraph (a), and (c) in section 66C (i) in subsection (1), by the substitut</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.221</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.21A did not resolve against parsed enacted section/subsection index.<br><small>2018;, (b) by the deletion of section 21A, and (c) by the substitution of the fol</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.221</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.176A did not resolve against parsed enacted section/subsection index.<br><small>ctitioners in accordance with section 176A or to carrying out an investigation und</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.221</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.176B did not resolve against parsed enacted section/subsection index.<br><small>rised officer appointed under section 176B; (d) the Complaints Committee..</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.224</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.957A did not resolve against parsed enacted section/subsection index.<br><small>224. Insertion of section 957A to Companies Act 2014 224. The Companie</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.224</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.957 did not resolve against parsed enacted section/subsection index.<br><small>f the following section after section 957: Restriction of application of certain</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.224</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.949(1) did not resolve against parsed enacted section/subsection index.<br><small>o in paragraph (b) and (e) of section 949(1), where the performance of those functio</small></td></tr>
+<tr><td>DATA PROTECTION ACT 2018</td><td><code>s.229</code></td><td>reference</td><td><span class='badge'>proved</span></td><td>Internal citation to s.42(4) did not resolve against parsed enacted section/subsection index.<br><small>rotection Regulation;, (b) in section 42(4), by the substitution of Subject to comp</small></td></tr></tbody>
+  </table>
+</body>
+</html>

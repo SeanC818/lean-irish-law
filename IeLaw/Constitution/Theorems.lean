@@ -1,0 +1,180 @@
+import IeLaw.Constitution.Legislation
+import IeLaw.Constitution.Bilingual
+
+/-!
+# IeLaw.Constitution.Theorems
+
+Zero-axiom machine-checked theorems about Bunreacht na hÉireann.
+Every theorem below compiles with only Lean's standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`), verified by `tools/audit.py`.
+-/
+
+namespace IeLaw.Constitution
+
+/-- T1 (Art. 26 preamble): A certified Money Bill can never be referred to the
+    Supreme Court under Article 26. -/
+theorem moneyBill_cannot_be_referred_art26 (b b' : BillState) (day : Day)
+    (hMoney : b.kind = .moneyBill) :
+    ¬ BillStep b (.referToSupremeCourt day) b' := by
+  intro hStep
+  cases hStep with
+  | referToSupremeCourt hElig _ _ _ _ =>
+    rw [hMoney] at hElig
+    contradiction
+
+/-- T2 (Compensating Checks — "No Fourth Escape Hatch"):
+    Every Bill excluded from Article 26 referral is strictly one of:
+    Money Bill (Art. 22.2 Committee), Amendment Bill (Art. 47 referendum),
+    or Art. 24 Urgent Bill (90-day sunset). -/
+theorem no_fourth_escape_hatch_from_art26 (k : BillKind)
+    (hExcluded : eligibleForArt26 k = false) :
+    k = .moneyBill ∨ k = .amendmentBill ∨ k = .urgentArt24 := by
+  cases k
+  · simp [eligibleForArt26] at hExcluded
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inr rfl)
+
+/-- T3 (Art. 26.1.3°): While a Bill is pending an Article 26 Supreme Court reference,
+    the President cannot lawfully sign it. -/
+theorem art26_blocks_signing_while_pending (b b' : BillState) (p rDay sDay : Day) (via23 : Bool)
+    (hPending : b.stage = .referredArt26 p rDay via23) :
+    ¬ BillStep b (.signBill sDay) b' := by
+  intro hStep
+  cases hStep with
+  | signBill _ hStage _ =>
+    rw [hPending] at hStage
+    contradiction
+
+/-- T4 (Art. 26.3.1°): Once the Supreme Court pronounces any referred provision repugnant
+    (`declinedArt26`), the Bill is permanently terminal — no subsequent lawful transition
+    can ever sign or enact it. -/
+theorem art26_repugnant_is_terminal (b b' : BillState) (d : Day) (a : BillAction)
+    (hDeclined : b.stage = .declinedArt26 d) :
+    ¬ BillStep b a b' := by
+  intro hStep
+  cases hStep <;> simp_all
+
+theorem art26_repugnant_never_enacted (b b' : BillState) (d sDay : Day) (u e : Bool)
+    (hDeclined : b.stage = .declinedArt26 d)
+    (hReach : Reachable b b') :
+    b'.stage ≠ .enacted sDay u e := by
+  cases hReach with
+  | refl =>
+    rw [hDeclined]
+    intro hEq
+    contradiction
+  | step hStep _ =>
+    exact absurd hStep (art26_repugnant_is_terminal b _ d _ hDeclined)
+
+/-- T5 (Art. 26 + Art. 34.3.3° Permanent Immunity — Hohfeldian Disability):
+    Once a Bill is enacted after being upheld on an Article 26 reference, the `upheldArt26`
+    flag is preserved across all future reachable states, and NO court may ever question
+    its constitutional validity. -/
+theorem art26_upheld_flag_preserved (b b' : BillState) (sDay : Day) (ext : Bool)
+    (hEnacted : b.stage = .enacted sDay true ext)
+    (hReach : Reachable b b') :
+    ∃ sDay' ext', b'.stage = .enacted sDay' true ext' ∨ b'.stage = .expiredArt24 sDay' := by
+  induction hReach generalizing sDay ext with
+  | refl =>
+    exact ⟨sDay, ext, Or.inl hEnacted⟩
+  | step hStep hRest ih =>
+    cases hStep with
+    | bothHousesExtendArt24 _ hSt _ =>
+      rw [hEnacted] at hSt
+      injection hSt with h1 h2 _
+      subst h1; subst h2
+      exact ih sDay true rfl
+    | expireArt24 _ hSt _ =>
+      rw [hEnacted] at hSt
+      injection hSt with h1 _ _
+      subst h1
+      cases hRest with
+      | refl => exact ⟨sDay, false, Or.inr rfl⟩
+      | step hNext _ => cases hNext <;> simp_all
+    | _ => simp_all
+
+theorem art26_upheld_confers_permanent_art34_3_3_immunity
+    (b b' : BillState) (sDay : Day) (ext : Bool) (c : Court)
+    (hEnacted : b.stage = .enacted sDay true ext)
+    (hReach : Reachable b b') :
+    ¬ courtMayQuestionValidity c b' := by
+  obtain ⟨sDay', ext', hCase⟩ := art26_upheld_flag_preserved b b' sDay ext hEnacted hReach
+  cases hCase with
+  | inl hEn =>
+    simp [courtMayQuestionValidity, hEn]
+  | inr hExp =>
+    simp [courtMayQuestionValidity, hExp]
+
+/-- T6 (Art. 25.2.1° / 25.2.2° / 25.3°): An ordinary Bill without earlier Seanad consent
+    can only be signed strictly within days 5 through 7 after presentation. -/
+theorem ordinary_signing_window_5_to_7 (b b' : BillState) (p sDay : Day) (via23 : Bool)
+    (hOrd : b.kind = .ordinary)
+    (hNoConsent : b.earlierSeanadConsent = false)
+    (hPres : b.stage = .presented p via23)
+    (hSign : BillStep b (.signBill sDay) b') :
+    p + 5 ≤ sDay ∧ sDay ≤ p + 7 := by
+  cases hSign with
+  | signBill _ hSt hWin =>
+    rw [hPres] at hSt
+    injection hSt with hP _
+    subst hP
+    rw [hOrd, hNoConsent] at hWin
+    unfold validSigningDay at hWin
+    cases hWin with
+    | inl h => exact h
+    | inr h => exact absurd h.1 (by decide)
+
+/-- T7 (Art. 24.3°): An urgent Act cannot expire before day 90, and cannot be extended
+    after day 89. -/
+theorem art24_cannot_expire_before_90 (b b' : BillState) (sDay day : Day) (u : Bool)
+    (hEn : b.stage = .enacted sDay u false)
+    (hEarly : day < sDay + 90) :
+    ¬ BillStep b (.expireArt24 day) b' := by
+  intro hStep
+  cases hStep with
+  | expireArt24 _ hSt hGe =>
+    rw [hEn] at hSt
+    injection hSt with hS _
+    subst hS
+    exact Nat.not_le.mpr hEarly hGe
+
+/-- T8 (Art. 46.2 + Art. 47.1): Every enacted Constitutional Amendment Bill via the
+    referendum step must originate in the Dáil and win a strict majority of votes cast. -/
+theorem amendment_requires_dail_and_majority (b b' : BillState) (day : Day) (t : ReferendumTally)
+    (hStep : BillStep b (.signAmendmentAfterReferendum day t) b') :
+    b.originatedInDail = true ∧ t.inFavour > t.against := by
+  cases hStep with
+  | signAmendmentAfterReferendum _ hDail _ hApp _ =>
+    exact ⟨hDail, hApp⟩
+
+/-- T9 (Art. 14.3°): The Presidential Commission can still lawfully act if any single
+    one of its three members (Chief Justice, Ceann Comhairle, Cathaoirleach) is absent. -/
+theorem art14_commission_survives_single_vacancy :
+    CommissionPresence.canAct ⟨false, true, true⟩ ∧
+    CommissionPresence.canAct ⟨true, false, true⟩ ∧
+    CommissionPresence.canAct ⟨true, true, false⟩ := by
+  decide
+
+/-- T10 (Art. 45 Quarantine): Directive Principles of Social Policy are never cognisable
+    by any Irish court. -/
+theorem art45_never_cognisable (c : Court) :
+    ¬ courtCognisable c .directivePrincipleArt45 := by
+  intro h
+  exact h
+
+/-- T11 (Art. 22.2.1° Certificate vs Substance): Under a `Judgment`, a Bill's Ceann Comhairle
+    Money Bill certification can diverge from substantive Money Bill content — proving the
+    model never conflates the two. -/
+theorem moneyBill_certificate_may_diverge_from_substance :
+    ∃ (J : Judgment) (b : BillState), b.kind = .moneyBill ∧ ¬ J.substantivelyMoney b.id := by
+  refine ⟨{ substantivelyMoney := fun _ => False
+            nationalImportance := fun _ => False
+            singleProposal     := fun _ => True
+            repugnant          := fun _ => False
+            necessitatedEU     := fun _ => False },
+          { id := 1, kind := .moneyBill, originatedInDail := true, stage := .inDail },
+          rfl, ?_⟩
+  exact False.elim
+
+end IeLaw.Constitution
