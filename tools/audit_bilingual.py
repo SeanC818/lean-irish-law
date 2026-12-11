@@ -17,26 +17,26 @@ KNOWN_DIVERGENCES = [
     {
         "article_id": "12",
         "article": "12.4.1°",
-        "title": "Presidential minimum age (34 vs 35)",
+        "title": "Minimum age for President",
         "en_phrase": "has reached his thirty-fifth year of age",
         "ga_phrase": "ag a bhfuil cúig bliana tríochad slán",
-        "impact": "An arguable literal English reading admits age 34; Irish ('thirty-five completed years') requires 35 and prevails under Art. 25.5.4° (art12_4_1_primacy_excludes_34).",
+        "impact": "The Irish text requires 35 completed years. Someone aged 34 has entered their 35th year but has yet to complete it.",
     },
     {
         "article_id": "28",
         "article": "28.3.3°",
-        "title": "Emergency power scope ('expressed to be' vs 'má luaitear ann')",
+        "title": "Emergency laws",
         "en_phrase": "expressed to be for the purpose of securing the public safety",
         "ga_phrase": "má luaitear ann gur dlí é chun slándáil an phobail a chur in áirithe",
-        "impact": "English ('expressed to be') vs Irish ('if it is stated in it that it is a law to secure public safety') highlights the formal-recital requirement of Art. 28.3.3°.",
+        "impact": "Both phrases draw attention to what the law itself says about its public safety purpose.",
     },
     {
         "article_id": "34",
         "article": "34.4.1°(ii)",
-        "title": "Court of Appeal appellate jurisdiction ('exceptions' / 'eisceachtaí')",
+        "title": "Appeals from the High Court",
         "en_phrase": "with such exceptions and subject to such regulations as may be prescribed by law",
         "ga_phrase": "taobh amuigh de cibé eisceachtaí agus faoi chuimsiú cibé rialacha a ordófar le dlí",
-        "impact": "Historically litigated under former Art. 34.4.3° (e.g. People (AG) v Conmey [1975] IR 341; A.B. v Minister for Justice [2002] 1 IR 296) on statutory appellate exceptions.",
+        "impact": "The Court of Appeal can hear appeals from the High Court. Both texts allow legislation to set exceptions and rules for those appeals.",
     },
 ]
 

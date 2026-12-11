@@ -1,6 +1,7 @@
 # Project Status — lean-irish-law
 
 ## What's done
+- Rewrote and redesigned the independent report in `results/index.html`. The report now leads with the USC example and includes mobile tables, keyboard navigation, light and dark themes and a separate explanation of the proof limits. Edit `tools/report.html` for the page, `tools/audit.py` for table copy and `tools/audit_bilingual.py` for the bilingual notes. With cached data and an existing Lean build, run the two Python scripts in the order `audit_bilingual.py`, then `audit.py` to refresh it.
 - Full 5-provider adversarial council audit completed and every valid finding fixed, rebuilt (`Build completed successfully (104 jobs)`), audited, and pushed to `SeanC818/lean-irish-law`:
   - **Module-Indexed Full Axiom + Definition Gate (`tools/ci_check_all_axioms.lean`)**: Audits **2,372** theorems (`831` public, `819` private, `722` compiler-aux) + **3,975** definitions across all compiled `IeLaw.*` modules — `0` custom axioms, `0 sorryAx` (standard Lean axioms only). Zero empty-list filler theorems anywhere in the repo.
   - **Honest Counts & Non-Overlapping Provenance**: **82** strictly hand-written core theorems; **28,863** valid non-overlapping two-endpoint refs (`26,457` Revised Acts after recovering ~1,420 `"of this Act"` citations + `2,245` Cross-Act + `161` deduplicated Bill PDFs; `3,357` enacted XML refs and `22` target-side Bill targets reported separately).
