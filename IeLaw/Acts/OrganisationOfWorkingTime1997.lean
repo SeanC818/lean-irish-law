@@ -5,13 +5,16 @@ import IeLaw.Kernel
 
 Official eISB XML: https://www.irishstatutebook.ie/eli/1997/act/20/enacted/en/xml
 Title: ORGANISATION OF WORKING TIME ACT, 1997 (No. 20 of 1997)
-Sections: 41 | Valid internal refs: 75 | Flagged refs: 1
+Sections: 41 | Proved-valid internal refs: 62 | Flagged refs: 0
 -/
 
 namespace IeLaw.Acts.OrganisationOfWorkingTime1997
 
-def sections : List Section :=
-  [
+set_option maxRecDepth 50000
+set_option maxHeartbeats 4000000
+
+def sections_0 : Array Section :=
+  #[
     { number := "1", title := "Short title and commencement.", subsections := ["1", "2"], sha256 := "0e5322a51ec4b620" },
     { number := "2", title := "Interpretation.", subsections := ["1", "2", "3"], sha256 := "2bd8bd438ac9f98e" },
     { number := "3", title := "Non-application of Act or provisions thereof.", subsections := ["1", "2", "3", "4", "5", "6"], sha256 := "74b9b37ca3d9b023" },
@@ -55,88 +58,78 @@ def sections : List Section :=
     { number := "41", title := "Increase of penalties under certain enactments.", subsections := ["1", "2", "3", "4"], sha256 := "2fcc1efb6fc92049" }
   ]
 
-def validCrossRefs : List CrossRef :=
+def sectionChunks : Array (Array Section) := #[sections_0]
+
+def validCrossRefs_0 : List CrossRef :=
   [
-    { sourceSection := "2", targetSection := "19", targetSubsection := "", quote := "construed in accordance with section 19; collective agreement means an agreemen" },
-    { sourceSection := "2", targetSection := "4", targetSubsection := "", quote := "on order means an order under section 48 of the Industrial Relations Act, 1990;" },
-    { sourceSection := "2", targetSection := "2", targetSubsection := "", quote := "the meaning assigned to it by section 25 of the Industrial Relations Act, 1946;" },
-    { sourceSection := "3", targetSection := "7", targetSubsection := "", quote := "ed by an order in force under section 7 (4), be construed as a reference to the" },
-    { sourceSection := "4", targetSection := "6", targetSubsection := "", quote := "4 4.(1) Without prejudice to section 6, section 11 or 13 or, as appropriate, b" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "thout prejudice to section 6, section 11 or 13 or, as appropriate, both these se" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "he rest period referred to in section 11 or 13 or, as the case may be, both thos" },
-    { sourceSection := "4", targetSection := "6", targetSubsection := "", quote := "ons. (2) Without prejudice to section 6, sections 11 and 13 shall not apply to" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "xempt from the application of section 11, 12, 13, 16 or 17 any activity referred" },
-    { sourceSection := "4", targetSection := "6", targetSubsection := "", quote := "ion may, without prejudice to section 6, provide that any such exemption shall" },
-    { sourceSection := "4", targetSection := "6", targetSubsection := "", quote := "ons. (5) Without prejudice to section 6, if (a) a collective agreement that for" },
-    { sourceSection := "4", targetSection := "24", targetSubsection := "", quote := "of by the Labour Court under section 24, or (b) a registered employment agreeme" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "ment agreement, provides that section 11, 12 or 13 shall not apply in relation t" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "or classes of such employees, section 11, 12 or 13, as the case may be, shall no" },
-    { sourceSection := "4", targetSection := "6", targetSubsection := "", quote := "ees. (6) Without prejudice to section 6, an employment regulation order may inc" },
-    { sourceSection := "4", targetSection := "11", targetSubsection := "", quote := "ore provisions providing that section 11, 12 or 13 shall not apply in relation t" },
-    { sourceSection := "5", targetSection := "6", targetSubsection := "", quote := "ces. 5 5.Without prejudice to section 6, an employer shall not be obliged to co" },
-    { sourceSection := "5", targetSection := "11", targetSubsection := "", quote := "not be obliged to comply with section 11, 12, 13, 16 or 17 where due to exceptio" },
-    { sourceSection := "6", targetSection := "4", targetSubsection := "", quote := "gulation order referred to in section 4 that exempt any activity from the appli" },
-    { sourceSection := "6", targetSection := "11", targetSubsection := "", quote := "ivity from the application of section 11, 12 or 13 or provide that any of these" },
-    { sourceSection := "6", targetSection := "11", targetSubsection := "", quote := "case may be, provided for by section 11, 12 or 13. (2) Where by reason of the o" },
-    { sourceSection := "6", targetSection := "4", targetSubsection := "", quote := "n of subsection (1) or (2) of section 4, or section 5, an employee is not entit" },
-    { sourceSection := "6", targetSection := "5", targetSubsection := "", quote := "n (1) or (2) of section 4, or section 5, an employee is not entitled to the res" },
-    { sourceSection := "6", targetSection := "11", targetSubsection := "", quote := "eriod or break referred to in section 11, 12, or 13 the employer concerned shall" },
-    { sourceSection := "6", targetSection := "4", targetSubsection := "", quote := "n of subsection (1) or (2) of section 4, or section 5. (3) The reference in sub" },
-    { sourceSection := "6", targetSection := "5", targetSubsection := "", quote := "n (1) or (2) of section 4, or section 5. (3) The reference in subsection (2) (b" },
-    { sourceSection := "7", targetSection := "1", targetSubsection := "", quote := "ct (other than an order under section 1 (2) but including an order under this s" },
-    { sourceSection := "7", targetSection := "1", targetSubsection := "", quote := "ct (other than an order under section 1 (2)) shall be laid before each House of" },
-    { sourceSection := "13", targetSection := "11", targetSubsection := "", quote := "a rest period referred to in section 11. (2) Subject to subsection (3), an empl" },
-    { sourceSection := "15", targetSection := "5", targetSubsection := "", quote := "to any matter referred to in section 5, it would not be practicable (if a refe" },
-    { sourceSection := "15", targetSection := "24", targetSubsection := "", quote := "of by the Labour Court under section 24 may specify, for the purposes of subsec" },
-    { sourceSection := "16", targetSection := "15", targetSubsection := "", quote := "ear. (2) Without prejudice to section 15, an employer shall not permit a night w" },
-    { sourceSection := "16", targetSection := "24", targetSubsection := "", quote := "of by the Labour Court under section 24. (3) In subsection (2) special category" },
-    { sourceSection := "16", targetSection := "28", targetSubsection := "", quote := "uirement of regulations under section 28 (1) of the Safety, Health and Welfare a" },
-    { sourceSection := "16", targetSection := "13", targetSubsection := "", quote := "the employee concerned under section 13 (2) (save so much of it as exceeds 24 h" },
-    { sourceSection := "16", targetSection := "13", targetSubsection := "", quote := "the employee concerned under section 13 (3) (save so much of each of those peri" },
-    { sourceSection := "22", targetSection := "21", targetSubsection := "", quote := "in respect of a day off under section 21, and (b) of an employee's additional da" },
-    { sourceSection := "22", targetSection := "21", targetSubsection := "", quote := "tion. (2) For the purposes of section 21, time off granted to an employee under" },
-    { sourceSection := "22", targetSection := "19", targetSubsection := "", quote := "mployee under that section or section 19 shall be regarded as time worked by the" },
-    { sourceSection := "23", targetSection := "21", targetSubsection := "", quote := "his or her entitlements under section 21 in respect of the said public holiday," },
-    { sourceSection := "24", targetSection := "4", targetSubsection := "", quote := "tive agreement referred to in section 4, 15 or 16 or paragraph 4 (a) of the Fir" },
-    { sourceSection := "24", targetSection := "4", targetSubsection := "", quote := "tive agreement referred to in section 4, 15 or 16, the Labour Court is satisfie" },
-    { sourceSection := "27", targetSection := "6", targetSubsection := "2", quote := "e following sections, namely, section 6(2), sections 11 to 23, or section 26, (b)" },
-    { sourceSection := "27", targetSection := "26", targetSubsection := "", quote := "n 6(2), sections 11 to 23, or section 26, (b) the provision referred to in secti" },
-    { sourceSection := "27", targetSection := "6", targetSubsection := "1", quote := "the provision referred to in section 6(1) of regulations, a collective agreement," },
-    { sourceSection := "28", targetSection := "27", targetSubsection := "", quote := "f a rights commissioner under section 27 and, if the party does so, the Labour C" },
-    { sourceSection := "28", targetSection := "39", targetSubsection := "", quote := "be final and conclusive. (7) Section 39 (17) of the Redundancy Payments Act, 19" },
-    { sourceSection := "29", targetSection := "27", targetSubsection := "", quote := "relation to a complaint under section 27 within 6 weeks from the date on which t" },
-    { sourceSection := "29", targetSection := "2", targetSubsection := "", quote := "on at the rate referred to in section 22 of the Courts Act, 1981, in respect of" },
-    { sourceSection := "30", targetSection := "39", targetSubsection := "", quote := "notice under paragraph (c) of section 39 (17) of the Redundancy Payments Act, 19" },
-    { sourceSection := "30", targetSection := "28", targetSubsection := "", quote := "ents Act, 1967 (as adapted by section 28 (7)) required to attend before the Labo" },
-    { sourceSection := "30", targetSection := "39", targetSubsection := "", quote := "der paragraph (e) of the said section 39 (17) (as so adapted) be evidence of the" },
-    { sourceSection := "31", targetSection := "27", targetSubsection := "", quote := "vision (within the meaning of section 27) in relation to a particular employee," },
-    { sourceSection := "31", targetSection := "27", targetSubsection := "", quote := "ployee, (b) a complaint under section 27, in relation to the matter, has not bee" },
-    { sourceSection := "31", targetSection := "27", targetSubsection := "", quote := "the employee concerned under section 27." },
-    { sourceSection := "34", targetSection := "8", targetSubsection := "", quote := "ceedings for an offence under section 8 or a further offence, in relation to su" },
-    { sourceSection := "34", targetSection := "10", targetSubsection := "", quote := "Minister. (5) Notwithstanding section 10 (4) of the Petty Sessions (Ireland) Act" },
-    { sourceSection := "35", targetSection := "6", targetSubsection := "", quote := "ction of this Act (other than section 6 (2)) or, in the case of a request by th" },
-    { sourceSection := "35", targetSection := "6", targetSubsection := "", quote := "ction of this Act (other than section 6 (2)) specified in the request. (3) The" },
-    { sourceSection := "35", targetSection := "6", targetSubsection := "", quote := "practice for the purposes of section 6 (2). (4) In preparing a code of practic" },
-    { sourceSection := "36", targetSection := "1", targetSubsection := "", quote := "ligation of an employer under section 15 of the Act of 1996 to keep the records" },
-    { sourceSection := "36", targetSection := "2", targetSubsection := "", quote := "rolled. (4) Subsection (2) of section 22 of the Act of 1996 is hereby amended b" },
-    { sourceSection := "38", targetSection := "5", targetSubsection := "", quote := "fare at Work Act, 1989. 38 38.Section 51 of the Safety, Health and Welfare at W" },
-    { sourceSection := "40", targetSection := "27", targetSubsection := "", quote := "spect of such a failure under section 27, include in proceedings to be institute" },
-    { sourceSection := "40", targetSection := "39", targetSubsection := "", quote := "t referred to in the Table to section 39 (2) a claim for relief in respect of su" },
-    { sourceSection := "40", targetSection := "27", targetSubsection := "", quote := "commissioner may grant under section 27 (3) in respect of such a claim and in s" },
-    { sourceSection := "40", targetSection := "27", targetSubsection := "", quote := "ployee the limit specified in section 27 (3) in relation to compensation under t" },
-    { sourceSection := "40", targetSection := "27", targetSubsection := "", quote := "b) subsections (4) and (5) of section 27 shall apply to the hearing of the holid" },
-    { sourceSection := "40", targetSection := "27", targetSubsection := "", quote := "hearing of a complaint under section 27 by a rights commissioner. (3) In this s" },
-    { sourceSection := "40", targetSection := "39", targetSubsection := "", quote := "the same meaning as it has in section 39. (4) References in this section to the" },
-    { sourceSection := "40", targetSection := "39", targetSubsection := "", quote := "t referred to in the Table to section 39 (2) shall be construed in accordance wi" },
-    { sourceSection := "40", targetSection := "39", targetSubsection := "", quote := "rdance with subsection (5) of section 39." },
-    { sourceSection := "41", targetSection := "4", targetSubsection := "", quote := "certain enactments. 41 41.(1) Section 49 of the Safety, Health and Welfare at W" },
-    { sourceSection := "41", targetSection := "5", targetSubsection := "", quote := "rous Substances Act, 1972) of section 58 of the Safety, Health and Welfare at W" },
-    { sourceSection := "41", targetSection := "3", targetSubsection := "", quote := "occurs in that paragraph. (3) Section 39 of the Safety, Health and Welfare (Off" }
+    { sourceSection := "2", targetSection := "19", targetSubsection := "", targetIdx := some 18, quote := "ll be construed in accordance with section 19; collective agreement means an agreement by" },
+    { sourceSection := "3", targetSection := "7", targetSubsection := "", targetIdx := some 6, quote := "amended by an order in force under section 7 (4), be construed as a reference to the firs" },
+    { sourceSection := "4", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "ions. 4 4.(1) Without prejudice to section 6, section 11 or 13 or, as appropriate, both t" },
+    { sourceSection := "4", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "1) Without prejudice to section 6, section 11 or 13 or, as appropriate, both these section" },
+    { sourceSection := "4", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "of the rest period referred to in section 11 or 13 or, as the case may be, both those sec" },
+    { sourceSection := "4", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "sections. (2) Without prejudice to section 6, sections 11 and 13 shall not apply to a per" },
+    { sourceSection := "4", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "ons exempt from the application of section 11, 12, 13, 16 or 17 any activity referred to i" },
+    { sourceSection := "4", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "bsection may, without prejudice to section 6, provide that any such exemption shall not h" },
+    { sourceSection := "4", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "ulations. (5) Without prejudice to section 6, if (a) a collective agreement that for the" },
+    { sourceSection := "4", targetSection := "24", targetSubsection := "", targetIdx := some 23, quote := "roved of by the Labour Court under section 24, or (b) a registered employment agreement, p" },
+    { sourceSection := "4", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "lass or classes of such employees, section 11, 12 or 13, as the case may be, shall not app" },
+    { sourceSection := "4", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "mployees. (6) Without prejudice to section 6, an employment regulation order may include" },
+    { sourceSection := "5", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "mstances. 5 5.Without prejudice to section 6, an employer shall not be obliged to comply" },
+    { sourceSection := "5", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "hall not be obliged to comply with section 11, 12, 13, 16 or 17 where due to exceptional c" },
+    { sourceSection := "6", targetSection := "4", targetSubsection := "", targetIdx := some 3, quote := "nt regulation order referred to in section 4 that exempt any activity from the applicatio" },
+    { sourceSection := "6", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "y activity from the application of section 11, 12 or 13 or provide that any of these secti" },
+    { sourceSection := "6", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "s the case may be, provided for by section 11, 12 or 13. (2) Where by reason of the operat" },
+    { sourceSection := "6", targetSection := "4", targetSubsection := "", targetIdx := some 3, quote := "ration of subsection (1) or (2) of section 4, or section 5, an employee is not entitled t" },
+    { sourceSection := "6", targetSection := "5", targetSubsection := "", targetIdx := some 4, quote := "ection (1) or (2) of section 4, or section 5, an employee is not entitled to the rest per" },
+    { sourceSection := "6", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "est period or break referred to in section 11, 12, or 13 the employer concerned shall (a)" },
+    { sourceSection := "6", targetSection := "4", targetSubsection := "", targetIdx := some 3, quote := "ration of subsection (1) or (2) of section 4, or section 5. (3) The reference in subsecti" },
+    { sourceSection := "6", targetSection := "5", targetSubsection := "", targetIdx := some 4, quote := "ection (1) or (2) of section 4, or section 5. (3) The reference in subsection (2) (b) to" },
+    { sourceSection := "7", targetSection := "1", targetSubsection := "", targetIdx := some 0, quote := "his Act (other than an order under section 1 (2) but including an order under this subsec" },
+    { sourceSection := "7", targetSection := "1", targetSubsection := "", targetIdx := some 0, quote := "his Act (other than an order under section 1 (2)) shall be laid before each House of the" },
+    { sourceSection := "13", targetSection := "11", targetSubsection := "", targetIdx := some 10, quote := "means a rest period referred to in section 11. (2) Subject to subsection (3), an employee" },
+    { sourceSection := "15", targetSection := "5", targetSubsection := "", targetIdx := some 4, quote := "e due to any matter referred to in section 5, it would not be practicable (if a reference" },
+    { sourceSection := "15", targetSection := "24", targetSubsection := "", targetIdx := some 23, quote := "roved of by the Labour Court under section 24 may specify, for the purposes of subsection" },
+    { sourceSection := "16", targetSection := "15", targetSubsection := "", targetIdx := some 14, quote := "hat year. (2) Without prejudice to section 15, an employer shall not permit a night worker" },
+    { sourceSection := "16", targetSection := "24", targetSubsection := "", targetIdx := some 23, quote := "roved of by the Labour Court under section 24. (3) In subsection (2) special category nigh" },
+    { sourceSection := "16", targetSection := "28", targetSubsection := "", targetIdx := some 27, quote := "a requirement of regulations under section 28 (1) of the Safety, Health and Welfare at Wor" },
+    { sourceSection := "16", targetSection := "13", targetSubsection := "", targetIdx := some 12, quote := "ed to the employee concerned under section 13 (2) (save so much of it as exceeds 24 hours)" },
+    { sourceSection := "16", targetSection := "13", targetSubsection := "", targetIdx := some 12, quote := "ed to the employee concerned under section 13 (3) (save so much of each of those periods a" },
+    { sourceSection := "22", targetSection := "21", targetSubsection := "", targetIdx := some 20, quote := "paid in respect of a day off under section 21, and (b) of an employee's additional day's p" },
+    { sourceSection := "22", targetSection := "21", targetSubsection := "", targetIdx := some 20, quote := "t section. (2) For the purposes of section 21, time off granted to an employee under that" },
+    { sourceSection := "22", targetSection := "19", targetSubsection := "", targetIdx := some 18, quote := "an employee under that section or section 19 shall be regarded as time worked by the empl" },
+    { sourceSection := "24", targetSection := "4", targetSubsection := "", targetIdx := some 3, quote := "ollective agreement referred to in section 4, 15 or 16 or paragraph 4 (a) of the First Sc" },
+    { sourceSection := "24", targetSection := "4", targetSubsection := "", targetIdx := some 3, quote := "ollective agreement referred to in section 4, 15 or 16, the Labour Court is satisfied tha" },
+    { sourceSection := "27", targetSection := "6", targetSubsection := "2", targetIdx := some 5, quote := "of the following sections, namely, section 6(2), sections 11 to 23, or section 26, (b) the p" },
+    { sourceSection := "27", targetSection := "26", targetSubsection := "", targetIdx := some 25, quote := "ection 6(2), sections 11 to 23, or section 26, (b) the provision referred to in section 6(" },
+    { sourceSection := "28", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "ion of a rights commissioner under section 27 and, if the party does so, the Labour Court" },
+    { sourceSection := "28", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "shall be final and conclusive. (7) Section 39 (17) of the Redundancy Payments Act, 1967, s" },
+    { sourceSection := "29", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "t in relation to a complaint under section 27 within 6 weeks from the date on which the de" },
+    { sourceSection := "30", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "by a notice under paragraph (c) of section 39 (17) of the Redundancy Payments Act, 1967 (a" },
+    { sourceSection := "30", targetSection := "28", targetSubsection := "", targetIdx := some 27, quote := "Payments Act, 1967 (as adapted by section 28 (7)) required to attend before the Labour Co" },
+    { sourceSection := "30", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "on under paragraph (e) of the said section 39 (17) (as so adapted) be evidence of the matt" },
+    { sourceSection := "31", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "t provision (within the meaning of section 27) in relation to a particular employee, (b) a" },
+    { sourceSection := "31", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "ar employee, (b) a complaint under section 27, in relation to the matter, has not been pre" },
+    { sourceSection := "31", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "ed by the employee concerned under section 27." },
+    { sourceSection := "34", targetSection := "8", targetSubsection := "", targetIdx := some 7, quote := ") Proceedings for an offence under section 8 or a further offence, in relation to such an" },
+    { sourceSection := "34", targetSection := "10", targetSubsection := "", targetIdx := some 9, quote := "the Minister. (5) Notwithstanding section 10 (4) of the Petty Sessions (Ireland) Act, 185" },
+    { sourceSection := "35", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "ny section of this Act (other than section 6 (2)) or, in the case of a request by the Min" },
+    { sourceSection := "35", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "a section of this Act (other than section 6 (2)) specified in the request. (3) The Commi" },
+    { sourceSection := "35", targetSection := "6", targetSubsection := "", targetIdx := some 5, quote := "de of practice for the purposes of section 6 (2). (4) In preparing a code of practice ref" },
+    { sourceSection := "40", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "in respect of such a failure under section 27, include in proceedings to be instituted by" },
+    { sourceSection := "40", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "ctment referred to in the Table to section 39 (2) a claim for relief in respect of such a" },
+    { sourceSection := "40", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "ights commissioner may grant under section 27 (3) in respect of such a claim and in so far" },
+    { sourceSection := "40", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "he employee the limit specified in section 27 (3) in relation to compensation under that p" },
+    { sourceSection := "40", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "im, (b) subsections (4) and (5) of section 27 shall apply to the hearing of the holidays c" },
+    { sourceSection := "40", targetSection := "27", targetSubsection := "", targetIdx := some 26, quote := "o the hearing of a complaint under section 27 by a rights commissioner. (3) In this sectio" },
+    { sourceSection := "40", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "has the same meaning as it has in section 39. (4) References in this section to the insti" },
+    { sourceSection := "40", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "ctment referred to in the Table to section 39 (2) shall be construed in accordance with su" },
+    { sourceSection := "40", targetSection := "39", targetSubsection := "", targetIdx := some 38, quote := "accordance with subsection (5) of section 39." }
   ]
+
+def validCrossRefs : List CrossRef := validCrossRefs_0
 
 def flaggedCrossRefs : List CrossRef :=
   [
-    { sourceSection := "38", targetSection := "51", targetSubsection := "", quote := "Amendment of section 51 of Safety, Health and Welfare at Work A" }
   ]
 
 def doc : ActDoc :=
@@ -147,22 +140,26 @@ def doc : ActDoc :=
     enacted := "19970507",
     url := "https://www.irishstatutebook.ie/eli/1997/act/20/enacted/en/xml",
     sha256 := "b510aaacf2b23572",
-    sections := sections,
+    chunkSize := 180,
+    sectionChunks := sectionChunks,
     refs := validCrossRefs ++ flaggedCrossRefs }
 
-set_option maxRecDepth 100000 in
-/-- Lean kernel theorem: all section designations in this Act are unique. -/
-theorem unique_section_numbers : doc.hasUniqueSectionNumbers = true := by decide
+private theorem seq_slice_0 : doc.hasSequentialSlice 0 41 = true := by decide
 
-set_option maxRecDepth 100000 in
-/-- Lean kernel theorem: every internal cross-reference in `validCrossRefs`
-    resolves to an existing in-force section (and subsection where present). -/
-theorem valid_refs_checked : doc.allRefsValid validCrossRefs = true := by decide
+/-- Lean kernel theorem: all section slices are numbered strictly 1..N with no duplicates or gaps. -/
+theorem sequential_section_numbers : doc.hasSequentialSlice 0 41 = true := seq_slice_0
 
-set_option maxRecDepth 100000 in
-/-- Lean kernel theorem: every reference in `flaggedCrossRefs` fails resolution
-    against this Act's parsed structure (kernel-proved reference candidates). -/
+private theorem valid_refs_chunk_0 : doc.allWitnessedRefsValid validCrossRefs_0 = true := by decide
+
+/-- O(1)-witnessed Lean kernel theorem: EVERY internal cross-reference in `validCrossRefs`
+    resolves to an existing in-force section (sound by `ActDoc.refValidWitnessed_sound`). -/
+theorem valid_refs_checked : doc.allWitnessedRefsValid validCrossRefs = true :=
+  valid_refs_chunk_0
+
+set_option maxRecDepth 20000 in
+/-- Lean kernel theorem: every reference in `flaggedCrossRefs` genuinely fails resolution
+    across the entire section array of this Act. -/
 theorem flagged_refs_all_fail :
-    flaggedCrossRefs.all (fun r => !doc.refValid r) = true := by decide
+    flaggedCrossRefs.all (fun r => !doc.refExistsAnywhere r) = true := by decide
 
 end IeLaw.Acts.OrganisationOfWorkingTime1997

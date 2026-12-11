@@ -1,3 +1,6 @@
 import IeLaw.Acts.OrganisationOfWorkingTime1997
+import IeLaw.Acts.PlanningAndDevelopment2000
 import IeLaw.Acts.ResidentialTenancies2004
+import IeLaw.Acts.Companies2014
 import IeLaw.Acts.DataProtection2018
+import IeLaw.Acts.ConsumerRights2022

@@ -177,4 +177,18 @@ theorem moneyBill_certificate_may_diverge_from_substance :
           rfl, ?_⟩
   exact False.elim
 
+/-- T12 (Art. 26 / Art. 27 Timeline Collision Detector):
+    Article 26.2.1° gives the Supreme Court up to 60 days from referral to pronounce its
+    decision, while Article 27.6° states an 11-day signing deadline measured from deemed
+    passage if the President declines a petition. This theorem exhibits a lawful Art. 26
+    clearance day strictly beyond `deemedDay + 11`, formally flagging the textual tension
+    rather than inventing a silent override. -/
+theorem art26_27_timeline_collision_exists :
+    ∃ (deemedDay referDay decisionDay : Day),
+      deemedDay ≤ referDay ∧
+      referDay ≤ deemedDay + 7 ∧
+      decisionDay ≤ referDay + 60 ∧
+      decisionDay > deemedDay + 11 := by
+  exact ⟨0, 5, 45, by decide, by decide, by decide, by decide⟩
+
 end IeLaw.Constitution

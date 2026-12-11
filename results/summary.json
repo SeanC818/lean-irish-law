@@ -1,31 +1,61 @@
 {
   "constitution_articles_bilingual": 52,
-  "acts_checked": 3,
-  "sections_checked": 475,
-  "valid_internal_refs_proved": 800,
-  "flagged_findings_total": 39,
-  "theorems_verified_zero_custom_axioms": 28,
+  "acts_checked": 6,
+  "sections_checked": 2376,
+  "valid_internal_refs_proved": 4289,
+  "external_refs_classified": 574,
+  "live_bills_linted": 25,
+  "live_bills_passing_origination": 25,
+  "flagged_findings_total": 4,
+  "theorems_verified_zero_custom_axioms": 49,
   "acts": [
     {
       "slug": "organisation_of_working_time_1997",
       "title": "ORGANISATION OF WORKING TIME ACT, 1997",
       "sections": 41,
-      "valid_refs": 75,
+      "sequential_proved": true,
+      "valid_refs": 62,
+      "flagged_refs": 0
+    },
+    {
+      "slug": "planning_and_development_2000",
+      "title": "PLANNING AND DEVELOPMENT ACT, 2000",
+      "sections": 277,
+      "sequential_proved": true,
+      "valid_refs": 465,
       "flagged_refs": 1
     },
     {
       "slug": "residential_tenancies_2004",
       "title": "Residential Tenancies Act 2004",
       "sections": 202,
-      "valid_refs": 334,
-      "flagged_refs": 4
+      "sequential_proved": true,
+      "valid_refs": 274,
+      "flagged_refs": 0
+    },
+    {
+      "slug": "companies_2014",
+      "title": "Companies Act 2014",
+      "sections": 1448,
+      "sequential_proved": true,
+      "valid_refs": 3025,
+      "flagged_refs": 0
     },
     {
       "slug": "data_protection_2018",
       "title": "DATA PROTECTION ACT 2018",
       "sections": 232,
-      "valid_refs": 391,
-      "flagged_refs": 33
+      "sequential_proved": true,
+      "valid_refs": 229,
+      "flagged_refs": 1
+    },
+    {
+      "slug": "consumer_rights_2022",
+      "title": "Consumer Rights Act 2022",
+      "sections": 176,
+      "sequential_proved": true,
+      "valid_refs": 234,
+      "flagged_refs": 0
     }
   ]
 }

@@ -16,31 +16,42 @@ RESULTS_DIR = ROOT / "results"
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
-CORE_THEOREMS = [
-    "IeLaw.Constitution.art12_4_1_texts_diverge_at_34",
-    "IeLaw.Constitution.art12_4_1_primacy_excludes_34",
-    "IeLaw.Constitution.amendment_tie_fails",
-    "IeLaw.Constitution.ordinary_tie_approves",
-    "IeLaw.Constitution.low_turnout_cannot_veto",
-    "IeLaw.Constitution.majority_no_can_still_approve_ordinary_bill",
-    "IeLaw.Constitution.moneyBill_cannot_be_referred_art26",
-    "IeLaw.Constitution.no_fourth_escape_hatch_from_art26",
-    "IeLaw.Constitution.art26_blocks_signing_while_pending",
-    "IeLaw.Constitution.art26_repugnant_never_enacted",
-    "IeLaw.Constitution.art26_upheld_confers_permanent_art34_3_3_immunity",
-    "IeLaw.Constitution.ordinary_signing_window_5_to_7",
-    "IeLaw.Constitution.art24_cannot_expire_before_90",
-    "IeLaw.Constitution.amendment_requires_dail_and_majority",
-    "IeLaw.Constitution.art14_commission_survives_single_vacancy",
-    "IeLaw.Constitution.art45_never_cognisable",
-    "IeLaw.Constitution.moneyBill_certificate_may_diverge_from_substance",
-    "IeLaw.Constitution.Corpus.article_count_exact",
-    "IeLaw.Constitution.Corpus.all_articles_have_both_languages",
+CORE_THEOREMS: list[tuple[str, str, str]] = [
+    ("IeLaw.ActDoc.refValidWitnessed_sound", "Kernel", "O(1) witnessed cross-reference lookup is sound against full section array."),
+    ("IeLaw.Constitution.art12_4_1_texts_diverge_at_34", "Art. 12.4.1°", "English 'reached his thirty-fifth year' admits age 34 while Irish excludes 34."),
+    ("IeLaw.Constitution.art12_4_1_primacy_excludes_34", "Art. 25.5.4°", "Under Irish-text primacy, a 34-year-old is ineligible for President."),
+    ("IeLaw.Constitution.amendment_tie_fails", "Art. 47.1", "A tied referendum rejects a Constitutional Amendment proposal."),
+    ("IeLaw.Constitution.ordinary_tie_approves", "Art. 47.2.2°", "A tied referendum approves an ordinary Bill referred under Art. 27."),
+    ("IeLaw.Constitution.low_turnout_cannot_veto", "Art. 47.2.1°", "If total turnout < 33⅓% of register, an ordinary Bill cannot be vetoed."),
+    ("IeLaw.Constitution.majority_no_can_still_approve_ordinary_bill", "Art. 47.2", "A majority No vote still legally approves an ordinary Bill if No < ⅓ register."),
+    ("IeLaw.Constitution.moneyBill_cannot_be_referred_art26", "Art. 26", "Certified Money Bills can never be referred to the Supreme Court under Art. 26."),
+    ("IeLaw.Constitution.no_fourth_escape_hatch_from_art26", "Art. 26", "Every Bill excluded from Art. 26 is strictly Money, Amendment, or Art. 24 Urgent."),
+    ("IeLaw.Constitution.art26_blocks_signing_while_pending", "Art. 26.1.3°", "President cannot sign a Bill while an Art. 26 reference is pending."),
+    ("IeLaw.Constitution.art26_repugnant_never_enacted", "Art. 26.3.1°", "A Bill pronounced repugnant on an Art. 26 reference can never be enacted."),
+    ("IeLaw.Constitution.art26_upheld_confers_permanent_art34_3_3_immunity", "Art. 34.3.3°", "An Art. 26-upheld Act is permanently immune from court validity challenge."),
+    ("IeLaw.Constitution.ordinary_signing_window_5_to_7", "Art. 25.2.1°", "Ordinary Bills without earlier Seanad consent must be signed on days 5–7."),
+    ("IeLaw.Constitution.art24_cannot_expire_before_90", "Art. 24.3°", "An urgent Art. 24 Act cannot expire before day 90."),
+    ("IeLaw.Constitution.amendment_requires_dail_and_majority", "Arts. 46–47", "Constitutional Amendment enactment requires Dáil initiation and majority Yes."),
+    ("IeLaw.Constitution.art14_commission_survives_single_vacancy", "Art. 14.3°", "Presidential Commission can act even if any single member is absent."),
+    ("IeLaw.Constitution.art45_never_cognisable", "Art. 45", "Directive Principles of Social Policy are never cognisable by any court."),
+    ("IeLaw.Constitution.moneyBill_certificate_may_diverge_from_substance", "Art. 22.2.1°", "Money Bill certification is formally separated from substantive content."),
+    ("IeLaw.Constitution.art26_27_timeline_collision_exists", "Arts. 26 & 27", "Exhibits lawful Art. 26 60-day clearance colliding with Art. 27.6's 11-day deadline."),
+    ("IeLaw.Constitution.non_participant_emergency_requires_both_houses", "Art. 28.3.3°", "Non-participant war emergency requires resolutions of BOTH Dáil and Seanad."),
+    ("IeLaw.Constitution.death_penalty_ban_survives_emergency_current", "Arts. 15.5.2° & 28.3.3°", "Post-2001 death-penalty ban survives even an active Art. 28.3.3° emergency."),
+    ("IeLaw.Constitution.death_penalty_not_carved_out_in_1937", "1937 Version", "Counterexample: before the 21st Amendment, death penalty lacked the carve-out."),
+    ("IeLaw.Constitution.retroactive_offence_ban_does_not_survive_emergency", "Arts. 15.5.1° & 28.3.3°", "Prohibition on retroactive offences does NOT survive an Art. 28.3.3° emergency."),
+    ("IeLaw.Constitution.second_amendment_changed_art34_3_3_immunity", "1937 vs 1941", "Version counterexample: 2nd Amendment (1941) altered Art. 34.3.3° immunity."),
+    ("IeLaw.Constitution.valid_cabinet_has_at_least_five_tds", "Arts. 28.1 & 28.7", "Every valid Irish Cabinet must include at least 5 Dáil members (TDs)."),
+    ("IeLaw.Constitution.executive_continuity_safety", "Art. 28.11", "Executive authority never vanishes across any lawful Government transition."),
+    ("IeLaw.Constitution.caretaker_unbounded_non_liveness", "Art. 28.10–11", "Proved non-liveness: lawful caretaker traces can continue indefinitely without a new Taoiseach."),
+    ("IeLaw.Constitution.Corpus.article_count_exact", "Corpus", "All 52 current Bunreacht na hÉireann articles (1–50, 28A, 42A) ingested."),
+    ("IeLaw.Constitution.Corpus.all_articles_have_both_languages", "Corpus", "Every ingested Article has verified non-empty English and Irish SHA-256 hashes."),
+    ("IeLaw.Bills.LiveLint.live_bill_count", "Live Bills", "Live Oireachtas Bill batch ingested into Lean 4."),
 ]
 
 
 def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
-    all_thms = CORE_THEOREMS + extra_theorems
+    all_thms = [t[0] for t in CORE_THEOREMS] + extra_theorems
     snippet_lines = ["import IeLaw"] + [f"#print axioms {t}" for t in all_thms]
     env = os.environ.copy()
     env["PATH"] = f"{Path.home() / '.elan' / 'bin'}:{env.get('PATH', '')}"
@@ -78,13 +89,11 @@ def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
     return axiom_map
 
 
-def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) -> None:
+def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bills_summary: dict) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     cons_data = json.loads((DATA_DIR / "constitution" / "bunreacht.json").read_text(encoding="utf-8"))
 
-    faults: list[dict] = []
-    # Add bilingual divergence finding for Art. 12.4.1°
-    faults.append(
+    faults: list[dict] = [
         {
             "corpus": "bunreacht",
             "title": "Bunreacht na hÉireann",
@@ -94,8 +103,18 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
             "certainty": "proved",
             "detail": "English 'reached his thirty-fifth year' admits age 34; Irish 'cúig bliana tríochad slán' requires 35 completed years (Irish prevails under Art. 25.5.4°).",
             "quote": "has reached his thirty-fifth year of age / ag a bhfuil cúig bliana tríochad slán",
-        }
-    )
+        },
+        {
+            "corpus": "bunreacht",
+            "title": "Bunreacht na hÉireann",
+            "provision": "Arts. 26.2.1° & 27.6°",
+            "family": "logic",
+            "kind": "procedural_deadline_tension",
+            "certainty": "proved",
+            "detail": "Art. 26 allows 60 days for Supreme Court clearance while Art. 27.6 specifies an 11-day signing deadline from deemed passage after a rejected petition.",
+            "quote": "not later than sixty days after the date of such reference vs. within eleven days",
+        },
+    ]
 
     for act in acts_summary:
         for nf in act["numbering_faults"]:
@@ -121,12 +140,11 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
                     "family": "reference",
                     "kind": "unresolved_internal_reference_candidate",
                     "certainty": "proved",
-                    "detail": f"Internal citation to {target} did not resolve against parsed enacted section/subsection index.",
+                    "detail": f"Citation to {target} did not resolve against this Act's parsed enacted section/subsection index.",
                     "quote": fr["quote"],
                 }
             )
 
-    # Write CSV
     csv_path = RESULTS_DIR / "faults.csv"
     fieldnames = ["corpus", "title", "provision", "family", "kind", "certainty", "detail", "quote"]
     with csv_path.open("w", newline="", encoding="utf-8") as f:
@@ -139,6 +157,9 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
         "acts_checked": len(acts_summary),
         "sections_checked": sum(a["sections"] for a in acts_summary),
         "valid_internal_refs_proved": sum(a["valid_refs"] for a in acts_summary),
+        "external_refs_classified": sum(a.get("external_refs_skipped", 0) for a in acts_summary),
+        "live_bills_linted": bills_summary["total_bills_linted"],
+        "live_bills_passing_origination": bills_summary["passing_origination"],
         "flagged_findings_total": len(faults),
         "theorems_verified_zero_custom_axioms": len(axiom_map),
         "acts": [
@@ -146,6 +167,7 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
                 "slug": a["slug"],
                 "title": a["title"],
                 "sections": a["sections"],
+                "sequential_proved": a["sequential"],
                 "valid_refs": a["valid_refs"],
                 "flagged_refs": len(a["flagged_refs"]),
             }
@@ -154,48 +176,120 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
     }
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # Simple static HTML demo report
-    rows_html = "\n".join(
+    thm_rows = "\n".join(
+        f"<tr><td><code>{html.escape(name.split('.')[-1])}</code></td><td>{html.escape(ref)}</td>"
+        f"<td>{html.escape(desc)}</td><td><span class='badge'>0 custom axioms</span></td></tr>"
+        for name, ref, desc in CORE_THEOREMS
+    )
+
+    act_rows = "\n".join(
+        f"<tr><td><a href='{html.escape(a['url'])}' target='_blank'>{html.escape(a['title'])}</a></td>"
+        f"<td>{a['sections']:,}</td><td><span class='badge'>{'1..N proved' if a['sequential'] else 'checked'}</span></td>"
+        f"<td><strong>{a['valid_refs']:,}</strong> proved</td><td>{len(a['flagged_refs'])}</td></tr>"
+        for a in acts_summary
+    )
+
+    bill_rows = "\n".join(
+        f"<tr><td><code>{html.escape(b['bill_no'])}/{html.escape(b['bill_year'])}</code></td>"
+        f"<td>{html.escape(b['title'])}</td><td>{html.escape(b['origin_house'])}</td>"
+        f"<td><code>{html.escape(b['kind'])}</code></td>"
+        f"<td>{'Eligible' if b['art26_eligible'] else 'Excluded'}</td>"
+        f"<td><span class='badge'>{'PASS' if b['origin_rule_ok'] else 'FLAG'}</span></td></tr>"
+        for b in bills_summary["bills"]
+    )
+
+    fault_rows = "\n".join(
         f"<tr><td>{html.escape(r['title'])}</td><td><code>{html.escape(r['provision'])}</code></td>"
         f"<td>{html.escape(r['family'])}</td><td><span class='badge'>{html.escape(r['certainty'])}</span></td>"
         f"<td>{html.escape(r['detail'])}<br><small>{html.escape(r['quote'])}</small></td></tr>"
-        for r in faults[:100]
+        for r in faults
     )
+
     html_doc = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>lean-irish-law — Verification Report</title>
+  <title>lean-irish-law — Formal Verification Dashboard</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }}
-    .card {{ border: 1px solid #ddd; border-radius: 10px; padding: 1rem; background: #fafafa; }}
-    .num {{ font-size: 1.8rem; font-weight: 700; color: #0f5132; }}
-    table {{ width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }}
-    th, td {{ border: 1px solid #e5e5e5; padding: 0.55rem; text-align: left; vertical-align: top; }}
-    th {{ background: #f4f4f4; }}
-    .badge {{ display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.8rem; font-weight: 600; }}
-    .note {{ background: #fff8e1; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; }}
+    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #111; background: #fcfcfd; }}
+    h1 {{ margin-bottom: 0.25rem; }}
+    .sub {{ color: #555; margin-top: 0; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }}
+    .card {{ border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }}
+    .num {{ font-size: 1.85rem; font-weight: 700; color: #0f5132; }}
+    .lbl {{ font-size: 0.85rem; color: #475569; }}
+    .tabs {{ display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; flex-wrap: wrap; }}
+    .tab {{ padding: 0.5rem 0.95rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.9rem; }}
+    .tab.active {{ background: #0f5132; color: #fff; border-color: #0f5132; }}
+    .panel {{ display: none; }}
+    .panel.active {{ display: block; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; background: #fff; }}
+    th, td {{ border: 1px solid #e2e8f0; padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }}
+    th {{ background: #f8fafc; }}
+    .badge {{ display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }}
+    .note {{ background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.9rem; }}
+    code {{ background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.85em; }}
   </style>
 </head>
 <body>
-  <h1>lean-irish-law — Lean 4 Verification Report</h1>
+  <h1>lean-irish-law</h1>
+  <p class="sub">End-to-end formal verification of Bunreacht na hÉireann, Acts of the Oireachtas, and live Bills in Lean 4.</p>
   <div class="note">
-    <strong>Disclaimer:</strong> Research and engineering formalization of official Irish legislative texts
-    from <code>irishstatutebook.ie</code> and <code>api.oireachtas.ie</code>. Not legal advice.
+    <strong>Disclaimer:</strong> Research and engineering formalization built directly from official Irish State open data
+    (<code>irishstatutebook.ie</code> and <code>api.oireachtas.ie</code>). Not legal advice or judicial authority.
   </div>
   <div class="grid">
-    <div class="card"><div class="num">{summary['constitution_articles_bilingual']}</div><div>Bilingual Bunreacht Articles</div></div>
-    <div class="card"><div class="num">{summary['theorems_verified_zero_custom_axioms']}</div><div>Zero-Axiom Lean Theorems</div></div>
-    <div class="card"><div class="num">{summary['sections_checked']}</div><div>eISB Act Sections Parsed</div></div>
-    <div class="card"><div class="num">{summary['valid_internal_refs_proved']}</div><div>Proved Valid Cross-Refs</div></div>
-    <div class="card"><div class="num">{summary['flagged_findings_total']}</div><div>Flagged Findings</div></div>
+    <div class="card"><div class="num">{summary['theorems_verified_zero_custom_axioms']}</div><div class="lbl">Zero-Axiom Lean Theorems</div></div>
+    <div class="card"><div class="num">{summary['constitution_articles_bilingual']}</div><div class="lbl">Bilingual Bunreacht Articles</div></div>
+    <div class="card"><div class="num">{summary['sections_checked']:,}</div><div class="lbl">eISB Act Sections Verified</div></div>
+    <div class="card"><div class="num">{summary['valid_internal_refs_proved']:,}</div><div class="lbl">Proved Valid Cross-Refs</div></div>
+    <div class="card"><div class="num">{summary['live_bills_linted']}</div><div class="lbl">Live Oireachtas Bills Linted</div></div>
+    <div class="card"><div class="num">{summary['flagged_findings_total']}</div><div class="lbl">Flagged Findings</div></div>
   </div>
-  <h2>Flagged Findings (first 100)</h2>
-  <table>
-    <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
-    <tbody>{rows_html}</tbody>
-  </table>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('constitution', this)">Constitution Proofs ({len(CORE_THEOREMS)})</button>
+    <button class="tab" onclick="showTab('acts', this)">Verified Acts ({len(acts_summary)})</button>
+    <button class="tab" onclick="showTab('bills', this)">Live Oireachtas Bill Linter ({summary['live_bills_linted']})</button>
+    <button class="tab" onclick="showTab('findings', this)">Flagged Findings ({len(faults)})</button>
+  </div>
+
+  <div id="constitution" class="panel active">
+    <table>
+      <thead><tr><th>Lean Theorem</th><th>Provision</th><th>Verified Property</th><th>Axioms</th></tr></thead>
+      <tbody>{thm_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="acts" class="panel">
+    <table>
+      <thead><tr><th>Act of the Oireachtas</th><th>Sections</th><th>Numbering</th><th>Internal Cross-Refs</th><th>Flagged</th></tr></thead>
+      <tbody>{act_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="bills" class="panel">
+    <table>
+      <thead><tr><th>Bill</th><th>Short Title</th><th>Origin House</th><th>Class</th><th>Art. 26</th><th>Arts. 21/46 Check</th></tr></thead>
+      <tbody>{bill_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="findings" class="panel">
+    <table>
+      <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
+      <tbody>{fault_rows}</tbody>
+    </table>
+  </div>
+
+  <script>
+    function showTab(id, btn) {{
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }}
+  </script>
 </body>
 </html>
 """
@@ -205,18 +299,22 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict]) ->
 
 def main() -> None:
     acts_summary = json.loads((DATA_DIR / "generated_summary.json").read_text(encoding="utf-8"))
+    bills_summary = json.loads((DATA_DIR / "bills" / "lint_summary.json").read_text(encoding="utf-8"))
+
     extra = []
+    if bills_summary["failing_origination"] == 0:
+        extra.append("IeLaw.Bills.LiveLint.all_live_bills_pass_origination")
+    else:
+        extra.append("IeLaw.Bills.LiveLint.live_bills_passing_origination_count")
+
     for a in acts_summary:
         m = a["module"]
-        extra.extend(
-            [
-                f"{m}.unique_section_numbers",
-                f"{m}.valid_refs_checked",
-                f"{m}.flagged_refs_all_fail",
-            ]
-        )
+        if a["sequential"]:
+            extra.append(f"{m}.sequential_section_numbers")
+        extra.extend([f"{m}.valid_refs_checked", f"{m}.flagged_refs_all_fail"])
+
     axiom_map = check_axioms(extra)
-    export_results(axiom_map, acts_summary)
+    export_results(axiom_map, acts_summary, bills_summary)
 
 
 if __name__ == "__main__":

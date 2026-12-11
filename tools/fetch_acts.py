@@ -15,11 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "acts"
 USER_AGENT = "lean-irish-law/0.1 (research; https://github.com/SeanC818/lean-irish-law)"
 
-# Starter high-impact Acts of the Oireachtas (expandable by adding (year, number, slug))
+# Six major Acts of the Oireachtas (expandable by adding (year, number, slug))
 STARTER_ACTS: list[tuple[int, int, str]] = [
     (1997, 20, "organisation_of_working_time_1997"),
+    (2000, 30, "planning_and_development_2000"),
     (2004, 27, "residential_tenancies_2004"),
+    (2014, 38, "companies_2014"),
     (2018, 7, "data_protection_2018"),
+    (2022, 37, "consumer_rights_2022"),
 ]
 
 
@@ -28,7 +31,7 @@ def fetch_cached(url: str, dest: Path, force: bool = False) -> bytes:
     if dest.exists() and not force:
         return dest.read_bytes()
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=45) as resp:
         raw = resp.read()
     dest.write_bytes(raw)
     time.sleep(0.6)
@@ -37,9 +40,7 @@ def fetch_cached(url: str, dest: Path, force: bool = False) -> bytes:
 
 def clean_xml_bytes(raw: bytes) -> str:
     text = raw.decode("utf-8", errors="replace")
-    # Strip external DTD reference so stdlib ElementTree parses offline safely
     text = re.sub(r"<!DOCTYPE[^>]*>", "", text)
-    # Replace common named HTML entities that occasionally appear in older eISB XML
     entities = {
         "&nbsp;": " ",
         "&mdash;": "—",
@@ -74,13 +75,57 @@ def elem_text(el: ET.Element) -> str:
     return re.sub(r"\s+", " ", raw).strip()
 
 
-# Match internal section citations in Irish statutory prose:
-# e.g. "section 17", "section 17(2)", "section 17A", "sections 14 and 15"
-# Avoid external references like "section 5 of the Act of 1990" or "section 5 of that Act".
-INTERNAL_SEC_RE = re.compile(
-    r"\bsection\s+(\d+[A-Za-z]?)(?:\((\d+[A-Za-z]?)\))?(?!\s+of\s+(?:the|that|an|any|a)\b)",
+# Sections whose entire purpose is amending/patching another Act
+AMENDING_SECTION_TITLE_RE = re.compile(
+    r"^(?:Amendment|Amendments|Insertion|Substitution|Repeal|Repeals|Revocation|Consequential\s+amendment)\s+of\b",
     re.IGNORECASE,
 )
+
+# Match section citations: e.g. "section 17", "section 17(2)", "section 33AK(5)(b)"
+SEC_REF_RE = re.compile(
+    r"\bsection\s+(\d+[A-Z]{0,3})(?:\((\d+[A-Za-z]?)\))?(?:\([a-z0-9]+\))*",
+    re.IGNORECASE,
+)
+
+# Trailing context proving a citation refers to ANOTHER Act / Regulation
+EXTERNAL_AFTER_RE = re.compile(
+    r"^\s*(?:,\s*(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)*"
+    r"(?:(?:and|or)\s+(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\([^)]+\))*)\s*)?"
+    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|(?:of|into|in)\s+(?:the\b|that\b|an?\b|any\b|each\b|[A-Z]))",
+    re.IGNORECASE,
+)
+
+# Leading context proving a citation is inside an external Act/SI name or amending phrase
+EXTERNAL_BEFORE_RE = re.compile(
+    r"(?:Act\s+\d{4}\s*\($|Act,?\s*\d{4}\s+is\s+amended|Principal\s+Act\s+is\s+amended|"
+    r"Regulations\s+\d{4}|of\s+the\s+Act\s+of\s+\d{4}\s+is\s+amended|"
+    r"\bthat\s+$|\bin\s+this\s+$)",
+    re.IGNORECASE,
+)
+
+
+def is_external_citation(full_text: str, start: int, end: int) -> bool:
+    before = full_text[max(0, start - 90) : start]
+    after = full_text[end : min(len(full_text), end + 130)]
+    matched = full_text[start:end]
+    # "In this section 2010 Audits Regulations means..." -> year token, not a section number
+    if re.search(r"\bin\s+this\s+$", before, re.IGNORECASE):
+        return True
+    # "that section 128(4)" -> refers back to an earlier external Act
+    if re.search(r"\bthat\s+$", before, re.IGNORECASE):
+        return True
+    if EXTERNAL_AFTER_RE.match(after):
+        return True
+    if EXTERNAL_BEFORE_RE.search(before):
+        return True
+    if re.match(r"^\s*\)\s*(?:\([^)]+\)\s*)?Regulations\b", after, re.IGNORECASE):
+        return True
+    if re.match(r"^\s*,?\s*(?:\([a-z0-9]+\)\s*,?\s*)?by\s+(?:the\s+)?(?:insertion|deletion|substitution|repeal)\b", after, re.IGNORECASE):
+        return True
+    # Sanity guard: 4-digit year followed by Capitalized Act/Regulations name
+    if re.match(r"^section\s+(?:19|20)\d{2}$", matched, re.IGNORECASE) and re.match(r"^\s+[A-Z]", after):
+        return True
+    return False
 
 
 def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> dict:
@@ -93,6 +138,7 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
     sections: list[dict] = []
     seen_numbers: dict[str, int] = {}
     numbering_faults: list[dict] = []
+    external_ref_count = 0
 
     body = root.find("body")
     search_root = body if body is not None else root
@@ -112,7 +158,6 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
                 s_txt = elem_text(sn).strip("() .")
                 if s_txt and s_txt not in subsecs:
                     subsecs.append(s_txt)
-        # Older eISB XML puts subsections in <p> tags like "1.(1) ..." or "(2) ..."
         for p in sec.findall("./p"):
             pt = elem_text(p)
             m_sub = re.match(r"^(?:\d+[A-Za-z]?\.\s*—\s*|\d+[A-Za-z]?\.\s*)?\((\d+[A-Za-z]?)\)", pt)
@@ -122,21 +167,28 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
                     subsecs.append(s_txt)
 
         full_text = elem_text(sec)
+        is_amending_section = bool(AMENDING_SECTION_TITLE_RE.match(sec_title)) or bool(
+            re.search(r"\bAct\s+(?:of\s+)?\d{4}\s+is\s+amended\b", full_text[:300], re.IGNORECASE)
+        )
+
         refs: list[dict] = []
-        for m in INTERNAL_SEC_RE.finditer(full_text):
-            target_sec = m.group(1)
-            target_sub = m.group(2) or ""
-            # Capture short surrounding quote
-            s_idx = max(0, m.start() - 30)
-            e_idx = min(len(full_text), m.end() + 40)
-            quote = full_text[s_idx:e_idx].strip()
-            refs.append(
-                {
-                    "target_section": target_sec,
-                    "target_subsection": target_sub,
-                    "quote": quote,
-                }
-            )
+        if not is_amending_section:
+            for m in SEC_REF_RE.finditer(full_text):
+                if is_external_citation(full_text, m.start(), m.end()):
+                    external_ref_count += 1
+                    continue
+                target_sec = m.group(1)
+                target_sub = m.group(2) or ""
+                s_idx = max(0, m.start() - 35)
+                e_idx = min(len(full_text), m.end() + 45)
+                quote = full_text[s_idx:e_idx].strip()
+                refs.append(
+                    {
+                        "target_section": target_sec,
+                        "target_subsection": target_sub,
+                        "quote": quote,
+                    }
+                )
 
         seen_numbers[sec_num] = seen_numbers.get(sec_num, 0) + 1
         if seen_numbers[sec_num] > 1:
@@ -160,7 +212,6 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
             }
         )
 
-    # Check skipped purely-numeric section designations in order
     numeric_secs = [int(s["number"]) for s in sections if s["number"].isdigit()]
     for prev, curr in zip(numeric_secs, numeric_secs[1:]):
         if curr > prev + 1:
@@ -184,6 +235,7 @@ def parse_act_xml(raw: bytes, year: int, number: int, slug: str, url: str) -> di
         "sha256": hashlib.sha256(raw).hexdigest(),
         "section_count": len(sections),
         "ref_count": sum(len(s["refs"]) for s in sections),
+        "external_ref_count": external_ref_count,
         "sections": sections,
         "numbering_faults": numbering_faults,
     }
@@ -200,7 +252,8 @@ def main() -> None:
         json_path.write_text(json.dumps(parsed, indent=2, ensure_ascii=False), encoding="utf-8")
         print(
             f"[act:{slug}] {parsed['title']} -> "
-            f"{parsed['section_count']} sections, {parsed['ref_count']} internal refs, "
+            f"{parsed['section_count']} sections, {parsed['ref_count']} internal refs "
+            f"({parsed['external_ref_count']} external skipped), "
             f"{len(parsed['numbering_faults'])} numbering notes"
         )
         index.append(
@@ -211,6 +264,7 @@ def main() -> None:
                 "title": parsed["title"],
                 "section_count": parsed["section_count"],
                 "ref_count": parsed["ref_count"],
+                "external_ref_count": parsed["external_ref_count"],
                 "json": str(json_path.relative_to(ROOT)),
             }
         )
