@@ -3,4 +3,6 @@ name = "lean-irish-law"
 version = "0.1.0"
 description = "End-to-end formal verification and structural linting of Irish law in Lean 4"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pypdf>=7.3.1",
+]

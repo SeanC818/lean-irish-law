@@ -7,5 +7,7 @@ import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
 import IeLaw.Constitution.Theorems
 import IeLaw.Acts
+import IeLaw.Revised
 import IeLaw.Bills.LiveLint
+import IeLaw.Bills.PdfLint
 import IeLaw.Sim

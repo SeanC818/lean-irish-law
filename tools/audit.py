@@ -89,7 +89,14 @@ def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
     return axiom_map
 
 
-def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bills_summary: dict) -> None:
+def export_results(
+    axiom_map: dict[str, list[str]],
+    acts_summary: list[dict],
+    revised_summary: list[dict],
+    bills_summary: dict,
+    pdf_bills_summary: list[dict],
+    logic_findings: list[dict],
+) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     cons_data = json.loads((DATA_DIR / "constitution" / "bunreacht.json").read_text(encoding="utf-8"))
 
@@ -115,35 +122,11 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
             "quote": "not later than sixty days after the date of such reference vs. within eleven days",
         },
     ]
+    faults.extend(logic_findings)
 
-    for act in acts_summary:
-        for nf in act["numbering_faults"]:
-            faults.append(
-                {
-                    "corpus": act["slug"],
-                    "title": act["title"],
-                    "provision": nf["provision"],
-                    "family": nf["family"],
-                    "kind": nf["kind"],
-                    "certainty": nf["basis"],
-                    "detail": nf["detail"],
-                    "quote": "",
-                }
-            )
-        for fr in act["flagged_refs"]:
-            target = f"s.{fr['target_section']}" + (f"({fr['target_subsection']})" if fr["target_subsection"] else "")
-            faults.append(
-                {
-                    "corpus": act["slug"],
-                    "title": act["title"],
-                    "provision": f"s.{fr['source_section']}",
-                    "family": "reference",
-                    "kind": "unresolved_internal_reference_candidate",
-                    "certainty": "proved",
-                    "detail": f"Citation to {target} did not resolve against this Act's parsed enacted section/subsection index.",
-                    "quote": fr["quote"],
-                }
-            )
+    # Sort so wording/outdated/logic/missing show first alongside repealed refs
+    priority = {"logic": 0, "wording": 1, "outdated": 2, "numbering": 3, "reference": 4}
+    faults.sort(key=lambda r: (priority.get(r["family"], 9), 0 if r["kind"] == "cites_missing_section" else 1, r["title"]))
 
     csv_path = RESULTS_DIR / "faults.csv"
     fieldnames = ["corpus", "title", "provision", "family", "kind", "certainty", "detail", "quote"]
@@ -152,27 +135,26 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
         writer.writeheader()
         writer.writerows(faults)
 
+    by_family: dict[str, int] = {}
+    for f in faults:
+        by_family[f["family"]] = by_family.get(f["family"], 0) + 1
+
     summary = {
-        "constitution_articles_bilingual": cons_data["article_count"],
-        "acts_checked": len(acts_summary),
-        "sections_checked": sum(a["sections"] for a in acts_summary),
-        "valid_internal_refs_proved": sum(a["valid_refs"] for a in acts_summary),
-        "external_refs_classified": sum(a.get("external_refs_skipped", 0) for a in acts_summary),
-        "live_bills_linted": bills_summary["total_bills_linted"],
-        "live_bills_passing_origination": bills_summary["passing_origination"],
-        "flagged_findings_total": len(faults),
         "theorems_verified_zero_custom_axioms": len(axiom_map),
-        "acts": [
-            {
-                "slug": a["slug"],
-                "title": a["title"],
-                "sections": a["sections"],
-                "sequential_proved": a["sequential"],
-                "valid_refs": a["valid_refs"],
-                "flagged_refs": len(a["flagged_refs"]),
-            }
-            for a in acts_summary
-        ],
+        "constitution_articles_bilingual": cons_data["article_count"],
+        "enacted_acts_checked": len(acts_summary),
+        "enacted_sections_checked": sum(a["sections"] for a in acts_summary),
+        "enacted_valid_refs_proved": sum(a["valid_refs"] for a in acts_summary),
+        "revised_acts_checked": len(revised_summary),
+        "revised_sections_checked": sum(a["sections"] for a in revised_summary),
+        "revised_repealed_sections": sum(a["repealed_sections"] for a in revised_summary),
+        "revised_valid_refs_proved": sum(a["valid_refs"] for a in revised_summary),
+        "revised_broken_refs_proved": sum(a["broken_refs"] for a in revised_summary),
+        "live_bills_procedure_linted": bills_summary["total_bills_linted"],
+        "live_bill_pdfs_linted": len(pdf_bills_summary),
+        "live_bill_pdf_refs_proved": sum(b["valid_ref_count"] for b in pdf_bills_summary),
+        "total_findings": len(faults),
+        "findings_by_family": by_family,
     }
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -182,11 +164,27 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
         for name, ref, desc in CORE_THEOREMS
     )
 
+    rev_rows = "\n".join(
+        f"<tr><td><a href='{html.escape(a['url'])}' target='_blank'>{html.escape(a['title'])}</a></td>"
+        f"<td>{a['sections']:,}</td><td>{a['repealed_sections']}</td>"
+        f"<td><strong>{a['valid_refs']:,}</strong> proved</td>"
+        f"<td><span class='badge {'warn' if a['broken_refs'] else ''}'>{a['broken_refs']} proved</span></td></tr>"
+        for a in revised_summary
+    )
+
     act_rows = "\n".join(
         f"<tr><td><a href='{html.escape(a['url'])}' target='_blank'>{html.escape(a['title'])}</a></td>"
         f"<td>{a['sections']:,}</td><td><span class='badge'>{'1..N proved' if a['sequential'] else 'checked'}</span></td>"
         f"<td><strong>{a['valid_refs']:,}</strong> proved</td><td>{len(a['flagged_refs'])}</td></tr>"
         for a in acts_summary
+    )
+
+    pdf_bill_rows = "\n".join(
+        f"<tr><td><a href='{html.escape(b['url'])}' target='_blank'><code>{html.escape(b['bill_id'])}</code></a></td>"
+        f"<td>{html.escape(b['title'])}</td><td>{b['pages']} pp</td><td>{b['section_count']}</td>"
+        f"<td><strong>{b['valid_ref_count']}</strong> proved</td>"
+        f"<td><span class='badge {'warn' if b['broken_ref_count'] else ''}'>{b['broken_ref_count']}</span></td></tr>"
+        for b in pdf_bills_summary
     )
 
     bill_rows = "\n".join(
@@ -199,10 +197,18 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
     )
 
     fault_rows = "\n".join(
-        f"<tr><td>{html.escape(r['title'])}</td><td><code>{html.escape(r['provision'])}</code></td>"
-        f"<td>{html.escape(r['family'])}</td><td><span class='badge'>{html.escape(r['certainty'])}</span></td>"
-        f"<td>{html.escape(r['detail'])}<br><small>{html.escape(r['quote'])}</small></td></tr>"
+        f"<tr data-family='{html.escape(r['family'])}'><td>{html.escape(r['title'])}</td>"
+        f"<td><code>{html.escape(r['provision'])}</code></td>"
+        f"<td><code>{html.escape(r['family'])}</code></td>"
+        f"<td><span class='badge {'warn' if r['certainty'] != 'proved' else ''}'>{html.escape(r['certainty'])}</span></td>"
+        f"<td>{html.escape(r['detail'])}<br><small style='color:#475569'>{html.escape(r['quote'])}</small></td></tr>"
         for r in faults
+    )
+
+    total_refs_proved = (
+        summary["enacted_valid_refs_proved"]
+        + summary["revised_valid_refs_proved"]
+        + summary["live_bill_pdf_refs_proved"]
     )
 
     html_doc = f"""<!doctype html>
@@ -211,74 +217,101 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
   <meta charset="utf-8">
   <title>lean-irish-law — Formal Verification Dashboard</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #111; background: #fcfcfd; }}
+    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 1160px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #111; background: #fcfcfd; }}
     h1 {{ margin-bottom: 0.25rem; }}
     .sub {{ color: #555; margin-top: 0; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }}
     .card {{ border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }}
-    .num {{ font-size: 1.85rem; font-weight: 700; color: #0f5132; }}
-    .lbl {{ font-size: 0.85rem; color: #475569; }}
+    .num {{ font-size: 1.8rem; font-weight: 700; color: #0f5132; }}
+    .lbl {{ font-size: 0.84rem; color: #475569; }}
     .tabs {{ display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; flex-wrap: wrap; }}
-    .tab {{ padding: 0.5rem 0.95rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.9rem; }}
+    .tab {{ padding: 0.5rem 0.95rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.88rem; }}
     .tab.active {{ background: #0f5132; color: #fff; border-color: #0f5132; }}
     .panel {{ display: none; }}
     .panel.active {{ display: block; }}
-    table {{ width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; background: #fff; }}
-    th, td {{ border: 1px solid #e2e8f0; padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; background: #fff; }}
+    th, td {{ border: 1px solid #e2e8f0; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }}
     th {{ background: #f8fafc; }}
-    .badge {{ display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }}
-    .note {{ background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.9rem; }}
-    code {{ background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.85em; }}
+    .badge {{ display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #d1e7dd; color: #0f5132; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }}
+    .badge.warn {{ background: #fef3c7; color: #92400e; }}
+    .note {{ background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.88rem; }}
+    code {{ background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.84em; }}
+    .filter-bar {{ display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }}
+    select {{ padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1; }}
   </style>
 </head>
 <body>
   <h1>lean-irish-law</h1>
-  <p class="sub">End-to-end formal verification of Bunreacht na hÉireann, Acts of the Oireachtas, and live Bills in Lean 4.</p>
+  <p class="sub">End-to-end Lean 4 formal verification of Bunreacht na hÉireann, consolidated LRC Revised Acts, eISB Acts, and live 2026 Oireachtas Bills.</p>
   <div class="note">
-    <strong>Disclaimer:</strong> Research and engineering formalization built directly from official Irish State open data
-    (<code>irishstatutebook.ie</code> and <code>api.oireachtas.ie</code>). Not legal advice or judicial authority.
+    <strong>Disclaimer:</strong> Research and software-engineering formalization built directly from official Irish State open data
+    (<code>irishstatutebook.ie</code>, <code>revisedacts.lawreform.ie</code>, and <code>api.oireachtas.ie</code>). Not legal advice or judicial authority.
   </div>
   <div class="grid">
     <div class="card"><div class="num">{summary['theorems_verified_zero_custom_axioms']}</div><div class="lbl">Zero-Axiom Lean Theorems</div></div>
     <div class="card"><div class="num">{summary['constitution_articles_bilingual']}</div><div class="lbl">Bilingual Bunreacht Articles</div></div>
-    <div class="card"><div class="num">{summary['sections_checked']:,}</div><div class="lbl">eISB Act Sections Verified</div></div>
-    <div class="card"><div class="num">{summary['valid_internal_refs_proved']:,}</div><div class="lbl">Proved Valid Cross-Refs</div></div>
-    <div class="card"><div class="num">{summary['live_bills_linted']}</div><div class="lbl">Live Oireachtas Bills Linted</div></div>
-    <div class="card"><div class="num">{summary['flagged_findings_total']}</div><div class="lbl">Flagged Findings</div></div>
+    <div class="card"><div class="num">{summary['revised_sections_checked']:,}</div><div class="lbl">Consolidated Revised Sections</div></div>
+    <div class="card"><div class="num">{total_refs_proved:,}</div><div class="lbl">Total Valid Cross-Refs Proved</div></div>
+    <div class="card"><div class="num">{summary['revised_broken_refs_proved']}</div><div class="lbl">Proved Broken/Repealed Refs</div></div>
+    <div class="card"><div class="num">{summary['live_bills_procedure_linted']}</div><div class="lbl">Live 2026 Bills Linted</div></div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="showTab('constitution', this)">Constitution Proofs ({len(CORE_THEOREMS)})</button>
-    <button class="tab" onclick="showTab('acts', this)">Verified Acts ({len(acts_summary)})</button>
-    <button class="tab" onclick="showTab('bills', this)">Live Oireachtas Bill Linter ({summary['live_bills_linted']})</button>
-    <button class="tab" onclick="showTab('findings', this)">Flagged Findings ({len(faults)})</button>
+    <button class="tab active" onclick="showTab('findings', this)">Real Law Findings ({len(faults)})</button>
+    <button class="tab" onclick="showTab('revised', this)">Consolidated Revised Acts ({len(revised_summary)})</button>
+    <button class="tab" onclick="showTab('constitution', this)">Constitution Proofs ({len(CORE_THEOREMS)})</button>
+    <button class="tab" onclick="showTab('bills', this)">Live 2026 Bill Linter ({len(pdf_bills_summary)} PDFs / {summary['live_bills_procedure_linted']} Bills)</button>
+    <button class="tab" onclick="showTab('acts', this)">Enacted eISB Acts ({len(acts_summary)})</button>
   </div>
 
-  <div id="constitution" class="panel active">
+  <div id="findings" class="panel active">
+    <div class="filter-bar">
+      <label for="fam">Filter family:</label>
+      <select id="fam" onchange="filterFindings(this.value)">
+        <option value="all">All ({len(faults)})</option>
+        <option value="wording">wording ({by_family.get('wording', 0)})</option>
+        <option value="outdated">outdated ({by_family.get('outdated', 0)})</option>
+        <option value="logic">logic ({by_family.get('logic', 0)})</option>
+        <option value="reference">reference ({by_family.get('reference', 0)})</option>
+      </select>
+    </div>
+    <table id="findings-table">
+      <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
+      <tbody>{fault_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="revised" class="panel">
+    <table>
+      <thead><tr><th>Consolidated LRC Revised Act</th><th>Total Sections</th><th>Repealed</th><th>Valid Live Refs</th><th>Broken/Repealed Refs</th></tr></thead>
+      <tbody>{rev_rows}</tbody>
+    </table>
+  </div>
+
+  <div id="constitution" class="panel">
     <table>
       <thead><tr><th>Lean Theorem</th><th>Provision</th><th>Verified Property</th><th>Axioms</th></tr></thead>
       <tbody>{thm_rows}</tbody>
     </table>
   </div>
 
-  <div id="acts" class="panel">
-    <table>
-      <thead><tr><th>Act of the Oireachtas</th><th>Sections</th><th>Numbering</th><th>Internal Cross-Refs</th><th>Flagged</th></tr></thead>
-      <tbody>{act_rows}</tbody>
-    </table>
-  </div>
-
   <div id="bills" class="panel">
+    <h3>Live 2026 Bill PDF Cross-Reference Proofs (Pre-Enactment)</h3>
     <table>
-      <thead><tr><th>Bill</th><th>Short Title</th><th>Origin House</th><th>Class</th><th>Art. 26</th><th>Arts. 21/46 Check</th></tr></thead>
+      <thead><tr><th>Bill</th><th>Title</th><th>Pages</th><th>Sections</th><th>Valid Refs</th><th>Broken Refs</th></tr></thead>
+      <tbody>{pdf_bill_rows}</tbody>
+    </table>
+    <h3>Live Oireachtas Constitutional Origination Check (Arts. 21.1.1° &amp; 46.2°)</h3>
+    <table>
+      <thead><tr><th>Bill</th><th>Short Title</th><th>Origin House</th><th>Class</th><th>Art. 26</th><th>Origination</th></tr></thead>
       <tbody>{bill_rows}</tbody>
     </table>
   </div>
 
-  <div id="findings" class="panel">
+  <div id="acts" class="panel">
     <table>
-      <thead><tr><th>Law</th><th>Provision</th><th>Family</th><th>Basis</th><th>Detail &amp; Excerpt</th></tr></thead>
-      <tbody>{fault_rows}</tbody>
+      <thead><tr><th>Enacted Act (eISB XML)</th><th>Sections</th><th>Numbering</th><th>Internal Cross-Refs</th><th>Flagged</th></tr></thead>
+      <tbody>{act_rows}</tbody>
     </table>
   </div>
 
@@ -288,6 +321,11 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
+    }}
+    function filterFindings(fam) {{
+      document.querySelectorAll('#findings-table tbody tr').forEach(tr => {{
+        tr.style.display = (fam === 'all' || tr.dataset.family === fam) ? '' : 'none';
+      }});
     }}
   </script>
 </body>
@@ -299,9 +337,13 @@ def export_results(axiom_map: dict[str, list[str]], acts_summary: list[dict], bi
 
 def main() -> None:
     acts_summary = json.loads((DATA_DIR / "generated_summary.json").read_text(encoding="utf-8"))
+    revised_summary = json.loads((DATA_DIR / "revised_summary.json").read_text(encoding="utf-8"))
     bills_summary = json.loads((DATA_DIR / "bills" / "lint_summary.json").read_text(encoding="utf-8"))
+    pdf_bills_summary = json.loads((DATA_DIR / "bills" / "pdf_lint_summary.json").read_text(encoding="utf-8"))
+    pdf_bill_thms = json.loads((DATA_DIR / "bills" / "pdf_lint_theorems.json").read_text(encoding="utf-8"))
+    logic_findings = json.loads((DATA_DIR / "logic_findings.json").read_text(encoding="utf-8"))
 
-    extra = []
+    extra = list(pdf_bill_thms)
     if bills_summary["failing_origination"] == 0:
         extra.append("IeLaw.Bills.LiveLint.all_live_bills_pass_origination")
     else:
@@ -313,8 +355,12 @@ def main() -> None:
             extra.append(f"{m}.sequential_section_numbers")
         extra.extend([f"{m}.valid_refs_checked", f"{m}.flagged_refs_all_fail"])
 
+    for r in revised_summary:
+        m = r["module"]
+        extra.extend([f"{m}.valid_refs_checked", f"{m}.broken_refs_proved"])
+
     axiom_map = check_axioms(extra)
-    export_results(axiom_map, acts_summary, bills_summary)
+    export_results(axiom_map, acts_summary, revised_summary, bills_summary, pdf_bills_summary, logic_findings)
 
 
 if __name__ == "__main__":

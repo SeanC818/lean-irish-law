@@ -6,21 +6,26 @@ export PATH="$HOME/.elan/bin:$PATH"
 
 cd "$ROOT"
 
-echo "==> 1/5 Fetching official Irish legislation (cached under data/)"
+echo "==> 1/6 Fetching official Irish legislation (Bunreacht, eISB Acts, LRC Revised Acts, Live Bills)"
 uv run --python 3.12 python tools/fetch_constitution.py
 uv run --python 3.12 python tools/fetch_acts.py
+uv run --python 3.12 python tools/fetch_revised.py
 uv run --python 3.12 python tools/fetch_bills.py
 
-echo "==> 2/5 Generating Lean 4 corpus & Act modules"
+echo "==> 2/6 Generating live Oireachtas Bill procedure & PDF linters"
+uv run --python 3.12 python tools/lint_bill.py
+uv run --python 3.12 python tools/lint_bill_pdf.py
+
+echo "==> 3/6 Generating Lean 4 corpus, enacted Act & consolidated Revised Act modules"
 uv run --python 3.12 python tools/gen_lean.py
 
-echo "==> 3/5 Generating live Oireachtas Bill linter module"
-uv run --python 3.12 python tools/lint_bill.py
+echo "==> 4/6 Scanning consolidated Revised Acts for reference, logic, wording & outdated faults"
+uv run --python 3.12 python tools/scan_logic.py
 
-echo "==> 4/5 Building & verifying proofs with Lean 4 (lake build)"
+echo "==> 5/6 Building & verifying all proofs with Lean 4 (lake build)"
 lake build
 
-echo "==> 5/5 Running #print axioms gate & exporting results/"
+echo "==> 6/6 Running #print axioms gate & exporting results/"
 uv run --python 3.12 python tools/audit.py
 
 echo ""
