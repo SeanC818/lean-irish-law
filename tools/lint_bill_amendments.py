@@ -88,6 +88,7 @@ def main() -> None:
     valid_targets: list[dict] = []
     repealed_targets: list[dict] = []
     missing_targets: list[dict] = []
+    out_of_corpus: list[dict] = []
     bills_scanned = 0
 
     for pdf_path in sorted(PDF_DIR.glob("*.pdf")):
@@ -98,21 +99,31 @@ def main() -> None:
         bills_scanned += 1
 
         # Detect statutory aliases ("Principal Act" / "Act of YYYY") defined in the Bill
-        aliases: dict[str, dict] = {}
+        aliases: dict[str, dict | str] = {}
         for am in ALIAS_DEF_RE.finditer(full_text):
             alias_name = re.sub(r"\s+", " ", am.group(1)).strip()
-            resolved = acts_by_title.get(norm_title(am.group(2)))
-            if resolved is not None:
-                aliases[alias_name] = resolved
+            raw_act_title = am.group(2).strip()
+            resolved = acts_by_title.get(norm_title(raw_act_title))
+            aliases[alias_name] = resolved if resolved is not None else raw_act_title
 
         hits: list[tuple[str, dict, str, bool]] = []
         for m in ACT_REF_RE.finditer(full_text):
             tgt_sec = m.group(1)
-            tgt_act = acts_by_title.get(norm_title(m.group(2)))
-            if tgt_act is None:
-                continue
+            raw_title = m.group(2).strip()
+            tgt_act = acts_by_title.get(norm_title(raw_title))
             ctx = full_text[max(0, m.start() - 50) : min(len(full_text), m.end() + 70)].strip()
             is_amend = bool(AMEND_CTX_RE.search(ctx))
+            if tgt_act is None:
+                out_of_corpus.append(
+                    {
+                        "bill_id": meta["bill_id"],
+                        "bill_slug": meta["slug"],
+                        "target_act_title": raw_title,
+                        "target_section": tgt_sec,
+                        "is_amendment_directive": is_amend,
+                    }
+                )
+                continue
             hits.append((tgt_sec, tgt_act, ctx, is_amend))
 
         if aliases:
@@ -124,6 +135,17 @@ def main() -> None:
                     continue
                 ctx = full_text[max(0, m.start() - 50) : min(len(full_text), m.end() + 70)].strip()
                 is_amend = bool(AMEND_CTX_RE.search(ctx))
+                if isinstance(tgt_act, str):
+                    out_of_corpus.append(
+                        {
+                            "bill_id": meta["bill_id"],
+                            "bill_slug": meta["slug"],
+                            "target_act_title": tgt_act,
+                            "target_section": tgt_sec,
+                            "is_amendment_directive": is_amend,
+                        }
+                    )
+                    continue
                 hits.append((tgt_sec, tgt_act, ctx, is_amend))
 
         for tgt_sec, tgt_act, ctx, is_amend in hits:
@@ -163,15 +185,29 @@ def main() -> None:
     u_valid = dedup(valid_targets)
     u_repealed = dedup(repealed_targets)
     u_missing = dedup(missing_targets)
+    u_ooc_seen = set()
+    u_ooc = []
+    for r in out_of_corpus:
+        k = (r["bill_slug"], r["target_act_title"].lower(), r["target_section"])
+        if k not in u_ooc_seen:
+            u_ooc_seen.add(k)
+            u_ooc.append(r)
+
+    amend_directives = [r for r in u_valid if r["is_amendment_directive"]]
+    plain_citations = [r for r in u_valid if not r["is_amendment_directive"]]
 
     summary = {
         "bills_scanned": bills_scanned,
         "valid_targets": len(u_valid),
+        "valid_amendment_directives": len(amend_directives),
+        "valid_plain_citations": len(plain_citations),
         "repealed_targets": len(u_repealed),
         "missing_targets": len(u_missing),
+        "out_of_corpus_targets": len(u_ooc),
         "valid_details": u_valid,
         "repealed_details": u_repealed,
         "missing_details": u_missing,
+        "out_of_corpus_details": u_ooc,
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 

@@ -26,20 +26,25 @@ AMENDING_SECTION_TITLE_RE = re.compile(
 )
 
 SEC_REF_RE = re.compile(
-    r"\bsection\s+(\d+[A-Z]{0,3})(?:\s*\((\d+[A-Za-z]?)\))?(?:\s*\([a-z0-9]+\))*",
+    r"\bsection\s+(\d+[A-Z]{0,3})(?:\s*\(\s*(\d+[A-Za-z]?)\s*\))?(?:\s*\(\s*[a-z0-9]+\s*\))*",
     re.IGNORECASE,
 )
 
 EXTERNAL_AFTER_RE = re.compile(
-    r"^\s*(?:,\s*(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\s*\([^)]+\))*)\s*)*"
-    r"(?:(?:and|or)\s+(?:\([a-z0-9]+\)|(?:section\s+)?\d+[A-Z]{0,3}(?:\s*\([^)]+\))*)\s*)?"
-    r"(?:\(inserted\s+by\b|\)\s+Regulations\b|(?:of|into|in)\s+(?:the\b|that\b|an?\b|any\b|each\b|[A-Z]))",
+    r"^\s*(?:\]\s*)?"
+    r"(?:,\s*(?:as\s+the\s+case\s+may\s+be\s*,?\s*)?)?"
+    r"(?:\(\s*(?:inserted|amended|substituted|repealed|as\s+amended|as\s+substituted|as\s+inserted)[^)]*\)\s*)*"
+    r"(?:(?:,|and|or)\s+(?:under\s+)?(?:subsection\s+\([^)]+\)\s+of\s+)?(?:section\s+)?(?:\(\s*[a-z0-9]+\s*\)|\d+[A-Z]{0,3}(?:\s*\(\s*[a-z0-9]+\s*\))*)\s*)*"
+    r"(?:,\s*as\s+the\s+case\s+may\s+be\s*,?\s*)?"
+    r"(?:\(\s*(?:inserted|amended|substituted|repealed|as\s+amended)[^)]*\)\s*)*"
+    r"(?:\)\s*Regulations\b|(?:of|into|in)\s+(?:the\b|that\b|an?\b|any\b|each\b|[A-Z]))",
     re.IGNORECASE,
 )
 
 EXTERNAL_BEFORE_RE = re.compile(
     r"(?:Act\s+\d{4}\s*\($|Act,?\s*\d{4}\s+is\s+amended|Principal\s+Act\s+is\s+amended|"
     r"Regulations\s+\d{4}|of\s+the\s+Act\s+of\s+\d{4}\s+is\s+amended|"
+    r"substituted\s+for\s+$|the\s+said\s+$|"
     r"\bthat\s+$|\bin\s+this\s+$|\bpursuant\s+to\s+$)",
     re.IGNORECASE,
 )
@@ -197,7 +202,7 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
             )
             or bool(
                 re.search(
-                    r"\b(?:by\s+(?:the\s+)?(?:insertion|substitution|deletion|repeal)\s+of\s+the\s+following\s+(?:section|Part|Chapter|subsection)|is\s+amended\s+by\s+(?:inserting|substituting|deleting|repealing))\b",
+                    r"\b(?:by\s+(?:the\s+)?(?:insertion|substitution|deletion|repeal)\s+of\s+the\s+following\s+(?:section|Part|Chapter|subsection)|is\s+amended\s+by\s+(?:inserting|substituting|deleting|repealing)|the\s+following\s+(?:section|subsection|paragraph|is)\s+(?:is\s+)?substituted\s+for|the\s+words\s+.*\s+are\s+hereby\s+(?:substituted|repealed|deleted))\b",
                     op_clean[:500],
                     re.IGNORECASE,
                 )
@@ -215,11 +220,14 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
                 tgt_sub = rm.group(2) or ""
                 s_idx = max(0, rm.start() - 35)
                 e_idx = min(len(op_unquoted), rm.end() + 45)
+                c_idx = max(0, rm.start() - 160)
+                ce_idx = min(len(op_unquoted), rm.end() + 160)
                 refs.append(
                     {
                         "target_section": tgt_sec,
                         "target_subsection": tgt_sub,
                         "quote": op_unquoted[s_idx:e_idx].strip(),
+                        "context": op_unquoted[c_idx:ce_idx].strip(),
                     }
                 )
 
@@ -230,15 +238,28 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
         if not op_clean:
             continue
 
+        # Detect whether this <section> lives inside a Schedule block (e.g. Schedule 2 Rules in EPEA 1997)
+        sched_pos = html_text.find('class="sched"')
+        if sched_pos == -1:
+            sched_pos = html_text.find('id="SCHED')
+        in_schedule = sched_pos != -1 and m.start() > sched_pos
+
         seen_numbers[sec_num] = seen_numbers.get(sec_num, 0) + 1
         if seen_numbers[sec_num] > 1:
+            prov_label = f"Schedule Rule {sec_num}" if in_schedule else f"s.{sec_num}"
+            detail_msg = (
+                f"Schedule rule number '{sec_num}' duplicates body section {sec_num} in LRC consolidated {title} (LRC consolidation numbering anomaly)"
+                if in_schedule
+                else f"Section {sec_num} appears {seen_numbers[sec_num]} times in {title}"
+            )
             numbering_faults.append(
                 {
                     "family": "numbering",
                     "kind": "duplicate_section_number",
                     "basis": "mechanical",
-                    "provision": f"s.{sec_num}",
-                    "detail": f"Section {sec_num} appears {seen_numbers[sec_num]} times in {title}",
+                    "provision": prov_label,
+                    "in_schedule": in_schedule,
+                    "detail": detail_msg,
                 }
             )
 
@@ -247,6 +268,7 @@ def parse_revised_html(raw: bytes, year: int, number: int, url: str) -> dict:
                 "number": sec_num,
                 "title": sec_title[:100],
                 "status": status,
+                "is_amending": is_amending,
                 "repeal_note": repeal_note,
                 "refs": refs,
                 "text": op_clean,

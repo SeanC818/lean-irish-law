@@ -1,17 +1,21 @@
 # Project Status — lean-irish-law
 
 ## What's done
-- Hardened, deduplicated, zero-slop 8-stage `./bin/dev` pipeline verified (`Build completed successfully (104 jobs)`) and pushed to `SeanC818/lean-irish-law`:
-  - **2,604 total `IeLaw.*` theorems audited** by `tools/ci_check_all_axioms.lean` (`0` custom axioms, `0 sorryAx`), including **1,873** public theorems and **83** core legal/soundness theorems; wired directly into GitHub Actions CI (`.github/workflows/verify.yml`).
-  - **All 52 / 52 Articles of *Bunreacht na hÉireann*** verified (`52/52` EN/GA °-clause parity) with full Art. 20–27 legislative state machine (including `bothHousesPassAgreed`, complete Art. 27 petition/referendum/dissolution exits, Art. 24 temporal soundness, and end-to-end reachability witnesses from `.inDail`), 1937/1939/1941/2001 historical timeline proofs, and accurate 2013 Seanad Abolition counterfactual (`⅔` Dáil judicial removal gate).
-  - **2026 Irish PAYE + USC + PRSI Proofs (`IeLaw/Tax/IncomeTax2026.lean`)**: Exact DSP worked-example match (`€377/wk @ 4.35% = €8.57` with half-up rounding & €352.01 base), universal cent-by-cent USC dead-zone proof (`€13,000.01–€13,081.43`, first recovery `€13,081.44`), €352/wk PRSI Class A cliff (−€3.30/wk), and global PAYE monotonicity.
-  - **Everyday Irish Statutes (`IeLaw/Statutes/WorkingTime1997.lean`, `IeLaw/Statutes/TenancyNotice.lean`)**: Proved the OWTA 1997 s. 19 1,365-hour annual-leave cliff (+1 min → +50h 48m paid leave), 35h rest rule, 62-day cap on 13h shifts, s. 12(4) break exclusion, and RTA 2004 s. 66 Tables 1 & 2 monotonicity, strict asymmetry, and 8-year doubling.
-  - **Live 2026 Bill → Consolidated Revised Act Amendment Linter (`IeLaw/Bills/AmendmentLint.lean`)**: Resolves explicit Act citations and `"Principal Act"` / `"Act of YYYY"` aliases across 10 live 2026 Bill PDFs, proving all 20 targeted sections exist and are `inForce` across the 587 consolidated Revised Acts.
-  - **All 587 Consolidated LRC Revised Acts (1924–2025, 20 Lean shards)**: Deduplicated 1:1 (`25,737` unique valid refs, `410` unique witnessed live→repealed via `CompactAct.refTargetsRepealed`, `539` unique absent candidates via `CompactAct.refAbsent`), plus **2,381** valid and **119** live→repealed cross-Act edges (`IeLaw/CrossAct/Graph.lean`).
-  - **Anti-Slop Hygiene & Interactive Demo**: Removed `"an An Post"` false positive, added `#SEC...` direct primary-source anchor links, tagged transitional `"notwithstanding the repeal"` savings, documented Proven-vs-Extracted and Interpretation Act 2005 ss. 26–27 caveats, and added a 4th interactive widget (OWTA 1997 leave cliff) to `results/index.html`.
+- Publication-grade, anti-slop audited 8-stage `./bin/dev` pipeline verified (`Build completed successfully (104 jobs)`) and pushed to `SeanC818/lean-irish-law`:
+  - **Full-Environment Axiom Gate (`tools/ci_check_all_axioms.lean`)**: Audits all **2,388** theorems under `IeLaw.*` and `_private.IeLaw.*` (**939** non-vacuous public, **826** private, **623** compiler-aux; **87** hand-written core theorems) — `0` custom axioms, `0 sorryAx` (standard Lean axioms only). Wired into `.github/workflows/verify.yml`.
+  - **Both-Endpoint Kernel Verification (`IeLaw/Kernel.lean`, `IeLaw/RevisedCorpus/*`, `IeLaw/CrossAct/Graph.lean`)**: Lean proves BOTH `src.inForce = true` and `tgt.inForce = true/false` across **28,115** non-overlapping cross-references (zero double-counting with the 6 enacted XML Acts; zero empty-list vacuous theorems).
+  - **Parser & Anti-Slop Hardening (`tools/fetch_revised.py`, `tools/scan_logic.py`, `tools/scan_cross_act.py`, `tools/lint_bill_amendments.py`)**:
+    - Fixed spaced-parenthesis & parenthetical external-Act leaks (`section 18( a ) of the Interpretation Act 2005`, `of the Principal Act`, `of the Act of YYYY`).
+    - Excluded **38** explicit transitional saving clauses (`results/transitional_savings.csv`) and **301** historical pre-euro `£` figures legally converted by EMU Act 1998 / Fines Act 2010 (`results/unconverted_punt_text.csv`) from `results/faults.csv`.
+    - Split **68** LRC consolidated-text repeated-word anomalies into **43** clean prose vs. **25** LRC `]` splice artifacts, and labelled `results/faults.csv` honestly (`graph_verified` candidates under Interpretation Act 2005 ss. 26–27).
+    - Split live 2026 Bill targets into **14** amendment directives + **6** statutory citations (`20` in-corpus) and disclosed **9** out-of-corpus targets transparently.
+  - **Legal Fidelity Upgrades (`IeLaw/Statutes/WorkingTime1997.lean`, `IeLaw/Constitution/{Legislation,Theorems,Emergency,Amendments}.lean`)**:
+    - Parameterized OWTA 1997 s. 19 by employee's own `workingWeekMin` & `changedEmployment` (proving zero cliff for steady part-timers and the narrow +50h 49m jump for part-year 40h/wk employees), and connected s. 15 13h-day limits directly to `within48hAvg` over real 120–123 day 4-month spans.
+    - Fixed Art. 46.5° ordering (passage → Referendum → signature), *Riordan*/*Hanafin* non-justiciability of enacted amendments, fixed 60-seat Seanad in Art. 27 petitions, unified `EmergencyState.version` + 1941 continuation fields, and confirmed Art. 25.3° same-day signing verbatim against official *Bunreacht* text.
+  - **Demo UX Fix (`results/index.html`)**: Renders all **515** flagged rows with exact 1:1 filter counts (fixing the earlier `[:450]` truncation that hid intra-Act rows), explicitly notes JS formula mirrors and `standard axioms`, and adds a normal-week toggle to the OWTA 1997 widget.
 
 ## What's next
-- Ready to flip `SeanC818/lean-irish-law` public & enable GitHub Pages (`Settings → Pages → Source: GitHub Actions`) whenever you want to publish the live demo.
+- Decide on GitHub Pages (`.github/workflows/pages.yml`): either switch to manual `workflow_dispatch` while private, or enable GitHub Pages / flip repo public to publish `https://seanc818.github.io/lean-irish-law/`.
 
 ## How to run
 ```bash

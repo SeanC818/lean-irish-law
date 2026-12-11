@@ -7,9 +7,8 @@ import IeLaw.Constitution.CourtsAndEU
 
 Historical Constitutional Timeline (1937–2026) and **"What-If" Amendment Impact Simulator**.
 Models concrete historical snapshots and the rejected **2013 32nd Amendment (Abolition of Seanad
-Éireann) Bill** accurately — including the Bill's proposed unicameral replacement supermajorities
-(⅔ Dáil for judicial removal, ⅘ Dáil for presidential impeachment) alongside the deletion of
-Article 27 petitions and bicameral review.
+Éireann) Bill** — including the Bill's proposed ⅔ Dáil supermajority for judicial removal
+alongside the deletion of Article 27 petitions and bicameral review.
 -/
 
 namespace IeLaw.Constitution.Amendments

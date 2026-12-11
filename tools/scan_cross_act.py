@@ -20,6 +20,24 @@ CROSS_ACT_RE = re.compile(
     r"\bsection\s+(\d+[A-Z]{0,4})(?:\s*\([^)]+\))*\s+of\s+the\s+([A-Z][A-Za-z0-9(),’'& -]{3,95}?\s+Act,?\s*\d{4})\b"
 )
 
+SAVING_REPEAL_RE = re.compile(
+    r"\b(?:"
+    r"notwithstanding\s+(?:the\s+)?repeal|"
+    r"despite\s+(?:the\s+)?repeal|"
+    r"prior\s+to\s+(?:its|the|such)\s+repeal|"
+    r"before\s+(?:its|the|such)\s+repeal|"
+    r"immediately\s+before\s+(?:the|that)\s+(?:commencement|repeal|dissolution|transfer|establishment|passing|operative)|"
+    r"in\s+force\s+(?:immediately\s+)?before\s+(?:the|that)|"
+    r"continue(?:s|d)?\s+to\s+(?:have\s+effect|apply|be\s+in\s+force)|"
+    r"shall\s+continue\s+(?:in\s+force|to\s+apply|to\s+have\s+effect)|"
+    r"has\s+not\s+yet\s+been\s+(?:determined|decided|completed|finalised)|"
+    r"repealed\s+by\s+(?:this\s+Act|section)|"
+    r"former\s+section|"
+    r"as\s+it\s+stood\s+before"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 def norm_title(t: str) -> str:
     t = t.lower().replace(",", "").replace("’", "'")
@@ -46,6 +64,7 @@ def main() -> None:
 
     valid_edges: list[dict] = []
     repealed_edges: list[dict] = []
+    saving_edges: list[dict] = []
     missing_edges: list[dict] = []
 
     # Precompute section status map per Act
@@ -85,6 +104,7 @@ def main() -> None:
                 tgt_slug = tgt_act["slug"]
                 sm = status_maps[tgt_slug]
                 q = unquoted[max(0, m.start() - 30) : min(len(unquoted), m.end() + 40)].strip()
+                ctx = unquoted[max(0, m.start() - 160) : min(len(unquoted), m.end() + 160)].strip()
                 edge = {
                     "src_slug": src_slug,
                     "src_title": src_act["title"],
@@ -101,48 +121,55 @@ def main() -> None:
                         valid_edges.append(edge)
                     else:
                         edge["repeal_note"] = repeal_maps[tgt_slug].get(tgt_sec, "")
-                        repealed_edges.append(edge)
+                        if SAVING_REPEAL_RE.search(ctx):
+                            saving_edges.append(edge)
+                        else:
+                            repealed_edges.append(edge)
                 else:
                     missing_edges.append(edge)
 
-    # Deduplicate repealed edges by (src_slug, src_section, tgt_slug, tgt_section)
-    seen_rep = set()
-    unique_rep = []
-    for e in repealed_edges:
-        k = (e["src_slug"], e["src_section"], e["tgt_slug"], e["tgt_section"])
-        if k not in seen_rep:
-            seen_rep.add(k)
-            unique_rep.append(e)
+    # Deduplicate repealed, saving, and valid edges by (src_slug, src_section, tgt_slug, tgt_section)
+    def dedup_edges(edges: list[dict]) -> list[dict]:
+        seen = set()
+        out = []
+        for e in edges:
+            k = (e["src_slug"], e["src_section"], e["tgt_slug"], e["tgt_section"])
+            if k not in seen:
+                seen.add(k)
+                out.append(e)
+        return out
 
-    seen_val = set()
-    unique_val = []
-    for e in valid_edges:
-        k = (e["src_slug"], e["src_section"], e["tgt_slug"], e["tgt_section"])
-        if k not in seen_val:
-            seen_val.add(k)
-            unique_val.append(e)
+    unique_rep = dedup_edges(repealed_edges)
+    unique_sav = dedup_edges(saving_edges)
+    unique_val = dedup_edges(valid_edges)
 
     summary = {
         "valid_cross_act_edges": len(unique_val),
         "repealed_cross_act_edges": len(unique_rep),
+        "saving_cross_act_edges": len(unique_sav),
         "missing_cross_act_edges": len(missing_edges),
         "repealed_findings": unique_rep,
+        "saving_findings": unique_sav,
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Emit Lean 4 cross-Act graph verification module checking every cross-Act citation against
-    # the live status table of all referenced target Acts!
+    # Emit Lean 4 cross-Act graph verification module checking BOTH source (inForce=true)
+    # and target (inForce=true or inForce=false) directly inside Lean 4's kernel!
     OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
-    # Build minimal target status table for all Acts referenced in valid/repealed cross-Act edges
-    involved_tgts = sorted({e["tgt_slug"] for e in unique_val} | {e["tgt_slug"] for e in unique_rep})
+    involved_acts = sorted(
+        {e["src_slug"] for e in unique_val}
+        | {e["tgt_slug"] for e in unique_val}
+        | {e["src_slug"] for e in unique_rep}
+        | {e["tgt_slug"] for e in unique_rep}
+    )
     tgt_idx_map: dict[tuple[str, str], tuple[int, bool]] = {}
     tgt_entries: list[tuple[str, str, bool]] = []
-    for tslug in involved_tgts:
-        for sec_num, st in sorted(status_maps[tslug].items()):
+    for aslug in involved_acts:
+        for sec_num, st in sorted(status_maps[aslug].items()):
             idx = len(tgt_entries)
             in_f = st == "inForce"
-            tgt_idx_map[(tslug, sec_num)] = (idx, in_f)
-            tgt_entries.append((tslug, sec_num, in_f))
+            tgt_idx_map[(aslug, sec_num)] = (idx, in_f)
+            tgt_entries.append((aslug, sec_num, in_f))
 
     # Chunk target entries into 200-item arrays (two-level O(1) lookup, zero array copying!)
     CHUNK = 200
@@ -172,6 +199,7 @@ def main() -> None:
         "structure CrossActEdge where",
         "  srcAct  : String",
         "  srcSec  : String",
+        "  srcIdx  : Nat",
         "  tgtAct  : String",
         "  tgtSec  : String",
         "  tgtIdx  : Nat",
@@ -194,32 +222,44 @@ def main() -> None:
             f"  | some c => c[i % {CHUNK}]?",
             "",
             "def edgeValidInForce (e : CrossActEdge) : Bool :=",
-            "  match getTarget e.tgtIdx with",
-            "  | none => false",
-            "  | some t => t.actSlug == e.tgtAct && t.secNum == e.tgtSec && t.inForce",
+            "  match getTarget e.srcIdx, getTarget e.tgtIdx with",
+            "  | some s, some t =>",
+            "    s.actSlug == e.srcAct && s.secNum == e.srcSec && s.inForce &&",
+            "    t.actSlug == e.tgtAct && t.secNum == e.tgtSec && t.inForce",
+            "  | _, _ => false",
             "",
             "def edgeTargetsRepealed (e : CrossActEdge) : Bool :=",
-            "  match getTarget e.tgtIdx with",
-            "  | none => false",
-            "  | some t => t.actSlug == e.tgtAct && t.secNum == e.tgtSec && !t.inForce",
+            "  match getTarget e.srcIdx, getTarget e.tgtIdx with",
+            "  | some s, some t =>",
+            "    s.actSlug == e.srcAct && s.secNum == e.srcSec && s.inForce &&",
+            "    t.actSlug == e.tgtAct && t.secNum == e.tgtSec && !t.inForce",
+            "  | _, _ => false",
             "",
             "theorem edgeValidInForce_sound (e : CrossActEdge) (h : edgeValidInForce e = true) :",
-            "    ∃ t, getTarget e.tgtIdx = some t ∧ t.actSlug = e.tgtAct ∧ t.secNum = e.tgtSec ∧ t.inForce = true := by",
+            "    ∃ s t, getTarget e.srcIdx = some s ∧ s.actSlug = e.srcAct ∧ s.secNum = e.srcSec ∧ s.inForce = true ∧",
+            "           getTarget e.tgtIdx = some t ∧ t.actSlug = e.tgtAct ∧ t.secNum = e.tgtSec ∧ t.inForce = true := by",
             "  unfold edgeValidInForce at h",
-            "  cases hg : getTarget e.tgtIdx with",
-            "  | none => simp [hg] at h",
-            "  | some t =>",
-            "    simp only [hg, Bool.and_eq_true, beq_iff_eq] at h",
-            "    exact ⟨t, rfl, h.1.1, h.1.2, h.2⟩",
+            "  cases hs : getTarget e.srcIdx with",
+            "  | none => simp [hs] at h",
+            "  | some s =>",
+            "    cases ht : getTarget e.tgtIdx with",
+            "    | none => simp [hs, ht] at h",
+            "    | some t =>",
+            "      simp only [hs, ht, Bool.and_eq_true, beq_iff_eq] at h",
+            "      exact ⟨s, t, rfl, h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, rfl, h.1.1.2, h.1.2, h.2⟩",
             "",
             "theorem edgeTargetsRepealed_sound (e : CrossActEdge) (h : edgeTargetsRepealed e = true) :",
-            "    ∃ t, getTarget e.tgtIdx = some t ∧ t.actSlug = e.tgtAct ∧ t.secNum = e.tgtSec ∧ t.inForce = false := by",
+            "    ∃ s t, getTarget e.srcIdx = some s ∧ s.actSlug = e.srcAct ∧ s.secNum = e.srcSec ∧ s.inForce = true ∧",
+            "           getTarget e.tgtIdx = some t ∧ t.actSlug = e.tgtAct ∧ t.secNum = e.tgtSec ∧ t.inForce = false := by",
             "  unfold edgeTargetsRepealed at h",
-            "  cases hg : getTarget e.tgtIdx with",
-            "  | none => simp [hg] at h",
-            "  | some t =>",
-            "    simp only [hg, Bool.and_eq_true, beq_iff_eq, Bool.not_eq_true'] at h",
-            "    exact ⟨t, rfl, h.1.1, h.1.2, h.2⟩",
+            "  cases hs : getTarget e.srcIdx with",
+            "  | none => simp [hs] at h",
+            "  | some s =>",
+            "    cases ht : getTarget e.tgtIdx with",
+            "    | none => simp [hs, ht] at h",
+            "    | some t =>",
+            "      simp only [hs, ht, Bool.and_eq_true, beq_iff_eq, Bool.not_eq_true'] at h",
+            "      exact ⟨s, t, rfl, h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, rfl, h.1.1.2, h.1.2, h.2⟩",
             "",
         ]
     )
@@ -228,7 +268,8 @@ def main() -> None:
     v_chunks = [unique_val[i : i + 180] for i in range(0, len(unique_val), 180)] or [[]]
     for ci, ch in enumerate(v_chunks):
         items = ", ".join(
-            f"⟨{lean_str(e['src_slug'])}, {lean_str(e['src_section'])}, {lean_str(e['tgt_slug'])}, {lean_str(e['tgt_section'])}, {tgt_idx_map[(e['tgt_slug'], e['tgt_section'])][0]}⟩"
+            f"⟨{lean_str(e['src_slug'])}, {lean_str(e['src_section'])}, {tgt_idx_map[(e['src_slug'], e['src_section'])][0]}, "
+            f"{lean_str(e['tgt_slug'])}, {lean_str(e['tgt_section'])}, {tgt_idx_map[(e['tgt_slug'], e['tgt_section'])][0]}⟩"
             for e in ch
         )
         lines.append(f"def validEdges_{ci} : List CrossActEdge := [{items}]")
@@ -242,7 +283,8 @@ def main() -> None:
     r_chunks = [unique_rep[i : i + 180] for i in range(0, len(unique_rep), 180)] or [[]]
     for ci, ch in enumerate(r_chunks):
         items = ", ".join(
-            f"⟨{lean_str(e['src_slug'])}, {lean_str(e['src_section'])}, {lean_str(e['tgt_slug'])}, {lean_str(e['tgt_section'])}, {tgt_idx_map[(e['tgt_slug'], e['tgt_section'])][0]}⟩"
+            f"⟨{lean_str(e['src_slug'])}, {lean_str(e['src_section'])}, {tgt_idx_map[(e['src_slug'], e['src_section'])][0]}, "
+            f"{lean_str(e['tgt_slug'])}, {lean_str(e['tgt_section'])}, {tgt_idx_map[(e['tgt_slug'], e['tgt_section'])][0]}⟩"
             for e in ch
         )
         lines.append(f"def repealedEdges_{ci} : List CrossActEdge := [{items}]")

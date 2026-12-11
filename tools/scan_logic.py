@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Scan ALL consolidated LRC Revised Acts (587 Acts, 35,000+ sections) for:
-1. Reference faults: live in-force sections citing REPEALED or MISSING sections (with repealing Act!)
-2. Numbering faults: duplicate section designations in live consolidated Acts
-3. Logic faults: self-negating applicability, circular self-reference ("subject to subsection (X)"
-   inside subsection (X)), and reversed numeric bounds ("not less than A ... not more than B" with A > B)
-4. Wording faults: repeated consecutive words ("the the", "of of", "in in", "to to", "shall shall")
-5. Outdated faults: pre-euro Irish punts (£) still unamended in live consolidated law.
+1. Reference candidates: live in-force sections citing REPEALED or MISSING sections
+   (strictly separating transitional saving clauses into `data/transitional_savings.json`)
+2. Numbering anomalies: duplicate section/rule designations in live consolidated Acts
+3. Logic patterns: self-negating applicability, circular self-reference, reversed bounds
+4. Wording anomalies in LRC consolidated text: repeated consecutive words
+   (distinguishing clean prose slips from LRC `]` amendment-splice artifacts)
+5. Historical pre-euro punt (£) text (exported separately to `data/unconverted_punt.json`;
+   legally converted by EMU Act 1998 & Fines Act 2010, so NOT counted as legal defects).
 """
 
 from __future__ import annotations
@@ -17,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REVISED_DIR = ROOT / "data" / "revised"
 OUT_PATH = ROOT / "data" / "logic_findings.json"
+OUT_SAVINGS = ROOT / "data" / "transitional_savings.json"
+OUT_PUNT = ROOT / "data" / "unconverted_punt.json"
 
 REPEATED_WORD_RE = re.compile(
     r"\b(the|of|to|in|or|and|shall|be|a|an|any|for|by|with|under|this)\s+\1\b",
@@ -40,24 +44,45 @@ REVERSED_BOUND_RE = re.compile(
 
 PUNT_RE = re.compile(r"£\s*\d[\d,]*(?:\.\d+)?")
 IRISH_PROPER_AN_RE = re.compile(r"\ban\s+An\s+[A-ZÁÉÍÓÚ]")
+
+# Explicit transitional / saving / historical reference wording (excluded from dangling-ref count)
 SAVING_REPEAL_RE = re.compile(
-    r"\b(?:notwithstanding\s+the\s+repeal|prior\s+to\s+(?:its|the)\s+repeal|before\s+(?:its|the)\s+repeal|repealed\s+by)\b",
+    r"\b(?:"
+    r"notwithstanding\s+(?:the\s+)?repeal|"
+    r"despite\s+(?:the\s+)?repeal|"
+    r"prior\s+to\s+(?:its|the|such)\s+repeal|"
+    r"before\s+(?:its|the|such)\s+repeal|"
+    r"immediately\s+before\s+(?:the|that)\s+(?:commencement|repeal|dissolution|transfer|establishment|passing|operative)|"
+    r"in\s+force\s+(?:immediately\s+)?before\s+(?:the|that)|"
+    r"continue(?:s|d)?\s+to\s+(?:have\s+effect|apply|be\s+in\s+force)|"
+    r"shall\s+continue\s+(?:in\s+force|to\s+apply|to\s+have\s+effect)|"
+    r"has\s+not\s+yet\s+been\s+(?:determined|decided|completed|finalised)|"
+    r"repealed\s+by\s+(?:this\s+Act|section)|"
+    r"former\s+section|"
+    r"as\s+it\s+stood\s+before|"
+    r"transitional\s+provisions?|"
+    r"saving\s+for"
+    r")\b",
     re.IGNORECASE,
 )
 
 
-def sec_anchor_url(url: str, sec_num: str) -> str:
+def sec_anchor_url(url: str, sec_num: str, in_schedule: bool = False) -> str:
+    if in_schedule:
+        return url
     if "revisedacts.lawreform.ie" in url and "#" not in url:
         return f"{url}#SEC{sec_num}"
     return url
 
 
-def scan_revised_acts() -> list[dict]:
+def scan_revised_acts() -> tuple[list[dict], list[dict], list[dict]]:
     index_path = REVISED_DIR / "index.json"
     if not index_path.exists():
-        return []
+        return [], [], []
     index = json.loads(index_path.read_text(encoding="utf-8"))
     findings: list[dict] = []
+    savings: list[dict] = []
+    punt_rows: list[dict] = []
 
     for entry in index:
         act = json.loads((ROOT / entry["json"]).read_text(encoding="utf-8"))
@@ -76,12 +101,13 @@ def scan_revised_acts() -> list[dict]:
 
         for nf in act.get("numbering_faults", []):
             prov = nf["provision"]
+            in_sched = bool(nf.get("in_schedule", False))
             sec_id = prov.lstrip("s.").strip()
             findings.append(
                 {
                     "corpus": slug,
                     "title": title,
-                    "url": sec_anchor_url(url, sec_id),
+                    "url": sec_anchor_url(url, sec_id, in_schedule=in_sched),
                     "provision": prov,
                     "family": "numbering",
                     "kind": nf["kind"],
@@ -92,6 +118,7 @@ def scan_revised_acts() -> list[dict]:
             )
 
         seen_rep_pairs: set[tuple[str, str]] = set()
+        seen_sav_pairs: set[tuple[str, str]] = set()
         seen_miss_pairs: set[tuple[str, str]] = set()
 
         for s in act["sections"]:
@@ -100,31 +127,53 @@ def scan_revised_acts() -> list[dict]:
             sec_num = s["number"]
             sec_url = sec_anchor_url(url, sec_num)
             text = s.get("text", "")
+            is_amending = bool(
+                s.get("is_amending", False)
+                or re.match(r"^(?:Amendment|Amendments|Insertion|Substitution|Repeal|Revocation)\s+of\b", s.get("title", ""), re.I)
+                or re.search(r"\b(?:Act\s+(?:of\s+)?\d{4}|Principal\s+Act)\s+is\s+(?:hereby\s+)?amended\b", text[:450], re.I)
+            )
 
-            # 1. Live references to REPEALED or MISSING sections (deduplicated per (src, tgt) to match Lean!)
+            # 1. Live references to REPEALED or MISSING sections (deduplicated per (src, tgt))
             for r in s["refs"]:
                 tgt = r["target_section"]
+                ctx = r.get("context", r["quote"])
                 if tgt in status_map and status_map[tgt] == "repealed":
-                    if (sec_num, tgt) in seen_rep_pairs:
-                        continue
-                    seen_rep_pairs.add((sec_num, tgt))
                     note = repeal_notes.get(tgt, "")
                     extra = f" ({note})" if note else ""
-                    is_saving = bool(SAVING_REPEAL_RE.search(r["quote"]))
-                    prefix = "[Transitional saving] " if is_saving else ""
-                    findings.append(
-                        {
-                            "corpus": slug,
-                            "title": title,
-                            "url": sec_url,
-                            "provision": f"s.{sec_num}",
-                            "family": "reference",
-                            "kind": "cites_repealed_section",
-                            "certainty": "proved",
-                            "detail": f"{prefix}In-force s.{sec_num} cites repealed s.{tgt}{extra}.",
-                            "quote": r["quote"],
-                        }
-                    )
+                    if SAVING_REPEAL_RE.search(ctx):
+                        if (sec_num, tgt) in seen_sav_pairs:
+                            continue
+                        seen_sav_pairs.add((sec_num, tgt))
+                        savings.append(
+                            {
+                                "corpus": slug,
+                                "title": title,
+                                "url": sec_url,
+                                "provision": f"s.{sec_num}",
+                                "family": "reference",
+                                "kind": "transitional_saving_to_repealed",
+                                "certainty": "graph_verified",
+                                "detail": f"Transitional saving in s.{sec_num} referencing repealed s.{tgt}{extra}.",
+                                "quote": r["quote"],
+                            }
+                        )
+                    else:
+                        if (sec_num, tgt) in seen_rep_pairs:
+                            continue
+                        seen_rep_pairs.add((sec_num, tgt))
+                        findings.append(
+                            {
+                                "corpus": slug,
+                                "title": title,
+                                "url": sec_url,
+                                "provision": f"s.{sec_num}",
+                                "family": "reference",
+                                "kind": "cites_repealed_section",
+                                "certainty": "graph_verified",
+                                "detail": f"In-force s.{sec_num} cites repealed s.{tgt}{extra}.",
+                                "quote": r["quote"],
+                            }
+                        )
                 elif tgt not in status_map:
                     if (sec_num, tgt) in seen_miss_pairs:
                         continue
@@ -137,25 +186,19 @@ def scan_revised_acts() -> list[dict]:
                             "provision": f"s.{sec_num}",
                             "family": "reference",
                             "kind": "cites_missing_section",
-                            "certainty": "proved",
-                            "detail": f"In-force s.{sec_num} cites s.{tgt}, which does not exist in consolidated {title}.",
+                            "certainty": "candidate",
+                            "detail": f"In-force s.{sec_num} cites s.{tgt}, which does not exist in parsed {title}.",
                             "quote": r["quote"],
                         }
                     )
 
             # 2. Split into subsections to detect self-negating or self-subject circularity
-            # Skip consequential amending sections that quote another Act
-            is_amending = bool(
-                re.match(r"^(?:Amendment|Amendments|Insertion|Substitution|Repeal|Revocation)\s+of\b", s.get("title", ""), re.I)
-                or re.search(r"\b(?:Act\s+(?:of\s+)?\d{4}|Principal\s+Act)\s+is\s+(?:hereby\s+)?amended\b", text[:450], re.I)
-            )
             sub_splits = [] if is_amending else list(re.finditer(r"(?:^|\s)\((\d+[A-Za-z]?)\)\s+", text))
             for idx, sm in enumerate(sub_splits):
                 sub_id = sm.group(1)
                 start = sm.start()
                 end = sub_splits[idx + 1].start() if idx + 1 < len(sub_splits) else len(text)
                 sub_text = text[start:end]
-                # Skip quoted amendment strings inside a subsection
                 sub_unquoted = re.sub(r"“[^”]{15,}”", " ", sub_text)
 
                 for nm in SELF_NEG_SUB_RE.finditer(sub_unquoted):
@@ -211,12 +254,14 @@ def scan_revised_acts() -> list[dict]:
                         }
                     )
 
-            # 4. Repeated consecutive words (excluding valid Irish proper nouns like "an An Post")
+            # 4. Repeated consecutive words in LRC consolidated text
+            # Exclude valid Irish proper nouns ("an An Post") AND exclude LRC `]` amendment-splice artifacts
             for wm in REPEATED_WORD_RE.finditer(text):
                 ctx_ahead = text[wm.start() : min(len(text), wm.end() + 25)]
                 if IRISH_PROPER_AN_RE.match(ctx_ahead):
                     continue
                 q = text[max(0, wm.start() - 35) : min(len(text), wm.end() + 45)].strip()
+                near_splice = "]" in text[max(0, wm.start() - 25) : min(len(text), wm.end() + 25)]
                 findings.append(
                     {
                         "corpus": slug,
@@ -224,43 +269,55 @@ def scan_revised_acts() -> list[dict]:
                         "url": sec_url,
                         "provision": f"s.{sec_num}",
                         "family": "wording",
-                        "kind": "repeated_word",
+                        "kind": "lrc_splice_repeated_word" if near_splice else "lrc_text_repeated_word",
                         "certainty": "mechanical",
-                        "detail": f"Repeated consecutive word '{wm.group(0)}' in in-force s.{sec_num}.",
+                        "detail": (
+                            f"Repeated word '{wm.group(0)}' adjacent to LRC ']' amendment splice in consolidated s.{sec_num}."
+                            if near_splice
+                            else f"Repeated word '{wm.group(0)}' in LRC consolidated prose of s.{sec_num}."
+                        ),
                         "quote": q,
                     }
                 )
 
-            # 5. Outdated pre-euro currency (£) still in live consolidated text
-            pm = PUNT_RE.search(text)
-            if pm:
-                q = text[max(0, pm.start() - 35) : min(len(text), pm.end() + 45)].strip()
-                findings.append(
-                    {
-                        "corpus": slug,
-                        "title": title,
-                        "url": sec_url,
-                        "provision": f"s.{sec_num}",
-                        "family": "outdated",
-                        "kind": "pre_euro_currency_punt",
-                        "certainty": "mechanical",
-                        "detail": f"Pre-euro punt figure ({pm.group(0)}) remains unamended in live consolidated text.",
-                        "quote": q,
-                    }
-                )
+            # 5. Historical pre-euro punt (£) text — exported SEPARATELY (NOT a legal defect under EMU Act 1998 / Fines Act 2010)
+            if not is_amending:
+                pm = PUNT_RE.search(text)
+                if pm:
+                    q = text[max(0, pm.start() - 45) : min(len(text), pm.end() + 55)].strip()
+                    # Skip quotes that already convert/mention euro or are substitution text
+                    if "€" not in q and not re.search(r"\b(?:substitut|euro|fines\s+act)\b", q, re.I):
+                        punt_rows.append(
+                            {
+                                "corpus": slug,
+                                "title": title,
+                                "url": sec_url,
+                                "provision": f"s.{sec_num}",
+                                "family": "historical_currency",
+                                "kind": "unconverted_punt_text",
+                                "certainty": "informational",
+                                "detail": f"Historical punt figure ({pm.group(0)}) in text (legally converted by EMU Act 1998 / Fines Act 2010 — not a legal defect).",
+                                "quote": q,
+                            }
+                        )
 
-    return findings
+    return findings, savings, punt_rows
 
 
 def main() -> None:
-    findings = scan_revised_acts()
+    findings, savings, punt_rows = scan_revised_acts()
     OUT_PATH.write_text(json.dumps(findings, indent=2, ensure_ascii=False), encoding="utf-8")
+    OUT_SAVINGS.write_text(json.dumps(savings, indent=2, ensure_ascii=False), encoding="utf-8")
+    OUT_PUNT.write_text(json.dumps(punt_rows, indent=2, ensure_ascii=False), encoding="utf-8")
 
     by_kind: dict[str, int] = {}
     for f in findings:
         by_kind[f["kind"]] = by_kind.get(f["kind"], 0) + 1
 
-    print(f"[scan_logic] scanned all consolidated Revised Acts -> {len(findings):,} findings:")
+    print(
+        f"[scan_logic] scanned all consolidated Revised Acts -> {len(findings):,} findings "
+        f"(+{len(savings):,} transitional savings separated, +{len(punt_rows):,} historical £ rows separated):"
+    )
     for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]):
         print(f"  - {k}: {v:,}")
 

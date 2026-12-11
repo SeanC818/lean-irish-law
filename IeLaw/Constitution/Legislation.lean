@@ -66,6 +66,7 @@ inductive BillStage where
   | inDail
   | inSeanad (sentDay : Day)
   | deemedPassed (day : Day) (viaArt23 : Bool)
+  | amendmentApprovedByPeople (refDay : Day) -- Art. 46.2° & 47.1°: referendum precedes presentation
   | presented (presentDay : Day) (viaArt23 : Bool)
   | referredArt26 (presentDay : Day) (referDay : Day) (viaArt23 : Bool)
   | art26Upheld (decisionDay : Day) (viaArt23 : Bool)
@@ -101,7 +102,10 @@ def eligibleForArt26 (k : BillKind) : Bool :=
 def eligibleForArt27 (b : BillState) : Bool :=
   b.kind == .ordinary
 
-/-- Lawful signing day condition under Article 25.2.1°, 25.2.2°, and 25.3°. -/
+/-- Lawful signing day condition under Article 25.2.1°, 25.2.2°, and 25.3°
+    (Art. 25.3° verbatim: "Every Bill the time for the consideration of which by Seanad Éireann
+    shall have been abridged under Article 24 of this Constitution shall be signed by the
+    President on the day on which such Bill is presented to him for signature"). -/
 def validSigningDay (k : BillKind) (earlierConsent : Bool) (presentDay signDay : Day) : Prop :=
   match k with
   | .urgentArt24 => signDay = presentDay
@@ -119,13 +123,14 @@ inductive BillAction where
   | seanadMoneyTimeout21 (day : Day)
   | dailArt23DeemPassed (day : Day)
   | presentToPresident (day : Day)
+  | amendmentReferendumPassed (day : Day) (tally : ReferendumTally)
   | grantEarlierConsent
   | consultCouncilOfState
   | signBill (day : Day)
   | referToSupremeCourt (day : Day)
   | supremeCourtDecide (day : Day) (benchSize : Nat) (ruling : Art26Ruling)
   | signAfterArt26Clearance (day : Day)
-  | fileArt27Petition (day : Day) (seanadYes seanadTotal dailYes dailTotal : Nat)
+  | fileArt27Petition (day : Day) (seanadYes dailYes dailTotal : Nat)
   | presidentDeclineArt27Petition (day : Day)
   | signAfterArt27Declined (day : Day)
   | presidentReferArt27ToPeople (day : Day)
@@ -134,7 +139,7 @@ inductive BillAction where
   | signAfterArt27Approval (day : Day)
   | bothHousesExtendArt24 (day : Day)
   | expireArt24 (day : Day)
-  | signAmendmentAfterReferendum (day : Day) (tally : ReferendumTally)
+  | signAmendmentAfterReferendum (day : Day)
   deriving DecidableEq, Repr
 
 /-- Single lawful procedural transition under Bunreacht na hÉireann. -/
@@ -169,10 +174,22 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       day ≤ sentDay + 90 + 180 →
       BillStep b (.dailArt23DeemPassed day) { b with stage := .deemedPassed day true }
 
+  -- Art. 25.1°: Non-amendment Bills are presented by the Taoiseach to the President after passage
   | presentToPresident {b passDay day via23} :
+      b.kind ≠ .amendmentBill →
       b.stage = .deemedPassed passDay via23 →
       passDay ≤ day →
       BillStep b (.presentToPresident day) { b with stage := .presented day via23 }
+
+  -- Art. 46.2° & 47.1°: Amendment Bill is submitted to the people by Referendum BEFORE presentation
+  | amendmentReferendumPassed {b passDay day via23 tally} :
+      b.kind = .amendmentBill →
+      b.originatedInDail = true →
+      b.stage = .deemedPassed passDay via23 →
+      amendmentApproved tally →
+      passDay ≤ day →
+      BillStep b (.amendmentReferendumPassed day tally)
+        { b with stage := .amendmentApprovedByPeople day }
 
   | grantEarlierConsent {b p via23} :
       b.stage = .presented p via23 →
@@ -193,14 +210,13 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       validSigningDay b.kind b.earlierSeanadConsent p day →
       BillStep b (.signBill day) { b with stage := .enacted day false false }
 
-  -- Art. 46.2 + 46.5 + 47.1: Amendment Bill requires Dáil initiation and referendum majority
-  | signAmendmentAfterReferendum {b p day via23 tally} :
+  -- Art. 46.5°: Once approved by Referendum, the Amendment Bill is signed forthwith by the President
+  | signAmendmentAfterReferendum {b refDay day} :
       b.kind = .amendmentBill →
       b.originatedInDail = true →
-      b.stage = .presented p via23 →
-      amendmentApproved tally →
-      p ≤ day →
-      BillStep b (.signAmendmentAfterReferendum day tally)
+      b.stage = .amendmentApprovedByPeople refDay →
+      refDay ≤ day →
+      BillStep b (.signAmendmentAfterReferendum day)
         { b with stage := .enacted day false false }
 
   -- Art. 26.1.1°–2°: Referral after Council of State consultation, within 7 days of presentation
@@ -235,19 +251,19 @@ inductive BillStep : BillState → BillAction → BillState → Prop where
       decDay ≤ day →
       BillStep b (.signAfterArt26Clearance day) { b with stage := .enacted day true false }
 
-  -- Art. 27.1–27.3: Joint petition by majority of Seanad AND ≥ 1/3 of Dáil within 4 days
-  | fileArt27Petition {b passDay day sYes sTot dYes dTot} :
+  -- Art. 27.1–27.3 & Art. 18.1: Joint petition by majority of the 60-member Seanad (≥ 31)
+  -- AND ≥ 1/3 of Dáil Éireann within 4 days of deemed passage
+  | fileArt27Petition {b passDay day sYes dYes dTot} :
       eligibleForArt27 b = true →
       b.stage = .deemedPassed passDay true →
       passDay ≤ day →
       day ≤ passDay + 4 →
-      sTot > 0 →
-      sYes ≤ sTot →
+      sYes ≤ 60 →
+      2 * sYes > 60 →
       dTot > 0 →
       dYes ≤ dTot →
-      2 * sYes > sTot →
       3 * dYes ≥ dTot →
-      BillStep b (.fileArt27Petition day sYes sTot dYes dTot)
+      BillStep b (.fileArt27Petition day sYes dYes dTot)
         { b with stage := .petitionedArt27 passDay day }
 
   -- Art. 27.4.1°–2° & 27.6°: After consulting Council of State, President declines within 10 days
@@ -326,12 +342,14 @@ inductive Reachable : BillState → BillState → Prop where
   | step {s₁ s₂ s₃ : BillState} {a : BillAction} :
       BillStep s₁ a s₂ → Reachable s₂ s₃ → Reachable s₁ s₃
 
-/-- Article 34.3.3° Court Disability: no court may question the constitutional validity
-    of any law enacted after being upheld on an Article 26 reference. -/
+/-- Article 34.3.3° & *Riordan*/*Hanafin* Court Disability: no court may question the constitutional
+    validity of (i) a law enacted after clearance on an Article 26 reference (Art. 34.3.3°), or
+    (ii) an enacted Constitutional Amendment, which forms part of the Constitution itself. -/
 def courtMayQuestionValidity (_c : Court) (b : BillState) : Prop :=
-  match b.stage with
-  | .enacted _ upheldArt26 _ => upheldArt26 = false
-  | _                        => False
+  match b.kind, b.stage with
+  | .amendmentBill, _                        => False
+  | _,              .enacted _ upheldArt26 _ => upheldArt26 = false
+  | _,              _                        => False
 
 /-- Article 45 Non-Justiciability: Directive Principles of Social Policy are for the
     general guidance of the Oireachtas exclusively and are not cognisable by any court. -/

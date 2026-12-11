@@ -6,7 +6,7 @@ import IeLaw.Constitution.Bilingual
 
 Zero-axiom machine-checked theorems about Bunreacht na hÉireann.
 Every theorem below compiles with only Lean's standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`), verified by `tools/audit.py`.
+(`propext`, `Classical.choice`, `Quot.sound`), audited by `tools/ci_check_all_axioms.lean`.
 -/
 
 namespace IeLaw.Constitution
@@ -102,9 +102,20 @@ theorem art26_upheld_confers_permanent_art34_3_3_immunity
   obtain ⟨sDay', ext', hCase⟩ := art26_upheld_flag_preserved b b' sDay ext hEnacted hReach
   cases hCase with
   | inl hEn =>
-    simp [courtMayQuestionValidity, hEn]
+    unfold courtMayQuestionValidity
+    cases b'.kind <;> simp [hEn]
   | inr hExp =>
-    simp [courtMayQuestionValidity, hExp]
+    unfold courtMayQuestionValidity
+    cases b'.kind <;> simp [hExp]
+
+/-- T5b (*Riordan* / *Hanafin*): An enacted Constitutional Amendment forms part of the
+    Constitution itself and cannot be questioned for constitutional validity by any court. -/
+theorem enacted_amendment_not_questionable_by_courts (b : BillState) (c : Court)
+    (hAmend : b.kind = .amendmentBill) :
+    ¬ courtMayQuestionValidity c b := by
+  unfold courtMayQuestionValidity
+  rw [hAmend]
+  exact id
 
 /-- T6 (Art. 25.2.1° / 25.2.2° / 25.3°): An ordinary Bill without earlier Seanad consent
     can only be signed strictly within days 5 through 7 after presentation. -/
@@ -126,7 +137,7 @@ theorem ordinary_signing_window_5_to_7 (b b' : BillState) (p sDay : Day) (via23 
     | inr h => exact absurd h.1 (by decide)
 
 /-- T7 (Art. 24.3°): An urgent Act cannot expire before day 90, and cannot be extended
-    after day 89. -/
+    on or after day 90. -/
 theorem art24_cannot_expire_before_90 (b b' : BillState) (sDay day : Day) (u : Bool)
     (hEn : b.stage = .enacted sDay u false)
     (hEarly : day < sDay + 90) :
@@ -139,13 +150,25 @@ theorem art24_cannot_expire_before_90 (b b' : BillState) (sDay day : Day) (u : B
     subst hS
     exact Nat.not_le.mpr hEarly hGe
 
-/-- T8 (Art. 46.2 + Art. 47.1): Every enacted Constitutional Amendment Bill via the
-    referendum step must originate in the Dáil and win a strict majority of votes cast. -/
+theorem art24_cannot_extend_from_day_90 (b b' : BillState) (sDay day : Day) (u : Bool)
+    (hEn : b.stage = .enacted sDay u false)
+    (hLate : day ≥ sDay + 90) :
+    ¬ BillStep b (.bothHousesExtendArt24 day) b' := by
+  intro hStep
+  cases hStep with
+  | bothHousesExtendArt24 _ hSt _ hLt =>
+    rw [hEn] at hSt
+    injection hSt with hS _
+    subst hS
+    exact Nat.not_lt.mpr hLate hLt
+
+/-- T8 (Art. 46.2° & Art. 47.1°): Every Constitutional Amendment referendum step requires
+    Dáil initiation and a strict majority of votes cast. -/
 theorem amendment_requires_dail_and_majority (b b' : BillState) (day : Day) (t : ReferendumTally)
-    (hStep : BillStep b (.signAmendmentAfterReferendum day t) b') :
+    (hStep : BillStep b (.amendmentReferendumPassed day t) b') :
     b.originatedInDail = true ∧ t.inFavour > t.against := by
   cases hStep with
-  | signAmendmentAfterReferendum _ hDail _ hApp _ =>
+  | amendmentReferendumPassed _ hDail _ hApp _ =>
     exact ⟨hDail, hApp⟩
 
 /-- T9 (Art. 14.3°): The Presidential Commission can still lawfully act if any single
@@ -177,12 +200,11 @@ theorem moneyBill_certificate_may_diverge_from_substance :
           rfl, ?_⟩
   exact False.elim
 
-/-- T12 (Art. 26 / Art. 27 Timeline Collision Detector):
-    Article 26.2.1° gives the Supreme Court up to 60 days from referral to pronounce its
-    decision, while Article 27.6° states an 11-day signing deadline measured from deemed
-    passage if the President declines a petition. This theorem exhibits a lawful Art. 26
-    clearance day strictly beyond `deemedDay + 11`, formally flagging the textual tension
-    rather than inventing a silent override. -/
+/-- T12 (Art. 26 / Art. 27 Textual Deadline Observation — reading-level arithmetic note):
+    Article 26.2.1° gives the Supreme Court up to 60 days from referral (itself within 7 days of
+    presentation under Art. 26.1.2°) to pronounce its decision, while Article 27.6° specifies an
+    11-day signing deadline from deemed passage if the President declines an Art. 27 petition.
+    This arithmetic witness illustrates why the two windows do not fit sequentially inside 11 days. -/
 theorem art26_27_timeline_collision_exists :
     ∃ (deemedDay referDay decisionDay : Day),
       deemedDay ≤ referDay ∧
@@ -221,12 +243,12 @@ theorem reachable_ordinary_bill_enacted :
   refine ⟨_,
     Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
     Reachable.step (BillStep.bothHousesPassAgreed (day := 10) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
-    Reachable.step (BillStep.presentToPresident (day := 10) rfl (by decide)) <|
+    Reachable.step (BillStep.presentToPresident (day := 10) (by decide) rfl (by decide)) <|
     Reachable.step (BillStep.signBill (day := 16) (by decide) rfl (Or.inl ⟨by decide, by decide⟩)) <|
     Reachable.refl _, rfl⟩
 
 /-- T16 (End-to-end Reachability — Urgent Art. 24 Bill): Reachable from `.inDail` to same-day
-    enactment and extension before the 90-day sunset. -/
+    enactment (Art. 25.3°) and extension before the 90-day sunset (Art. 24.3°). -/
 theorem reachable_urgent_art24_extended :
     let b0 : BillState := { id := 102, kind := .urgentArt24, originatedInDail := true, stage := .inDail }
     ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 5 false true := by
@@ -234,7 +256,7 @@ theorem reachable_urgent_art24_extended :
   refine ⟨_,
     Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
     Reachable.step (BillStep.bothHousesPassAgreed (day := 5) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
-    Reachable.step (BillStep.presentToPresident (day := 5) rfl (by decide)) <|
+    Reachable.step (BillStep.presentToPresident (day := 5) (by decide) rfl (by decide)) <|
     Reachable.step (BillStep.signBill (day := 5) (by decide) rfl rfl) <|
     Reachable.step (BillStep.bothHousesExtendArt24 (day := 60) rfl rfl (by decide) (by decide)) <|
     Reachable.refl _, rfl⟩
@@ -248,7 +270,7 @@ theorem reachable_art26_upheld_and_immune (c : Court) :
   refine ⟨_,
     Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
     Reachable.step (BillStep.bothHousesPassAgreed (day := 10) rfl (by decide) (by intro h; cases h <;> contradiction)) <|
-    Reachable.step (BillStep.presentToPresident (day := 10) rfl (by decide)) <|
+    Reachable.step (BillStep.presentToPresident (day := 10) (by decide) rfl (by decide)) <|
     Reachable.step (BillStep.consultCouncilOfState rfl) <|
     Reachable.step (BillStep.referToSupremeCourt (day := 15) rfl rfl rfl (by decide) (by decide)) <|
     Reachable.step (BillStep.supremeCourtUpheld (day := 45) (bench := 5) rfl (by decide) (by decide) (by decide)) <|
@@ -264,14 +286,15 @@ theorem reachable_art27_vetoed_by_referendum :
   refine ⟨_,
     Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
     Reachable.step (BillStep.dailArt23DeemPassed (day := 100) (Or.inl rfl) rfl (by decide) (by decide)) <|
-    Reachable.step (BillStep.fileArt27Petition (day := 102) (sYes := 31) (sTot := 60) (dYes := 60) (dTot := 174)
-      rfl rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)) <|
+    Reachable.step (BillStep.fileArt27Petition (day := 102) (sYes := 31) (dYes := 60) (dTot := 174)
+      rfl rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)) <|
     Reachable.step (BillStep.consultCouncilOfStateArt27 rfl) <|
     Reachable.step (BillStep.presidentReferArt27ToPeople (day := 108) rfl rfl (by decide) (by decide)) <|
     Reachable.step (BillStep.art27ReferendumVetoed (day := 200) (tally := vetoTally) rfl (by decide) (by decide) (by decide)) <|
     Reachable.refl _, rfl⟩
 
-/-- T19 (End-to-end Reachability — Art. 46–47 Constitutional Amendment): -/
+/-- T19 (End-to-end Reachability — Art. 46–47 Constitutional Amendment, faithful Art. 46.5° order):
+    Passed by both Houses → approved by Referendum → signed forthwith by the President. -/
 theorem reachable_amendment_bill_enacted :
     let b0 : BillState := { id := 105, kind := .amendmentBill, originatedInDail := true, stage := .inDail }
     ∃ bFinal, Reachable b0 bFinal ∧ bFinal.stage = .enacted 120 false false := by
@@ -280,8 +303,8 @@ theorem reachable_amendment_bill_enacted :
   refine ⟨_,
     Reachable.step (BillStep.sendToSeanad (day := 1) rfl) <|
     Reachable.step (BillStep.bothHousesPassAgreed (day := 30) rfl (by decide) (by intro _; rfl)) <|
-    Reachable.step (BillStep.presentToPresident (day := 35) rfl (by decide)) <|
-    Reachable.step (BillStep.signAmendmentAfterReferendum (day := 120) (tally := yesTally) rfl rfl rfl (by decide) (by decide)) <|
+    Reachable.step (BillStep.amendmentReferendumPassed (day := 115) (tally := yesTally) rfl rfl rfl (by decide) (by decide)) <|
+    Reachable.step (BillStep.signAmendmentAfterReferendum (day := 120) rfl rfl rfl (by decide)) <|
     Reachable.refl _, rfl⟩
 
 end IeLaw.Constitution

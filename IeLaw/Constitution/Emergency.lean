@@ -36,50 +36,57 @@ structure EmergencyState where
   actualArmedConflictAbroad  : Bool -- Required predicate for non-participant route (1st Amendment 1939)
   dailEmergencyResolution    : Bool
   seanadEmergencyResolution  : Bool
+  housesResolvedCeased       : Bool := false -- 2nd Amendment (1941) post-hostilities continuation rule
+  expressedForPublicSafety   : Bool := true  -- Art. 28.3.3°: law must be expressed to be for public safety
   deriving DecidableEq, Repr
 
 /-- Whether the constitutional Art. 28.3.3° emergency shield is active for a given version.
-    In 1937, ONLY direct war participation or armed rebellion qualified; the non-participant
-    two-House resolution route was added by the First Amendment (1939). -/
+    - In 1937: only direct war participation or armed rebellion qualified.
+    - Post-1939 (1st Amendment): added non-participant armed conflict + both Houses' resolutions.
+    - Post-1941 (2nd Amendment): emergency continues after hostilities until both Houses resolve it has ceased. -/
 def EmergencyState.shieldActive (e : EmergencyState) : Bool :=
-  e.stateIsParticipantInWar ||
-  e.armedRebellion ||
-  (match e.version with
-   | .v1937 => false
-   | _ => e.actualArmedConflictAbroad && e.dailEmergencyResolution && e.seanadEmergencyResolution)
+  e.expressedForPublicSafety &&
+  (e.stateIsParticipantInWar ||
+   e.armedRebellion ||
+   (match e.version with
+    | .v1937 => false
+    | .v1939_1st => e.actualArmedConflictAbroad && e.dailEmergencyResolution && e.seanadEmergencyResolution
+    | _ => (e.actualArmedConflictAbroad || !e.housesResolvedCeased) &&
+           e.dailEmergencyResolution && e.seanadEmergencyResolution))
 
-/-- Whether a constitutional challenge ground remains available against a law expressed to be
-    for securing public safety and preservation of the State during an active Art. 28.3.3°
-    emergency. -/
-def groundSurvivesEmergency (v : ConstVersion) (e : EmergencyState) (g : ChallengeGround) : Bool :=
+/-- Whether a constitutional challenge ground remains available against a law during an
+    `EmergencyState` (uses `e.version` directly so version and state can never disagree). -/
+def groundSurvivesEmergency (e : EmergencyState) (g : ChallengeGround) : Bool :=
   if !e.shieldActive then
     true
   else
-    match v, g with
+    match e.version, g with
     | .v2001_21st, .art15_5_2_deathPenalty => true
     | .vCurrent,   .art15_5_2_deathPenalty => true
     | _,           _                       => false
 
-/-- Non-participant armed conflict cannot activate the emergency shield without an actual
-    armed conflict AND resolutions of BOTH Houses (Art. 28.3.3° post-1939). -/
+/-- Non-participant armed conflict cannot activate the emergency shield without resolutions of
+    BOTH Houses (Art. 28.3.3° post-1939). -/
 theorem non_participant_emergency_requires_both_houses (e : EmergencyState)
     (hPost : e.version = .vCurrent)
     (hNoDirect : e.stateIsParticipantInWar = false)
     (hNoReb : e.armedRebellion = false)
     (hActive : e.shieldActive = true) :
-    e.actualArmedConflictAbroad = true ∧
+    e.expressedForPublicSafety = true ∧
     e.dailEmergencyResolution = true ∧
     e.seanadEmergencyResolution = true := by
   unfold EmergencyState.shieldActive at hActive
   rw [hNoDirect, hNoReb, hPost] at hActive
   simp only [Bool.false_or, Bool.and_eq_true] at hActive
-  exact ⟨hActive.1.1, hActive.1.2, hActive.2⟩
+  exact ⟨hActive.1, hActive.2.1.2, hActive.2.2⟩
 
 /-- Post-21st Amendment (2001/current): the death penalty ban (Art. 15.5.2°) ALWAYS survives
     even when the Art. 28.3.3° emergency shield is active. -/
-theorem death_penalty_ban_survives_emergency_current (e : EmergencyState) :
-    groundSurvivesEmergency .vCurrent e .art15_5_2_deathPenalty = true := by
+theorem death_penalty_ban_survives_emergency_current (e : EmergencyState)
+    (hVer : e.version = .vCurrent) :
+    groundSurvivesEmergency e .art15_5_2_deathPenalty = true := by
   unfold groundSurvivesEmergency
+  rw [hVer]
   cases e.shieldActive <;> rfl
 
 /-- Historically accurate 1937 version counterexample (using direct war participation, since
@@ -87,17 +94,18 @@ theorem death_penalty_ban_survives_emergency_current (e : EmergencyState) :
     21st Amendment, an active Art. 28.3.3° emergency shielded laws even against death-penalty grounds. -/
 theorem death_penalty_not_carved_out_in_1937 :
     ∃ e : EmergencyState, e.version = .v1937 ∧ e.shieldActive = true ∧
-      groundSurvivesEmergency .v1937 e .art15_5_2_deathPenalty = false := by
-  refine ⟨⟨.v1937, true, false, false, false, false⟩, rfl, ?_, ?_⟩ <;> decide
+      groundSurvivesEmergency e .art15_5_2_deathPenalty = false := by
+  refine ⟨⟨.v1937, true, false, false, false, false, false, true⟩, rfl, ?_, ?_⟩ <;> decide
 
 /-- Sharp constitutional consequence: even in the current Constitution, Article 15.5.1°
     (prohibition on retroactive criminal offences) does NOT survive an active Art. 28.3.3°
     emergency shield against constitutional invalidation of qualifying laws. -/
 theorem retroactive_offence_ban_does_not_survive_emergency (e : EmergencyState)
+    (hVer : e.version = .vCurrent)
     (hActive : e.shieldActive = true) :
-    groundSurvivesEmergency .vCurrent e .art15_5_1_retroactiveOffence = false := by
+    groundSurvivesEmergency e .art15_5_1_retroactiveOffence = false := by
   unfold groundSurvivesEmergency
-  rw [hActive]
+  rw [hActive, hVer]
   rfl
 
 /-- Versioned Article 34.3.3° rule: the Second Amendment (1941) inserted the jurisdictional bar

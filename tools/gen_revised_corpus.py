@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate 20 parallel-compiled Lean 4 shards verifying ALL 587+ consolidated LRC Revised Acts
-of Ireland (35,000+ sections, 40,000+ cross-references) using `CompactAct` with zero custom axioms."""
+of Ireland using `CompactAct` (checking BOTH in-force source AND target endpoints in Lean's
+kernel, emitting ONLY non-vacuous theorems — zero empty-list filler theorems)."""
 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,6 +18,26 @@ NUM_SHARDS = 20
 SEC_CHUNK = 180
 REF_CHUNK = 180
 BROKEN_CHUNK = 40
+
+SAVING_REPEAL_RE = re.compile(
+    r"\b(?:"
+    r"notwithstanding\s+(?:the\s+)?repeal|"
+    r"despite\s+(?:the\s+)?repeal|"
+    r"prior\s+to\s+(?:its|the|such)\s+repeal|"
+    r"before\s+(?:its|the|such)\s+repeal|"
+    r"immediately\s+before\s+(?:the|that)\s+(?:commencement|repeal|dissolution|transfer|establishment|passing|operative)|"
+    r"in\s+force\s+(?:immediately\s+)?before\s+(?:the|that)|"
+    r"continue(?:s|d)?\s+to\s+(?:have\s+effect|apply|be\s+in\s+force)|"
+    r"shall\s+continue\s+(?:in\s+force|to\s+apply|to\s+have\s+effect)|"
+    r"has\s+not\s+yet\s+been\s+(?:determined|decided|completed|finalised)|"
+    r"repealed\s+by\s+(?:this\s+Act|section)|"
+    r"former\s+section|"
+    r"as\s+it\s+stood\s+before|"
+    r"transitional\s+provisions?|"
+    r"saving\s+for"
+    r")\b",
+    re.IGNORECASE,
+)
 
 
 def lean_str(s: str) -> str:
@@ -31,44 +53,50 @@ def write_if_changed(path: Path, content: str) -> None:
 
 
 def chunked(items: list, size: int) -> list[list]:
-    return [items[i : i + size] for i in range(0, len(items), size)] or [[]]
+    return [items[i : i + size] for i in range(0, len(items), size)]
 
 
-def emit_act_block(act: dict) -> tuple[list[str], str, str, str, dict]:
+def emit_act_block(act: dict) -> tuple[list[str], list[str], dict]:
     slug = act["slug"]
     sec_idx: dict[str, tuple[int, bool]] = {}
     for idx, s in enumerate(act["sections"]):
         in_force = s["status"] == "inForce"
-        # Prefer an in-force section if duplicate numbers exist
         if s["number"] not in sec_idx or (in_force and not sec_idx[s["number"]][1]):
             sec_idx[s["number"]] = (idx, in_force)
 
-    valid_refs_raw: list[tuple[str, str, int]] = []
-    repealed_refs_raw: list[tuple[str, str, int]] = []
-    absent_refs_raw: list[tuple[str, str]] = []
-    for s in act["sections"]:
+    valid_refs_map: dict[tuple[str, str], tuple[int, int]] = {}
+    repealed_refs_map: dict[tuple[str, str], tuple[int, int]] = {}
+    saving_refs_seen: set[tuple[str, str]] = set()
+    absent_refs_map: dict[tuple[str, str], int] = {}
+
+    for s_idx, s in enumerate(act["sections"]):
         if s["status"] != "inForce":
             continue
+        snum = s["number"]
         for r in s["refs"]:
             tgt = r["target_section"]
+            ctx = r.get("context", r["quote"])
             if tgt in sec_idx and sec_idx[tgt][1]:
-                valid_refs_raw.append((s["number"], tgt, sec_idx[tgt][0]))
+                valid_refs_map.setdefault((snum, tgt), (s_idx, sec_idx[tgt][0]))
             elif tgt in sec_idx:
-                repealed_refs_raw.append((s["number"], tgt, sec_idx[tgt][0]))
+                if SAVING_REPEAL_RE.search(ctx):
+                    saving_refs_seen.add((snum, tgt))
+                else:
+                    repealed_refs_map.setdefault((snum, tgt), (s_idx, sec_idx[tgt][0]))
             else:
-                absent_refs_raw.append((s["number"], tgt))
+                absent_refs_map.setdefault((snum, tgt), s_idx)
 
-    # Deduplicate all three sets by (src, tgt) so headline counts and Lean proofs match 1:1
-    valid_refs: list[tuple[str, str, int]] = list(dict.fromkeys(valid_refs_raw))
-    repealed_refs: list[tuple[str, str, int]] = list(dict.fromkeys(repealed_refs_raw))
-    absent_refs: list[tuple[str, str]] = list(dict.fromkeys(absent_refs_raw))
+    valid_refs = [(src, s_i, tgt, t_i) for (src, tgt), (s_i, t_i) in valid_refs_map.items()]
+    repealed_refs = [(src, s_i, tgt, t_i) for (src, tgt), (s_i, t_i) in repealed_refs_map.items()]
+    absent_refs = [(src, s_i, tgt) for (src, tgt), s_i in absent_refs_map.items()]
 
-    sec_chunks = chunked(act["sections"], SEC_CHUNK)
+    sec_chunks = chunked(act["sections"], SEC_CHUNK) or [[]]
     ref_chunks = chunked(valid_refs, REF_CHUNK)
     rep_chunks = chunked(repealed_refs, BROKEN_CHUNK)
     abs_chunks = chunked(absent_refs, BROKEN_CHUNK)
 
     lines: list[str] = [f"namespace {slug}"]
+    emitted_thms: list[str] = []
 
     for ci, sc in enumerate(sec_chunks):
         items = ", ".join(
@@ -82,33 +110,37 @@ def emit_act_block(act: dict) -> tuple[list[str], str, str, str, dict]:
         f"def doc : CompactAct := ⟨{lean_str(slug)}, {act['year']}, {act['number']}, {SEC_CHUNK}, {chunks_arr}⟩"
     )
 
-    for ci, rc in enumerate(ref_chunks):
-        items = ", ".join(
-            f"⟨{lean_str(src)}, {lean_str(tgt)}, some {idx}⟩" for src, tgt, idx in rc
+    # Emit ONLY non-empty (non-vacuous!) proof theorems
+    if ref_chunks:
+        for ci, rc in enumerate(ref_chunks):
+            items = ", ".join(
+                f"⟨{lean_str(src)}, {s_i}, {lean_str(tgt)}, some {t_i}⟩"
+                for src, s_i, tgt, t_i in rc
+            )
+            lines.append(f"def vr_{ci} : List CompactRef := [{items}]")
+            lines.append(f"private theorem vr_ok_{ci} : doc.allRefsValid vr_{ci} = true := by decide")
+
+        vr_expr = " ++ ".join(f"vr_{ci}" for ci in range(len(ref_chunks)))
+        lines.append(f"def validRefs : List CompactRef := {vr_expr}")
+
+        def build_append(idxs: list[int]) -> str:
+            if len(idxs) == 1:
+                return f"vr_ok_{idxs[0]}"
+            h = idxs[0]
+            tail_e = " ++ ".join(f"vr_{i}" for i in idxs[1:])
+            return f"doc.allRefsValid_append vr_{h} ({tail_e}) vr_ok_{h} ({build_append(idxs[1:])})"
+
+        lines.append(
+            f"theorem valid_refs_proved : doc.allRefsValid validRefs = true := {build_append(list(range(len(ref_chunks))))}"
         )
-        lines.append(f"def vr_{ci} : List CompactRef := [{items}]")
-        lines.append(f"private theorem vr_ok_{ci} : doc.allRefsValid vr_{ci} = true := by decide")
+        emitted_thms.append(f"{slug}.valid_refs_proved")
 
-    vr_expr = " ++ ".join(f"vr_{ci}" for ci in range(len(ref_chunks)))
-    lines.append(f"def validRefs : List CompactRef := {vr_expr}")
-
-    def build_append(idxs: list[int]) -> str:
-        if len(idxs) == 1:
-            return f"vr_ok_{idxs[0]}"
-        h = idxs[0]
-        tail_e = " ++ ".join(f"vr_{i}" for i in idxs[1:])
-        return f"doc.allRefsValid_append vr_{h} ({tail_e}) vr_ok_{h} ({build_append(idxs[1:])})"
-
-    lines.append(
-        f"theorem valid_refs_proved : doc.allRefsValid validRefs = true := {build_append(list(range(len(ref_chunks))))}"
-    )
-
-    # Separately prove live→repealed references (with index witness to inForce=false)
-    if repealed_refs:
+    if rep_chunks:
         r_thms = []
         for ci, rc in enumerate(rep_chunks):
             items = ", ".join(
-                f"⟨{lean_str(src)}, {lean_str(tgt)}, some {idx}⟩" for src, tgt, idx in rc
+                f"⟨{lean_str(src)}, {s_i}, {lean_str(tgt)}, some {t_i}⟩"
+                for src, s_i, tgt, t_i in rc
             )
             lines.append(f"def rr_{ci} : List CompactRef := [{items}]")
             lines.append(
@@ -120,14 +152,14 @@ def emit_act_block(act: dict) -> tuple[list[str], str, str, str, dict]:
         )
         r_term = r_thms[0] if len(r_thms) == 1 else "⟨" + ", ".join(r_thms) + "⟩"
         lines.append(f"theorem repealed_refs_proved : {r_type} := {r_term}")
-    else:
-        lines.append("theorem repealed_refs_proved : ([] : List CompactRef).all doc.refTargetsRepealed = true := by decide")
+        emitted_thms.append(f"{slug}.repealed_refs_proved")
 
-    # Separately prove absent/missing section candidates (target number does not exist in Act)
-    if absent_refs:
+    if abs_chunks:
         a_thms = []
         for ci, ac in enumerate(abs_chunks):
-            items = ", ".join(f"⟨{lean_str(src)}, {lean_str(tgt)}, none⟩" for src, tgt in ac)
+            items = ", ".join(
+                f"⟨{lean_str(src)}, {s_i}, {lean_str(tgt)}, none⟩" for src, s_i, tgt in ac
+            )
             lines.append(f"def ar_{ci} : List CompactRef := [{items}]")
             lines.append(
                 f"private theorem ar_ok_{ci} : ar_{ci}.all doc.refAbsent = true := by decide"
@@ -138,8 +170,7 @@ def emit_act_block(act: dict) -> tuple[list[str], str, str, str, dict]:
         )
         a_term = a_thms[0] if len(a_thms) == 1 else "⟨" + ", ".join(a_thms) + "⟩"
         lines.append(f"theorem absent_refs_proved : {a_type} := {a_term}")
-    else:
-        lines.append("theorem absent_refs_proved : ([] : List CompactRef).all doc.refAbsent = true := by decide")
+        emitted_thms.append(f"{slug}.absent_refs_proved")
 
     lines.append(f"end {slug}")
     lines.append("")
@@ -154,22 +185,17 @@ def emit_act_block(act: dict) -> tuple[list[str], str, str, str, dict]:
         "sections": len(act["sections"]),
         "repealed_sections": act["repealed_count"],
         "valid_refs": len(valid_refs),
-        "valid_refs_raw": len(valid_refs_raw),
-        "broken_refs": len(repealed_refs) + len(absent_refs),
-        "broken_refs_raw": len(repealed_refs_raw) + len(absent_refs_raw),
         "repealed_refs": len(repealed_refs),
-        "repealed_refs_raw": len(repealed_refs_raw),
+        "saving_refs": len(saving_refs_seen),
         "missing_refs": len(absent_refs),
-        "missing_refs_raw": len(absent_refs_raw),
     }
-    return lines, f"{slug}.valid_refs_proved", f"{slug}.repealed_refs_proved", f"{slug}.absent_refs_proved", meta
+    return lines, emitted_thms, meta
 
 
 def main() -> None:
     index = json.loads((REVISED_DIR / "index.json").read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Distribute Acts round-robin by section count so every shard compiles in balanced wall time
     weighted = sorted(index, key=lambda e: -e["section_count"])
     buckets: list[list[dict]] = [[] for _ in range(NUM_SHARDS)]
     bucket_load = [0] * NUM_SHARDS
@@ -202,25 +228,19 @@ def main() -> None:
             "",
         ]
 
-        valid_conj_types: list[str] = []
-        valid_conj_terms: list[str] = []
         for e in bucket:
             act = json.loads((ROOT / e["json"]).read_text(encoding="utf-8"))
-            block, v_thm, r_thm, a_thm, meta = emit_act_block(act)
+            block, thms, meta = emit_act_block(act)
             meta["shard"] = sname
             all_meta.append(meta)
             lines.extend(block)
-            valid_conj_types.append(f"{act['slug']}.doc.allRefsValid {act['slug']}.validRefs = true")
-            valid_conj_terms.append(v_thm)
-            shard_summary_thms.append(f"IeLaw.RevisedCorpus.{sname}.{v_thm}")
-            shard_summary_thms.append(f"IeLaw.RevisedCorpus.{sname}.{r_thm}")
-            shard_summary_thms.append(f"IeLaw.RevisedCorpus.{sname}.{a_thm}")
+            for t in thms:
+                shard_summary_thms.append(f"IeLaw.RevisedCorpus.{sname}.{t}")
 
         lines.append(f"end IeLaw.RevisedCorpus.{sname}")
         lines.append("")
         write_if_changed(OUT_DIR / f"{sname}.lean", "\n".join(lines))
 
-    # Umbrella IeLaw/RevisedCorpus.lean
     umbrella = [f"import IeLaw.RevisedCorpus.{s}" for s in shard_names] + [""]
     write_if_changed(ROOT / "IeLaw" / "RevisedCorpus.lean", "\n".join(umbrella))
 
@@ -234,11 +254,14 @@ def main() -> None:
     tot_secs = sum(m["sections"] for m in all_meta)
     tot_rep_sec = sum(m["repealed_sections"] for m in all_meta)
     tot_valid = sum(m["valid_refs"] for m in all_meta)
-    tot_broken = sum(m["broken_refs"] for m in all_meta)
+    tot_rep = sum(m["repealed_refs"] for m in all_meta)
+    tot_sav = sum(m["saving_refs"] for m in all_meta)
+    tot_miss = sum(m["missing_refs"] for m in all_meta)
     print(
         f"[gen_revised_corpus] generated {len(shard_names)} Lean shards covering {len(all_meta)} Revised Acts: "
-        f"{tot_secs:,} sections ({tot_rep_sec:,} repealed), {tot_valid:,} valid refs, "
-        f"{tot_broken:,} broken/repealed refs ({len(shard_summary_thms):,} theorems)"
+        f"{tot_secs:,} sections ({tot_rep_sec:,} repealed), {tot_valid:,} unique valid refs, "
+        f"{tot_rep:,} unique dangling repealed refs (+{tot_sav:,} transitional savings separated), "
+        f"{tot_miss:,} unique absent candidates ({len(shard_summary_thms):,} non-vacuous theorems)"
     )
 
 
