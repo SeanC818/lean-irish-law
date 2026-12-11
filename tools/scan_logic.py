@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Scan consolidated LRC Revised Acts for structural, logic, wording, and outdated-law faults:
+"""Scan ALL consolidated LRC Revised Acts (587 Acts, 35,000+ sections) for:
 1. Reference faults: live in-force sections citing REPEALED or MISSING sections (with repealing Act!)
-2. Logic faults: self-negating / circular applicability ("to whom this section/subsection does not apply"
-   or subsection (N) explicitly made "subject to subsection (N)")
-3. Wording faults: repeated consecutive words ("the the", "of of", "shall shall", etc.)
-4. Outdated faults: pre-euro Irish punts (£) still written as live monetary amounts in consolidated law.
+2. Numbering faults: duplicate section designations in live consolidated Acts
+3. Logic faults: self-negating applicability, circular self-reference ("subject to subsection (X)"
+   inside subsection (X)), and reversed numeric bounds ("not less than A ... not more than B" with A > B)
+4. Wording faults: repeated consecutive words ("the the", "of of", "in in", "to to", "shall shall")
+5. Outdated faults: pre-euro Irish punts (£) still unamended in live consolidated law.
 """
 
 from __future__ import annotations
@@ -17,23 +18,26 @@ ROOT = Path(__file__).resolve().parent.parent
 REVISED_DIR = ROOT / "data" / "revised"
 OUT_PATH = ROOT / "data" / "logic_findings.json"
 
-# Repeated consecutive drafting words (classic typo slip)
 REPEATED_WORD_RE = re.compile(
-    r"\b(the|of|to|in|or|and|shall|be|a|an|any|for|by|with|under|that|this)\s+\1\b",
+    r"\b(the|of|to|in|or|and|shall|be|a|an|any|for|by|with|under|this)\s+\1\b",
     re.IGNORECASE,
 )
 
-# Self-negating applicability pattern (like 20 C.F.R. § 416.1015(d))
 SELF_NEG_SUB_RE = re.compile(
     r"(?:to\s+whom|to\s+which|where)\s+subsection\s+\((\d+[A-Za-z]?)\)\s+(?:of\s+this\s+section\s+)?does\s+not\s+apply",
     re.IGNORECASE,
 )
+
 SELF_SUBJ_SUB_RE = re.compile(
-    r"\bsubject\s+to\s+subsection\s+\((\d+[A-Za-z]?)\)",
+    r"\bsubject\s+to\s+subsection\s+\((\d+[A-Za-z]?)\)(?!\s*\([a-z]+\))",
     re.IGNORECASE,
 )
 
-# Pre-euro pound amounts (£500, £1,000, etc.) still in live consolidated text
+REVERSED_BOUND_RE = re.compile(
+    r"\bnot\s+less\s+than\s+(\d+)\s+(days?|months?|years?|weeks?|hours?)\s+(?:and|nor)\s+not\s+(?:more|greater)\s+than\s+(\d+)\s+\2\b",
+    re.IGNORECASE,
+)
+
 PUNT_RE = re.compile(r"£\s*\d[\d,]*(?:\.\d+)?")
 
 
@@ -48,9 +52,25 @@ def scan_revised_acts() -> list[dict]:
         act = json.loads((ROOT / entry["json"]).read_text(encoding="utf-8"))
         title = act["title"]
         slug = act["slug"]
+        url = act["url"]
 
         status_map = {s["number"]: s["status"] for s in act["sections"]}
         repeal_notes = {s["number"]: s.get("repeal_note", "") for s in act["sections"]}
+
+        for nf in act.get("numbering_faults", []):
+            findings.append(
+                {
+                    "corpus": slug,
+                    "title": title,
+                    "url": url,
+                    "provision": nf["provision"],
+                    "family": "numbering",
+                    "kind": nf["kind"],
+                    "certainty": "mechanical",
+                    "detail": nf["detail"],
+                    "quote": "",
+                }
+            )
 
         for s in act["sections"]:
             if s["status"] != "inForce":
@@ -68,6 +88,7 @@ def scan_revised_acts() -> list[dict]:
                         {
                             "corpus": slug,
                             "title": title,
+                            "url": url,
                             "provision": f"s.{sec_num}",
                             "family": "reference",
                             "kind": "cites_repealed_section",
@@ -81,6 +102,7 @@ def scan_revised_acts() -> list[dict]:
                         {
                             "corpus": slug,
                             "title": title,
+                            "url": url,
                             "provision": f"s.{sec_num}",
                             "family": "reference",
                             "kind": "cites_missing_section",
@@ -91,20 +113,28 @@ def scan_revised_acts() -> list[dict]:
                     )
 
             # 2. Split into subsections to detect self-negating or self-subject circularity
-            sub_splits = list(re.finditer(r"(?:^|\s)\((\d+[A-Za-z]?)\)\s+", text))
+            # Skip consequential amending sections that quote another Act
+            is_amending = bool(
+                re.match(r"^(?:Amendment|Amendments|Insertion|Substitution|Repeal|Revocation)\s+of\b", s.get("title", ""), re.I)
+                or re.search(r"\b(?:Act\s+(?:of\s+)?\d{4}|Principal\s+Act)\s+is\s+(?:hereby\s+)?amended\b", text[:450], re.I)
+            )
+            sub_splits = [] if is_amending else list(re.finditer(r"(?:^|\s)\((\d+[A-Za-z]?)\)\s+", text))
             for idx, sm in enumerate(sub_splits):
                 sub_id = sm.group(1)
                 start = sm.start()
                 end = sub_splits[idx + 1].start() if idx + 1 < len(sub_splits) else len(text)
                 sub_text = text[start:end]
+                # Skip quoted amendment strings inside a subsection
+                sub_unquoted = re.sub(r"“[^”]{15,}”", " ", sub_text)
 
-                for nm in SELF_NEG_SUB_RE.finditer(sub_text):
+                for nm in SELF_NEG_SUB_RE.finditer(sub_unquoted):
                     if nm.group(1) == sub_id:
-                        q = sub_text[max(0, nm.start() - 30) : min(len(sub_text), nm.end() + 50)].strip()
+                        q = sub_unquoted[max(0, nm.start() - 30) : min(len(sub_unquoted), nm.end() + 50)].strip()
                         findings.append(
                             {
                                 "corpus": slug,
                                 "title": title,
+                                "url": url,
                                 "provision": f"s.{sec_num}({sub_id})",
                                 "family": "logic",
                                 "kind": "self_negating_applicability",
@@ -114,13 +144,14 @@ def scan_revised_acts() -> list[dict]:
                             }
                         )
 
-                for jm in SELF_SUBJ_SUB_RE.finditer(sub_text):
+                for jm in SELF_SUBJ_SUB_RE.finditer(sub_unquoted):
                     if jm.group(1) == sub_id:
-                        q = sub_text[max(0, jm.start() - 25) : min(len(sub_text), jm.end() + 55)].strip()
+                        q = sub_unquoted[max(0, jm.start() - 25) : min(len(sub_unquoted), jm.end() + 55)].strip()
                         findings.append(
                             {
                                 "corpus": slug,
                                 "title": title,
+                                "url": url,
                                 "provision": f"s.{sec_num}({sub_id})",
                                 "family": "logic",
                                 "kind": "circular_self_reference",
@@ -130,16 +161,33 @@ def scan_revised_acts() -> list[dict]:
                             }
                         )
 
-            # 3. Repeated consecutive words (mechanical wording slip)
+            # 3. Reversed numeric bounds
+            for bm in REVERSED_BOUND_RE.finditer(text):
+                lo, unit, hi = int(bm.group(1)), bm.group(2), int(bm.group(3))
+                if lo > hi:
+                    q = text[max(0, bm.start() - 30) : min(len(text), bm.end() + 45)].strip()
+                    findings.append(
+                        {
+                            "corpus": slug,
+                            "title": title,
+                            "url": url,
+                            "provision": f"s.{sec_num}",
+                            "family": "logic",
+                            "kind": "reversed_numeric_range",
+                            "certainty": "mechanical",
+                            "detail": f"Impossible bound: 'not less than {lo} {unit} and not more than {hi} {unit}'.",
+                            "quote": q,
+                        }
+                    )
+
+            # 4. Repeated consecutive words
             for wm in REPEATED_WORD_RE.finditer(text):
-                # Ignore "that that" which is occasionally grammatical in legal prose
-                if wm.group(1).lower() == "that":
-                    continue
                 q = text[max(0, wm.start() - 35) : min(len(text), wm.end() + 45)].strip()
                 findings.append(
                     {
                         "corpus": slug,
                         "title": title,
+                        "url": url,
                         "provision": f"s.{sec_num}",
                         "family": "wording",
                         "kind": "repeated_word",
@@ -149,7 +197,7 @@ def scan_revised_acts() -> list[dict]:
                     }
                 )
 
-            # 4. Outdated pre-euro currency (£) still in live consolidated text
+            # 5. Outdated pre-euro currency (£) still in live consolidated text
             pm = PUNT_RE.search(text)
             if pm:
                 q = text[max(0, pm.start() - 35) : min(len(text), pm.end() + 45)].strip()
@@ -157,6 +205,7 @@ def scan_revised_acts() -> list[dict]:
                     {
                         "corpus": slug,
                         "title": title,
+                        "url": url,
                         "provision": f"s.{sec_num}",
                         "family": "outdated",
                         "kind": "pre_euro_currency_punt",
@@ -173,15 +222,13 @@ def main() -> None:
     findings = scan_revised_acts()
     OUT_PATH.write_text(json.dumps(findings, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    by_family: dict[str, int] = {}
     by_kind: dict[str, int] = {}
     for f in findings:
-        by_family[f["family"]] = by_family.get(f["family"], 0) + 1
         by_kind[f["kind"]] = by_kind.get(f["kind"], 0) + 1
 
-    print(f"[scan_logic] found {len(findings)} findings across consolidated Revised Acts:")
+    print(f"[scan_logic] scanned all consolidated Revised Acts -> {len(findings):,} findings:")
     for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]):
-        print(f"  - {k}: {v}")
+        print(f"  - {k}: {v:,}")
 
 
 if __name__ == "__main__":

@@ -5,9 +5,13 @@ import IeLaw.Constitution.Referendum
 import IeLaw.Constitution.Legislation
 import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
+import IeLaw.Constitution.Presidency
+import IeLaw.Constitution.Oireachtas
+import IeLaw.Constitution.CourtsAndEU
 import IeLaw.Constitution.Theorems
+import IeLaw.Constitution.Registry
 import IeLaw.Acts
-import IeLaw.Revised
+import IeLaw.RevisedCorpus
 import IeLaw.Bills.LiveLint
 import IeLaw.Bills.PdfLint
 import IeLaw.Sim

@@ -150,4 +150,72 @@ theorem ActDoc.refValidWitnessed_sound (doc : ActDoc) (r : CrossRef)
       simp only [hGet] at h
       exact ⟨i, sec, hGet, h⟩
 
+/-!
+## Compact Full-Corpus Kernel (`CompactAct`)
+
+Ultra-compact representation designed to verify all 587+ consolidated LRC Revised Acts
+(35,000+ sections, 40,000+ cross-references) directly inside Lean 4's kernel in parallel
+shards with zero custom axioms.
+-/
+
+structure CompactSec where
+  num     : String
+  inForce : Bool
+  deriving DecidableEq, Repr
+
+structure CompactRef where
+  src    : String
+  tgt    : String
+  tgtIdx : Option Nat
+  deriving DecidableEq, Repr
+
+structure CompactAct where
+  slug          : String
+  year          : Nat
+  number        : Nat
+  chunkSize     : Nat := 180
+  sectionChunks : Array (Array CompactSec)
+  deriving Repr
+
+def CompactAct.getSec (a : CompactAct) (i : Nat) : Option CompactSec :=
+  match a.sectionChunks[i / a.chunkSize]? with
+  | none => none
+  | some c => c[i % a.chunkSize]?
+
+def CompactAct.refValid (a : CompactAct) (r : CompactRef) : Bool :=
+  match r.tgtIdx with
+  | none => false
+  | some i =>
+    match a.getSec i with
+    | none => false
+    | some sec => sec.num == r.tgt && sec.inForce
+
+def CompactAct.allRefsValid (a : CompactAct) (rs : List CompactRef) : Bool :=
+  rs.all a.refValid
+
+theorem CompactAct.allRefsValid_append (a : CompactAct) (xs ys : List CompactRef)
+    (hx : a.allRefsValid xs = true) (hy : a.allRefsValid ys = true) :
+    a.allRefsValid (xs ++ ys) = true := by
+  unfold CompactAct.allRefsValid at *
+  simp [List.all_append, hx, hy]
+
+def CompactAct.refMissingOrRepealed (a : CompactAct) (r : CompactRef) : Bool :=
+  !(a.sectionChunks.toList.any (fun c => c.toList.any (fun s => s.num == r.tgt && s.inForce)))
+
+/-- Soundness theorem for `CompactAct`: every witnessed valid reference genuinely points
+    to an in-force section of the consolidated Revised Act. -/
+theorem CompactAct.refValid_sound (a : CompactAct) (r : CompactRef)
+    (h : a.refValid r = true) :
+    ∃ (i : Nat) (sec : CompactSec), a.getSec i = some sec ∧ sec.num = r.tgt ∧ sec.inForce = true := by
+  unfold CompactAct.refValid at h
+  cases hIdx : r.tgtIdx with
+  | none => simp [hIdx] at h
+  | some i =>
+    simp only [hIdx] at h
+    cases hGet : a.getSec i with
+    | none => simp [hGet] at h
+    | some sec =>
+      simp only [hGet, Bool.and_eq_true, beq_iff_eq] at h
+      exact ⟨i, sec, hGet, h.1, h.2⟩
+
 end IeLaw

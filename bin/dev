@@ -6,27 +6,30 @@ export PATH="$HOME/.elan/bin:$PATH"
 
 cd "$ROOT"
 
-echo "==> 1/6 Fetching official Irish legislation (Bunreacht, eISB Acts, LRC Revised Acts, Live Bills)"
+echo "==> 1/7 Fetching official Irish legislation (Bunreacht, eISB Acts, all 587 LRC Revised Acts, Live Bills)"
 uv run --python 3.12 python tools/fetch_constitution.py
 uv run --python 3.12 python tools/fetch_acts.py
 uv run --python 3.12 python tools/fetch_revised.py
 uv run --python 3.12 python tools/fetch_bills.py
 
-echo "==> 2/6 Generating live Oireachtas Bill procedure & PDF linters"
+echo "==> 2/7 Running live 2026 Oireachtas Bill procedure & PDF cross-ref linters"
 uv run --python 3.12 python tools/lint_bill.py
 uv run --python 3.12 python tools/lint_bill_pdf.py
 
-echo "==> 3/6 Generating Lean 4 corpus, enacted Act & consolidated Revised Act modules"
+echo "==> 3/7 Generating Lean 4 Constitution corpus & enacted Act modules"
 uv run --python 3.12 python tools/gen_lean.py
 
-echo "==> 4/6 Scanning consolidated Revised Acts for reference, logic, wording & outdated faults"
+echo "==> 4/7 Generating 20 parallel Lean 4 shards covering all 587 LRC Revised Acts"
+uv run --python 3.12 python tools/gen_revised_corpus.py
+
+echo "==> 5/7 Scanning all 587 consolidated Revised Acts for reference, logic, wording & outdated faults"
 uv run --python 3.12 python tools/scan_logic.py
 
-echo "==> 5/6 Building & verifying all proofs with Lean 4 (lake build)"
+echo "==> 6/7 Building & verifying all proofs with Lean 4 (lake build)"
 lake build
 
-echo "==> 6/6 Running #print axioms gate & exporting results/"
+echo "==> 7/7 Running #print axioms gate across every theorem & exporting results/"
 uv run --python 3.12 python tools/audit.py
 
 echo ""
-echo "Done! Report written to: $ROOT/results/index.html"
+echo "Done! Interactive report written to: $ROOT/results/index.html"

@@ -498,4 +498,88 @@ def bill_117_2026_doc : ActDoc :=
 
 theorem bill_117_2026_valid_refs_proved : bill_117_2026_doc.allWitnessedRefsValid bill_117_2026_validRefs = true := by decide
 
+def bill_116_2026_sections : Array Section := #[
+  { number := "1", title := "", subsections := [], sha256 := "cfe1c952c65cebc5" },
+  { number := "2", title := "", subsections := [], sha256 := "e3c2b25a58ba98df" },
+  { number := "3", title := "", subsections := [], sha256 := "fb5f8991179cc475" },
+  { number := "4", title := "", subsections := [], sha256 := "f0a1d2ee537c14d2" },
+  { number := "5", title := "", subsections := [], sha256 := "80f43cffdf652bb9" },
+  { number := "6", title := "", subsections := [], sha256 := "8566093e51477795" }
+]
+
+def bill_116_2026_validRefs : List CrossRef := [
+  { sourceSection := "6", targetSection := "5", targetIdx := some 4, quote := "2025 and this Act, other than section 5, may be cited together as the Health Insuran" },
+  { sourceSection := "6", targetSection := "5", targetIdx := some 4, quote := "or different provisions. (4) Section 5 shall come into operation on 1 January 2027." }
+]
+
+def bill_116_2026_doc : ActDoc :=
+  { slug := "bill_116_2026", title := "Health Insurance (Amendment) Bill 2026", year := 2026, number := 0, enacted := "pending", url := "https://data.oireachtas.ie/ie/oireachtas/bill/2026/116/eng/initiated/b11626d.pdf", sha256 := "", chunkSize := 500, sectionChunks := #[bill_116_2026_sections], refs := bill_116_2026_validRefs }
+
+theorem bill_116_2026_valid_refs_proved : bill_116_2026_doc.allWitnessedRefsValid bill_116_2026_validRefs = true := by decide
+
+def bill_115_2026_sections : Array Section := #[
+  { number := "1", title := "", subsections := [], sha256 := "f8498e2a8c597c64" },
+  { number := "2", title := "", subsections := [], sha256 := "a051a1f9013febfa" },
+  { number := "3", title := "", subsections := [], sha256 := "9c88c284ae2aca63" },
+  { number := "4", title := "", subsections := [], sha256 := "5bf7d792b17907f5" },
+  { number := "5", title := "", subsections := [], sha256 := "01399a9b2cd6f12e" },
+  { number := "6", title := "", subsections := [], sha256 := "f53bf69defa08703" },
+  { number := "7", title := "", subsections := [], sha256 := "1541a40a47f4927e" },
+  { number := "8", title := "", subsections := [], sha256 := "e0b287bdc1e0d40f" },
+  { number := "9", title := "", subsections := [], sha256 := "3e90ac6c9ec2e2d9" }
+]
+
+def bill_115_2026_validRefs : List CrossRef := [
+  { sourceSection := "1", targetSection := "2", targetIdx := some 1, quote := "ation) Act 2011. Amendment of section 2 (interpretation) of Act of 2011" }
+]
+
+def bill_115_2026_doc : ActDoc :=
+  { slug := "bill_115_2026", title := "Property Services (Regulation) (Amendment) Bill 2026", year := 2026, number := 0, enacted := "pending", url := "https://data.oireachtas.ie/ie/oireachtas/bill/2026/115/eng/initiated/b11526d.pdf", sha256 := "", chunkSize := 500, sectionChunks := #[bill_115_2026_sections], refs := bill_115_2026_validRefs }
+
+theorem bill_115_2026_valid_refs_proved : bill_115_2026_doc.allWitnessedRefsValid bill_115_2026_validRefs = true := by decide
+
+def bill_114_2026_sections : Array Section := #[
+  { number := "1", title := "", subsections := [], sha256 := "569acc0234637325" },
+  { number := "2", title := "", subsections := [], sha256 := "08e2f197b16a7447" },
+  { number := "3", title := "", subsections := [], sha256 := "c601fc900b8bcfec" }
+]
+
+def bill_114_2026_validRefs : List CrossRef := [
+]
+
+def bill_114_2026_doc : ActDoc :=
+  { slug := "bill_114_2026", title := "Electricity Regulation (Amendment) (Hardship Meters) Bill 2026", year := 2026, number := 0, enacted := "pending", url := "https://data.oireachtas.ie/ie/oireachtas/bill/2026/114/eng/initiated/b11426d.pdf", sha256 := "", chunkSize := 500, sectionChunks := #[bill_114_2026_sections], refs := bill_114_2026_validRefs }
+
+theorem bill_114_2026_valid_refs_proved : bill_114_2026_doc.allWitnessedRefsValid bill_114_2026_validRefs = true := by decide
+
+def bill_113_2026_sections : Array Section := #[
+  { number := "1", title := "", subsections := [], sha256 := "0f98089e1ff8d4bd" },
+  { number := "2", title := "", subsections := [], sha256 := "b64afb4107d24865" },
+  { number := "3", title := "", subsections := [], sha256 := "c15c2de4c432ca84" },
+  { number := "4", title := "", subsections := [], sha256 := "c73d9fe292bf9769" },
+  { number := "5", title := "", subsections := [], sha256 := "903ee9e8179eee84" }
+]
+
+def bill_113_2026_validRefs : List CrossRef := [
+]
+
+def bill_113_2026_doc : ActDoc :=
+  { slug := "bill_113_2026", title := "Data Centre Transparency Bill 2026  ", year := 2026, number := 0, enacted := "pending", url := "https://data.oireachtas.ie/ie/oireachtas/bill/2026/113/eng/initiated/b11326d.pdf", sha256 := "", chunkSize := 500, sectionChunks := #[bill_113_2026_sections], refs := bill_113_2026_validRefs }
+
+theorem bill_113_2026_valid_refs_proved : bill_113_2026_doc.allWitnessedRefsValid bill_113_2026_validRefs = true := by decide
+
+def bill_112_2026_sections : Array Section := #[
+  { number := "1", title := "", subsections := [], sha256 := "d0814ade7a8e680d" },
+  { number := "2", title := "", subsections := [], sha256 := "ef97897a054e3291" },
+  { number := "3", title := "", subsections := [], sha256 := "80a5d17f21721e2b" }
+]
+
+def bill_112_2026_validRefs : List CrossRef := [
+]
+
+def bill_112_2026_doc : ActDoc :=
+  { slug := "bill_112_2026", title := "Power of Local Authorities to Set Rents Bill 2026", year := 2026, number := 0, enacted := "pending", url := "https://data.oireachtas.ie/ie/oireachtas/bill/2026/112/eng/initiated/b11226d.pdf", sha256 := "", chunkSize := 500, sectionChunks := #[bill_112_2026_sections], refs := bill_112_2026_validRefs }
+
+theorem bill_112_2026_valid_refs_proved : bill_112_2026_doc.allWitnessedRefsValid bill_112_2026_validRefs = true := by decide
+
 end IeLaw.Bills.PdfLint

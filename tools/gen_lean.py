@@ -562,8 +562,6 @@ def gen_revised_acts() -> list[dict]:
 def main() -> None:
     gen_constitution_corpus()
     gen_acts()
-    gen_revised_acts()
-    # Update root IeLaw.lean to include Revised and PdfLint
     root_lean = "\n".join(
         [
             "import IeLaw.Kernel",
@@ -573,9 +571,13 @@ def main() -> None:
             "import IeLaw.Constitution.Legislation",
             "import IeLaw.Constitution.Emergency",
             "import IeLaw.Constitution.Government",
+            "import IeLaw.Constitution.Presidency",
+            "import IeLaw.Constitution.Oireachtas",
+            "import IeLaw.Constitution.CourtsAndEU",
             "import IeLaw.Constitution.Theorems",
+            "import IeLaw.Constitution.Registry",
             "import IeLaw.Acts",
-            "import IeLaw.Revised",
+            "import IeLaw.RevisedCorpus",
             "import IeLaw.Bills.LiveLint",
             "import IeLaw.Bills.PdfLint",
             "import IeLaw.Sim",

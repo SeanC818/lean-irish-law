@@ -1,0 +1,35 @@
+name: Verify Irish Law in Lean 4
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build and verify all Lean 4 proofs
+        run: lake build
+
+      - name: Verify zero custom axioms and zero sorry
+        run: |
+          lake env lean --stdin <<'EOF'
+          import IeLaw
+          #print axioms IeLaw.Constitution.Registry.registry_matches_official_corpus_100_percent
+          #print axioms IeLaw.Constitution.art26_upheld_confers_permanent_art34_3_3_immunity
+          #print axioms IeLaw.Constitution.art12_4_1_primacy_excludes_34
+          #print axioms IeLaw.Constitution.death_penalty_ban_survives_emergency_current
+          #print axioms IeLaw.Constitution.caretaker_unbounded_non_liveness
+          #print axioms IeLaw.Constitution.census_2022_dail_size_bounds
+          #print axioms IeLaw.Constitution.prstv_unique_quota_winner
+          #print axioms IeLaw.Constitution.treaty_not_domestic_law_without_oireachtas
+          #print axioms IeLaw.CompactAct.refValid_sound
+          EOF

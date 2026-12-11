@@ -20,8 +20,8 @@ PDF_DIR = BILLS_DIR / "pdfs"
 OUT_LEAN = ROOT / "IeLaw" / "Bills" / "PdfLint.lean"
 USER_AGENT = "lean-irish-law/0.1 (research; https://github.com/SeanC818/lean-irish-law)"
 
-# Lint up to 5 live 2026 Bills with non-trivial body text
-MAX_BILLS = 5
+# Lint up to 10 live 2026 Bills with non-trivial body text
+MAX_BILLS = 10
 
 SEC_HEADER_RE = re.compile(r"^(\d+[A-Z]?)\.\s+(?:\(1\)\s+|[A-Z])")
 SEC_REF_RE = re.compile(
