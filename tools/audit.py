@@ -19,6 +19,7 @@ import json
 import os
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,24 +133,28 @@ def sec_anchor_url(url: str, sec_num: str) -> str:
     return url
 
 
-def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
-    all_thms = [t[0] for t in HANDWRITTEN_CORE_THEOREMS] + GENERATED_SUMMARY_THEOREMS + extra_theorems
-    snippet_lines = ["import IeLaw"] + [f"#print axioms {t}" for t in all_thms]
+def run_lean(source: str) -> str:
     env = os.environ.copy()
     env["PATH"] = f"{Path.home() / '.elan' / 'bin'}:{env.get('PATH', '')}"
 
     proc = subprocess.run(
         ["lake", "env", "lean", "--stdin"],
-        input="\n".join(snippet_lines),
+        input=source,
         text=True,
         capture_output=True,
         cwd=ROOT,
         env=env,
         check=True,
     )
+    return proc.stdout
 
+
+def check_axioms(extra_theorems: list[str]) -> dict[str, list[str]]:
+    all_thms = [t[0] for t in HANDWRITTEN_CORE_THEOREMS] + GENERATED_SUMMARY_THEOREMS + extra_theorems
+    snippet_lines = ["import IeLaw"] + [f"#print axioms {t}" for t in all_thms]
+    output = run_lean("\n".join(snippet_lines))
     axiom_map: dict[str, list[str]] = {}
-    for line in proc.stdout.splitlines():
+    for line in output.splitlines():
         line = line.strip()
         if "does not depend on any axioms" in line:
             name = line.split("'")[1]
@@ -227,6 +232,131 @@ def bill_status(repealed: int, uncommenced: int) -> str:
         return "None of the sections we could check had been repealed or was yet to come into force."
     return (f"Of the sections we could check, {repealed:,} had been repealed "
             f"and {uncommenced:,} had yet to come into force.")
+
+
+def worked_examples() -> dict:
+    """Evaluate the same definitions used in the proofs, without changing any Lean files."""
+    output = run_lean("""
+import Lean.Data.Json
+import IeLaw
+open IeLaw.Tax.IncomeTax2026 IeLaw.Statutes.WorkingTime1997 IeLaw.Constitution.Registry
+#eval IO.println (Lean.Json.mkObj [
+  ("articles", Lean.toJson (entries.filter (fun e => e.tier != .tierD_indexedOnly) |>.map (·.articleId))),
+  ("usc", Lean.toJson ([1300000, 1300100, 1308144].map (fun n => [n, uscAnnualCents n, netAnnualCents n]))),
+  ("prsi", Lean.toJson ([35200, 35201, 37700].map (fun n =>
+    let charge := prsiWeeklyCents n 435
+    [n, charge, n - charge, 52 * (n - charge)]))),
+  ("leave", Lean.toJson ([2400, 1575].map (fun w =>
+    [1364, 1365].map (fun hours => s19LeaveMin w (hours * 60) 9 false))))
+]).compress
+""")
+    return json.loads(output)
+
+
+def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
+    def money(cents):
+        return f"€{cents // 100:,}.{cents % 100:02d}"
+
+    def difference(cents):
+        return ("−" if cents < 0 else "+" if cents else "") + money(abs(cents))
+
+    def payslip(caption, headings, rows):
+        head = "".join(f'<th scope="col">{label}</th>' for label in headings)
+        body = []
+        for row in rows:
+            cells = "".join(
+                f'<td data-label="{label}">{html.escape(value)}</td>'
+                for label, value in zip(headings, row, strict=True)
+            )
+            body.append(f"<tr>{cells}</tr>")
+        return (f'<table class="slip"><caption>{caption}</caption><thead><tr>{head}</tr></thead>'
+                f'<tbody>{"".join(body)}</tbody></table>')
+
+    usc, prsi = data["usc"], data["prsi"]
+    values = {
+        "usc_table": payslip(
+            "Annual pay at standard USC rates",
+            ["Worker", "Gross", "USC", "Net", "Net change from Aoife"],
+            [(name, money(gross), money(charge), money(net), difference(net - usc[0][2]))
+             for name, (gross, charge, net) in zip(("Aoife", "Ben", "Ciara"), usc, strict=True)],
+        ),
+        "prsi_table": payslip(
+            "Pay after employee PRSI alone",
+            ["Weekly gross", "PRSI", "Weekly pay after PRSI", "Over 52 weeks"],
+            [[money(cents) for cents in row] for row in prsi],
+        ),
+        "weekly_loss": money(prsi[0][2] - prsi[1][2]),
+        "annual_loss": money(prsi[0][3] - prsi[1][3]),
+        "leave_table": payslip(
+            "Annual leave before and after the extra hour",
+            ["Normal week", "At 1,364 hours", "At 1,365 hours", "Extra leave"],
+            [(week, f"{before // 60} hours", f"{after // 60} hours", f"{(after - before) // 60} hours")
+             for week, (before, after) in zip(("40 hours", "26 hours 15 minutes"), data["leave"], strict=True)],
+        ),
+    }
+    age = next(a for a in articles if a["id"] == "12")
+    for lang in ("ga", "en"):
+        clause = re.search(r"4 1° (.*?) 2°", " ".join(age[lang].split()))
+        if not clause:
+            raise ValueError(f"Missing Article 12.4.1° in {lang}")
+        values[f"age_{lang}"] = html.escape(clause[1])
+
+    # Locate declarations by name so GitHub links follow line changes.
+    sources = {
+        "Constitution/Bilingual": {"age_rule": "eligiblePresidentGa", "age_proof": "art12_4_1_primacy_requires_35"},
+        "Constitution/Referendum": {"vote_proof": "majority_no_can_still_approve_ordinary_bill"},
+        "Statutes/WorkingTime1997": {"leave_proof": "s19_no_cliff_for_steady_part_timer",
+                                    "months_proof": "s19_method_b_beats_c_for_9_months"},
+        "Tax/IncomeTax2026": {"usc_proof": "usc_13000_cliff_edge",
+                              "recovery_proof": "usc_first_recovery_cent_is_1308144",
+                              "prsi_proof": "prsi_352_cliff_edge_oct2026",
+                              "credit_proof": "prsi_dept_worked_example_377"},
+    }
+    for module, names in sources.items():
+        path = f"IeLaw/{module}.lean"
+        lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+        for key, name in names.items():
+            first = next(i for i, line in enumerate(lines) if re.match(rf"^(?:def|theorem) {name}\b", line))
+            end = lines.index("", first)
+            values[key] = f"https://github.com/SeanC818/lean-irish-law/blob/main/{path}#L{first + 1}-L{end}"
+            if key == "age_rule":
+                values["age_code"] = html.escape("\n".join(lines[first:end]))
+    return values
+
+
+def coverage_content(summary: dict, articles: list[dict], formalised: list[str]) -> dict[str, str]:
+    ids = [a["id"] for a in articles]
+    if len(ids) != summary["constitution_articles_indexed"] or [a for a in ids if a in formalised] != formalised:
+        raise ValueError("Lean registry and extracted Constitution disagree")
+    cells = "".join(
+        f'<li class="{"modelled" if a in formalised else "indexed"}">{html.escape(a.upper())}</li>'
+        for a in ids
+    )
+    total = summary["revised_body_sections_verified"]
+    repealed = summary["revised_repealed_sections"]
+    pending = summary["revised_uncommenced_sections"]
+    in_force = total - repealed - pending
+    with (RESULTS_DIR / "faults.csv").open(newline="", encoding="utf-8") as file:
+        citations = Counter(r["title"] for r in csv.DictReader(file) if r["family"] in {"reference", "cross-act"})
+    if sum(citations.values()) != summary["flagged_two_endpoint_repealed_candidates"]:
+        raise ValueError("Candidate counts do not match faults.csv")
+    # Use the ten highest counts, including every Act tied for tenth place.
+    ranked = sorted(citations.items(), key=lambda pair: (-pair[1], pair[0]))
+    cutoff = ranked[min(10, len(ranked)) - 1][1] if ranked else 0
+    leaders = [(act_title(title), n) for title, n in ranked if n >= cutoff]
+    bars = "".join(
+        f'<li><span>{html.escape(title)}</span><div><i style="width:{n / leaders[0][1]:.5%}"></i>{n}</div></li>'
+        for title, n in leaders
+    )
+    return {
+        "article_cells": cells,
+        "article_list": ", ".join(a.upper() for a in formalised),
+        "indexed_only": str(len(ids) - len(formalised)),
+        "in_force": f"{in_force:,}",
+        "status_widths": f"{in_force}fr {repealed}fr {pending}fr",
+        "candidate_bars": bars,
+        "candidate_list": ". ".join(f"{html.escape(title)}, {n}" for title, n in leaders),
+    }
 
 
 def export_results(
@@ -374,11 +504,12 @@ def export_results(
     )
     flagged_two_endpoint_repealed = total_rev_rep_refs + cross_act["repealed_cross_act_edges"]
 
+    examples = worked_examples()
     summary = {
         "handwritten_core_theorems": len(HANDWRITTEN_CORE_THEOREMS),
         "summary_theorems_checked_by_audit": len(axiom_map),
         "constitution_articles_indexed": cons_data["article_count"],
-        "constitution_articles_formalized_in_lean": 24,
+        "constitution_articles_formalized_in_lean": len(examples["articles"]),
         "constitution_degree_parity_python_stat": bilingual_audit["exact_degree_parity_count"],
         "revised_acts_ingested": len(revised_corpus),
         "revised_acts_with_ref_theorems": acts_with_ref_thms,
@@ -518,6 +649,8 @@ def export_results(
         counts.setdefault(kind, 0)
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
     values["bill_status"] = bill_status(amendment_lint["repealed_targets"], amendment_lint["uncommenced_targets"])
+    values.update(example_content(examples, cons_data["articles"]))
+    values.update(coverage_content(summary, cons_data["articles"], examples["articles"]))
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
     (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")

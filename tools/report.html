@@ -7,7 +7,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#192b28">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20stroke%3D%22%2304614f%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2010Q12%205%202%206v22q10-1%2016%203%206-4%2016-3V6Q24%205%2018%2010v21%22/%3E%3Cpath%20d%3D%22m8%2017%206%201m-6%204%206%201m9-7%203%203%205-7%22/%3E%3C/svg%3E">
-  <title>Irish law in Lean | Pay, rights and the statute book</title>
+  <title>Irish law as open-source code | Irish law in Lean</title>
   <style>
     :root {
       color-scheme: light;
@@ -32,11 +32,10 @@
     a,summary { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px }
     a:hover,summary:hover { text-decoration: underline 2px }
     button,select,input { font: inherit; color: inherit; max-width: 100%; min-width: 0 }
-    button,select,summary,input[type=range] { cursor: pointer }
+    button,select,summary { cursor: pointer }
     button,select,input[type=search] { border-radius: .45rem; border: 1px solid var(--control); background: var(--surface); padding: .55rem .85rem; min-height: 44px }
     button { font-weight: 600 }
     button:enabled:not(.active):hover { background: var(--tint) }
-    button[aria-pressed=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
     button:disabled { opacity: .55; cursor: default }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
     [id] { scroll-margin-top: 1.4rem }
@@ -46,7 +45,7 @@
     .skip { position: absolute; z-index: 1; background: var(--surface); padding: .7rem; left: 1rem; top: -10rem }
     .skip:focus { top: 1rem }
     header,footer { background: var(--surface) }
-    header .wrap,nav,.brand,.controls,.pager { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+    header .wrap,nav,.brand,.pager { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
     header .wrap { padding-block: .9rem; justify-content: space-between }
     .brand { display: inline-flex; text-decoration: none; font-size: 1.5rem; font-weight: 700; color: var(--ink) }
     .brand svg { width: 2rem; color: var(--link) }
@@ -56,19 +55,53 @@
     [data-theme=dark] .moon, :root:not([data-theme=dark]) .sun { display: none }
     .notice { padding-block: .35rem; background: var(--tint); color: var(--ink); font-size: .9rem }
     .hero { background: var(--hero); color: white; --focus: var(--gold) }
-    .hero .wrap { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.3rem, 5vw, 4.6rem) }
-    .hero p { color: #e0f0ea; margin-top: 1.25rem; font-size: clamp(1.05rem, 1.45vw, 1.2rem); max-width: 50ch }
-    .hero .explanation { color: #c4dfd3; font-size: 1rem; margin-top: .9rem; max-width: 57ch }
-    .edition { display: flex; align-items: center; gap: .75rem; color: #c2e9db; margin-bottom: 1rem; font-weight: 550; font-size: .95rem }
-    .edition::before { content: ""; height: 3px; width: 2rem; background: var(--gold) }
-    .cta { display: inline-flex; gap: 1rem; align-items: center; padding: .8rem 1.2rem; color: #13382f; background: var(--gold); border-radius: .45rem; font-weight: 650; margin-top: 1.65rem; text-decoration: none }
+    .hero .wrap { text-align: center; padding-block: clamp(2.2rem,4vw,3.8rem) }
+    .hero h1 span { display: inline-block; max-width: 100% }
+    .hero p { color: #e0f0ea; margin: 1.15rem auto 0; font-size: clamp(1.05rem,1.35vw,1.22rem); max-width: 77ch }
+    .actions { display: flex; justify-content: center; align-items: center; gap: .6rem 1.6rem; flex-wrap: wrap; margin-block: 1.7rem 2.4rem }
+    .actions a { display: inline-flex; gap: .85rem; align-items: center; padding-block: .75rem; font-weight: 650 }
+    .cta { padding-inline: 1.2rem; color: #13382f; background: var(--gold); border-radius: .45rem; text-decoration: none }
     .cta:hover { background: #ffdc9e; text-decoration: none }
+    .repo { color: white }
+    .repo span { display: inline-block }
     figure { min-width: 0 }
-    figcaption { font-weight: 600; margin-bottom: .6rem }
-    figure svg { display: block; width: 100%; overflow: visible; font: 16px system-ui, sans-serif; fill: #d3ebe4; font-variant-numeric: tabular-nums }
-    .findings,.examples { display: grid; gap: 1.2rem }
+    .translation { display: grid; text-align: left; border: 1px solid #76968b; border-radius: .8rem; overflow: hidden }
+    .translation div { min-width: 0 }
+    .translation > div { display: flex; flex-direction: column; padding: clamp(1.15rem,2.4vw,2rem); gap: 1rem }
+    .law { background: #164c3f }
+    .code { background: #082920 }
+    .kicker { font-weight: 650; color: #ffcf82 }
+    .translation a { margin-top: auto; font-size: .94rem; color: #cbecde }
+    blockquote { margin: 0; font: 1.18rem/1.45 var(--serif) }
+    .law blockquote { text-wrap: balance; font-size: clamp(1.2rem,1.8vw,1.55rem) }
+    pre { white-space: pre-wrap; text-wrap: balance; margin: 0 }
+    pre code { color: #9af0c7; font: 1rem/1.65 ui-monospace, Menlo, monospace }
+    .charts,.reasons,.examples,.findings { display: grid; gap: 1.25rem }
+    .charts,.reasons { margin-block: 1.75rem }
+    .charts figure,.case,.finding { background: var(--surface); padding: clamp(1.1rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: .85rem; min-width: 0 }
+    .charts figure { --repeal: #ad520b; --pending: #496aa0 }
+    [data-theme=dark] .charts figure { --repeal: #ffbe66; --pending: #97bfff }
+    figcaption { margin-top: .8rem; color: var(--sub) }
+    .map,.bars { list-style: none; padding: 0; font-variant-numeric: tabular-nums }
+    .map { display: grid; grid-template-columns: repeat(7,1fr); gap: .28rem; margin-block: 1.2rem }
+    .map li,.map-key span::before { border: 1px solid var(--control); border-radius: .25rem }
+    .map li { text-align: center; font-size: .92rem; padding: .3rem 0 }
+    .map .modelled,.map-key span:first-child::before { background: var(--link); color: var(--surface); border-color: var(--link); font-weight: 700 }
+    .map-key,.map-key span,.status-key span { display: flex; align-items: center; gap: .5rem; font-size: .93rem }
+    .map-key { gap: .4rem 1.2rem; flex-wrap: wrap }
+    .map-key span::before,.status-key span::before { display: block; content: ""; width: .9rem; height: .9rem; flex: none }
+    .status-bar { display: grid; height: 1.85rem; margin-block: 1.6rem 1rem }
+    .status-bar i,.status-key span::before { background: var(--link) }
+    .status-bar i:nth-child(2),.status-key span:nth-child(2)::before { background: var(--repeal) }
+    .status-bar i:last-child,.status-key span:last-child::before { background: var(--pending) }
+    .status-key span { padding-block: .32rem }
+    .status-key b { margin-left: auto; font-variant-numeric: tabular-nums }
+    .bars { margin: 1.4rem 0; font-size: .93rem }
+    .bars li+li { margin-top: .48rem }
+    .bars div { white-space: nowrap; padding-right: 2.4rem; display: flex; gap: .55rem; align-items: center; font-weight: 650 }
+    .bars i { background: var(--link); height: .75rem; flex: none }
+    .reasons h3 { font-size: 1.35rem; font-weight: 600 }
     .findings { padding-top: 1.75rem }
-    .finding,.widget { background: var(--surface); padding: clamp(1.2rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: .85rem; min-width: 0 }
     .finding h3 { font-size: 1.62rem; font-weight: 500; text-wrap: pretty }
     .finding { display: flex; flex-direction: column; align-items: flex-start }
     .finding svg { display: block; color: var(--link); width: 2.15rem; margin-bottom: 1.25rem }
@@ -77,23 +110,32 @@
     .block { padding-block: clamp(2.7rem, 5.2vw, 4.8rem) }
     .block+.block { border-top: 1px solid var(--border) }
     .examples,.tabs,.stats,.method { margin-top: 1.65rem }
-    .widget { display: flex; flex-direction: column; gap: 1.1rem }
-    .widget h3 { font-size: 1.7rem }
-    .widget p { margin: 0 }
-    .widget .source { color: var(--link); font-size: .93rem; font-weight: 600 }
-    .controls span { flex-basis: 100%; font-weight: 600 }
-    label { display: flex; justify-content: space-between; gap: .6rem }
-    input[type=range] {
-      appearance: none; width: 100%; min-height: 44px; margin: 0; background: transparent;
-      accent-color: var(--link); --track: linear-gradient(to right, var(--link) var(--progress), var(--control) var(--progress));
+    .case { display: flex; flex-direction: column; gap: 1rem }
+    .case h3 { font-size: clamp(1.5rem,2.1vw,1.85rem) }
+    .case p { margin: 0 }
+    .case .source { color: var(--link); font-size: .93rem; font-weight: 650 }
+    .case .links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .95rem; font-weight: 600; margin-top: auto }
+    .leave-detail,.quotes { display: grid; gap: 1rem; align-items: start }
+    .leave-detail p+p { margin-top: .8rem }
+    .quotes { padding: .95rem; background: var(--tint); border-radius: .4rem }
+    .quotes b { font-size: .93rem }
+    .quotes blockquote { margin-top: .3rem }
+    .slip { margin: 0; border: 0; border-radius: 0; font-size: .95rem }
+    .slip caption { text-align: left; padding-bottom: .6rem; font-weight: 600 }
+    .case:not(.leave) .slip tbody tr:nth-child(2) { background: var(--tint); color: var(--ink); font-weight: 650 }
+
+    .slip th,.slip td { min-width: 0; padding: .6rem .38rem; line-height: 1.32; text-align: right }
+    .slip th:first-child,.slip td:first-child { text-align: left }
+    .slip th { background: transparent }
+    .slip tbody td { white-space: nowrap }
+    .slip tbody td:first-child { white-space: normal }
+    .slip thead th { font-size: .88rem; color: var(--sub); vertical-align: bottom }
+    @media (max-width: 55.999rem) {
+      .slip caption { display: block; width: 100% }
+      .slip tbody tr { padding: .6rem .75rem; margin-bottom: .45rem }
+      .slip tbody td { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; border: 0; padding: .15rem 0; text-align: right }
+      .slip tbody td::before { content: attr(data-label); text-align: left; font-weight: 500; font-size: .88rem; color: var(--sub); white-space: normal }
     }
-    input[type=range]:focus-visible { outline-offset: 1px }
-    input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track) }
-    input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track) }
-    input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--link); border: 2px solid var(--surface) }
-    input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--link); border: 2px solid var(--surface) }
-    @media (forced-colors: active) { input[type=range] { appearance: auto } }
-    .out { margin-top: auto; padding: 1rem; color: var(--ink); background: var(--tint); border-left: 4px solid var(--link); border-radius: .25rem; font-variant-numeric: tabular-nums }
     .tabs { display: grid; align-items: stretch; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .5rem; margin-bottom: 1.65rem }
     .tab { font-size: .95rem; line-height: 1.35; min-height: 3rem; padding-inline: .35rem }
     .tab[aria-selected=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
@@ -121,36 +163,54 @@
     dd { font: 1.9rem/1.4 var(--serif); color: var(--link) }
     .method { display: grid; gap: 2rem }
     .method ul { margin-bottom: 0; padding-left: 1.25rem }
-    li+li { margin-top: .65rem }
+    .method li+li { margin-top: .65rem }
     footer { border-top: 1px solid var(--border); padding-block: 2rem }
     footer p { font-size: .95rem; margin-bottom: .75rem }
     @media (max-width: 24rem) {
       .brand { font-size: 1.3rem; gap: .4rem }
       .brand svg { width: 1.7rem }
-      nav { gap: .25rem; font-size: .86rem }
       .tab { font-size: .9rem }
     }
+    @media (max-width: 27rem) {
+      nav { gap: .2rem; font-size: .85rem }
+    }
+    @media (max-width: 22rem) { nav { font-size: .8rem } }
     @media (max-width: 29rem) {
-      figure svg { font-size: 19px }
+      .hero .wrap { text-align: left }
+      h1 { font-size: clamp(2rem, 9.5vw, 2.45rem) }
+      .actions { justify-content: flex-start; margin-block: 1.4rem }
+      pre code { font-size: .9rem }
+      .bars { font-size: .9rem }
       .pager span { flex-basis: 100% }
       .stats { padding: 1rem }
     }
     @media (min-width: 44rem) {
-      nav { order: 0; margin-left: auto; width: auto; gap: .9rem; margin-right: .4rem; font-size: .95rem }
-      .examples,.method { grid-template-columns: repeat(2,minmax(0,1fr)) }
-      .controls span { flex-basis: auto; margin-right: .4rem }
+
+      .translation,.quotes,.method { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .map { grid-template-columns: repeat(13,1fr) }
+      .bars li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center }
       .stats { grid-template-columns: repeat(3,1fr) }
       .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); border-bottom: 1px solid var(--border); gap: 0 }
       .tab { background: transparent; border: 0; border-radius: 0; border-bottom: 3px solid transparent }
       .tab[aria-selected=true] { background: transparent; color: var(--link); border-bottom-color: var(--link) }
       .filters { grid-template-columns: 14rem minmax(0,1fr) }
     }
+    @media (min-width: 48rem) {
+      nav { order: 0; margin-left: auto; width: auto; gap: .9rem; margin-right: .4rem; font-size: .95rem }
+    }
     @media (min-width: 56rem) {
       .filters { grid-template-columns: 14rem minmax(0,1fr) auto }
       .filters a { grid-column: 3; grid-row: 2 }
       nav { gap: 1.4rem; margin-right: 1rem; font-size: 1rem }
       .brand { font-size: 1.75rem }
-      .hero .wrap { grid-template-columns: 1fr .95fr; gap: 6% }
+      .examples,.charts,.leave-detail { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .charts .ranking { grid-column: 2; grid-row: 1 / span 2 }
+      .charts .map li { padding-block: .56rem }
+      .status-key span { padding-block: .62rem }
+      .bars li { display: block }
+      .leave { grid-column: 1/-1 }
+      .leave-detail { gap: 2.4rem }
+      .reasons { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem }
       .findings { grid-template-columns: repeat(3,minmax(0,1fr)) }
       .method { gap: 5rem }
       table { display: table; border: 1px solid var(--border); border-radius: .55rem; overflow: hidden }
@@ -163,6 +223,10 @@
       td::before { display: none }
       td:has(details) { width: 15% }
       tbody tr:hover { background: var(--paper) }
+    }
+    @media (min-width: 56rem) and (max-width: 67.999rem) {
+      .slip th,.slip td { padding-inline: .17rem; font-size: .85rem }
+      .map { grid-template-columns: repeat(9,1fr) }
     }
     @media (min-width: 68rem) { .stats { grid-template-columns: repeat(6,1fr) } }
   </style>
@@ -188,7 +252,7 @@
         Irish law in Lean
       </a>
       <nav aria-label="Report">
-        <a href="#findings">Findings</a><a href="#examples">Examples</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
+        <a href="#findings">Findings</a><a href="#examples">Examples</a><a href="#coverage">Coverage</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
       </nav>
       <button id="theme" type="button" aria-label="Change colour scheme">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -202,27 +266,24 @@
   <main id="main">
     <div class="hero">
       <div class="wrap">
-        <div>
-          <div class="edition">Irish tax rules in 2026</div>
-          <h1>How a €1 pay rise can cost you €78.84</h1>
-          <p>Earn €13,000 a year and you pay no Universal Social Charge (USC). Earn €13,001 and the charge applies to your whole income. In our example, that leaves you with €12,921.16.</p>
-          <p class="explanation">We rewrote parts of Irish law in Lean, a language for proofs, so a computer can check what the rules imply. The figures below are checked results.</p>
-          <a class="cta" href="#usc">Try the calculation <span aria-hidden="true">↓</span></a>
+        <h1>Irish law as <span>open-source code</span></h1>
+        <p>We use Lean, a language for mathematical proofs, to check what parts of Irish law imply. We’ve modelled rules from {{constitution_articles_formalized_in_lean}} of the Constitution’s {{constitution_articles_indexed}} articles, along with selected tax and employment rules. We’ve also checked cross-references across {{revised_acts_ingested}} Revised Acts.</p>
+        <div class="actions">
+          <a class="cta" href="#findings">See what we found <span aria-hidden="true">↓</span></a>
+          <a class="repo" href="https://github.com/SeanC818/lean-irish-law">Read the code on GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <figure>
-          <figcaption>Annual pay after USC</figcaption>
-          <svg viewBox="0 0 480 375" role="img" aria-label="Annual pay before and after USC" aria-describedby="pay-desc">
-            <desc id="pay-desc">At €13,000 gross, pay after USC is €13,000. At €13,001 it falls to €12,921.16. It recovers to €13,000 at €13,081.44 gross.</desc>
-            <g stroke="#608f84" stroke-dasharray="4 5"><path d="M92 34H444M92 114H444M92 194H444M92 274H444"/></g>
-            <g text-anchor="end"><text x="80" y="40">€13,040</text><text x="80" y="120">€13,000</text><text x="80" y="200">€12,960</text><text x="80" y="280">€12,920</text></g>
-            <path d="M92 194L180 114M359.17 114L444 38.4" stroke="#99ebc6" stroke-width="4" fill="none"/>
-            <path d="M180 114V273.64L359.17 114Z" fill="#f2b24c" opacity=".12"/>
-            <path d="M180 114V273.64L359.17 114" stroke="#f2b24c" stroke-width="4" fill="none" stroke-linejoin="round"/>
-            <g fill="#f2b24c"><circle cx="180" cy="114" r="6"/><circle cx="182.2" cy="271.68" r="6"/><circle cx="359.17" cy="114" r="6"/></g>
-            <g fill="#ffda98" font-weight="600"><text x="180" y="91" text-anchor="middle">€13,000</text><text x="350" y="91" text-anchor="end">€13,081.44</text><text x="218" y="264">€12,921.16</text></g>
-            <path d="M92 304H444M92 304v6M180 304v6M356 304v6M444 304v6" stroke="#81aaa0"/>
-            <g text-anchor="middle"><text x="92" y="330">€12,960</text><text x="180" y="330">€13,000</text><text x="356" y="330">€13,080</text><text x="444" y="330">€13,120</text><text x="268" y="364">Annual pay before USC</text></g>
-          </svg>
+        <figure class="translation">
+          <figcaption class="visually-hidden">The presidential age requirement in the Irish text and in Lean</figcaption>
+          <div class="law">
+            <div class="kicker">What the Constitution says</div>
+            <blockquote lang="ga">“{{age_ga}}”</blockquote>
+            <a href="#presidency">Article 12.4.1° in Irish and English</a>
+          </div>
+          <div class="code">
+            <div class="kicker">What Lean checks</div>
+            <pre><code>{{age_code}}</code></pre>
+            <a href="{{age_rule}}">A candidate must be at least 35</a>
+          </div>
         </figure>
       </div>
     </div>
@@ -233,7 +294,7 @@
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7l21-4v7M4 10h24v17H4z"/><path d="M28 15h-7a3.5 3.5 0 0 0 0 7h7"/><circle cx="22" cy="18.5" r=".7"/></svg>
           <h3>One cent over €352 a week</h3>
           <p>At the October 2026 Class A rate, weekly pay of €352.01 triggers €3.31 in employee PRSI. That leaves €3.30 less than at €352.</p>
-          <a href="#evidence" data-panel="constitution">See the PRSI proofs</a>
+          <a href="#prsi">See the weekly pay comparison</a>
         </article>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28H5V4h15l5 5v4M18 4v7h7M10 12h4m-4 5h4"/><circle cx="21" cy="21" r="6"/><path d="m25.5 25.5 4 4"/></svg>
@@ -249,61 +310,97 @@
         </article>
       </section>
       <section id="examples" class="block">
-        <h2>Try the rules yourself</h2>
-        <p>Change the figures or compare readings of the Constitution. These examples use JavaScript to mirror the Lean definitions. They do not run Lean in your browser.</p>
+        <h2>Worked examples</h2>
+        <p>These people are fictional. The figures come from running the rules in Lean when we build the report. You can follow each link to the proof on GitHub.</p>
         <div class="examples">
-          <article class="widget" id="usc">
-            <div class="source">Universal Social Charge, 2026</div>
-            <h3>When does take‑home pay catch up?</h3>
-            <p>From €13,000.01 to €13,081.43, every salary leaves you below €13,000 after USC. The model rounds each band down to the cent, so you break even at €13,081.44.</p>
-            <p>This example uses <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">standard USC rates</a> for a single employee paid evenly throughout the year. Move in steps of €1.</p>
-            <div>
-              <label for="grossSlider">Annual pay before USC <strong id="grossVal"></strong></label>
-              <input id="grossSlider" type="range" min="12950" max="13120" value="13001" oninput="updateTax()">
-            </div>
-            <div id="taxOut" class="out" role="status"></div>
+          <article class="case" id="usc">
+            <div class="source">Universal Social Charge · 2026</div>
+            <h3>Why does Ben earn €1 more but take home €78.84 less?</h3>
+            <p>Aoife earns exactly €13,000 a year. Ben earns €13,001. Under section 531AM(2) of the Taxes Consolidation Act 1997, crossing the exemption limit brings Ben’s full income into the <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">USC calculation</a>.</p>
+            {{usc_table}}
+            <p>Ciara breaks even at €13,081.44. Every salary from €13,000.01 to €13,081.43 leaves less than €13,000. The model rounds USC down to the cent in each band and assumes a single employee paid evenly over the year.</p>
+            <p class="links"><a href="{{usc_proof}}">Check Ben’s pay</a><a href="{{recovery_proof}}">Check the break-even point</a></p>
           </article>
-          <article class="widget">
-            <div class="source">Organisation of Working Time Act 1997, section 19</div>
-            <h3>How much annual leave does an extra hour earn?</h3>
-            <p>Try moving from 1,364 to 1,365 hours in the same job. The model takes the best of three calculations based on total hours, qualifying months and the four-week rule.</p>
-            <div class="controls" role="group" aria-label="Normal working week">
-              <span>Normal week</span>
-              <button id="wk40" onclick="setWk(40)">40 hours</button>
-              <button id="wk26" onclick="setWk(26.25)">26 hours 15 minutes</button>
-            </div>
-            <div>
-              <label for="hrsSlider">Hours worked this year <strong id="hrsVal"></strong></label>
-              <input id="hrsSlider" type="range" min="1300" max="1420" value="1364" oninput="updateWork()">
-              <label for="moSlider">Months with at least 117 hours <strong id="moVal"></strong></label>
-              <input id="moSlider" type="range" min="0" max="12" value="9" oninput="updateWork()">
-            </div>
-            <div id="workOut" class="out" role="status"></div>
+          <article class="case" id="prsi">
+            <div class="source">Employee PRSI · October 2026</div>
+            <h3>What does a one-cent weekly pay rise cost?</h3>
+            <p>At €352 a week, a Class A employee pays no PRSI. Above that, section 13 of the Social Welfare Consolidation Act 2005 applies the 4.35% rate to the whole week’s pay. The €12 credit leaves €3.31 to pay.</p>
+            {{prsi_table}}
+            <p>That’s <strong>{{weekly_loss}} less a week</strong>, or {{annual_loss}} less over 52 weeks if the October rate held throughout. The €377 row reproduces the Department of Social Protection’s worked example with a reduced credit of €7.83.</p>
+            <p class="links"><a href="{{prsi_proof}}">Check the one-cent rise</a><a href="{{credit_proof}}">Check the €377 example</a></p>
           </article>
-          <article class="widget">
-            <div class="source">Constitution, Articles 12.4.1° and 25.5.4°</div>
+          <article class="case leave" id="leave">
+            <div class="source">Organisation of Working Time Act 1997 · Section 19</div>
+            <h3>Can one hour of work add a week of leave?</h3>
+            <div class="leave-detail">
+              <div>
+                <p>Niamh works a 40-hour week for part of the year. At 1,364 hours, nine months of at least 117 hours each give her three weeks of leave. At 1,365 hours she qualifies for four weeks in the same job.</p>
+                <p>Róisín works 26 hours and 15 minutes a week. She already reaches four of her own working weeks under the 8% rule. Section 19 gives each worker the best result from the applicable calculations.</p>
+              </div>
+              {{leave_table}}
+            </div>
+            <p class="links"><a href="{{months_proof}}">Check the last minute before 1,365 hours</a><a href="{{leave_proof}}">Check the part-time case</a></p>
+          </article>
+          <article class="case" id="presidency">
+            <div class="source">Constitution · Articles 12.4.1° and 25.5.4°</div>
             <h3>Is 34 old enough to be President?</h3>
-            <p>At 34, you’ve reached your 35th year. The Irish phrase “<span lang="ga">cúig bliana tríochad slán</span>” requires 35 completed years. If the two texts conflict, the Irish text prevails.</p>
-            <div class="controls" role="group" aria-label="Candidate’s age">
-              <span>Age</span><button id="age34" onclick="setAge(34)">34</button><button id="age35" onclick="setAge(35)">35</button>
+            <div class="quotes">
+              <div><b>Irish</b><blockquote lang="ga">“{{age_ga}}”</blockquote></div>
+              <div><b>English</b><blockquote>“{{age_en}}”</blockquote></div>
             </div>
-            <div class="controls" role="group" aria-label="Reading of the Constitution">
-              <span>Reading</span><button id="langGa" onclick="setLang('ga')">Irish text</button><button id="langEn" onclick="setLang('en')">English text, read literally</button>
-            </div>
-            <div id="ageOut" class="out" role="status"></div>
+            <p>A 34-year-old has entered their 35th year, which could satisfy a literal reading of the English. The Irish requires 35 completed years. Under Article 25.5.4°, the Irish text prevails if the two conflict.</p>
+            <p class="links"><a href="{{age_proof}}">Check the age requirement</a></p>
           </article>
-          <article class="widget">
-            <div class="source">Constitution, Articles 27 and 47</div>
-            <h3>When can a No majority still mean Yes?</h3>
-            <p>A No majority defeats a constitutional amendment. To block an ordinary Bill in a referendum, No voters must also make up at least one third of all registered voters.</p>
-            <p>Here, 3 million people are registered and 100,000 vote Yes. Try moving the No vote to one million.</p>
-            <div>
-              <label for="noSlider">No votes <strong id="noVal"></strong></label>
-              <input id="noSlider" type="range" min="200000" max="1200000" step="25000" value="900000" oninput="updateRef()">
-            </div>
-            <div id="refOut" class="out" role="status"></div>
+          <article class="case" id="referendum">
+            <div class="source">Hypothetical referendum · Articles 27 and 47</div>
+            <h3>Can a Bill pass with 90% voting No?</h3>
+            <p>Suppose 3 million people are registered. Of the million who vote, 900,000 vote No and 100,000 vote Yes. No has 90% of votes cast but only 30% of the register.</p>
+            <p><strong>Constitutional amendment rejected.</strong> Article 47.1 requires a majority of votes cast in favour.</p>
+            <p><strong>Ordinary Bill approved.</strong> Under Article 47.2, blocking a Bill referred under Article 27 also requires No votes from at least one third of the register. That takes 1 million No votes, 100,000 more than in this example.</p>
+            <p class="links"><a href="{{vote_proof}}">Check the referendum tally</a></p>
           </article>
         </div>
+      </section>
+      <section id="coverage" class="block">
+        <h2>What did we check?</h2>
+        <div class="charts">
+          <figure>
+            <h3>How much of the Constitution is formalised?</h3>
+            <figcaption>We modelled at least one rule in {{constitution_articles_formalized_in_lean}} of {{constitution_articles_indexed}} articles. A filled cell can represent just one clause.</figcaption>
+            <p class="visually-hidden">Articles with rules in Lean are {{article_list}}. All other articles are indexed only.</p>
+            <ol class="map" aria-hidden="true">{{article_cells}}</ol>
+            <div class="map-key"><span>Rules in Lean ({{constitution_articles_formalized_in_lean}})</span><span>Indexed only ({{indexed_only}})</span></div>
+          </figure>
+          <figure>
+            <h3>How many sections are still in force?</h3>
+            <figcaption>The {{revised_acts_ingested}} Revised Acts contain {{revised_body_sections_verified}} sections, excluding schedules. Each section counts once, whatever its length.</figcaption>
+            <p class="visually-hidden">{{in_force}} sections are in force, {{revised_repealed_sections}} are repealed and {{revised_uncommenced_sections}} have yet to come into force.</p>
+            <div class="status-chart" aria-hidden="true">
+              <div class="status-bar" style="grid-template-columns:{{status_widths}}"><i></i><i></i><i></i></div>
+              <div class="status-key">
+                <span>In force <b>{{in_force}}</b></span>
+                <span>Repealed <b>{{revised_repealed_sections}}</b></span>
+                <span>Yet to start <b>{{revised_uncommenced_sections}}</b></span>
+              </div>
+            </div>
+          </figure>
+          <figure class="ranking">
+            <h3>Which Acts cite repealed sections most often?</h3>
+            <figcaption>Each bar counts cross-references made by an Act, including those to other Acts. We include all Acts tied for tenth place. Longer Acts have more opportunities to cite other sections.</figcaption>
+            <p class="visually-hidden">Cross-references to repealed sections by citing Act. {{candidate_list}}.</p>
+            <ol class="bars" aria-hidden="true">{{candidate_bars}}</ol>
+            <a href="#evidence" data-panel="faults">Inspect the candidates</a>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="why">
+        <h2>Why law as code?</h2>
+        <div class="reasons">
+          <div><h3>Anyone can check the reasoning</h3><p>Read the law beside the code, see which assumptions the author made and run the proof yourself. The repository records how each rule changes.</p></div>
+          <div><h3>Possible mistakes surface automatically</h3><p>A check can flag a cross-reference to a repealed section. A reader can then investigate whether a replacement or a transitional rule explains it.</p></div>
+          <div><h3>Test a Bill before it becomes law</h3><p>We checked internal cross-references in {{live_bill_pdfs_linted}} Bills from 2026. A drafter could repeat the check after renumbering a section and before the next debate.</p></div>
+        </div>
+        <p>This project follows work on rules as code elsewhere, including <a href="https://book.catala-lang.org/en/index.html">Catala</a>.</p>
       </section>
       <section id="evidence" class="block">
         <h2>Explore the evidence</h2>
@@ -417,12 +514,6 @@
   </footer>
   <script>
     const byId = id => document.getElementById(id);
-    const number = n => n.toLocaleString('en-IE');
-    const euro = cents => (cents / 100).toLocaleString('en-IE', {style: 'currency', currency: 'EUR'});
-    const pressed = (id, on) => {
-      byId(id).setAttribute('aria-pressed', on);
-      byId(id).classList.toggle('active', on);
-    };
     setTheme(document.documentElement.dataset.theme === 'dark');
     systemTheme.addEventListener('change', e => {
       if (!savedTheme) setTheme(e.matches);
@@ -432,77 +523,6 @@
       savedTheme = document.documentElement.dataset.theme;
       try { localStorage.setItem(themeKey, savedTheme); } catch {}
     };
-
-    let curAge = 34, curLang = 'ga', curWk = 40;
-    function setAge(a) {
-      curAge = a;
-      pressed('age34', a === 34);
-      pressed('age35', a === 35);
-      renderAge();
-    }
-    function setLang(l) {
-      curLang = l;
-      pressed('langEn', l === 'en');
-      pressed('langGa', l === 'ga');
-      renderAge();
-    }
-    function renderAge() {
-      byId('ageOut').textContent = curAge >= 35
-        ? 'At 35, the candidate meets the age requirement under both readings.'
-        : curLang === 'en'
-          ? 'This reading would allow a 34-year-old to stand. The Irish text prevails, so the candidate must still wait until 35.'
-          : 'At 34, the candidate is a year too young under the Irish text.';
-    }
-    function readSlider(id, label, prefix = '', suffix = '') {
-      const slider = byId(id);
-      const n = Number(slider.value);
-      const text = prefix + number(n);
-      byId(label).textContent = text;
-      slider.setAttribute('aria-valuetext', text + suffix);
-      slider.style.setProperty('--progress', (n - slider.min) / (slider.max - slider.min) * 100 + '%');
-      return n;
-    }
-    function updateTax() {
-      const g = readSlider('grossSlider', 'grossVal', '€');
-      const cents = g * 100;
-      const usc = g <= 13000 ? 0 : Math.floor(1201200 * 5 / 1000) + Math.floor((cents - 1201200) * 20 / 1000);
-      const net = cents - usc;
-      byId('taxOut').textContent = 'You pay ' + euro(usc) + ' in USC and keep ' + euro(net) + '.' +
-        (g > 13000 && net < 1300000 ? ' That’s ' + euro(1300000 - net) + ' less than at €13,000.' : '');
-    }
-    function updateRef() {
-      const no = readSlider('noSlider', 'noVal', '', ' No votes');
-      const yes = 100000, reg = 3000000;
-      const vetoed = no > yes && 3 * no >= reg;
-      const position = 3 * no === reg ? 'exactly' : 3 * no > reg ? 'above' : 'below';
-      byId('refOut').textContent = 'No has ' + (no / (no + yes) * 100).toFixed(1) + '% of votes cast and ' +
-        (no / reg * 100).toFixed(1) + '% of the register. As a constitutional amendment: rejected. ' +
-        'As an ordinary Bill put to the people: ' + (vetoed ? 'rejected' : 'approved') +
-        ' because No is ' + position + ' one third of the register (33.3%).';
-    }
-    function setWk(w) {
-      curWk = w;
-      pressed('wk40', w === 40);
-      pressed('wk26', w !== 40);
-      updateWork();
-    }
-    function duration(mins) {
-      return Math.floor(mins / 60) + ' hours' + (mins % 60 ? ' and ' + mins % 60 + ' minutes' : '');
-    }
-    function updateWork() {
-      const h = readSlider('hrsSlider', 'hrsVal', '', ' hours');
-      const m = readSlider('moSlider', 'moVal', '', byId('moSlider').value === '1' ? ' month' : ' months');
-      const week = Math.round(curWk * 60), cap = 4 * week;
-      const a = h >= 1365 ? cap : 0;
-      const b = Math.min(Math.floor(m * week / 3), cap);
-      const c = Math.min(Math.floor(h * 60 * 8 / 100), cap);
-      const leave = Math.max(a, b, c);
-      const rule = leave === a ? 'four normal weeks' : leave === b ? 'a third of a week per qualifying month' : '8% of hours worked';
-      byId('workOut').textContent = m * 117 > h
-        ? 'Those months require at least ' + number(m * 117) + ' hours. Try fewer qualifying months or more hours.'
-        : 'Annual leave is ' + duration(leave) + ' based on ' + rule + '. ' +
-          (leave < cap ? 'At 1,365 hours, leave rises to ' + duration(cap) + '.' : 'That’s the four-week limit.');
-    }
 
     const tabs = [...document.querySelectorAll('.tab')];
     function showTab(id) {
@@ -554,7 +574,7 @@
         if (matches) count++;
       }
       byId('visibleCount').textContent = count
-        ? 'Showing ' + (start + 1) + ' to ' + Math.min(count, start + pageSize) + ' of ' + number(count)
+        ? 'Showing ' + (start + 1) + ' to ' + Math.min(count, start + pageSize) + ' of ' + count.toLocaleString('en-IE')
         : 'No matches. Try another phrase or category.';
       byId('prev').disabled = page === 0;
       byId('next').disabled = start + pageSize >= count;
@@ -569,7 +589,6 @@
     }
     showTab('faults');
     filterFaults();
-    setAge(curAge); setLang(curLang); updateTax(); updateRef(); setWk(curWk);
   </script>
 </body>
 </html>
