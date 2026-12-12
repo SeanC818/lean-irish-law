@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# Remotion launch video
+video/node_modules/
+video/out/
