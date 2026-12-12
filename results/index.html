@@ -74,10 +74,12 @@
     .translation a { margin-top: auto; font-size: .94rem; color: #cbecde }
     blockquote { margin: 0; font: 1.18rem/1.45 var(--serif) }
     .law blockquote { text-wrap: balance; font-size: clamp(1.2rem,1.8vw,1.55rem) }
+    .law .english { font: 1rem/1.5 system-ui, sans-serif; color: #d3ebe1; text-wrap: pretty }
+    .code pre { margin-block: auto 0 }
     pre { white-space: pre-wrap; text-wrap: balance; margin: 0 }
     pre code { color: #9af0c7; font: 1rem/1.65 ui-monospace, Menlo, monospace }
-    .charts,.reasons,.examples,.findings { display: grid; gap: 1.25rem }
-    .charts,.reasons { margin-block: 1.75rem }
+    .charts,.examples,.findings { display: grid; gap: 1.25rem }
+    .charts { margin-top: 1.75rem }
     .charts figure,.case,.finding { background: var(--surface); padding: clamp(1.1rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: .85rem; min-width: 0 }
     .charts figure { --repeal: #ad520b; --pending: #496aa0 }
     [data-theme=dark] .charts figure { --repeal: #ffbe66; --pending: #97bfff }
@@ -100,28 +102,25 @@
     .bars li+li { margin-top: .48rem }
     .bars div { white-space: nowrap; padding-right: 2.4rem; display: flex; gap: .55rem; align-items: center; font-weight: 650 }
     .bars i { background: var(--link); height: .75rem; flex: none }
-    .reasons h3 { font-size: 1.35rem; font-weight: 600 }
     .findings { padding-top: 1.75rem }
     .finding h3 { font-size: 1.62rem; font-weight: 500; text-wrap: pretty }
     .finding { display: flex; flex-direction: column; align-items: flex-start }
     .finding svg { display: block; color: var(--link); width: 2.15rem; margin-bottom: 1.25rem }
-    .finding p { margin-bottom: .6rem }
-    .finding a { margin-top: auto; padding-block: .6rem; font-weight: 600 }
+    .finding p { margin-top: .5rem }
+    .finding a { display: inline-block; padding-block: .4rem; text-decoration-thickness: 1px }
     .block { padding-block: clamp(2.7rem, 5.2vw, 4.8rem) }
     .block+.block { border-top: 1px solid var(--border) }
-    .examples,.tabs,.stats,.method { margin-top: 1.65rem }
+    .examples,.tabs,.method { margin-top: 1.65rem }
     .case { display: flex; flex-direction: column; gap: 1rem }
     .case h3 { font-size: clamp(1.5rem,2.1vw,1.85rem) }
     .case p { margin: 0 }
-    .case .source { color: var(--link); font-size: .93rem; font-weight: 650 }
     .case .links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .95rem; font-weight: 600; margin-top: auto }
-    .leave-detail,.quotes { display: grid; gap: 1rem; align-items: start }
-    .leave-detail p+p { margin-top: .8rem }
+    .quotes { display: grid; gap: 1rem; align-items: start }
     .quotes { padding: .95rem; background: var(--tint); border-radius: .4rem }
     .quotes b { font-size: .93rem }
     .quotes blockquote { margin-top: .3rem }
     .slip { margin: 0; border: 0; border-radius: 0; font-size: .95rem }
-    .slip caption { text-align: left; padding-bottom: .6rem; font-weight: 600 }
+    .slip caption { text-align: left; padding-bottom: .6rem; color: var(--sub); font-weight: 550; font-size: .94rem }
     .case:not(.leave) .slip tbody tr:nth-child(2) { background: var(--tint); color: var(--ink); font-weight: 650 }
 
     .slip th,.slip td { min-width: 0; padding: .6rem .38rem; line-height: 1.32; text-align: right }
@@ -139,7 +138,9 @@
     .tabs { display: grid; align-items: stretch; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .5rem; margin-bottom: 1.65rem }
     .tab { font-size: .95rem; line-height: 1.35; min-height: 3rem; padding-inline: .35rem }
     .tab[aria-selected=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
-    .panel h3:not(:first-child) { margin-top: 2.25rem }
+    .panel h3 { margin-top: 1.6rem }
+    .panel > p { max-width: 100% }
+    .bill-counts { margin-top: .6rem; color: var(--sub) }
     .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem .8rem; align-items: end; margin-top: 1.4rem }
     .filters label { font-weight: 600; grid-row: 1 }
     .filters a { grid-column: 1/-1; justify-self: start; padding-block: .5rem }
@@ -157,13 +158,13 @@
     code { font-size: .9rem }
     .pager { margin-block: 1rem; justify-content: flex-end }
     .pager span { margin-right: auto }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem; padding: 1.5rem; background: var(--tint); border-radius: .65rem }
-    .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end }
-    dt { color: var(--sub); font-size: .95rem }
-    dd { font: 1.9rem/1.4 var(--serif); color: var(--link) }
+    #method > summary { font: 2rem/1.3 var(--serif); color: var(--link) }
+    .limits { margin-block: 1.4rem; max-width: 78ch; padding-left: 1.3rem }
+    .limits li+li { margin-top: .6rem }
     .method { display: grid; gap: 2rem }
-    .method ul { margin-bottom: 0; padding-left: 1.25rem }
-    .method li+li { margin-top: .65rem }
+    .counts { margin-block: .8rem; font-variant-numeric: tabular-nums }
+    .counts div { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding-block: .45rem }
+    .counts dd { font-weight: 600; flex: none }
     footer { border-top: 1px solid var(--border); padding-block: 2rem }
     footer p { font-size: .95rem; margin-bottom: .75rem }
     @media (max-width: 24rem) {
@@ -182,14 +183,12 @@
       pre code { font-size: .9rem }
       .bars { font-size: .9rem }
       .pager span { flex-basis: 100% }
-      .stats { padding: 1rem }
     }
     @media (min-width: 44rem) {
 
       .translation,.quotes,.method { grid-template-columns: repeat(2,minmax(0,1fr)) }
       .map { grid-template-columns: repeat(13,1fr) }
       .bars li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center }
-      .stats { grid-template-columns: repeat(3,1fr) }
       .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); border-bottom: 1px solid var(--border); gap: 0 }
       .tab { background: transparent; border: 0; border-radius: 0; border-bottom: 3px solid transparent }
       .tab[aria-selected=true] { background: transparent; color: var(--link); border-bottom-color: var(--link) }
@@ -203,16 +202,14 @@
       .filters a { grid-column: 3; grid-row: 2 }
       nav { gap: 1.4rem; margin-right: 1rem; font-size: 1rem }
       .brand { font-size: 1.75rem }
-      .examples,.charts,.leave-detail { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .examples,.charts { grid-template-columns: repeat(2,minmax(0,1fr)) }
       .charts .ranking { grid-column: 2; grid-row: 1 / span 2 }
       .charts .map li { padding-block: .56rem }
       .status-key span { padding-block: .62rem }
       .bars li { display: block }
       .leave { grid-column: 1/-1 }
-      .leave-detail { gap: 2.4rem }
-      .reasons { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem }
       .findings { grid-template-columns: repeat(3,minmax(0,1fr)) }
-      .method { gap: 5rem }
+      .method { column-gap: 4rem }
       table { display: table; border: 1px solid var(--border); border-radius: .55rem; overflow: hidden }
       thead { display: table-header-group; position: static; clip-path: none; height: auto; width: auto }
       tbody { display: table-row-group }
@@ -228,7 +225,6 @@
       .slip th,.slip td { padding-inline: .17rem; font-size: .85rem }
       .map { grid-template-columns: repeat(9,1fr) }
     }
-    @media (min-width: 68rem) { .stats { grid-template-columns: repeat(6,1fr) } }
   </style>
   <script>
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -267,7 +263,7 @@
     <div class="hero">
       <div class="wrap">
         <h1>Irish law as <span>open-source code</span></h1>
-        <p>We use Lean, a language for mathematical proofs, to check what parts of Irish law imply. We’ve modelled rules from 24 of the Constitution’s 52 articles, along with selected tax and employment rules. We’ve also checked cross-references across 587 Revised Acts.</p>
+        <p>Lean checks proofs about selected Irish laws, including rules from 24 of 52 constitutional articles. We also checked cross-references across 587 Revised Acts.</p>
         <div class="actions">
           <a class="cta" href="#findings">See what we found <span aria-hidden="true">↓</span></a>
           <a class="repo" href="https://github.com/SeanC818/lean-irish-law">Read the code on GitHub <span aria-hidden="true">↗</span></a>
@@ -275,15 +271,16 @@
         <figure class="translation">
           <figcaption class="visually-hidden">The presidential age requirement in the Irish text and in Lean</figcaption>
           <div class="law">
-            <div class="kicker">What the Constitution says</div>
+            <div class="kicker">The Constitution</div>
             <blockquote lang="ga">“Gach saoránach ag a bhfuil cúig bliana tríochad slán, is intofa chun oifig an Uachtaráin é.”</blockquote>
-            <a href="#presidency">Article 12.4.1° in Irish and English</a>
+            <blockquote class="english">“Every citizen who has reached his thirty-fifth year of age is eligible for election to the office of President.”</blockquote>
+            <a href="#presidency">Article 12.4.1°</a>
           </div>
           <div class="code">
-            <div class="kicker">What Lean checks</div>
+            <div class="kicker">The Lean rule</div>
             <pre><code>def eligiblePresidentGa (completedYears : Nat) : Prop :=
   completedYears ≥ 35</code></pre>
-            <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L58-L59">A candidate must be at least 35</a>
+            <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L58-L59">Presidential age rule</a>
           </div>
         </figure>
       </div>
@@ -293,72 +290,57 @@
         <h2 class="visually-hidden" id="findings-h">What we found</h2>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7l21-4v7M4 10h24v17H4z"/><path d="M28 15h-7a3.5 3.5 0 0 0 0 7h7"/><circle cx="22" cy="18.5" r=".7"/></svg>
-          <h3>One cent over €352 a week</h3>
-          <p>At the October 2026 Class A rate, weekly pay of €352.01 triggers €3.31 in employee PRSI. That leaves €3.30 less than at €352.</p>
-          <a href="#prsi">See the weekly pay comparison</a>
+          <h3><a href="#prsi">One cent over €352 a week</a></h3>
+          <p>At October 2026 rates, that extra cent leaves a Class A employee €3.30 worse off after PRSI.</p>
         </article>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28H5V4h15l5 5v4M18 4v7h7M10 12h4m-4 5h4"/><circle cx="21" cy="21" r="6"/><path d="m25.5 25.5 4 4"/></svg>
-          <h3>Section 61 or section 6I?</h3>
-          <p>Section 8J of the Consumer Credit Act 1995 deals with annual reports but cites a rule about coins. Did someone mistake a capital I for the digit 1?</p>
-          <a href="#evidence" data-panel="crossact">Follow the cross-reference</a>
+          <h3><a href="#evidence" data-panel="crossact">Section 61 or section 6I?</a></h3>
+          <p>Section 8J of the Consumer Credit Act 1995 cites a rule about coins for an annual report.</p>
         </article>
         <article class="finding">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 18a6 6 0 0 1 0-8l5-5a6.4 6.4 0 0 1 9 9l-5 5M19 14a6 6 0 0 1 0 8l-5 5a6.4 6.4 0 0 1-9-9l5-5"/></svg>
-          <h3>419 references to repealed sections</h3>
-          <p>Across the 587 Revised Acts we checked, sections still in force make 419 references to repealed sections. Some may still have legal effect, so these are leads to check, not errors. With 61 possible wording slips, that makes 480 candidates.</p>
-          <a href="#evidence" data-panel="faults">Search the candidates</a>
+          <h3><a href="#evidence" data-panel="faults">419 references to repealed sections</a></h3>
+          <p>These references come from sections still in force and need individual review.</p>
         </article>
       </section>
       <section id="examples" class="block">
         <h2>Worked examples</h2>
-        <p>These people are fictional. The figures come from running the rules in Lean when we build the report. You can follow each link to the proof on GitHub.</p>
+        <p>Fictional workers. Figures calculated in Lean.</p>
         <div class="examples">
           <article class="case" id="usc">
-            <div class="source">Universal Social Charge · 2026</div>
-            <h3>Why does Ben earn €1 more but take home €78.84 less?</h3>
-            <p>Aoife earns exactly €13,000 a year. Ben earns €13,001. Under section 531AM(2) of the Taxes Consolidation Act 1997, crossing the exemption limit brings Ben’s full income into the <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">USC calculation</a>.</p>
-            <table class="slip"><caption>Annual pay at standard USC rates</caption><thead><tr><th scope="col">Worker</th><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Net</th><th scope="col">Net change from Aoife</th></tr></thead><tbody><tr><td data-label="Worker">Aoife</td><td data-label="Gross">€13,000.00</td><td data-label="USC">€0.00</td><td data-label="Net">€13,000.00</td><td data-label="Net change from Aoife">€0.00</td></tr><tr><td data-label="Worker">Ben</td><td data-label="Gross">€13,001.00</td><td data-label="USC">€79.84</td><td data-label="Net">€12,921.16</td><td data-label="Net change from Aoife">−€78.84</td></tr><tr><td data-label="Worker">Ciara</td><td data-label="Gross">€13,081.44</td><td data-label="USC">€81.44</td><td data-label="Net">€13,000.00</td><td data-label="Net change from Aoife">€0.00</td></tr></tbody></table>
-            <p>Ciara breaks even at €13,081.44. Every salary from €13,000.01 to €13,081.43 leaves less than €13,000. The model rounds USC down to the cent in each band and assumes a single employee paid evenly over the year.</p>
-            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92">Check Ben’s pay</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L113-L116">Check the break-even point</a></p>
+            <h3>Why does Ben take home less?</h3>
+            <table class="slip"><caption>Annual pay · Standard Universal Social Charge, 2026</caption><thead><tr><th scope="col">Worker</th><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Net</th><th scope="col">Net change from Aoife</th></tr></thead><tbody><tr><td data-label="Worker">Aoife</td><td data-label="Gross">€13,000.00</td><td data-label="USC">€0.00</td><td data-label="Net">€13,000.00</td><td data-label="Net change from Aoife">€0.00</td></tr><tr><td data-label="Worker">Ben</td><td data-label="Gross">€13,001.00</td><td data-label="USC">€79.84</td><td data-label="Net">€12,921.16</td><td data-label="Net change from Aoife">−€78.84</td></tr><tr><td data-label="Worker">Ciara</td><td data-label="Gross">€13,081.44</td><td data-label="USC">€81.44</td><td data-label="Net">€13,000.00</td><td data-label="Net change from Aoife">€0.00</td></tr></tbody></table>
+            <p>Above €13,000, <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">USC applies to all earnings</a> under section 531AM(2) of the Taxes Consolidation Act 1997.</p>
+            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92">€1 rise</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L113-L116">Break-even proof</a></p>
           </article>
           <article class="case" id="prsi">
-            <div class="source">Employee PRSI · October 2026</div>
-            <h3>What does a one-cent weekly pay rise cost?</h3>
-            <p>At €352 a week, a Class A employee pays no PRSI. Above that, section 13 of the Social Welfare Consolidation Act 2005 applies the 4.35% rate to the whole week’s pay. The €12 credit leaves €3.31 to pay.</p>
-            <table class="slip"><caption>Pay after employee PRSI alone</caption><thead><tr><th scope="col">Weekly gross</th><th scope="col">PRSI</th><th scope="col">Weekly pay after PRSI</th><th scope="col">Over 52 weeks</th></tr></thead><tbody><tr><td data-label="Weekly gross">€352.00</td><td data-label="PRSI">€0.00</td><td data-label="Weekly pay after PRSI">€352.00</td><td data-label="Over 52 weeks">€18,304.00</td></tr><tr><td data-label="Weekly gross">€352.01</td><td data-label="PRSI">€3.31</td><td data-label="Weekly pay after PRSI">€348.70</td><td data-label="Over 52 weeks">€18,132.40</td></tr><tr><td data-label="Weekly gross">€377.00</td><td data-label="PRSI">€8.57</td><td data-label="Weekly pay after PRSI">€368.43</td><td data-label="Over 52 weeks">€19,158.36</td></tr></tbody></table>
-            <p>That’s <strong>€3.30 less a week</strong>, or €171.60 less over 52 weeks if the October rate held throughout. The €377 row reproduces the Department of Social Protection’s worked example with a reduced credit of €7.83.</p>
-            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L121-L125">Check the one-cent rise</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L81-L83">Check the €377 example</a></p>
+            <h3>What does a one-cent rise cost?</h3>
+            <table class="slip"><caption>Employee PRSI · October 2026 rate held constant</caption><thead><tr><th scope="col">Weekly gross</th><th scope="col">PRSI</th><th scope="col">Weekly pay after PRSI</th><th scope="col">Over 52 weeks</th></tr></thead><tbody><tr><td data-label="Weekly gross">€352.00</td><td data-label="PRSI">€0.00</td><td data-label="Weekly pay after PRSI">€352.00</td><td data-label="Over 52 weeks">€18,304.00</td></tr><tr><td data-label="Weekly gross">€352.01</td><td data-label="PRSI">€3.31</td><td data-label="Weekly pay after PRSI">€348.70</td><td data-label="Over 52 weeks">€18,132.40</td></tr><tr><td data-label="Weekly gross">€377.00</td><td data-label="PRSI">€8.57</td><td data-label="Weekly pay after PRSI">€368.43</td><td data-label="Over 52 weeks">€19,158.36</td></tr></tbody></table>
+            <p>Above €352, the 4.35% Class A rate applies to all pay before credits (Social Welfare Consolidation Act 2005, section 13).</p>
+            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L121-L125">€3.30 weekly loss · €171.60 over 52 weeks</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L81-L83">€377 example</a></p>
           </article>
           <article class="case leave" id="leave">
-            <div class="source">Organisation of Working Time Act 1997 · Section 19</div>
-            <h3>Can one hour of work add a week of leave?</h3>
-            <div class="leave-detail">
-              <div>
-                <p>Niamh works a 40-hour week for part of the year. At 1,364 hours, nine months of at least 117 hours each give her three weeks of leave. At 1,365 hours she qualifies for four weeks in the same job.</p>
-                <p>Róisín works 26 hours and 15 minutes a week. She already reaches four of her own working weeks under the 8% rule. Section 19 gives each worker the best result from the applicable calculations.</p>
-              </div>
-              <table class="slip"><caption>Annual leave before and after the extra hour</caption><thead><tr><th scope="col">Normal week</th><th scope="col">At 1,364 hours</th><th scope="col">At 1,365 hours</th><th scope="col">Extra leave</th></tr></thead><tbody><tr><td data-label="Normal week">40 hours</td><td data-label="At 1,364 hours">120 hours</td><td data-label="At 1,365 hours">160 hours</td><td data-label="Extra leave">40 hours</td></tr><tr><td data-label="Normal week">26 hours 15 minutes</td><td data-label="At 1,364 hours">105 hours</td><td data-label="At 1,365 hours">105 hours</td><td data-label="Extra leave">0 hours</td></tr></tbody></table>
-            </div>
-            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144">Check the last minute before 1,365 hours</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L121-L134">Check the part-time case</a></p>
+            <h3>Can one extra hour earn a week of leave?</h3>
+            <table class="slip"><caption>Annual leave · Same job, nine months of at least 117 hours</caption><thead><tr><th scope="col">Normal week</th><th scope="col">At 1,364 hours</th><th scope="col">At 1,365 hours</th><th scope="col">Extra leave</th></tr></thead><tbody><tr><td data-label="Normal week">40 hours</td><td data-label="At 1,364 hours">120 hours</td><td data-label="At 1,365 hours">160 hours</td><td data-label="Extra leave">40 hours</td></tr><tr><td data-label="Normal week">26 hours 15 minutes</td><td data-label="At 1,364 hours">105 hours</td><td data-label="At 1,365 hours">105 hours</td><td data-label="Extra leave">0 hours</td></tr></tbody></table>
+            <p>At 1,365 hours both get four weeks, but the part-timer already qualifies under the 8% rule (Organisation of Working Time Act 1997, section 19).</p>
+            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144">Full-time proof</a><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L121-L134">Part-time proof</a></p>
           </article>
           <article class="case" id="presidency">
-            <div class="source">Constitution · Articles 12.4.1° and 25.5.4°</div>
             <h3>Is 34 old enough to be President?</h3>
             <div class="quotes">
-              <div><b>Irish</b><blockquote lang="ga">“Gach saoránach ag a bhfuil cúig bliana tríochad slán, is intofa chun oifig an Uachtaráin é.”</blockquote></div>
-              <div><b>English</b><blockquote>“Every citizen who has reached his thirty-fifth year of age is eligible for election to the office of President.”</blockquote></div>
+              <div><b>Irish</b><blockquote lang="ga">“ag a bhfuil cúig bliana tríochad slán”</blockquote></div>
+              <div><b>English</b><blockquote>“has reached his thirty-fifth year of age”</blockquote></div>
             </div>
-            <p>A 34-year-old has entered their 35th year, which could satisfy a literal reading of the English. The Irish requires 35 completed years. Under Article 25.5.4°, the Irish text prevails if the two conflict.</p>
-            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L77-L79">Check the age requirement</a></p>
+            <p>The Irish text requires 35 completed years and prevails in a conflict (Articles 12.4.1° and 25.5.4°).</p>
+            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L77-L79">Age proof</a></p>
           </article>
           <article class="case" id="referendum">
-            <div class="source">Hypothetical referendum · Articles 27 and 47</div>
             <h3>Can a Bill pass with 90% voting No?</h3>
-            <p>Suppose 3 million people are registered. Of the million who vote, 900,000 vote No and 100,000 vote Yes. No has 90% of votes cast but only 30% of the register.</p>
-            <p><strong>Constitutional amendment rejected.</strong> Article 47.1 requires a majority of votes cast in favour.</p>
-            <p><strong>Ordinary Bill approved.</strong> Under Article 47.2, blocking a Bill referred under Article 27 also requires No votes from at least one third of the register. That takes 1 million No votes, 100,000 more than in this example.</p>
-            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63">Check the referendum tally</a></p>
+            <p>Hypothetical vote · 3 million registered, 900,000 No, 100,000 Yes.</p>
+            <p><strong>Amendment rejected.</strong> A Yes majority is required (Article 47.1).</p>
+            <p><strong>Ordinary Bill approved.</strong> No reached 30% of the register, 100,000 votes short of one third (Articles 27 and 47.2).</p>
+            <p class="links"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63">Referendum proof</a></p>
           </article>
         </div>
       </section>
@@ -366,15 +348,14 @@
         <h2>What did we check?</h2>
         <div class="charts">
           <figure>
-            <h3>How much of the Constitution is formalised?</h3>
-            <figcaption>We modelled at least one rule in 24 of 52 articles. A filled cell can represent just one clause.</figcaption>
+            <h3>Which articles have rules in Lean?</h3>
             <p class="visually-hidden">Articles with rules in Lean are 8, 12, 14, 15, 16, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 34, 35, 40, 45, 46, 47, 50. All other articles are indexed only.</p>
             <ol class="map" aria-hidden="true"><li class="indexed">1</li><li class="indexed">2</li><li class="indexed">3</li><li class="indexed">4</li><li class="indexed">5</li><li class="indexed">6</li><li class="indexed">7</li><li class="modelled">8</li><li class="indexed">9</li><li class="indexed">10</li><li class="indexed">11</li><li class="modelled">12</li><li class="indexed">13</li><li class="modelled">14</li><li class="modelled">15</li><li class="modelled">16</li><li class="indexed">17</li><li class="modelled">18</li><li class="indexed">19</li><li class="modelled">20</li><li class="modelled">21</li><li class="modelled">22</li><li class="modelled">23</li><li class="modelled">24</li><li class="modelled">25</li><li class="modelled">26</li><li class="modelled">27</li><li class="modelled">28</li><li class="indexed">28A</li><li class="modelled">29</li><li class="indexed">30</li><li class="indexed">31</li><li class="modelled">32</li><li class="indexed">33</li><li class="modelled">34</li><li class="modelled">35</li><li class="indexed">36</li><li class="indexed">37</li><li class="indexed">38</li><li class="indexed">39</li><li class="modelled">40</li><li class="indexed">41</li><li class="indexed">42</li><li class="indexed">42A</li><li class="indexed">43</li><li class="indexed">44</li><li class="modelled">45</li><li class="modelled">46</li><li class="modelled">47</li><li class="indexed">48</li><li class="indexed">49</li><li class="modelled">50</li></ol>
             <div class="map-key"><span>Rules in Lean (24)</span><span>Indexed only (28)</span></div>
+            <figcaption>Coverage may be as little as one clause.</figcaption>
           </figure>
           <figure>
-            <h3>How many sections are still in force?</h3>
-            <figcaption>The 587 Revised Acts contain 35,809 sections, excluding schedules. Each section counts once, whatever its length.</figcaption>
+            <h3>How many sections are in force?</h3>
             <p class="visually-hidden">32,728 sections are in force, 2,843 are repealed and 238 have yet to come into force.</p>
             <div class="status-chart" aria-hidden="true">
               <div class="status-bar" style="grid-template-columns:32728fr 2843fr 238fr"><i></i><i></i><i></i></div>
@@ -384,28 +365,22 @@
                 <span>Yet to start <b>238</b></span>
               </div>
             </div>
+            <figcaption>35,809 sections, excluding schedules.</figcaption>
           </figure>
           <figure class="ranking">
             <h3>Which Acts cite repealed sections most often?</h3>
-            <figcaption>Each bar counts cross-references made by an Act, including those to other Acts. We include all Acts tied for tenth place. Longer Acts have more opportunities to cite other sections.</figcaption>
             <p class="visually-hidden">Cross-references to repealed sections by citing Act. Planning and Development Act 2000, 88. International Protection Act 2015, 23. Fisheries (Consolidation) Act 1959, 12. Fisheries Act 1980, 12. Housing Act 1966, 10. Road Traffic Act 1961, 10. Civil Registration Act 2004, 8. Health Act 2004, 8. Railway Safety Act 2005, 8. Consumer Credit Act 1995, 6. Housing Act 1988, 6. Public Health (Tobacco) Act 2002, 6. Social Welfare Consolidation Act 2005, 6.</p>
             <ol class="bars" aria-hidden="true"><li><span>Planning and Development Act 2000</span><div><i style="width:100.00000%"></i>88</div></li><li><span>International Protection Act 2015</span><div><i style="width:26.13636%"></i>23</div></li><li><span>Fisheries (Consolidation) Act 1959</span><div><i style="width:13.63636%"></i>12</div></li><li><span>Fisheries Act 1980</span><div><i style="width:13.63636%"></i>12</div></li><li><span>Housing Act 1966</span><div><i style="width:11.36364%"></i>10</div></li><li><span>Road Traffic Act 1961</span><div><i style="width:11.36364%"></i>10</div></li><li><span>Civil Registration Act 2004</span><div><i style="width:9.09091%"></i>8</div></li><li><span>Health Act 2004</span><div><i style="width:9.09091%"></i>8</div></li><li><span>Railway Safety Act 2005</span><div><i style="width:9.09091%"></i>8</div></li><li><span>Consumer Credit Act 1995</span><div><i style="width:6.81818%"></i>6</div></li><li><span>Housing Act 1988</span><div><i style="width:6.81818%"></i>6</div></li><li><span>Public Health (Tobacco) Act 2002</span><div><i style="width:6.81818%"></i>6</div></li><li><span>Social Welfare Consolidation Act 2005</span><div><i style="width:6.81818%"></i>6</div></li></ol>
-            <a href="#evidence" data-panel="faults">Inspect the candidates</a>
+            <figcaption><a href="#evidence" data-panel="faults">Candidate counts</a> · Ties for tenth included.</figcaption>
           </figure>
         </div>
       </section>
       <section class="block" id="why">
         <h2>Why law as code?</h2>
-        <div class="reasons">
-          <div><h3>Anyone can check the reasoning</h3><p>Read the law beside the code, see which assumptions the author made and run the proof yourself. The repository records how each rule changes.</p></div>
-          <div><h3>Possible mistakes surface automatically</h3><p>A check can flag a cross-reference to a repealed section. A reader can then investigate whether a replacement or a transitional rule explains it.</p></div>
-          <div><h3>Test a Bill before it becomes law</h3><p>We checked internal cross-references in 10 Bills from 2026. A drafter could repeat the check after renumbering a section and before the next debate.</p></div>
-        </div>
-        <p>This project follows work on rules as code elsewhere, including <a href="https://book.catala-lang.org/en/index.html">Catala</a>.</p>
+        <p>Check assumptions, flag possible errors and test Bills before enactment. See also <a href="https://book.catala-lang.org/en/index.html">Catala</a>.</p>
       </section>
       <section id="evidence" class="block">
         <h2>Explore the evidence</h2>
-        <p>Follow a link to read a section in context. An ellipsis (…) marks where an extract cuts into the text.</p>
         <div class="tabs" role="tablist" aria-label="Evidence">
           <button role="tab" class="tab active" aria-controls="faults" aria-selected="true">Candidates (480)</button>
           <button role="tab" class="tab" aria-controls="crossact">Between Acts (76)</button>
@@ -415,9 +390,7 @@
           <button role="tab" class="tab" aria-controls="bills">Bills in 2026</button>
         </div>
         <div id="faults" class="panel active" role="tabpanel">
-          <h3>Cases worth checking</h3>
-          <p>Of the 480 candidates, 343 cite a repealed section in the same Act and 76 cite one in another Act. The other 61 are possible repeated words. We found 53 where an amendment joins the original text and 8 elsewhere.</p>
-          <p>These are candidates for review, not confirmed errors. <a href="#savings">A repeal can leave earlier rights intact.</a></p>
+          <p>419 references to repealed sections · 61 possible repetitions · <a href="#savings">What survives repeal?</a></p>
           <div class="filters">
             <label for="fam">Category</label>
             <select id="fam" onchange="filterFaults()">
@@ -916,10 +889,7 @@
           </div>
         </div>
         <div id="crossact" class="panel" role="tabpanel" hidden>
-          <h3>Why would a bank report cite a law about coins?</h3>
-          <p><a href="https://revisedacts.lawreform.ie/eli/1995/act/24/revised/en/html#SEC8J">Section 8J(2) of the Consumer Credit Act 1995</a> says “section 61” of the Central Bank Act 1942. <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC61">Section 61</a> dealt with copyright in coins. <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC6I">Section 6I</a> dealt with the Bank’s reports. The repeals took effect in 1951 and 2010 respectively. The similar lettering suggests a possible typo, but cannot establish what the drafter intended.</p>
-          <p>We found 2,245 cross-references between Acts where both sections are in force. The 76 candidates below form part of the 419 cross-references to repealed sections.</p>
-          <p>We set aside three groups of cross-references between Acts. Transitional savings covered 15, editorial notes explained 4 and 1 pointed to a section yet to come into force.</p>
+          <p><a href="https://revisedacts.lawreform.ie/eli/1995/act/24/revised/en/html#SEC8J">Consumer Credit Act 1995, section 8J(2)</a> cites the Central Bank Act 1942’s <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC61">section 61</a> (coins, repealed 1951), possibly intending <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC6I">6I</a> (reports, repealed 2010).</p>
           <table><thead><tr><th scope="col">Section in force</th><th scope="col">Repealed section</th><th scope="col">Repeal note and extract</th></tr></thead><tbody><tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC33AN">Central Bank Act 1942, section 33AN</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2006/act/41/revised/en/html#SEC20">Investment Funds, Companies and Miscellaneous Provisions Act 2006, section 20</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.06.2015) by Companies Act 2014 (38/2014)…<span class="excerpt">…time being in force under section 20 of the Investment Funds, Companies and Miscellaneous Provisions Act 2006, European Union (Securities…</span></div></td></tr>
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1946/act/26/revised/en/html#SEC41A">Industrial Relations Act 1946, section 41A</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/1990/act/19/revised/en/html#SEC39">Industrial Relations Act 1990, section 39</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.08.2012) by Industrial Relations (Amendment) Act 2012 (32/2012)…<span class="excerpt">…Commission made under section 39 of the Industrial Relations Act 1990 in respect of the joint labour…</span></div></td></tr>
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1946/act/26/revised/en/html#SEC42A">Industrial Relations Act 1946, section 42A</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2000/act/5/revised/en/html#SEC16">National Minimum Wage Act 2000, section 16</a></div></td><td data-label="Repeal note and extract"><div>Repealed (4.03.2019) by Employment (Miscellaneous Provisions) Act 2018 (38/2019)…<span class="excerpt">…made by the Minister under section 16 of the National Minimum Wage Act 2000, shall be remunerated at an hourly…</span></div></td></tr>
@@ -998,8 +968,7 @@
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2024/act/34/revised/en/html#SEC8">Planning and Development Act 2024, section 8</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2004/act/27/revised/en/html#SEC24A">Residential Tenancies Act 2004, section 24A</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.03.2026) by Residential Tenancies (Miscellaneous Provisions) Act 2026 (3/2026)…<span class="excerpt">…for the time being under section 24A of the Residential Tenancies Act 2004, or (b) an administrative area…</span></div></td></tr></tbody></table>
         </div>
         <div id="constitution" class="panel" role="tabpanel" hidden>
-          <h3>What the proofs establish</h3>
-          <p>These 82 results follow from the rules we wrote in Lean. They cover tax, the Organisation of Working Time Act 1997, the Residential Tenancies Act 2004 and the Constitution, as well as the checks on cross-references. Each proof uses only standard Lean axioms. Expand a proof name to find it in the source code.</p>
+          <p>These proofs use only standard Lean axioms.</p>
           <table><thead><tr><th scope="col">Rule</th><th scope="col">What the model shows</th><th scope="col">Proof</th></tr></thead><tbody><tr><td data-label="Rule"><div>Section checks</div></td><td data-label="What the model shows"><div>A cross-reference passes only if both sections are in force and any named subsection exists in the section cited.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.ActDoc.refValidWitnessed_sound</code></details></div></td></tr>
 <tr><td data-label="Rule"><div>Section checks</div></td><td data-label="What the model shows"><div>For Revised Acts, the check requires both the section making the cross-reference and the section it cites to be in force.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.CompactAct.refValid_sound</code></details></div></td></tr>
 <tr><td data-label="Rule"><div>Section checks</div></td><td data-label="What the model shows"><div>A repeal candidate needs a section in force that cites a repealed section, with no matching section in force.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.CompactAct.refTargetsRepealed_sound</code></details></div></td></tr>
@@ -1084,16 +1053,13 @@
 <tr><td data-label="Rule"><div>Article 50.1</div></td><td data-label="What the model shows"><div>An earlier law continues in force only to the extent that it is consistent with the Constitution.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.Constitution.inconsistent_pre1937_law_does_not_continue</code></details></div></td></tr></tbody></table>
         </div>
         <div id="bilingual" class="panel" role="tabpanel" hidden>
-          <h3>Reading Bunreacht na hÉireann in both languages</h3>
-          <p>Article 12.4.1° raises a question about age. A literal reading of the English could allow a 34-year-old to stand for President. The Irish text requires 35 completed years and prevails in a conflict.</p>
-          <p>We checked these phrases against the Irish and English texts of the <a href="https://www.irishstatutebook.ie/eli/cons/en/html">Constitution</a>. A separate count found matching numbers of clauses marked ° in 52 of 52 articles. Counting clauses cannot tell us whether the words mean the same thing.</p>
+          <p>Numbered clause counts match in 52 of 52 <a href="https://www.irishstatutebook.ie/eli/cons/en/html">articles</a>. Meanings can differ.</p>
           <table><thead><tr><th scope="col">Article</th><th scope="col">Subject</th><th scope="col">English and Irish texts</th><th scope="col">What to look for</th></tr></thead><tbody><tr><td data-label="Article"><div>12.4.1°</div></td><td data-label="Subject"><div>Minimum age for President</div></td><td data-label="English and Irish texts"><div>“has reached his thirty-fifth year of age”<br><span lang="ga">“ag a bhfuil cúig bliana tríochad slán”</span></div></td><td data-label="What to look for"><div>The Irish text requires 35 completed years. Someone aged 34 has entered their 35th year but has yet to complete it.</div></td></tr>
 <tr><td data-label="Article"><div>28.3.3°</div></td><td data-label="Subject"><div>Emergency laws</div></td><td data-label="English and Irish texts"><div>“expressed to be for the purpose of securing the public safety”<br><span lang="ga">“má luaitear ann gur dlí é chun slándáil an phobail a chur in áirithe”</span></div></td><td data-label="What to look for"><div><span class="badge">Texts agree</span> Both phrases draw attention to what the law itself says about its public safety purpose.</div></td></tr>
 <tr><td data-label="Article"><div>34.4.1°(ii)</div></td><td data-label="Subject"><div>Appeals from the High Court</div></td><td data-label="English and Irish texts"><div>“with such exceptions and subject to such regulations as may be prescribed by law”<br><span lang="ga">“taobh amuigh de cibé eisceachtaí agus faoi chuimsiú cibé rialacha a ordófar le dlí”</span></div></td><td data-label="What to look for"><div><span class="badge">Texts agree</span> The Court of Appeal can hear appeals from the High Court. Both texts allow legislation to set exceptions and rules for those appeals.</div></td></tr></tbody></table>
         </div>
         <div id="revised" class="panel" role="tabpanel" hidden>
-          <h3>Cross-references within each Act</h3>
-          <p>These are the first 200 of 587 Revised Acts, ordered by the number of cross-references to repealed sections and then by size. “Both in force” counts distinct cross-references between sections in force. The section totals exclude schedules.</p>
+          <p>200 of 587 Acts, ranked by internal references to repealed sections, then by size.</p>
           <table><thead><tr><th scope="col">Revised Act</th><th scope="col">Sections</th><th scope="col">Repealed</th><th scope="col">Yet to start</th><th scope="col">Both in force</th><th scope="col">Candidates</th></tr></thead><tbody><tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2000/act/30/revised/en/html">Planning and Development Act 2000</a> <small>No. 30 of 2000</small></div></td><td data-label="Sections"><div>530</div></td><td data-label="Repealed"><div>123</div></td><td data-label="Yet to start"><div>1</div></td><td data-label="Both in force"><div>784</div></td><td data-label="Candidates"><div>88</div></td></tr>
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2015/act/66/revised/en/html">International Protection Act 2015</a> <small>No. 66 of 2015</small></div></td><td data-label="Sections"><div>89</div></td><td data-label="Repealed"><div>20</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>116</div></td><td data-label="Candidates"><div>23</div></td></tr>
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/1980/act/1/revised/en/html">Fisheries Act 1980</a> <small>No. 1 of 1980</small></div></td><td data-label="Sections"><div>84</div></td><td data-label="Repealed"><div>69</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>0</div></td><td data-label="Candidates"><div>12</div></td></tr>
@@ -1296,9 +1262,9 @@
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2013/act/11/revised/en/html">Education and Training Boards Act 2013</a> <small>No. 11 of 2013</small></div></td><td data-label="Sections"><div>73</div></td><td data-label="Repealed"><div>1</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>67</div></td><td data-label="Candidates"><div>0</div></td></tr></tbody></table>
         </div>
         <div id="bills" class="panel" role="tabpanel" hidden>
-          <h3>Which sections do the Bills cite or propose to change?</h3>
-          <p>In 10 Bills, 22 cross-references point to sections in force, including 15 proposed amendments and 7 other citations. We checked only the section cited. A further 7 cross-references point to Acts outside the collection.</p>
-          <p>None of the sections we could check had been repealed or was yet to come into force.</p>
+          <p>Bill types are estimates from titles, without Money Bill certificates.</p>
+          <h3>22 references to sections in force</h3>
+          <div class="bill-counts">15 proposed amendments · 7 citations · 7 further references outside the collection · None repealed or awaiting commencement</div>
           <table><thead><tr><th scope="col">Bill</th><th scope="col">Section in force</th><th scope="col">Use in Bill</th><th scope="col">Extract</th></tr></thead><tbody><tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/114/eng/initiated/b11426d.pdf">114/2026 Electricity Regulation (Amendment) (Hardship Meters) Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1999/act/23/revised/en/html#SEC9">Electricity Regulation Act 1999, section 9</a></div></td><td data-label="Use in Bill"><div>Proposed amendment</div></td><td data-label="Extract"><div>…meter customers 3. The Electricity Regulation Act 1999 is amended in section 9(1) by the insertion of the following paragraph after…</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/115/eng/initiated/b11526d.pdf">115/2026 Property Services (Regulation) (Amendment) Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2011/act/40/revised/en/html#SEC2">Property Services (Regulation) Act 2011, section 2</a></div></td><td data-label="Use in Bill"><div>Proposed amendment</div></td><td data-label="Extract"><div>…Services (Regulation) Act 2011. Amendment of section 2 (interpretation) of Act of 2011 2. Section 2 of the Act of 2011 is amended in…</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/115/eng/initiated/b11526d.pdf">115/2026 Property Services (Regulation) (Amendment) Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2011/act/40/revised/en/html#SEC11">Property Services (Regulation) Act 2011, section 11</a></div></td><td data-label="Use in Bill"><div>Proposed amendment</div></td><td data-label="Extract"><div>…process.”. 3 5 10 15 20 25 30 Amendment of section 11 (functions of Authority) of Act of 2011 3. Section 11 of the Act of 2011 is…</div></td></tr>
@@ -1321,8 +1287,7 @@
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/120/eng/initiated/b12026d.pdf">120/2026 National Cyber Security Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2018/act/7/revised/en/html#SEC36">Data Protection Act 2018, section 36</a></div></td><td data-label="Use in Bill"><div>Citation</div></td><td data-label="Extract"><div>…and may include measures referred to in section 36(1) of the Act of 2018; “top-level domain name registry” means an entity which has…</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/120/eng/initiated/b12026d.pdf">120/2026 National Cyber Security Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2018/act/7/revised/en/html#SEC45">Data Protection Act 2018, section 45</a></div></td><td data-label="Use in Bill"><div>Citation</div></td><td data-label="Extract"><div>…the General Data Protection Regulation and section 45 of the Act of 2018 and subject to subsection (4) and the taking of suitable and…</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/120/eng/initiated/b12026d.pdf">120/2026 National Cyber Security Bill 2026</a></div></td><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2014/act/38/revised/en/html#SEC7">Companies Act 2014, section 7</a></div></td><td data-label="Use in Bill"><div>Citation</div></td><td data-label="Extract"><div>…shall have the same meaning as it has in section 7 of the Act of 2014; (b) where a person is a partnership, for the purposes of the…</div></td></tr></tbody></table>
-          <h3>Cross-references within Bills</h3>
-          <p>In the downloaded PDFs, 161 distinct cross-references matched a section at each end. These figures describe the versions linked here. Bills can change as they pass through the Oireachtas.</p>
+          <h3>Internal cross-references in 10 Bills</h3>
           <table><thead><tr><th scope="col">Bill</th><th scope="col">Title</th><th scope="col">Pages</th><th scope="col">Sections</th><th scope="col">Matched</th><th scope="col">Unmatched</th></tr></thead><tbody><tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/121/eng/initiated/b12126d.pdf">121/2026</a></div></td><td data-label="Title"><div>Appropriation Bill 2026</div></td><td data-label="Pages"><div>20</div></td><td data-label="Sections"><div>5</div></td><td data-label="Matched"><div>0</div></td><td data-label="Unmatched"><div>0</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/120/eng/initiated/b12026d.pdf">120/2026</a></div></td><td data-label="Title"><div>National Cyber Security Bill 2026</div></td><td data-label="Pages"><div>144</div></td><td data-label="Sections"><div>131</div></td><td data-label="Matched"><div>159</div></td><td data-label="Unmatched"><div>0</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/119/eng/initiated/b11926d.pdf">119/2026</a></div></td><td data-label="Title"><div>Child Trafficking and Pornography (Amendment) Bill 2026</div></td><td data-label="Pages"><div>8</div></td><td data-label="Sections"><div>5</div></td><td data-label="Matched"><div>0</div></td><td data-label="Unmatched"><div>0</div></td></tr>
@@ -1333,8 +1298,7 @@
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/114/eng/initiated/b11426d.pdf">114/2026</a></div></td><td data-label="Title"><div>Electricity Regulation (Amendment) (Hardship Meters) Bill 2026</div></td><td data-label="Pages"><div>10</div></td><td data-label="Sections"><div>3</div></td><td data-label="Matched"><div>0</div></td><td data-label="Unmatched"><div>0</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/113/eng/initiated/b11326d.pdf">113/2026</a></div></td><td data-label="Title"><div>Data Centre Transparency Bill 2026</div></td><td data-label="Pages"><div>10</div></td><td data-label="Sections"><div>5</div></td><td data-label="Matched"><div>0</div></td><td data-label="Unmatched"><div>0</div></td></tr>
 <tr><td data-label="Bill"><div><a href="https://data.oireachtas.ie/ie/oireachtas/bill/2026/112/eng/initiated/b11226d.pdf">112/2026</a></div></td><td data-label="Title"><div>Power of Local Authorities to Set Rents Bill 2026</div></td><td data-label="Pages"><div>6</div></td><td data-label="Sections"><div>3</div></td><td data-label="Matched"><div>0</div></td><td data-label="Unmatched"><div>0</div></td></tr></tbody></table>
-          <h3>Where did each Bill start?</h3>
-          <p>For 25 Bills we used the title to estimate the type of Bill, then checked the House where it began and whether the President could refer it to the Supreme Court. The estimate does not establish whether the Ceann Comhairle certified a Money Bill.</p>
+          <h3>House of origin and Article 26 · 25 Bills</h3>
           <table><thead><tr><th scope="col">Bill</th><th scope="col">Title</th><th scope="col">Introduced in</th><th scope="col">Likely type</th><th scope="col">Article 26 referral</th><th scope="col">Correct House?</th></tr></thead><tbody><tr><td data-label="Bill"><div>121/2026</div></td><td data-label="Title"><div>Appropriation Bill 2026</div></td><td data-label="Introduced in"><div>Dáil Éireann</div></td><td data-label="Likely type"><div>Money Bill</div></td><td data-label="Article 26 referral"><div>Excluded</div></td><td data-label="Correct House?"><div>Yes</div></td></tr>
 <tr><td data-label="Bill"><div>120/2026</div></td><td data-label="Title"><div>National Cyber Security Bill 2026</div></td><td data-label="Introduced in"><div>Dáil Éireann</div></td><td data-label="Likely type"><div>Ordinary</div></td><td data-label="Article 26 referral"><div>Possible</div></td><td data-label="Correct House?"><div>Yes</div></td></tr>
 <tr><td data-label="Bill"><div>119/2026</div></td><td data-label="Title"><div>Child Trafficking and Pornography (Amendment) Bill 2026</div></td><td data-label="Introduced in"><div>Dáil Éireann</div></td><td data-label="Likely type"><div>Ordinary</div></td><td data-label="Article 26 referral"><div>Possible</div></td><td data-label="Correct House?"><div>Yes</div></td></tr>
@@ -1362,39 +1326,50 @@
 <tr><td data-label="Bill"><div>94/2026</div></td><td data-label="Title"><div>Local Government (Control of Horse-Drawn Carriages) Bill 2026</div></td><td data-label="Introduced in"><div>Dáil Éireann</div></td><td data-label="Likely type"><div>Ordinary</div></td><td data-label="Article 26 referral"><div>Possible</div></td><td data-label="Correct House?"><div>Yes</div></td></tr></tbody></table>
         </div>
       </section>
-      <section id="method" class="block">
-        <h2>How we checked the rules</h2>
-        <p>“Verified in Lean” means that Lean’s proof checker, called the kernel, checked what follows from our models and the data we extracted. It cannot certify the wording of a statute or our interpretation, and it has to trust the separate software that reads and extracts the text.</p>
-        <dl class="stats">
-          <div><dt>Revised Acts</dt><dd>587</dd></div>
-          <div><dt>Acts with cross-reference proofs</dt><dd>528</dd></div>
-          <div><dt>Sections checked</dt><dd>35,809</dd></div>
-          <div><dt>Repealed sections</dt><dd>2,843</dd></div>
-          <div><dt>Sections yet to come into force</dt><dd>238</dd></div>
-          <div><dt>Cross-references matched</dt><dd>28,863</dd></div>
-        </dl>
+      <details id="method" class="block">
+        <summary>How this works</summary>
+        <ul class="limits">
+          <li>Lean checks proofs about our models and data. It cannot certify the statute or our interpretation.</li>
+          <li>Separate software parses the legal text outside Lean’s trusted proof checker, the kernel.</li>
+          <li>Candidates need review. A flag alone cannot establish an error.</li>
+          <li id="savings">Interpretation Act 2005, sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a>. Replacement provisions can inherit references. Rights, liabilities and proceedings can survive repeal.</li>
+        </ul>
         <div class="method">
           <div>
-            <h3>What we counted</h3>
-            <p>We used the Law Reform Commission’s Revised Acts, which bring amendments together with the original text. We checked section numbers and whether each section was in force, repealed or yet to come into force at the time of revision.</p>
-            <p>The 28,863 matches include 26,457 within Acts, 2,245 between Acts and 161 within Bills. We counted 3,357 matches in the original versions of 6 Acts separately to avoid counting the same material twice.</p>
-            <p>We indexed 52 articles of the Constitution and modelled rules from 24.</p>
-            <p><a href="summary.json">Download the figures (JSON)</a></p>
+            <h3>Cross-reference checks</h3>
+            <dl class="counts">
+              <div><dt>Revised Acts with proofs</dt><dd>528 of 587</dd></div>
+              <div><dt>Matches within Acts</dt><dd>26,457</dd></div>
+              <div><dt>Matches between Acts</dt><dd>2,245</dd></div>
+              <div><dt>Matches within Bills</dt><dd>161</dd></div>
+              <div><dt>Total matches</dt><dd>28,863</dd></div>
+              <div><dt>Separate matches in 6 original Acts</dt><dd>3,357</dd></div>
+            </dl>
+            <a href="summary.json">All figures (JSON)</a>
           </div>
-          <div id="savings">
-            <h3>Why a repeal may still matter</h3>
-            <p>Under sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a> of the Interpretation Act 2005, a cross-reference may carry over to a replacement provision. Rights, liabilities and proceedings can also survive repeal.</p>
-            <p>We kept these records outside the candidate table. Each link downloads a CSV file.</p>
-            <ul>
-              <li><a href="transitional_savings.csv" download>49 transitional savings</a> that expressly preserve earlier rules</li>
-              <li><a href="resolved_by_reenactment.csv" download>7 cross-references resolved by editorial notes</a> on replacement provisions under section 26(2)(f)</li>
-              <li><a href="uncommenced_references.csv" download>25 cross-references to sections yet to come into force</a></li>
-              <li><a href="missing_section_candidates.csv" download>363 possible missing sections</a> that the extraction software could not match</li>
-              <li><a href="unconverted_punt_text.csv" download>297 passages with Irish pound amounts</a> covered by the Economic and Monetary Union Act 1998 or the Fines Act 2010</li>
-            </ul>
+          <div>
+            <h3>Excluded records (CSV)</h3>
+            <dl class="counts">
+              <div><dt><a href="transitional_savings.csv" download>Transitional savings</a></dt><dd>49</dd></div>
+              <div><dt><a href="resolved_by_reenactment.csv" download>Replacements in editorial notes (section 26(2)(f))</a></dt><dd>7</dd></div>
+              <div><dt><a href="uncommenced_references.csv" download>Sections yet to come into force (references)</a></dt><dd>25</dd></div>
+              <div><dt><a href="missing_section_candidates.csv" download>Possible missing sections</a></dt><dd>363</dd></div>
+              <div><dt><a href="unconverted_punt_text.csv" download>Irish pound amounts</a></dt><dd>297</dd></div>
+            </dl>
+            <p>Between Acts only · 15 savings, 4 replacements, 1 reference to a section yet to start.</p>
+          </div>
+          <div>
+            <h3>Scope and sources</h3>
+            <p>Section status at revision, from the Law Reform Commission’s Revised Acts. Repeated words occur at amendment boundaries (53) or elsewhere (8).</p>
+            <p>Irish pound amounts follow the Economic and Monetary Union Act 1998 or Fines Act 2010.</p>
+          </div>
+          <div>
+            <h3>Pay assumptions</h3>
+            <p>USC · Single employee, even pay, each band rounded down to cents. Below €13,000 net from €13,000.01 to €13,081.43 gross.</p>
+            <p>PRSI · Weekly credits of €12 at €352.01 and €7.83 in the Department of Social Protection’s €377 example. The comparison holds October’s rate constant for 52 weeks.</p>
           </div>
         </div>
-      </section>
+      </details>
     </div>
   </main>
   <footer>
@@ -1415,6 +1390,9 @@
       try { localStorage.setItem(themeKey, savedTheme); } catch {}
     };
 
+    document.querySelectorAll('a[href="#method"], a[href="#savings"]').forEach(link => {
+      link.addEventListener('click', () => { byId('method').open = true; });
+    });
     const tabs = [...document.querySelectorAll('.tab')];
     function showTab(id) {
       for (const tab of tabs) {

@@ -229,9 +229,8 @@ def format_extract(text: str) -> str:
 
 def bill_status(repealed: int, uncommenced: int) -> str:
     if not repealed and not uncommenced:
-        return "None of the sections we could check had been repealed or was yet to come into force."
-    return (f"Of the sections we could check, {repealed:,} had been repealed "
-            f"and {uncommenced:,} had yet to come into force.")
+        return "None repealed or awaiting commencement"
+    return f"{repealed:,} repealed · {uncommenced:,} awaiting commencement"
 
 
 def worked_examples() -> dict:
@@ -275,20 +274,20 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
     usc, prsi = data["usc"], data["prsi"]
     values = {
         "usc_table": payslip(
-            "Annual pay at standard USC rates",
+            "Annual pay · Standard Universal Social Charge, 2026",
             ["Worker", "Gross", "USC", "Net", "Net change from Aoife"],
             [(name, money(gross), money(charge), money(net), difference(net - usc[0][2]))
              for name, (gross, charge, net) in zip(("Aoife", "Ben", "Ciara"), usc, strict=True)],
         ),
         "prsi_table": payslip(
-            "Pay after employee PRSI alone",
+            "Employee PRSI · October 2026 rate held constant",
             ["Weekly gross", "PRSI", "Weekly pay after PRSI", "Over 52 weeks"],
             [[money(cents) for cents in row] for row in prsi],
         ),
         "weekly_loss": money(prsi[0][2] - prsi[1][2]),
         "annual_loss": money(prsi[0][3] - prsi[1][3]),
         "leave_table": payslip(
-            "Annual leave before and after the extra hour",
+            "Annual leave · Same job, nine months of at least 117 hours",
             ["Normal week", "At 1,364 hours", "At 1,365 hours", "Extra leave"],
             [(week, f"{before // 60} hours", f"{after // 60} hours", f"{(after - before) // 60} hours")
              for week, (before, after) in zip(("40 hours", "26 hours 15 minutes"), data["leave"], strict=True)],
@@ -649,6 +648,9 @@ def export_results(
         counts.setdefault(kind, 0)
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
     values["bill_status"] = bill_status(amendment_lint["repealed_targets"], amendment_lint["uncommenced_targets"])
+    age = next(d for d in bilingual_audit["known_divergences"] if d["article"] == "12.4.1°")
+    for lang in ("ga", "en"):
+        values[f"age_{lang}_phrase"] = html.escape(age[f"{lang}_phrase"])
     values.update(example_content(examples, cons_data["articles"]))
     values.update(coverage_content(summary, cons_data["articles"], examples["articles"]))
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
