@@ -1,0 +1,26 @@
+{
+  "name": "lean-irish-law-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Launch film for lean-irish-law, built with Remotion",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "studio": "npm run sync-data && remotion studio",
+    "render": "npm run sync-data && remotion render Demo out/demo.mp4 && remotion render DemoVertical out/demo-vertical.mp4",
+    "render:landscape": "npm run sync-data && remotion render Demo out/demo.mp4",
+    "render:vertical": "npm run sync-data && remotion render DemoVertical out/demo-vertical.mp4",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "@remotion/google-fonts": "4.0.546",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

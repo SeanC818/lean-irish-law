@@ -1,6 +1,7 @@
 # Project Status — lean-irish-law
 
 ## What's done
+- Added a muted, captioned launch film in `video/` (Remotion 4.0.546): an 86-second 1920×1080 cut and a 42-second 1080×1920 cut. Figures come from `results/summary.json` and the Lean registry through `video/scripts/sync-data.mjs`. The web copy is `results/media/demo.mp4` (11.9 MB) with poster `results/media/demo-poster.jpg`. See `video/README.md` to preview or render.
 - Halved the report copy, paired the Irish and English texts of Article 12.4.1° and moved the method, assumptions and exclusions into “How this works”. All table bodies and link destinations are preserved.
 - Replaced the sliders and pay chart with five worked examples. The report generator now evaluates pay, leave and article coverage directly in Lean. The charts use the constitutional registry, the section counts and the candidate CSV. The hero pairs Article 12.4.1° with its Irish age rule and links to the repository.
 - Applied the design review to the report template and generator. The 419 references count citations, including repeated targets. The 61 wording candidates bring the total to 480. Verified the six evidence tabs at 12 widths from 320 to 1,440 pixels in both themes.

@@ -1,0 +1,225 @@
+{
+  "summary": {
+    "handwritten_core_theorems": 82,
+    "revised_acts_ingested": 587,
+    "revised_body_sections_verified": 35809,
+    "constitution_articles_indexed": 52,
+    "constitution_articles_formalized_in_lean": 24,
+    "valid_two_endpoint_refs_non_overlapping": 28863,
+    "flagged_two_endpoint_repealed_candidates": 419,
+    "revised_flagged_repealed_refs_both_endpoints": 343,
+    "cross_act_flagged_repealed_edges_both_endpoints": 76,
+    "flagged_candidates_total": 480,
+    "flagged_wording": 61
+  },
+  "articles": [
+    {
+      "id": "1",
+      "formalised": false
+    },
+    {
+      "id": "2",
+      "formalised": false
+    },
+    {
+      "id": "3",
+      "formalised": false
+    },
+    {
+      "id": "4",
+      "formalised": false
+    },
+    {
+      "id": "5",
+      "formalised": false
+    },
+    {
+      "id": "6",
+      "formalised": false
+    },
+    {
+      "id": "7",
+      "formalised": false
+    },
+    {
+      "id": "8",
+      "formalised": true
+    },
+    {
+      "id": "9",
+      "formalised": false
+    },
+    {
+      "id": "10",
+      "formalised": false
+    },
+    {
+      "id": "11",
+      "formalised": false
+    },
+    {
+      "id": "12",
+      "formalised": true
+    },
+    {
+      "id": "13",
+      "formalised": false
+    },
+    {
+      "id": "14",
+      "formalised": true
+    },
+    {
+      "id": "15",
+      "formalised": true
+    },
+    {
+      "id": "16",
+      "formalised": true
+    },
+    {
+      "id": "17",
+      "formalised": false
+    },
+    {
+      "id": "18",
+      "formalised": true
+    },
+    {
+      "id": "19",
+      "formalised": false
+    },
+    {
+      "id": "20",
+      "formalised": true
+    },
+    {
+      "id": "21",
+      "formalised": true
+    },
+    {
+      "id": "22",
+      "formalised": true
+    },
+    {
+      "id": "23",
+      "formalised": true
+    },
+    {
+      "id": "24",
+      "formalised": true
+    },
+    {
+      "id": "25",
+      "formalised": true
+    },
+    {
+      "id": "26",
+      "formalised": true
+    },
+    {
+      "id": "27",
+      "formalised": true
+    },
+    {
+      "id": "28",
+      "formalised": true
+    },
+    {
+      "id": "28a",
+      "formalised": false
+    },
+    {
+      "id": "29",
+      "formalised": true
+    },
+    {
+      "id": "30",
+      "formalised": false
+    },
+    {
+      "id": "31",
+      "formalised": false
+    },
+    {
+      "id": "32",
+      "formalised": true
+    },
+    {
+      "id": "33",
+      "formalised": false
+    },
+    {
+      "id": "34",
+      "formalised": true
+    },
+    {
+      "id": "35",
+      "formalised": true
+    },
+    {
+      "id": "36",
+      "formalised": false
+    },
+    {
+      "id": "37",
+      "formalised": false
+    },
+    {
+      "id": "38",
+      "formalised": false
+    },
+    {
+      "id": "39",
+      "formalised": false
+    },
+    {
+      "id": "40",
+      "formalised": true
+    },
+    {
+      "id": "41",
+      "formalised": false
+    },
+    {
+      "id": "42",
+      "formalised": false
+    },
+    {
+      "id": "42a",
+      "formalised": false
+    },
+    {
+      "id": "43",
+      "formalised": false
+    },
+    {
+      "id": "44",
+      "formalised": false
+    },
+    {
+      "id": "45",
+      "formalised": true
+    },
+    {
+      "id": "46",
+      "formalised": true
+    },
+    {
+      "id": "47",
+      "formalised": true
+    },
+    {
+      "id": "48",
+      "formalised": false
+    },
+    {
+      "id": "49",
+      "formalised": false
+    },
+    {
+      "id": "50",
+      "formalised": true
+    }
+  ]
+}
