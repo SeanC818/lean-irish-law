@@ -173,8 +173,16 @@
     .steps .sheet { fill: var(--surface) }
     .steps .yellow { fill: var(--gold); stroke: #154638 }
     .steps p { max-width: 36ch; margin-top: .6rem }
-    #demo { margin: 3rem auto 0; max-width: 54rem }
-    video { display: block; width: 100%; border-radius: .75rem }
+    #demo { position: relative; margin: 3rem auto 0; max-width: 54rem; border-radius: .8rem; box-shadow: 0 0 0 1px var(--line), 0 12px 30px -12px #06281e40 }
+    video { display: block; aspect-ratio: 16/9; width: 100%; border-radius: inherit }
+    #demo:has(.watch:not([hidden])) video { border-radius: .8rem .8rem 0 0 }
+    .watch { display: flex; width: 100%; align-items: center; gap: .75rem; background: #0b3b2e; color: #fff9eb; padding: .85rem 1.15rem; border: 0; border-radius: 0 0 .8rem .8rem }
+    .watch::before { content: ""; position: absolute; inset: 0 }
+    .watch:enabled:hover { background: #125440 }
+    .watch time:not(:empty)::before { content: " · " }
+    .watch svg { width: 1.75rem; fill: var(--gold) }
+    .watch span { margin-left: auto; font-size: .9rem; font-weight: 450; color: #e2ece4; font-variant-numeric: tabular-nums }
+    @media (max-width: 24rem) { .watch { font-size: .9rem; gap: .45rem; padding-inline: .75rem } }
     @media (min-width: 43rem) {
       .steps li,.slips .slip { grid-column: span 4; text-align: center; display: block }
       .steps svg { width: 50%; max-width: 10rem; margin: 0 auto 1.65rem }
@@ -554,9 +562,14 @@
         </li>
       </ol>
       <figure id="demo" data-available="{{has_demo}}" hidden>
+        <figcaption class="visually-hidden" id="film-description">This silent film illustrates the rules and results described on this page, including the pay examples, coverage and possible reference errors.</figcaption>
         <template id="demo-player">
-          <video controls playsinline preload="metadata" aria-label="Irish law in Lean demonstration" poster="media/demo-poster.jpg" src="media/demo.mp4"></video>
+          <video controls playsinline preload="metadata" aria-label="Irish law in Lean" aria-describedby="film-description" poster="media/demo-poster.jpg" src="media/demo.mp4"></video>
         </template>
+        <button class="watch" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path fill="#0b3b2e" d="M11 8.5 20 14l-9 5.5Z"/></svg>
+          Watch the film <span>Silent film<time></time></span>
+        </button>
       </figure>
     </section>
 
@@ -880,9 +893,23 @@ cd lean-irish-law
     const demo = byId('demo');
     if (demo.dataset.available === 'true') {
       const player = byId('demo-player').content.querySelector('video').cloneNode(true);
-      player.addEventListener('loadedmetadata', () => { demo.hidden = false; });
+      const watch = demo.querySelector('.watch');
+      player.addEventListener('loadedmetadata', () => {
+        const seconds = Math.floor(player.duration);
+        const duration = watch.querySelector('time');
+        duration.dateTime = 'PT' + seconds + 'S';
+        duration.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      });
       player.addEventListener('error', () => { demo.hidden = true; });
-      demo.append(player);
+      watch.onclick = () => {
+        watch.hidden = true;
+        player.controls = true;
+        player.focus({preventScroll: true});
+        player.play().catch(() => { /* Keep native controls available if playback is blocked. */ });
+      };
+      player.controls = false;
+      watch.before(player);
+      demo.hidden = watch.hidden = false;
     }
 
     document.querySelectorAll('a[href="#method"], a[href="#savings"]').forEach(link => {
