@@ -1,0 +1,70 @@
+name: New statute or constitutional article in Lean
+description: Propose a new Irish Act, statutory provision, or Bunreacht article to formalise in Lean 4.
+title: "[New statute]: "
+labels: ["new-statute", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an Irish statute, statutory table, tax/welfare rule, or constitutional article to formalise under `IeLaw/`. See [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for Lean 4 style and zero-axiom requirements.
+
+  - type: input
+    id: statute_title
+    attributes:
+      label: Statute or Constitutional Article
+      description: Full short title, Act number/year, and specific sections (or Bunreacht article numbers).
+      placeholder: "Payment of Wages Act 1991 (No. 25 of 1991), s.5 (Regulation of certain deductions)"
+    validations:
+      required: true
+
+  - type: input
+    id: official_url
+    attributes:
+      label: Official text URL (irishstatutebook.ie or revisedacts.lawreform.ie)
+      description: Pin the exact eISB or LRC Revised Act URL for the provision.
+      placeholder: "https://revisedacts.lawreform.ie/eli/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_area
+    attributes:
+      label: Target directory in IeLaw/
+      options:
+        - IeLaw/Statutes/ (employment, housing, consumer, civil statutes)
+        - IeLaw/Tax/ (Revenue, USC, PRSI, social welfare thresholds)
+        - IeLaw/Constitution/ (Bunreacht na hÉireann articles)
+        - IeLaw/Bills/ (live Oireachtas Bill linting)
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: properties
+    attributes:
+      label: Rules and properties to prove
+      description: What concrete worked examples, thresholds, invariants, or edge cases should Lean verify?
+      placeholder: |
+        - Exact integer-unit model of section X
+        - Boundary / worked-example theorem (by decide)
+        - Universal monotonicity / cap / totality theorem
+    validations:
+      required: true
+
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Known exceptions and scope limits
+      description: List any sub-sections, statutory instruments, or special cases that should be explicitly excluded or documented as caveats.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Contribution status
+      options:
+        - label: I checked `IeLaw/` and confirmed this provision is not already formalised.
+          required: true
+        - label: I plan to open a PR implementing this module (passing `lake build` and `tools/ci_check_all_axioms.lean`).
+          required: false

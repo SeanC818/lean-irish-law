@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Irish law as open-source code</title>
+  <desc id="desc">587 Acts, 35,809 sections, and 24 constitutional articles checked in Lean 4.</desc>
+
+  <defs>
+    <radialGradient id="bgGlow" cx="18%" cy="14%" r="82%">
+      <stop offset="0%" stop-color="#114d3d"/>
+      <stop offset="55%" stop-color="#0b3b2e"/>
+      <stop offset="100%" stop-color="#07281f"/>
+    </radialGradient>
+    <linearGradient id="goldRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f2b24c"/>
+      <stop offset="100%" stop-color="#d99630"/>
+    </linearGradient>
+    <pattern id="subtleGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f6f4ee" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGlow)"/>
+  <rect width="1200" height="630" fill="url(#subtleGrid)"/>
+
+  <!-- Subtle architectural border -->
+  <rect x="36" y="36" width="1128" height="558" rx="14" fill="none" stroke="#f2b24c" stroke-opacity="0.26" stroke-width="1.25"/>
+  <rect x="44" y="44" width="1112" height="542" rx="10" fill="none" stroke="#f6f4ee" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- Top bar -->
+  <g transform="translate(80, 82)">
+    <!-- Formal-logic turnstile emblem (no State imagery) -->
+    <rect x="0" y="0" width="32" height="32" rx="7" fill="#072a21" stroke="#f2b24c" stroke-opacity="0.65" stroke-width="1.25"/>
+    <path d="M11 8 V24 M11 16 H22" stroke="#f2b24c" stroke-width="2.4" stroke-linecap="round"/>
+
+    <text x="46" y="21" fill="#f2b24c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="2.4">LEAN-IRISH-LAW</text>
+
+    <!-- Right status pill -->
+    <rect x="772" y="1" width="268" height="30" rx="15" fill="#072a21" stroke="#225f4e" stroke-width="1"/>
+    <circle cx="792" cy="16" r="4" fill="#f2b24c"/>
+    <text x="806" y="20.5" fill="#d8e4df" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" letter-spacing="1.1">LEAN 4 · ZERO SORRY · MIT</text>
+  </g>
+
+  <!-- Hero Title & Subline -->
+  <text x="80" y="198" fill="#f6f4ee" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" letter-spacing="-0.8">
+    Irish law as <tspan fill="#f2b24c">open-source code</tspan>
+  </text>
+
+  <rect x="80" y="224" width="92" height="4" rx="2" fill="url(#goldRule)"/>
+
+  <text x="80" y="268" fill="#e5ece8" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="23.5" font-weight="400" letter-spacing="-0.1">
+    587 Acts · 35,809 sections · 24 constitutional articles checked in Lean
+  </text>
+
+  <!-- Lower 2-column evidence & proof strip -->
+  <!-- Left Card: Verbatim Lean 4 Theorem -->
+  <g transform="translate(80, 316)">
+    <rect width="540" height="202" rx="10" fill="#072a21" stroke="#1e5747" stroke-width="1.25"/>
+    <rect x="0" y="0" width="540" height="34" rx="10" fill="#06221b"/>
+    <rect x="0" y="24" width="540" height="10" fill="#06221b"/>
+    <line x1="0" y1="34" x2="540" y2="34" stroke="#1e5747" stroke-width="1"/>
+
+    <text x="20" y="22" fill="#9bc0b3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500">IeLaw/Tax/IncomeTax2026.lean</text>
+    <text x="454" y="22" fill="#f2b24c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">VERIFIED</text>
+
+    <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+      <text x="20" y="68">
+        <tspan fill="#f2b24c" font-weight="600">theorem</tspan>
+        <tspan fill="#f6f4ee"> usc_13000_cliff_edge :</tspan>
+      </text>
+      <text x="36" y="94" fill="#d8e4df">netAnnualCents 1_300_000 = 1_300_000 ∧</text>
+      <text x="36" y="118" fill="#d8e4df">netAnnualCents 1_300_100 = 1_292_116 ∧</text>
+      <text x="36" y="142">
+        <tspan fill="#d8e4df">netAnnualCents 1_300_100 &lt; netAnnualCents 1_300_000 := </tspan>
+        <tspan fill="#f2b24c" font-weight="600">by</tspan>
+      </text>
+      <text x="28" y="168">
+        <tspan fill="#f2b24c" font-weight="600">decide</tspan>
+        <tspan fill="#8ab0a2">  -- +€1 gross → −€78.84 net</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Card: Verified Summary Metrics -->
+  <g transform="translate(644, 316)">
+    <rect width="476" height="202" rx="10" fill="#072a21" stroke="#1e5747" stroke-width="1.25"/>
+
+    <!-- Vertical and horizontal inner dividers -->
+    <line x1="238" y1="20" x2="238" y2="182" stroke="#1e5747" stroke-width="1"/>
+    <line x1="20" y1="101" x2="456" y2="101" stroke="#1e5747" stroke-width="1"/>
+
+    <!-- Cell 1: Verified cross-references -->
+    <text x="26" y="57" fill="#f2b24c" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">28,863</text>
+    <text x="26" y="81" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Verified cross-references</text>
+
+    <!-- Cell 2: Flagged candidates -->
+    <text x="264" y="57" fill="#f6f4ee" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">480</text>
+    <text x="264" y="81" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Flagged candidates to check</text>
+
+    <!-- Cell 3: Hand-written theorems -->
+    <text x="26" y="152" fill="#f6f4ee" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">82</text>
+    <text x="26" y="176" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Hand-written core theorems</text>
+
+    <!-- Cell 4: Custom axioms -->
+    <text x="264" y="152" fill="#f2b24c" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">0</text>
+    <text x="264" y="176" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Custom axioms or sorry</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="80" y="562" fill="#9bc0b3" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="400">
+    Independent project · Not a government website
+  </text>
+  <text x="1120" y="562" text-anchor="end" fill="#c9d8d2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="400">
+    github.com/SeanC818/lean-irish-law
+  </text>
+</svg>
