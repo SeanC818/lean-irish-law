@@ -312,6 +312,9 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
         before, match, after = clause[1].partition(phrase)
         if not match:
             raise ValueError(f"Missing age phrase in {lang}")
+        if lang == "ga":
+            # The enrolled Irish text has lowercase "uachtaráin" (docs/FACTS.md §5).
+            after = after.replace("Uachtaráin", "uachtaráin")
         values[f"age_{lang}"] = f"{html.escape(before)}<mark>{match}</mark>{html.escape(after)}"
 
     # Locate declarations by name so GitHub links follow line changes.

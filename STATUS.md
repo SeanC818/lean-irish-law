@@ -1,6 +1,7 @@
 # Project Status — lean-irish-law
 
 ## What's done
+- Integrated on `overnight-final`: site-a (chosen design) plus the video, launch-kit and fact-check branches. Applied the FACTS.md corrections to the site copy (lowercase "uachtaráin"; the USC, PRSI and per-Act table wording were already in place), linked the FAQ, glossary and fact sheet, and set the social card as og:image. Checked at 390 and 1440 px in light and dark mode.
 - Design A on `site-a` opens with the bilingual presidential age rule, then explains Lean through payslips, worked examples and coverage charts. The offline report embeds the fonts and illustrations. Each evidence tab has search, with category filters for candidates and Bills. The summary adds the article IDs and the worked examples. All previous summary fields and CSV records are unchanged.
 - Checked all six tabs, filters, pagination, keyboard controls and both themes in Chromium at 320, 390, 768, 1024 and 1440 px. The web film and poster from the video branch are in `results/media/`. The player shows native controls after playback starts and stays hidden if the video is absent.
 - Added a muted, captioned launch film in `video/` (Remotion 4.0.546): an 86-second 1920×1080 cut and a 42-second 1080×1920 cut. Figures come from `results/summary.json` and the Lean registry through `video/scripts/sync-data.mjs`. The web copy is `results/media/demo.mp4` (11.9 MB) with poster `results/media/demo-poster.jpg`. See `video/README.md` to preview or render.
