@@ -1,0 +1,73 @@
+name: False positive in results/faults.csv
+description: Report a flagged candidate in results/faults.csv that is legally effective or misparsed.
+title: "[False positive]: "
+labels: ["false-positive", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve accuracy! Every row in `results/faults.csv` is a **candidate** (a lead to check), not a confirmed error. Please share the exact row and the official source so we can exclude or fix it.
+
+  - type: input
+    id: act_and_provision
+    attributes:
+      label: Act title, corpus ID, and provision
+      description: Copy the `corpus`, `title`, and `provision` columns from `results/faults.csv`.
+      placeholder: "act_1995_24_rev | CONSUMER CREDIT ACT 1995 | s.8J → CENTRAL BANK ACT 1942 s.61"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: family
+    attributes:
+      label: Candidate family
+      description: Value from the `family` column in `results/faults.csv`.
+      options:
+        - reference (intra-Act live → repealed)
+        - cross-act (cross-Act live → repealed)
+        - wording (LRC splice or clean-prose repeated word)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Why is this a false positive?
+      options:
+        - Covered by Interpretation Act 2005 s.26(2)(f) (re-enactment substitution)
+        - Covered by Interpretation Act 2005 s.27 or an express transitional saving
+        - Resolved by an LRC Editorial Note (E-note) missed by the parser
+        - Target section is actually in force or uncommenced (misclassified status)
+        - Quote is in a footnote, repeal table, or amendment history rather than operative text
+        - Parser misread the citation or wording splice
+        - Fixed in a newer LRC Revised Act update
+        - Other (explain below)
+    validations:
+      required: true
+
+  - type: input
+    id: official_url
+    attributes:
+      label: Official source URL (irishstatutebook.ie or revisedacts.lawreform.ie)
+      description: Link directly to the Revised Act or eISB section you checked.
+      placeholder: "https://revisedacts.lawreform.ie/eli/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explanation and evidence
+      description: Explain why the citation still has legal effect or how the parser misread it. Quote any relevant saving clause, E-note, or replacement section.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification checklist
+      options:
+        - label: I verified the text against `revisedacts.lawreform.ie` or `irishstatutebook.ie`.
+          required: true
+        - label: I checked whether this row is already listed in `results/transitional_savings.csv`, `results/resolved_by_reenactment.csv`, or `results/uncommenced_references.csv`.
+          required: false
