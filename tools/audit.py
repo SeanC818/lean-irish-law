@@ -297,31 +297,29 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
         if lang == "ga":
             # The enrolled Irish text has lowercase "uachtaráin" (docs/FACTS.md §5).
             after = after.replace("Uachtaráin", "uachtaráin")
-        values[f"age_{lang}"] = f"{html.escape(before)}<mark>{match}</mark>{html.escape(after)}"
+        values[f"age_{lang}_text"] = f"{html.escape(before)}<mark>{match}</mark>{html.escape(after)}"
 
-    # Locate declarations by name so GitHub links follow line changes.
-    sources = {
-        "Constitution/Bilingual": {"age_rule": "eligiblePresidentGa", "age_proof": "art12_4_1_primacy_excludes_34"},
-        "Constitution/Referendum": {"vote_proof": "majority_no_can_still_approve_ordinary_bill"},
-        "Statutes/WorkingTime1997": {"leave_proof": "s19_no_cliff_for_steady_part_timer",
-                                    "months_proof": "s19_method_b_beats_c_for_9_months"},
-        "Tax/IncomeTax2026": {"usc_proof": "usc_13000_cliff_edge",
-                              "recovery_proof": "usc_first_recovery_cent_is_1308144",
-                              "prsi_proof": "prsi_352_cliff_edge_oct2026",
-                              "credit_proof": "prsi_dept_worked_example_377"},
+    # Find declarations by name so links and the hero excerpt follow line changes.
+    declarations = {
+        "age_ga": ("Constitution/Bilingual", "eligiblePresidentGa", "completedYears ≥ 35"),
+        "age_en": ("Constitution/Bilingual", "eligiblePresidentEnLiteral", "completedYears ≥ 34"),
+        "age_proof": ("Constitution/Bilingual", "art12_4_1_primacy_excludes_34", None),
+        "vote_proof": ("Constitution/Referendum", "majority_no_can_still_approve_ordinary_bill", None),
+        "months_proof": ("Statutes/WorkingTime1997", "s19_method_b_beats_c_for_9_months", None),
+        "usc_proof": ("Tax/IncomeTax2026", "usc_13000_cliff_edge", None),
+        "prsi_proof": ("Tax/IncomeTax2026", "prsi_352_cliff_edge_oct2026", None),
     }
-    # The hero shows the age rule and its proof exactly as they appear in the Lean source.
-    shown = []
-    for module, names in sources.items():
+    for key, (module, name, highlight) in declarations.items():
         path = f"IeLaw/{module}.lean"
         lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
-        for key, name in names.items():
-            first = next(i for i, line in enumerate(lines) if re.match(rf"^(?:def|theorem) {name}\b", line))
-            end = lines.index("", first)
-            values[key] = f"https://github.com/SeanC818/lean-irish-law/blob/main/{path}#L{first + 1}-L{end}"
-            if key in ("age_rule", "age_proof"):
-                shown.append("\n".join(lines[first:end]))
-    values["age_source"] = html.escape("\n\n".join(shown))
+        first = next(i for i, line in enumerate(lines) if re.match(rf"^(?:def|theorem) {name}\b", line))
+        end = lines.index("", first)
+        values[f"{key}_url"] = f"https://github.com/SeanC818/lean-irish-law/blob/main/{path}#L{first + 1}-L{end}"
+        if module == "Constitution/Bilingual":
+            code = "".join(f'<span class="line">{html.escape(line)}</span>' for line in lines[first:end])
+            if highlight:
+                code = code.replace(html.escape(highlight), f"<mark>{html.escape(highlight)}</mark>", 1)
+            values[f"{key}_code"] = code
     return values
 
 

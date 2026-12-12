@@ -254,7 +254,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap }
     .skip { position: absolute; left: 1rem; top: -10rem; background: var(--bg); padding: .75rem }
     .skip:focus { top: 1rem }
-    .page { width: min(100% - 2rem, 60rem); margin-inline: auto }
+    .page { width: min(100% - 2rem, 64rem); margin-inline: auto }
     section { padding-block: clamp(3rem, 7vw, 5rem) 0 }
     .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600 }
     button,input,select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: .375rem; min-height: 44px; padding: .5rem .75rem; max-width: 100% }
@@ -275,19 +275,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #intro { padding-top: clamp(2rem, 6vw, 4.5rem) }
     .lede { font-size: var(--mid); line-height: 1.4; color: var(--text); margin-top: 1rem; max-width: 32ch }
     #intro .links { margin-top: 1.5rem }
-    .pair { display: grid; gap: 1.5rem; margin-top: 3rem }
-    .pair figure { min-width: 0 }
-    figcaption { font-size: var(--small); color: var(--muted); margin-bottom: .5rem }
+    .law { display: grid; gap: .5rem; margin-top: 3rem }
+    .law > * { min-width: 0 }
+    .law-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: var(--small); color: var(--muted) }
+    .law blockquote,.law > p { margin-top: 1rem }
     blockquote { font: 400 var(--body)/1.5 var(--serif); color: var(--ink); max-width: 46ch }
-    blockquote + blockquote { margin-top: .75rem; color: var(--text) }
-    mark { background: none; color: inherit; text-decoration: underline 2px var(--accent); text-underline-offset: .2em }
-    pre { background: var(--code); color: var(--ink); border-radius: .5rem; padding: 1rem 1.25rem; line-height: 1.6; overflow-x: auto; tab-size: 2 }
-    #intro .small { margin-top: 1rem }
+    mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); border-radius: 2px; padding-inline: .125em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+    .law:has(.ga:hover) .ga mark,.law:has(.en:hover) .en mark { background: color-mix(in srgb, var(--accent) 34%, transparent) }
+    pre { background: var(--code); color: var(--ink); border-radius: .375rem; padding: .75rem 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere }
+    .line { display: block; padding-left: 4ch; text-indent: -4ch }
     @media (min-width: 48rem) {
-      .pair blockquote { max-width: none }
-      .pair figure:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem }
-      .pair figure:first-child figcaption { grid-column: 1/-1 }
-      .pair blockquote + blockquote { margin-top: 0 }
+      .law { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 2rem; align-items: stretch }
+      .law-head { grid-column: 1/-1; display: grid; grid-template-columns: subgrid; margin-bottom: .25rem }
+      .law blockquote,.law > p { margin-top: 0; padding-block: .75rem }
+      pre { padding: .75rem 1.25rem }
     }
 
     /* Pay */
@@ -324,29 +325,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem }
     .filters input { flex: 1 1 14rem }
     .filters select { flex: 0 1 auto }
-    .panel table { font-size: var(--small); line-height: 1.5 }
-    .panel thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-    .panel :is(table,tbody,tr,td) { display: block }
-    .panel tr { padding-block: .75rem; border-bottom: 1px solid var(--line) }
-    .panel td { padding-block: .125rem; display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem }
-    .panel td::before { content: attr(data-label); color: var(--muted) }
-    .panel td small,.excerpt { display: block; color: var(--muted); font-size: var(--small); margin-top: .25rem }
+    .panel table { font-size: var(--small); line-height: 1.5; margin-bottom: 1rem }
+    .panel :is(th,td) { padding: .75rem .75rem .75rem 0; vertical-align: top; border-bottom: 1px solid var(--line) }
+    .panel td small,.excerpt { display: block; color: var(--muted); margin-top: .25rem }
     .panel td code { display: block; padding-top: .25rem; overflow-wrap: anywhere }
     .panel summary { min-height: 0; font-weight: 400 }
     .panel details { margin: 0 }
-    .pager { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    #faults-table { table-layout: fixed }
+    #faults-table th:nth-child(1) { width: 22% }
+    #faults-table th:nth-child(2) { width: 24% }
+    #faults-table th:nth-child(3) { width: 14% }
+    .pager { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--small); color: var(--muted) }
     .pager span { margin-right: auto }
-    @media (min-width: 48rem) {
-      .panel table { display: table }
-      .panel thead { display: table-header-group; position: static; clip-path: none; width: auto; height: auto }
-      .panel tbody { display: table-row-group }
-      .panel tr { display: table-row }
-      .panel :is(th,td) { display: table-cell; padding: .75rem .75rem .75rem 0; vertical-align: top; border-bottom: 1px solid var(--line) }
-      .panel td::before { display: none }
-      #faults-table { table-layout: fixed }
-      #faults-table th:nth-child(1) { width: 22% }
-      #faults-table th:nth-child(2) { width: 24% }
-      #faults-table th:nth-child(3) { width: 14% }
+    @media (max-width: 47.99rem) {
+      .panel thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .panel :is(table,tbody,tr,td) { display: block }
+      .panel tr { padding-block: .625rem; border-bottom: 1px solid var(--line) }
+      .panel td { padding: 0; border: 0; color: var(--muted) }
+      .panel td:first-child { color: var(--ink); font-weight: 600 }
+      .panel td + td::before { content: attr(data-label) " "; color: var(--ink) }
+      .panel .excerpt { display: none }
+      #faults-table td { display: inline }
+      #faults-table td > div,#faults-table td small { display: inline }
+      #faults-table td::before { content: none }
+      #faults-table td:first-child::after { content: " " }
+      #faults-table td:nth-child(2) { color: var(--ink) }
+      #faults-table td:nth-child(3)::before { content: "\A"; white-space: pre }
+      #faults-table td:nth-child(3)::after { content: ". " }
     }
 
     footer { margin-top: clamp(3rem, 7vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size: var(--small); color: var(--muted) }
@@ -370,58 +375,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <main id="main">
     <section id="intro" aria-labelledby="headline">
       <h1 id="headline">Irish law as <span style="white-space:nowrap">open-source</span> code</h1>
-      <p class="lede">Constitutional, tax and leave rules written in Lean and checked by computer.</p>
+      <p class="lede">Constitutional, tax and leave rules, checked by computer.</p>
       <p class="links"><a href="#findings">Findings</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
       <p class="small">Independent project. Not a government website.</p>
-      <div class="pair">
-        <figure>
-          <figcaption>Article 12.4.1°</figcaption>
-          <blockquote lang="ga">Gach saoránach ag a bhfuil <mark>cúig bliana tríochad slán</mark>, is intofa chun oifig an uachtaráin é.</blockquote>
-          <blockquote>Every citizen who has <mark>reached his thirty-fifth year</mark> of age is eligible for election to the office of President.</blockquote>
-        </figure>
-        <figure>
-          <figcaption><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L58-L59">IeLaw/Constitution/Bilingual.lean</a></figcaption>
-          <pre tabindex="0" aria-label="Lean source"><code>def eligiblePresidentGa (completedYears : Nat) : Prop :=
-  completedYears ≥ 35
-
-theorem art12_4_1_primacy_excludes_34 : ¬ eligiblePresident 34 := by
-  unfold eligiblePresident resolveByArt25_5_4 eligiblePresidentGa
-  omega</code></pre>
-        </figure>
-        <p>The Irish text prevails, so 34 is too young. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L81-L83">Proof</a></p>
+      <div class="law" role="group" aria-label="Article 12.4.1° beside its Lean source">
+        <p class="law-head"><span>Article 12.4.1°</span><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L58-L59">IeLaw/Constitution/Bilingual.lean</a></p>
+        <blockquote class="ga" lang="ga">Gach saoránach ag a bhfuil <mark>cúig bliana tríochad slán</mark>, is intofa chun oifig an uachtaráin é.</blockquote>
+        <pre class="ga"><code><span class="line">def eligiblePresidentGa (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 35</mark></span></code></pre>
+        <blockquote class="en">Every citizen who has <mark>reached his thirty-fifth year</mark> of age is eligible for election to the office of President.</blockquote>
+        <pre class="en"><code><span class="line">def eligiblePresidentEnLiteral (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 34</mark></span></code></pre>
+        <p>Article 25.5.4° says the Irish text prevails, so 34 is too young. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L81-L83">Proof</a></p>
+        <pre><code><span class="line">theorem art12_4_1_primacy_excludes_34 : ¬ eligiblePresident 34 := by</span><span class="line">  unfold eligiblePresident resolveByArt25_5_4 eligiblePresidentGa</span><span class="line">  omega</span></code></pre>
       </div>
     </section>
 
     <section id="findings" aria-labelledby="usc-title">
       <h2 id="usc-title">The €1 pay rise that costs €78.84</h2>
-      <p>Above €13,000, USC applies to the whole salary. Take-home pay recovers at €13,081.44. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92">Proof</a></p>
+      <p>Above €13,000 a year, USC taxes the whole salary. Take-home pay recovers at €13,081.44. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92">Proof</a></p>
       <table class="usc">
         <caption class="visually-hidden">Annual USC for a single employee at standard 2026 rates</caption>
         <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
         <tbody><tr><th scope="row">€13,000.00</th><td>€0.00</td><td>€13,000.00</td></tr><tr class="cliff"><th scope="row">€13,001.00</th><td>€79.84</td><td>€12,921.16</td></tr><tr><th scope="row">€13,081.44</th><td>€81.44</td><td>€13,000.00</td></tr></tbody>
       </table>
-      <p>At the October 2026 PRSI rate, €352.01 a week takes home €3.30 less than €352.00. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L121-L125">Proof</a></p>
+      <p>At October 2026 PRSI rates, €352.01 a week nets €3.30 less than €352.00. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L121-L125">Proof</a></p>
     </section>
 
     <section aria-labelledby="other-title">
       <h2 id="other-title">Other findings</h2>
       <ul class="findings">
-        <li>A 40-hour part-year worker gets 120 hours of leave at 1,364 hours worked and 160 at 1,365. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144">Proof</a></li>
-        <li>An ordinary Bill survives a referendum with 90% voting No if No is under a third of the register. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63">Proof</a></li>
-        <li>Consumer Credit Act 1995 section 8J cites Central Bank Act 1942 section 61, a repealed rule on coins. It may be a typo for 6I. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
+        <li>A 40-hour part-year worker gets 120 hours of leave for 1,364 hours worked in a year, 160 for 1,365. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144">Proof</a></li>
+        <li>An ordinary Bill survives a 90% No vote in a referendum if No voters are under a third of the electorate. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63">Proof</a></li>
+        <li>Consumer Credit Act 1995 section 8J cites Central Bank Act 1942 section 61, a repealed coins rule. It may be a typo for 6I. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
       </ul>
     </section>
 
     <section aria-labelledby="coverage-title">
       <h2 id="coverage-title">Coverage</h2>
-      <p>24 of 52 articles have rules in Lean, shown filled. References are checked in all 587 Revised Acts.</p>
+      <p>24 of 52 articles have rules in Lean, shown filled. All 587 Revised Acts are reference-checked.</p>
       <p class="visually-hidden">Articles with rules in Lean: 8, 12, 14, 15, 16, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 34, 35, 40, 45, 46, 47, 50.</p>
       <ol class="map" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li class="modelled">8</li><li>9</li><li>10</li><li>11</li><li class="modelled">12</li><li>13</li><li class="modelled">14</li><li class="modelled">15</li><li class="modelled">16</li><li>17</li><li class="modelled">18</li><li>19</li><li class="modelled">20</li><li class="modelled">21</li><li class="modelled">22</li><li class="modelled">23</li><li class="modelled">24</li><li class="modelled">25</li><li class="modelled">26</li><li class="modelled">27</li><li class="modelled">28</li><li>28A</li><li class="modelled">29</li><li>30</li><li>31</li><li class="modelled">32</li><li>33</li><li class="modelled">34</li><li class="modelled">35</li><li>36</li><li>37</li><li>38</li><li>39</li><li class="modelled">40</li><li>41</li><li>42</li><li>42A</li><li>43</li><li>44</li><li class="modelled">45</li><li class="modelled">46</li><li class="modelled">47</li><li>48</li><li>49</li><li class="modelled">50</li></ol>
     </section>
 
     <section id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Evidence</h2>
-      <p>419 sections in force cite a repealed section, 343 within an Act and 76 across Acts. Adding 61 possible wording slips gives 480 leads, not confirmed errors.</p>
+      <p>Sections in force cite a repealed section 419 times, 343 within an Act and 76 across Acts. With 61 possible wording slips, there are 480 leads.</p>
       <details id="limits">
         <summary>Limits</summary>
         <ul>

@@ -67,7 +67,7 @@
     .visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap }
     .skip { position: absolute; left: 1rem; top: -10rem; background: var(--bg); padding: .75rem }
     .skip:focus { top: 1rem }
-    .page { width: min(100% - 2rem, 60rem); margin-inline: auto }
+    .page { width: min(100% - 2rem, 64rem); margin-inline: auto }
     section { padding-block: clamp(3rem, 7vw, 5rem) 0 }
     .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600 }
     button,input,select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: .375rem; min-height: 44px; padding: .5rem .75rem; max-width: 100% }
@@ -88,19 +88,20 @@
     #intro { padding-top: clamp(2rem, 6vw, 4.5rem) }
     .lede { font-size: var(--mid); line-height: 1.4; color: var(--text); margin-top: 1rem; max-width: 32ch }
     #intro .links { margin-top: 1.5rem }
-    .pair { display: grid; gap: 1.5rem; margin-top: 3rem }
-    .pair figure { min-width: 0 }
-    figcaption { font-size: var(--small); color: var(--muted); margin-bottom: .5rem }
+    .law { display: grid; gap: .5rem; margin-top: 3rem }
+    .law > * { min-width: 0 }
+    .law-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: var(--small); color: var(--muted) }
+    .law blockquote,.law > p { margin-top: 1rem }
     blockquote { font: 400 var(--body)/1.5 var(--serif); color: var(--ink); max-width: 46ch }
-    blockquote + blockquote { margin-top: .75rem; color: var(--text) }
-    mark { background: none; color: inherit; text-decoration: underline 2px var(--accent); text-underline-offset: .2em }
-    pre { background: var(--code); color: var(--ink); border-radius: .5rem; padding: 1rem 1.25rem; line-height: 1.6; overflow-x: auto; tab-size: 2 }
-    #intro .small { margin-top: 1rem }
+    mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); border-radius: 2px; padding-inline: .125em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+    .law:has(.ga:hover) .ga mark,.law:has(.en:hover) .en mark { background: color-mix(in srgb, var(--accent) 34%, transparent) }
+    pre { background: var(--code); color: var(--ink); border-radius: .375rem; padding: .75rem 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere }
+    .line { display: block; padding-left: 4ch; text-indent: -4ch }
     @media (min-width: 48rem) {
-      .pair blockquote { max-width: none }
-      .pair figure:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem }
-      .pair figure:first-child figcaption { grid-column: 1/-1 }
-      .pair blockquote + blockquote { margin-top: 0 }
+      .law { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 2rem; align-items: stretch }
+      .law-head { grid-column: 1/-1; display: grid; grid-template-columns: subgrid; margin-bottom: .25rem }
+      .law blockquote,.law > p { margin-top: 0; padding-block: .75rem }
+      pre { padding: .75rem 1.25rem }
     }
 
     /* Pay */
@@ -137,29 +138,33 @@
     .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem }
     .filters input { flex: 1 1 14rem }
     .filters select { flex: 0 1 auto }
-    .panel table { font-size: var(--small); line-height: 1.5 }
-    .panel thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-    .panel :is(table,tbody,tr,td) { display: block }
-    .panel tr { padding-block: .75rem; border-bottom: 1px solid var(--line) }
-    .panel td { padding-block: .125rem; display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem }
-    .panel td::before { content: attr(data-label); color: var(--muted) }
-    .panel td small,.excerpt { display: block; color: var(--muted); font-size: var(--small); margin-top: .25rem }
+    .panel table { font-size: var(--small); line-height: 1.5; margin-bottom: 1rem }
+    .panel :is(th,td) { padding: .75rem .75rem .75rem 0; vertical-align: top; border-bottom: 1px solid var(--line) }
+    .panel td small,.excerpt { display: block; color: var(--muted); margin-top: .25rem }
     .panel td code { display: block; padding-top: .25rem; overflow-wrap: anywhere }
     .panel summary { min-height: 0; font-weight: 400 }
     .panel details { margin: 0 }
-    .pager { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    #faults-table { table-layout: fixed }
+    #faults-table th:nth-child(1) { width: 22% }
+    #faults-table th:nth-child(2) { width: 24% }
+    #faults-table th:nth-child(3) { width: 14% }
+    .pager { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--small); color: var(--muted) }
     .pager span { margin-right: auto }
-    @media (min-width: 48rem) {
-      .panel table { display: table }
-      .panel thead { display: table-header-group; position: static; clip-path: none; width: auto; height: auto }
-      .panel tbody { display: table-row-group }
-      .panel tr { display: table-row }
-      .panel :is(th,td) { display: table-cell; padding: .75rem .75rem .75rem 0; vertical-align: top; border-bottom: 1px solid var(--line) }
-      .panel td::before { display: none }
-      #faults-table { table-layout: fixed }
-      #faults-table th:nth-child(1) { width: 22% }
-      #faults-table th:nth-child(2) { width: 24% }
-      #faults-table th:nth-child(3) { width: 14% }
+    @media (max-width: 47.99rem) {
+      .panel thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .panel :is(table,tbody,tr,td) { display: block }
+      .panel tr { padding-block: .625rem; border-bottom: 1px solid var(--line) }
+      .panel td { padding: 0; border: 0; color: var(--muted) }
+      .panel td:first-child { color: var(--ink); font-weight: 600 }
+      .panel td + td::before { content: attr(data-label) " "; color: var(--ink) }
+      .panel .excerpt { display: none }
+      #faults-table td { display: inline }
+      #faults-table td > div,#faults-table td small { display: inline }
+      #faults-table td::before { content: none }
+      #faults-table td:first-child::after { content: " " }
+      #faults-table td:nth-child(2) { color: var(--ink) }
+      #faults-table td:nth-child(3)::before { content: "\A"; white-space: pre }
+      #faults-table td:nth-child(3)::after { content: ". " }
     }
 
     footer { margin-top: clamp(3rem, 7vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size: var(--small); color: var(--muted) }
@@ -183,53 +188,50 @@
   <main id="main">
     <section id="intro" aria-labelledby="headline">
       <h1 id="headline">Irish law as <span style="white-space:nowrap">open-source</span> code</h1>
-      <p class="lede">Constitutional, tax and leave rules written in Lean and checked by computer.</p>
+      <p class="lede">Constitutional, tax and leave rules, checked by computer.</p>
       <p class="links"><a href="#findings">Findings</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
       <p class="small">Independent project. Not a government website.</p>
-      <div class="pair">
-        <figure>
-          <figcaption>Article 12.4.1°</figcaption>
-          <blockquote lang="ga">{{age_ga}}</blockquote>
-          <blockquote>{{age_en}}</blockquote>
-        </figure>
-        <figure>
-          <figcaption><a href="{{age_rule}}">IeLaw/Constitution/Bilingual.lean</a></figcaption>
-          <pre tabindex="0" aria-label="Lean source"><code>{{age_source}}</code></pre>
-        </figure>
-        <p>The Irish text prevails, so 34 is too young. <a href="{{age_proof}}">Proof</a></p>
+      <div class="law" role="group" aria-label="Article 12.4.1° beside its Lean source">
+        <p class="law-head"><span>Article 12.4.1°</span><a href="{{age_ga_url}}">IeLaw/Constitution/Bilingual.lean</a></p>
+        <blockquote class="ga" lang="ga">{{age_ga_text}}</blockquote>
+        <pre class="ga"><code>{{age_ga_code}}</code></pre>
+        <blockquote class="en">{{age_en_text}}</blockquote>
+        <pre class="en"><code>{{age_en_code}}</code></pre>
+        <p>Article 25.5.4° says the Irish text prevails, so 34 is too young. <a href="{{age_proof_url}}">Proof</a></p>
+        <pre><code>{{age_proof_code}}</code></pre>
       </div>
     </section>
 
     <section id="findings" aria-labelledby="usc-title">
       <h2 id="usc-title">The €1 pay rise that costs {{usc_loss}}</h2>
-      <p>Above €13,000, USC applies to the whole salary. Take-home pay recovers at {{break_even}}. <a href="{{usc_proof}}">Proof</a></p>
+      <p>Above €13,000 a year, USC taxes the whole salary. Take-home pay recovers at {{break_even}}. <a href="{{usc_proof_url}}">Proof</a></p>
       <table class="usc">
         <caption class="visually-hidden">Annual USC for a single employee at standard 2026 rates</caption>
         <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
         <tbody>{{usc_rows}}</tbody>
       </table>
-      <p>At the October 2026 PRSI rate, {{prsi_after}} a week takes home {{weekly_loss}} less than {{prsi_before}}. <a href="{{prsi_proof}}">Proof</a></p>
+      <p>At October 2026 PRSI rates, {{prsi_after}} a week nets {{weekly_loss}} less than {{prsi_before}}. <a href="{{prsi_proof_url}}">Proof</a></p>
     </section>
 
     <section aria-labelledby="other-title">
       <h2 id="other-title">Other findings</h2>
       <ul class="findings">
-        <li>A 40-hour part-year worker gets {{leave_before}} hours of leave at 1,364 hours worked and {{leave_after}} at 1,365. <a href="{{months_proof}}">Proof</a></li>
-        <li>An ordinary Bill survives a referendum with {{vote_share}} voting No if No is under a third of the register. <a href="{{vote_proof}}">Proof</a></li>
-        <li>Consumer Credit Act 1995 section 8J cites Central Bank Act 1942 section 61, a repealed rule on coins. It may be a typo for 6I. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
+        <li>A 40-hour part-year worker gets {{leave_before}} hours of leave for 1,364 hours worked in a year, {{leave_after}} for 1,365. <a href="{{months_proof_url}}">Proof</a></li>
+        <li>An ordinary Bill survives a {{vote_share}} No vote in a referendum if No voters are under a third of the electorate. <a href="{{vote_proof_url}}">Proof</a></li>
+        <li>Consumer Credit Act 1995 section 8J cites Central Bank Act 1942 section 61, a repealed coins rule. It may be a typo for 6I. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
       </ul>
     </section>
 
     <section aria-labelledby="coverage-title">
       <h2 id="coverage-title">Coverage</h2>
-      <p>{{constitution_articles_formalized_in_lean}} of {{constitution_articles_indexed}} articles have rules in Lean, shown filled. References are checked in all {{revised_acts_ingested}} Revised Acts.</p>
+      <p>{{constitution_articles_formalized_in_lean}} of {{constitution_articles_indexed}} articles have rules in Lean, shown filled. All {{revised_acts_ingested}} Revised Acts are reference-checked.</p>
       <p class="visually-hidden">Articles with rules in Lean: {{article_list}}.</p>
       <ol class="map" aria-hidden="true">{{article_cells}}</ol>
     </section>
 
     <section id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Evidence</h2>
-      <p>{{flagged_two_endpoint_repealed_candidates}} sections in force cite a repealed section, {{reference}} within an Act and {{cross-act}} across Acts. Adding {{wording}} possible wording slips gives {{flagged_candidates_total}} leads, not confirmed errors.</p>
+      <p>Sections in force cite a repealed section {{flagged_two_endpoint_repealed_candidates}} times, {{reference}} within an Act and {{cross-act}} across Acts. With {{wording}} possible wording slips, there are {{flagged_candidates_total}} leads.</p>
       <details id="limits">
         <summary>Limits</summary>
         <ul>
