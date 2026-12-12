@@ -19,7 +19,7 @@
 
 - Review `deslop` and merge it into `main`.
 - To publish, make `SeanC818/lean-irish-law` public, set GitHub Pages to deploy from GitHub Actions, then run the Pages workflow.
-- The film was re-rendered with sentence-case text and no middle dots. It never quoted "Uachtaráin", so there was nothing to lowercase. The vertical cut renders to `video/out/demo-vertical.mp4`, which is not committed.
+- The film now uses the site's look: the same off-white page, Newsreader and DM Sans, one green accent, and the hero's pale-green marks tying law text to Lean code. Each scene has one sentence plus its numbers or code. The film drops the PRSI 4.35% rate note, the €377 worked example and the Interpretation Act sections 26 and 27 caveat; the site's limits list still covers the last. The vertical cut renders to `video/out/demo-vertical.mp4`, which is not committed.
 
 ## How to run
 
