@@ -40,5 +40,93 @@
     "cites_repealed_section": 343,
     "lrc_splice_repeated_word": 53,
     "lrc_text_repeated_word": 8
+  },
+  "articles_with_rules": [
+    "8",
+    "12",
+    "14",
+    "15",
+    "16",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "32",
+    "34",
+    "35",
+    "40",
+    "45",
+    "46",
+    "47",
+    "50"
+  ],
+  "bilingual_examples": 3,
+  "cross_savings": 15,
+  "cross_replacements": 4,
+  "cross_uncommenced": 1,
+  "worked_examples": {
+    "referendum": {
+      "amendment_approved": false,
+      "no": 900000,
+      "ordinary_bill_approved": true,
+      "registered": 3000000,
+      "yes": 100000
+    },
+    "annual_usc": [
+      {
+        "gross_cents": 1300000,
+        "usc_cents": 0,
+        "net_cents": 1300000
+      },
+      {
+        "gross_cents": 1300100,
+        "usc_cents": 7984,
+        "net_cents": 1292116
+      },
+      {
+        "gross_cents": 1308144,
+        "usc_cents": 8144,
+        "net_cents": 1300000
+      }
+    ],
+    "weekly_prsi_october_2026": [
+      {
+        "gross_cents": 35200,
+        "prsi_cents": 0,
+        "net_cents": 35200,
+        "net_52_weeks_cents": 1830400
+      },
+      {
+        "gross_cents": 35201,
+        "prsi_cents": 331,
+        "net_cents": 34870,
+        "net_52_weeks_cents": 1813240
+      },
+      {
+        "gross_cents": 37700,
+        "prsi_cents": 857,
+        "net_cents": 36843,
+        "net_52_weeks_cents": 1915836
+      }
+    ],
+    "annual_leave_nine_qualifying_months": [
+      {
+        "week_minutes": 2400,
+        "hours_at_1364": 120,
+        "hours_at_1365": 160
+      },
+      {
+        "week_minutes": 1575,
+        "hours_at_1364": 105,
+        "hours_at_1365": 105
+      }
+    ]
   }
 }

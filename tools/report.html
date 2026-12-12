@@ -3,229 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Irish law through checked examples of USC, PRSI, annual leave and the Constitution. Search cross-references to repealed sections in the Revised Acts.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#192b28">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20stroke%3D%22%2304614f%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2010Q12%205%202%206v22q10-1%2016%203%206-4%2016-3V6Q24%205%2018%2010v21%22/%3E%3Cpath%20d%3D%22m8%2017%206%201m-6%204%206%201m9-7%203%203%205-7%22/%3E%3C/svg%3E">
+  <meta name="description" content="Read the law, follow the code and check the results. Explore Irish pay, leave and constitutional rules alongside a searchable audit of the Revised Acts.">
+  <meta name="theme-color" content="#faf9f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230b3b2e' d='M1 7q10 0 18 7v22Q11 29 1 29zm38 0q-10 0-18 7v22q8-7 18-7z'/%3E%3Cpath fill='%23f2b24c' d='M25 12l8-5v14l-4-1-4 5z'/%3E%3C/svg%3E">
   <title>Irish law as open-source code | Irish law in Lean</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f7f3; --surface: #fff; --ink: #122e29; --sub: #425e56; --link: #04614f;
-      --border: #cddbd4; --control: #70877d; --tint: #e5f2eb; --hero: #0b3b2e; --gold: #f2b24c;
-      --focus: #af4800; --serif: Georgia, "Times New Roman", serif;
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #101e1c; --surface: #192b28; --ink: #eff8f2; --sub: #bfd1ca; --link: #8fe6c5;
-      --border: #58776f; --control: #88a79d; --tint: #223f37; --hero: #092f25; --focus: #f2b24c;
-    }
-    * { box-sizing: border-box }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.58 system-ui, sans-serif; overflow-wrap: anywhere }
-    h1,h2,h3,p,figure,dl,dd { margin: 0 }
-    h1,h2,h3,.brand { font-family: var(--serif); line-height: 1.13; text-wrap: balance; letter-spacing: -.025em }
-    h1 { font-size: clamp(2.45rem, 5vw, 4rem); font-weight: 400; line-height: 1.06 }
-    h2 { font-size: clamp(2rem, 3.5vw, 2.85rem); font-weight: 400 }
-    h3 { font-size: 1.55rem; font-weight: 500 }
-    p { color: var(--sub); max-width: 70ch; text-wrap: pretty }
-    p+p, h3+p, h2+p { margin-top: .75rem }
-    a,summary { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px }
-    a:hover,summary:hover { text-decoration: underline 2px }
-    button,select,input { font: inherit; color: inherit; max-width: 100%; min-width: 0 }
-    button,select,summary { cursor: pointer }
-    button,select,input[type=search] { border-radius: .45rem; border: 1px solid var(--control); background: var(--surface); padding: .55rem .85rem; min-height: 44px }
-    button { font-weight: 600 }
-    button:enabled:not(.active):hover { background: var(--tint) }
-    button:disabled { opacity: .55; cursor: default }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
-    [id] { scroll-margin-top: 1.4rem }
-    [hidden] { display: none !important }
-    .wrap { width: min(91%, 74rem); margin-inline: auto }
-    .visually-hidden { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap }
-    .skip { position: absolute; z-index: 1; background: var(--surface); padding: .7rem; left: 1rem; top: -10rem }
-    .skip:focus { top: 1rem }
-    header,footer { background: var(--surface) }
-    header .wrap,nav,.brand,.pager { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
-    header .wrap { padding-block: .9rem; justify-content: space-between }
-    .brand { display: inline-flex; text-decoration: none; font-size: 1.5rem; font-weight: 700; color: var(--ink) }
-    .brand svg { width: 2rem; color: var(--link) }
-    nav { width: 100%; justify-content: space-between; font-size: .9rem; font-weight: 600; order: 1 }
-    nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); padding: .25rem 0 }
-    #theme { display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%; border-color: var(--control) }
-    [data-theme=dark] .moon, :root:not([data-theme=dark]) .sun { display: none }
-    .notice { padding-block: .35rem; background: var(--tint); color: var(--ink); font-size: .9rem }
-    .hero { background: var(--hero); color: white; --focus: var(--gold) }
-    .hero .wrap { text-align: center; padding-block: clamp(2.2rem,4vw,3.8rem) }
-    .hero h1 span { display: inline-block; max-width: 100% }
-    .hero p { color: #e0f0ea; margin: 1.15rem auto 0; font-size: clamp(1.05rem,1.35vw,1.22rem); max-width: 77ch }
-    .actions { display: flex; justify-content: center; align-items: center; gap: .6rem 1.6rem; flex-wrap: wrap; margin-block: 1.7rem 2.4rem }
-    .actions a { display: inline-flex; gap: .85rem; align-items: center; padding-block: .75rem; font-weight: 650 }
-    .cta { padding-inline: 1.2rem; color: #13382f; background: var(--gold); border-radius: .45rem; text-decoration: none }
-    .cta:hover { background: #ffdc9e; text-decoration: none }
-    .repo { color: white }
-    .repo span { display: inline-block }
-    figure { min-width: 0 }
-    .translation { display: grid; text-align: left; border: 1px solid #76968b; border-radius: .8rem; overflow: hidden }
-    .translation div { min-width: 0 }
-    .translation > div { display: flex; flex-direction: column; padding: clamp(1.15rem,2.4vw,2rem); gap: 1rem }
-    .law { background: #164c3f }
-    .code { background: #082920 }
-    .kicker { font-weight: 650; color: #ffcf82 }
-    .translation a { margin-top: auto; font-size: .94rem; color: #cbecde }
-    blockquote { margin: 0; font: 1.18rem/1.45 var(--serif) }
-    .law blockquote { text-wrap: balance; font-size: clamp(1.2rem,1.8vw,1.55rem) }
-    .law .english { font: 1rem/1.5 system-ui, sans-serif; color: #d3ebe1; text-wrap: pretty }
-    .code pre { margin-block: auto 0 }
-    pre { white-space: pre-wrap; text-wrap: balance; margin: 0 }
-    pre code { color: #9af0c7; font: 1rem/1.65 ui-monospace, Menlo, monospace }
-    .charts,.examples,.findings { display: grid; gap: 1.25rem }
-    .charts { margin-top: 1.75rem }
-    .charts figure,.case,.finding { background: var(--surface); padding: clamp(1.1rem, 2.2vw, 2rem); border: 1px solid var(--border); border-radius: .85rem; min-width: 0 }
-    .charts figure { --repeal: #ad520b; --pending: #496aa0 }
-    [data-theme=dark] .charts figure { --repeal: #ffbe66; --pending: #97bfff }
-    figcaption { margin-top: .8rem; color: var(--sub) }
-    .map,.bars { list-style: none; padding: 0; font-variant-numeric: tabular-nums }
-    .map { display: grid; grid-template-columns: repeat(7,1fr); gap: .28rem; margin-block: 1.2rem }
-    .map li,.map-key span::before { border: 1px solid var(--control); border-radius: .25rem }
-    .map li { text-align: center; font-size: .92rem; padding: .3rem 0 }
-    .map .modelled,.map-key span:first-child::before { background: var(--link); color: var(--surface); border-color: var(--link); font-weight: 700 }
-    .map-key,.map-key span,.status-key span { display: flex; align-items: center; gap: .5rem; font-size: .93rem }
-    .map-key { gap: .4rem 1.2rem; flex-wrap: wrap }
-    .map-key span::before,.status-key span::before { display: block; content: ""; width: .9rem; height: .9rem; flex: none }
-    .status-bar { display: grid; height: 1.85rem; margin-block: 1.6rem 1rem }
-    .status-bar i,.status-key span::before { background: var(--link) }
-    .status-bar i:nth-child(2),.status-key span:nth-child(2)::before { background: var(--repeal) }
-    .status-bar i:last-child,.status-key span:last-child::before { background: var(--pending) }
-    .status-key span { padding-block: .32rem }
-    .status-key b { margin-left: auto; font-variant-numeric: tabular-nums }
-    .bars { margin: 1.4rem 0; font-size: .93rem }
-    .bars li+li { margin-top: .48rem }
-    .bars div { white-space: nowrap; padding-right: 2.4rem; display: flex; gap: .55rem; align-items: center; font-weight: 650 }
-    .bars i { background: var(--link); height: .75rem; flex: none }
-    .findings { padding-top: 1.75rem }
-    .finding h3 { font-size: 1.62rem; font-weight: 500; text-wrap: pretty }
-    .finding { display: flex; flex-direction: column; align-items: flex-start }
-    .finding svg { display: block; color: var(--link); width: 2.15rem; margin-bottom: 1.25rem }
-    .finding p { margin-top: .5rem }
-    .finding a { display: inline-block; padding-block: .4rem; text-decoration-thickness: 1px }
-    .block { padding-block: clamp(2.7rem, 5.2vw, 4.8rem) }
-    .block+.block { border-top: 1px solid var(--border) }
-    .examples,.tabs,.method { margin-top: 1.65rem }
-    .case { display: flex; flex-direction: column; gap: 1rem }
-    .case h3 { font-size: clamp(1.5rem,2.1vw,1.85rem) }
-    .case p { margin: 0 }
-    .case .links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .95rem; font-weight: 600; margin-top: auto }
-    .quotes { display: grid; gap: 1rem; align-items: start }
-    .quotes { padding: .95rem; background: var(--tint); border-radius: .4rem }
-    .quotes b { font-size: .93rem }
-    .quotes blockquote { margin-top: .3rem }
-    .slip { margin: 0; border: 0; border-radius: 0; font-size: .95rem }
-    .slip caption { text-align: left; padding-bottom: .6rem; color: var(--sub); font-weight: 550; font-size: .94rem }
-    .case:not(.leave) .slip tbody tr:nth-child(2) { background: var(--tint); color: var(--ink); font-weight: 650 }
-
-    .slip th,.slip td { min-width: 0; padding: .6rem .38rem; line-height: 1.32; text-align: right }
-    .slip th:first-child,.slip td:first-child { text-align: left }
-    .slip th { background: transparent }
-    .slip tbody td { white-space: nowrap }
-    .slip tbody td:first-child { white-space: normal }
-    .slip thead th { font-size: .88rem; color: var(--sub); vertical-align: bottom }
-    @media (max-width: 55.999rem) {
-      .slip caption { display: block; width: 100% }
-      .slip tbody tr { padding: .6rem .75rem; margin-bottom: .45rem }
-      .slip tbody td { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; border: 0; padding: .15rem 0; text-align: right }
-      .slip tbody td::before { content: attr(data-label); text-align: left; font-weight: 500; font-size: .88rem; color: var(--sub); white-space: normal }
-    }
-    .tabs { display: grid; align-items: stretch; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .5rem; margin-bottom: 1.65rem }
-    .tab { font-size: .95rem; line-height: 1.35; min-height: 3rem; padding-inline: .35rem }
-    .tab[aria-selected=true] { background: var(--link); color: var(--surface); border-color: var(--link) }
-    .panel h3 { margin-top: 1.6rem }
-    .panel > p { max-width: 100% }
-    .bill-counts { margin-top: .6rem; color: var(--sub) }
-    .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem .8rem; align-items: end; margin-top: 1.4rem }
-    .filters label { font-weight: 600; grid-row: 1 }
-    .filters a { grid-column: 1/-1; justify-self: start; padding-block: .5rem }
-    .filters select, #q { grid-row: 2; width: 100%; padding-inline: .5rem }
-    .badge { display: inline-block; font-size: .85rem; font-weight: 600; background: var(--tint); color: var(--ink); border-radius: .25rem; padding: .1rem .4rem }
-    input::placeholder { color: var(--sub); opacity: 1 }
-    small, .excerpt { font-size: .92rem; color: var(--sub) }
-    table { width: 100%; border-spacing: 0; margin-top: 1.1rem; font-size: .95rem; font-variant-numeric: tabular-nums }
-    thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden }
-    table,tbody,tr,td { display: block }
-    tr { background: var(--surface); border-radius: .5rem; border: 1px solid var(--border); padding: .55rem .8rem; margin-bottom: .8rem }
-    td { display: grid; grid-template-columns: min(32%, 7.5rem) minmax(0,1fr); column-gap: .6rem; padding-block: .22rem; line-height: 1.42 }
-    td::before { display: block; content: attr(data-label); font-weight: 650; font-size: .9rem; color: var(--sub) }
-    .excerpt,td small { display: block; margin-top: .4rem }
-    code { font-size: .9rem }
-    .pager { margin-block: 1rem; justify-content: flex-end }
-    .pager span { margin-right: auto }
-    #method > summary { font: 2rem/1.3 var(--serif); color: var(--link) }
-    .limits { margin-block: 1.4rem; max-width: 78ch; padding-left: 1.3rem }
-    .limits li+li { margin-top: .6rem }
-    .method { display: grid; gap: 2rem }
-    .counts { margin-block: .8rem; font-variant-numeric: tabular-nums }
-    .counts div { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding-block: .45rem }
-    .counts dd { font-weight: 600; flex: none }
-    footer { border-top: 1px solid var(--border); padding-block: 2rem }
-    footer p { font-size: .95rem; margin-bottom: .75rem }
-    @media (max-width: 24rem) {
-      .brand { font-size: 1.3rem; gap: .4rem }
-      .brand svg { width: 1.7rem }
-      .tab { font-size: .9rem }
-    }
-    @media (max-width: 27rem) {
-      nav { gap: .2rem; font-size: .85rem }
-    }
-    @media (max-width: 22rem) { nav { font-size: .8rem } }
-    @media (max-width: 29rem) {
-      .hero .wrap { text-align: left }
-      h1 { font-size: clamp(2rem, 9.5vw, 2.45rem) }
-      .actions { justify-content: flex-start; margin-block: 1.4rem }
-      pre code { font-size: .9rem }
-      .bars { font-size: .9rem }
-      .pager span { flex-basis: 100% }
-    }
-    @media (min-width: 44rem) {
-
-      .translation,.quotes,.method { grid-template-columns: repeat(2,minmax(0,1fr)) }
-      .map { grid-template-columns: repeat(13,1fr) }
-      .bars li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center }
-      .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); border-bottom: 1px solid var(--border); gap: 0 }
-      .tab { background: transparent; border: 0; border-radius: 0; border-bottom: 3px solid transparent }
-      .tab[aria-selected=true] { background: transparent; color: var(--link); border-bottom-color: var(--link) }
-      .filters { grid-template-columns: 14rem minmax(0,1fr) }
-    }
-    @media (min-width: 48rem) {
-      nav { order: 0; margin-left: auto; width: auto; gap: .9rem; margin-right: .4rem; font-size: .95rem }
-    }
-    @media (min-width: 56rem) {
-      .filters { grid-template-columns: 14rem minmax(0,1fr) auto }
-      .filters a { grid-column: 3; grid-row: 2 }
-      nav { gap: 1.4rem; margin-right: 1rem; font-size: 1rem }
-      .brand { font-size: 1.75rem }
-      .examples,.charts { grid-template-columns: repeat(2,minmax(0,1fr)) }
-      .charts .ranking { grid-column: 2; grid-row: 1 / span 2 }
-      .charts .map li { padding-block: .56rem }
-      .status-key span { padding-block: .62rem }
-      .bars li { display: block }
-      .leave { grid-column: 1/-1 }
-      .findings { grid-template-columns: repeat(3,minmax(0,1fr)) }
-      .method { column-gap: 4rem }
-      table { display: table; border: 1px solid var(--border); border-radius: .55rem; overflow: hidden }
-      thead { display: table-header-group; position: static; clip-path: none; height: auto; width: auto }
-      tbody { display: table-row-group }
-      tr { display: table-row }
-      th,td { display: table-cell; padding: .95rem; text-align: left; vertical-align: top; max-width: 33rem; min-width: 6.4rem }
-      th { background: var(--tint); font-weight: 650 }
-      td { border-top: 1px solid var(--border) }
-      td::before { display: none }
-      td:has(details) { width: 15% }
-      tbody tr:hover { background: var(--paper) }
-    }
-    @media (min-width: 56rem) and (max-width: 67.999rem) {
-      .slip th,.slip td { padding-inline: .17rem; font-size: .85rem }
-      .map { grid-template-columns: repeat(9,1fr) }
-    }
-  </style>
   <script>
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     const themeKey = 'irish-law-theme';
@@ -233,258 +14,830 @@
     try { savedTheme = localStorage.getItem(themeKey); } catch {}
     function setTheme(dark) {
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name=theme-color]').content = dark ? '#0a211d' : '#faf9f2';
       const button = document.getElementById('theme');
       if (button) button.title = button.ariaLabel = dark ? 'Use light mode' : 'Use dark mode';
     }
     setTheme(savedTheme ? savedTheme === 'dark' : systemTheme.matches);
   </script>
+  <style>
+    /* {{font_licences}} */
+    @font-face { font-family: Newsreader; src: url(data:font/woff2;base64,{{font_display}}) format("woff2"); font-weight: 200 800; font-display: swap }
+    @font-face { font-family: Newsreader; src: url(data:font/woff2;base64,{{font_italic}}) format("woff2"); font-style: italic; font-display: swap }
+    @font-face { font-family: "DM Sans"; src: url(data:font/woff2;base64,{{font_sans}}) format("woff2"); font-weight: 100 900; font-display: swap }
+
+    :root {
+      color-scheme: light;
+      --paper: #faf9f2; --surface: #fffef9; --ink: #0b3b2e; --body: #263f36; --soft: #50665d;
+      --link: #126049; --line: #cdd6ca; --control: #788f82; --wash: #e6eee5; --chart: #16604c;
+      --gold: #f2b24c; --ochre: #925512; --focus: #a64b00; --repeal: #b16814; --pending: #515984;
+      --serif: Newsreader, Georgia, serif; --sans: "DM Sans", system-ui, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --gutter: clamp(1rem, 2.2vw, 2rem); --space: clamp(3.75rem, 6.8vw, 6.75rem);
+      --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.085' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+    }
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --paper: #0a211d; --surface: #102c26; --ink: #f7f5e8; --body: #e3ebe3; --soft: #b0c6bc;
+      --link: #a5e3c2; --line: #36534a; --control: #87a599; --wash: #193b32; --chart: #91d4b8;
+      --ochre: #ffca7a; --focus: #ffd584; --repeal: #efa94f; --pending: #bdc5f9;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--paper) var(--texture); color: var(--body); font: 1rem/1.56 var(--sans); overflow-wrap: anywhere }
+    h1,h2,h3,p,blockquote,figure,dl,dd,ol,ul,pre { margin: 0 }
+    h1,h2,h3,.brand { color: var(--ink); font: 480 1.65rem/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance }
+    h1 { font-size: clamp(2.4rem,12.3vw,4.9rem); line-height: 1; letter-spacing: -.045em; font-weight: 425 }
+    h2 { font-size: clamp(2.2rem,4.35vw,4rem); line-height: 1.05; letter-spacing: -.045em }
+    h3 { font-size: clamp(1.55rem,2.1vw,2rem) }
+    p { text-wrap: pretty; max-width: 68ch }
+    h3+p,p+p { margin-top: .8rem }
+    strong,b { font-weight: 680; color: var(--ink) }
+    a,summary { color: var(--link); text-underline-offset: .22em; text-decoration-thickness: 1px }
+    a:hover,summary:hover { text-decoration: underline 2px }
+    a,button,summary { touch-action: manipulation }
+    button,select,input,.button { font: inherit; color: inherit; max-width: 100%; min-width: 0; min-height: 44px; border-radius: .6rem; padding: .6rem .95rem; border: 1px solid var(--control); background: var(--surface) }
+    button,select,summary { cursor: pointer }
+    button,.button { font-weight: 620; line-height: 1.3 }
+    button:enabled:hover { background: var(--wash) }
+    button:disabled { opacity: .48; cursor: default }
+    .button { display: inline-flex; gap: .9rem; justify-content: center; align-items: center; text-decoration: none; background: var(--ink); color: var(--paper); border: none; min-height: 50px; padding: .85rem 1.35rem }
+    .button:hover { background: var(--link); text-decoration: none }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+    [id] { scroll-margin-block-start: 1.4rem }
+    [hidden] { display: none !important }
+    .wrap { width: min(89%, 76rem); margin-inline: auto }
+    .grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--gutter) }
+    .grid > * { grid-column: 1/-1; min-width: 0 }
+    .block { padding-block: var(--space) }
+    .intro { font-size: clamp(1.04rem,1.45vw,1.22rem); margin-top: 1rem }
+    .center { text-align: center }
+    .center p { margin-inline: auto }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.3rem; font-size: .95rem; font-weight: 640 }
+    .links a { padding-block: .3rem }
+    .visually-hidden { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap }
+    .skip { position: absolute; z-index: 4; background: var(--surface); padding: .7rem; left: 1rem; top: -10rem }
+    .skip:focus { top: 1rem }
+    svg { display: block; flex: none }
+    .icon { width: 1.18em; height: 1.18em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+    code { font: .94em/1.55 var(--mono) }
+
+    /* Masthead */
+    header { position: relative; z-index: 3; border-bottom: 1px solid var(--line) }
+    header .wrap,nav,.brand,.controls,nav a,.out { display: flex; align-items: center }
+    header .wrap { justify-content: space-between; min-height: 4rem; gap: .25rem }
+    .brand { text-decoration: none; font-weight: 620; font-size: clamp(1.21rem,5.6vw,1.65rem); gap: .55rem; letter-spacing: -.04em }
+    .brand:hover,nav a:hover { text-decoration: none }
+    .brand svg { width: 1.5em; margin-top: -.12em; color: var(--ink) }
+    nav { gap: .35rem; background: var(--paper); padding: .75rem 5.5% 1.2rem; position: absolute; inset: 100% 0 auto; display: none; border-block: 1px solid var(--line) }
+    .expanded nav { display: grid }
+    nav a,.out { color: var(--ink); font-weight: 580; min-height: 44px; text-decoration: none; gap: .38rem }
+    nav a:hover,.out:hover { text-decoration: underline; text-underline-offset: .35rem }
+    .controls { gap: .15rem }
+    .controls button { display: grid; place-items: center; border-radius: 50%; width: 44px; border: 0; padding: 0; background: transparent }
+    .controls .icon { width: 21px; height: 21px }
+    [data-theme=dark] .moon,[data-theme=light] .sun,.expanded .open-menu,header:not(.expanded) .close-menu,.controls .out { display: none }
+    @media (min-width: 48rem) and (max-width: 54rem) { .brand { font-size: 1.35rem } }
+    @media (min-width: 48rem) {
+      header .wrap { min-height: 5.35rem; font-size: clamp(.88rem,1.15vw,1rem) }
+      nav,.expanded nav { display: flex; position: static; background: transparent; gap: clamp(1rem,2.5vw,2.8rem); padding: 0; border: 0 }
+      .controls .out { display: flex }
+      .controls { gap: clamp(.65rem,1.55vw,1.45rem) }
+      .controls .icon { width: 18px; height: 18px }
+      #theme { border: 1px solid var(--line) }
+      #menu,nav .out { display: none }
+    }
+
+    /* The bilingual clause and its corresponding expression in Lean */
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 75% 65%, #edc67426, transparent 53%) }
+    .hero .grid { align-items: center; padding-block: 2.3rem max(5rem,17vw); row-gap: 2rem }
+    .pitch { text-align: center }
+    .pitch p { font-size: clamp(1.06rem,1.57vw,1.36rem); line-height: 1.5; max-width: 26em; margin: 1rem auto 1.2rem; letter-spacing: -.013em }
+    .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .6rem clamp(1.05rem,2.1vw,2rem); font-size: clamp(.9rem,1.3vw,1.03rem) }
+    .actions .out { gap: .5rem; text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: .32rem }
+    .actions .out:hover { text-decoration-color: currentColor }
+    .independent { display: block; margin-top: 1rem; font-size: clamp(.78rem,1vw,.89rem); color: var(--soft) }
+    .land { pointer-events: none; z-index: -1; position: absolute; width: 105%; height: auto; left: -2.5%; bottom: -1px; color: #397461 }
+    [data-theme=dark] .land { color: #84bda5 }
+    [data-theme=dark] .land circle { fill-opacity: .92 }
+    .book { width: min(100%, 28rem); margin-inline: auto; position: relative; isolation: isolate; container-type: inline-size; transform: rotate(2deg); color: #fff9e8; --focus: #ffdf97 }
+    .book::before,.book::after { content: ""; position: absolute; inset: 0; border-radius: 4% 1.7% 1.7% 4% / 3.5% 1.5% 1.5% 3.5% }
+    .book::before { z-index: -2; background: #093527; transform: translate(-.5%,3%); box-shadow: 0 3px 1px #082c23, 1px 5px 5px #052d2450, 0 16px 21px -9px #102d2480, 0 35px 52px -19px #163a3066 }
+    .book::after { z-index: -1; inset: 1% .6% -2.7% .2%; background: linear-gradient(90deg,#10382a 0,#39604b 1%,#beaa79 4%,transparent 14%,transparent 94%,#a88e57bb),repeating-linear-gradient(#f9efcb 0 1px,#d7c294 1px 2px,#e6d9ac 2px 3px); border-bottom: 2px solid #937a45 }
+    .cover { display: grid; justify-items: center; text-align: center; position: relative; border-radius: 4% 1.5% 1.5% 4% / 3.5% 1.5% 1.5% 3.5%; padding: 10.5% 9% 9.8% 12%;
+      background: linear-gradient(90deg,#061f19c9,#7ec1992e 1.7%,#244e3755 4%,#001f1bb3 5.4%,#98b59329 6.4%,transparent 7.1%),
+        var(--texture),linear-gradient(115deg,#154c3e,#0b3b2e 65%,#062c24);
+      box-shadow: inset 0 1px 2px #cddfb67d, inset 0 -3px 2px #001c16, 0 2px 3px #0f241d78 }
+    .cover::before { content: ""; position: absolute; inset: 4% 4% 4% 8%; box-shadow: inset 0 0 0 1px #e6c27a85; outline: 1px solid #ebc67955; outline-offset: 3px; border-radius: 2px; pointer-events: none }
+    .ribbon { width: 6.2%; height: 15%; position: absolute; right: 11.5%; top: -.35%; background: var(--texture), linear-gradient(90deg,#ce8d30,#f9c663 15%,#f2b24c 80%,#be7a28); clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%); box-shadow: inset 0 3px 2px #9459189c }
+    .foil { color: #ffcf7e; display: flex; align-items: center; gap: .75em; font: 540 max(.96rem,4.7cqw)/1.2 var(--serif); margin-bottom: 6%; letter-spacing: .01em }
+    .foil::before,.foil::after { content: ""; height: 1px; width: 7cqw; background: currentColor; opacity: .6 }
+    blockquote { font: 400 max(1rem,5.12cqw)/1.29 var(--serif); text-wrap: balance }
+    .english { font-style: italic; font-size: max(.97rem,4.88cqw); color: #ecefe3; margin-top: 5% }
+    mark { white-space: nowrap; background: linear-gradient(#e9aa4d6e,#e9aa4d6e) no-repeat center 96% / 100% 1px; color: #ffd68d; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+    .join { color: #eac178; width: 73%; margin-block: 3.3% 2.6%; overflow: visible }
+    .formula { font: 500 max(.85rem,4.6cqw)/1.35 var(--mono); display: inline-flex; align-items: center; justify-content: center; gap: .48em; white-space: nowrap; background: #04261fe6; border: 1px solid #74927792; border-radius: .45em; padding: .72em min(.8em,3cqw); text-decoration: none; color: #ffdc97; box-shadow: inset 0 2px 4px #001c1599 }
+    .formula .icon { color: #a7e2bb; width: 1.12em; height: 1.12em }
+    .formula:hover { border-color: #efc06e; text-decoration: none }
+    @media (prefers-reduced-motion:no-preference) {
+      mark { animation: underline .7s ease-out .15s backwards }
+      .join path { stroke-dasharray: 1; animation: connect .8s ease .7s backwards }
+      .formula .icon { animation: check .45s ease 1.32s backwards }
+      @keyframes underline { from { background-size: 0 1px } }
+      @keyframes connect { from { stroke-dashoffset: 1 } }
+      @keyframes check { from { opacity: 0; transform: scale(.65) } }
+    }
+    [data-theme=dark] .pitch .button { background: var(--gold); color: #0b3b2e }
+    [data-theme=dark] .pitch .button:hover { background: #ffce80 }
+    @media (max-width: 23rem) {
+      .actions { gap: .8rem; font-size: .83rem }
+      .actions .button { padding-inline: .9rem }
+      .formula { gap: .4em; padding-inline: .5em; font-size: .85rem }
+      .book .foil { font-size: .87rem }
+    }
+    @media (min-width: 46rem) {
+      .hero .grid { padding-block: clamp(3.8rem,5.7vw,5.75rem) clamp(7rem,14vw,14.5rem) }
+      .pitch { grid-column: span 7; text-align: left }
+      .pitch p { margin: 1.45rem 0 2rem; max-width: 25em }
+      .actions { justify-content: flex-start }
+      h1 { font-size: min(6.62vw,5.72rem) }
+      .book { grid-column: span 5; width: 94%; max-width: 29rem }
+      .land { width: 100%; height: min(15.83vw,255px); left: 0 }
+    }
+
+    /* A three-step reading of the clause */
+    #how { padding-block: clamp(3.3rem,5.6vw,5.5rem) }
+    .steps { list-style: none; padding: 0; margin-top: 2.8rem; row-gap: 2.2rem }
+    .steps li { position: relative; display: flex; align-items: flex-start; gap: .85rem }
+    .steps svg { width: 23%; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round }
+    .steps .shade { fill: var(--wash) }
+    .steps .sheet { fill: var(--surface) }
+    .steps .yellow { fill: var(--gold); stroke: #154638 }
+    .steps p { max-width: 36ch; margin-top: .6rem }
+    #demo { margin: 3rem auto 0; max-width: 54rem }
+    video { display: block; width: 100%; border-radius: .75rem }
+    @media (min-width: 43rem) {
+      .steps li,.slips .slip { grid-column: span 4; text-align: center; display: block }
+      .steps svg { width: 50%; max-width: 10rem; margin: 0 auto 1.65rem }
+      .steps p { margin-inline: auto }
+      .steps li+li::before { content: ""; position: absolute; top: min(5.1vw,3.8rem); left: calc(-26% - var(--gutter)/2); width: 52%; border-top: 1.5px dashed var(--control) }
+      .steps li+li::after { content: ""; position: absolute; top: calc(min(5.1vw,3.8rem) - 4px); left: calc(26% - var(--gutter)/2 - 9px); width: 8px; height: 8px; border-block-start: 1.5px solid var(--control); border-inline-end: 1.5px solid var(--control); transform: rotate(45deg) }
+    }
+
+    /* Pay and leave */
+    .pay { background: var(--wash) var(--texture) }
+    .pay .intro { max-width: 58ch }
+    .slips { margin: 2.6rem auto 1.45rem; max-width: 70rem; filter: drop-shadow(0 6px 6px #082a1f0d) }
+    .slip { padding: clamp(1.05rem,2.1vw,2rem); background: var(--surface) var(--texture); position: relative; color: var(--ink); border-radius: .45rem .45rem 0 0; font-variant-numeric: tabular-nums }
+    .slip::after { content: ""; height: 7px; position: absolute; inset: 100% 0 auto; background: inherit; mask: radial-gradient(circle at 50% 100%, transparent 5px, black 5.5px) 50% 0 / 14px 100% }
+    .slip h3,.slip dl div,.answer div,.counts div { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem .65rem; flex-wrap: wrap }
+    .slip h3 { font-size: clamp(1.6rem,2.3vw,2.15rem); color: inherit; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: .85rem }
+    .slip h3 span { font: 600 .85rem/1.3 var(--sans); letter-spacing: 0 }
+    .slip dl div { margin-top: .4rem; font-size: clamp(.91rem,1.15vw,1.02rem) }
+    .slip dd,.answer dd,.counts dd { font-weight: 650 }
+    .slip dl .net { display: block; margin-top: 1rem; padding: 1.1rem 0 .45rem; border-top: 1px dashed var(--control); text-align: left }
+    .net dd { font: 510 clamp(2rem,3.35vw,3.25rem)/1.2 var(--serif); letter-spacing: -.05em; margin-top: .45rem }
+    .slip:nth-child(2) { background-color: #0b3b2e; color: #fffef4; --line: #ffffff47; --control: #b6c4b8 }
+    [data-theme=dark] .slip:nth-child(2) { background-color: #14503d; box-shadow: inset 0 3px var(--gold) }
+    .slip:nth-child(2) h3 span,.slip:nth-child(2) dl div:last-child dd { color: #ffd184 }
+    .slip:nth-child(2) dl div:last-child dd { font-weight: 750 }
+    .caption { color: var(--soft); font-size: .9rem; line-height: 1.45 }
+    .pay .caption.center { margin: 0 auto 2rem }
+    .pay .links { margin-top: 1rem }
+    .center .links { justify-content: center }
+    #prsi { padding-top: clamp(2.4rem,4vw,4rem); margin: clamp(2.4rem,4vw,4rem) auto 0; max-width: 70rem; border-top: 1px solid var(--control); align-items: center }
+    #prsi h3 { font-size: clamp(1.75rem,2.7vw,2.55rem) }
+    table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; text-align: left }
+    .prsi { font-size: clamp(.86rem,1.45vw,1rem); color: var(--ink); margin-bottom: .95rem }
+    .prsi th,.prsi td { text-align: right; padding: .62rem clamp(.35rem,1.1vw,.95rem); border-bottom: 1px solid var(--line) }
+    .prsi th:first-child { text-align: left }
+    .prsi tbody th { font-weight: 500 }
+    .prsi tr:nth-child(2) > * { background: var(--surface); font-weight: 700 }
+    .prsi tr:nth-child(2) th { box-shadow: inset 3px 0 var(--gold) }
+    .examples,.charts { margin-top: clamp(1.65rem,3.25vw,3rem) }
+    .examples article { display: flex; flex-direction: column; padding: clamp(1.2rem,2.15vw,2rem); background: var(--surface); border-radius: 1rem; border: 1px solid var(--line) }
+    .examples h3 { text-wrap: pretty; margin-block: 1.25rem .2rem }
+    .examples .icon { width: 2.25rem; height: 2.25rem; color: var(--link) }
+    .examples .answer { margin-block: 1.25rem; padding: 1rem; border-radius: .55rem; background: var(--wash); color: var(--ink); font-size: .94rem }
+    .answer div+div { margin-top: .55rem }
+    .quotes blockquote { font: 1.14rem/1.3 var(--serif); text-wrap: pretty }
+    .quotes blockquote+blockquote { font-style: italic; margin-top: .45rem }
+    .examples .caption { margin-top: auto; padding-top: 1.45rem }
+    .examples .links { margin-top: .75rem; align-self: start; gap: .35rem .9rem }
+    @media (min-width: 43rem) {
+      #prsi > div { grid-column: span 6 }
+      #prsi > div:first-child { padding-right: var(--gutter) }
+    }
+    @media (min-width: 43rem) and (max-width: 61.99rem) {
+      .slip dl div:last-child { display: grid; text-align: left }
+      .slip dl div { font-size: .86rem }
+      .slip h3 { display: grid; text-align: left }
+      .examples article { grid-template-columns: repeat(2,1fr); column-gap: 2rem; display: grid; align-content: start; align-items: start }
+      .examples h3 { margin-top: .75rem }
+      .examples article > * { grid-column: 1 }
+      .examples .comparison { grid-column: 2; grid-row: 1/span 5; align-self: center }
+      .examples .answer { margin-top: 0 }
+    }
+    @media (min-width: 62rem) {
+      .examples article { grid-column: span 4; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0 }
+      .examples .caption { align-self: end }
+    }
+
+    /* Coverage plates */
+    #coverage,footer {
+      background: #0b3b2e var(--texture); color: #eff6ed;
+      --ink: #fff9eb; --link: #ffe1a4; --line: #ffffff47; --control: #8db4a2;
+      --chart: #a7dfbd; --focus: var(--gold); --soft: #d3e2d9; --pending: #ccc9ff; --repeal: var(--gold)
+    }
+    [data-theme=dark] :is(#coverage,footer) { background-color: #052d23 }
+    #coverage .intro { max-width: 60ch; color: var(--soft) }
+    .charts { border-block: 1px solid var(--line); padding-block: 2.5rem; row-gap: 2.6rem }
+    .charts h3 { font-weight: 450; text-wrap: pretty; font-size: clamp(1.45rem,2vw,1.9rem) }
+    .charts figcaption { margin-top: 1rem; color: var(--soft); font-size: .92rem }
+    .overview { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem }
+    .map,.bars { list-style: none; padding: 0; font-variant-numeric: tabular-nums }
+    .map { display: grid; grid-template-columns: repeat(7,1fr); gap: .32rem; margin-block: 1.5rem 1.15rem }
+    .map li,.map-key span::before { border: 1px solid var(--control); border-radius: .25rem }
+    .map li { text-align: center; padding: .36rem 0; font-size: .9rem }
+    .map .modelled,.map-key span:first-child::before { background: var(--chart); color: #082f24; border-color: var(--chart); font-weight: 750 }
+    .map-key,.map-key span,.status-key span { display: flex; align-items: center; gap: .55rem; font-size: .96rem }
+    .map-key { gap: .45rem 1.35rem; flex-wrap: wrap }
+    .map-key span::before,.status-key span::before { display: block; content: ""; width: .9rem; height: .9rem; flex: none }
+    .status-bar { display: grid; height: 2.25rem; margin-block: 1.6rem 1rem }
+    .status-bar i,.status-key span::before { background: var(--chart) }
+    .status-bar i:nth-child(2),.status-key span:nth-child(2)::before { background: repeating-linear-gradient(-45deg,var(--repeal) 0 3px,#b47018 3px 4px) }
+    .status-bar i:last-child,.status-key span:last-child::before { background: var(--pending); box-shadow: -2px 0 #0b3b2e }
+    .status-key span { padding-block: .44rem }
+    .status-key b { margin-left: auto; font-variant-numeric: tabular-nums }
+    .bars { margin-top: 1.6rem; font-size: .94rem }
+    .bars li+li { margin-top: .75rem }
+    .bars div { padding-right: 2.2rem; white-space: nowrap; display: flex; gap: .6rem; align-items: center; font-weight: 700 }
+    .bars i { background: var(--chart); height: .68rem; flex: none; border-radius: 0 2px 2px 0 }
+    .lead { padding-top: 2.5rem }
+    .lead a { display: inline-block; margin-top: 1rem; font-weight: 600 }
+    @media (min-width: 35rem) {
+      .map { grid-template-columns: repeat(13,minmax(0,1fr)) }
+      .bars li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; align-items: center; line-height: 1.35 }
+      .bars li+li { margin-top: .95rem }
+    }
+    @media (min-width: 58rem) {
+      .charts > * { grid-column: span 6 }
+      .charts { column-gap: var(--gutter); padding-block: 3.2rem }
+      .overview { padding-right: var(--gutter) }
+      .lead { display: grid; align-items: center; grid-template-columns: 3fr 6fr auto; gap: var(--gutter); padding-top: 3.25rem }
+      .lead p,.lead a { margin: 0 }
+    }
+    @media (min-width: 58rem) and (max-width: 68rem) {
+      .map { grid-template-columns: repeat(9,1fr) }
+    }
+
+    /* Evidence */
+    .tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin-block: 2.2rem 1.5rem }
+    .tab { font-size: clamp(.85rem,1.22vw,1rem); padding: .75rem .4rem; border-color: var(--line); background: transparent }
+    .tab[aria-selected=true],.tab[aria-selected=true]:hover { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+    .panel > p { max-width: 100% }
+    .filters { display: grid; gap: .4rem .9rem; margin-block: 1.45rem 1rem; font-size: .95rem }
+    .filters label { font-weight: 640; color: var(--ink) }
+    .filters select,.filters input { width: 100%; padding-inline: .75rem; margin-bottom: .3rem; font-size: 1rem }
+    .filters a { font-weight: 600; justify-self: start; padding-block: .5rem }
+    input::placeholder { color: var(--soft); opacity: 1 }
+    .panel h3 { margin-top: 2.4rem }
+    .bill-counts { margin-block: .65rem 1.25rem; color: var(--soft) }
+    .badge { display: inline-block; font-size: .85rem; font-weight: 650; background: var(--wash); color: var(--ink); border-radius: .25rem; padding: .1rem .42rem }
+    .panel table { font-size: .96rem; line-height: 1.45; margin-top: 1.4rem }
+    .panel thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden }
+    .panel :is(table,tbody,tr,td) { display: block }
+    .panel tr { padding: .9rem 1rem; background: var(--surface); border-radius: .65rem; border: 1px solid var(--line); margin-bottom: .8rem }
+    .panel td { padding-block: .4rem }
+    .panel td::before { display: block; content: attr(data-label); font-weight: 700; font-size: .85rem; color: var(--soft); margin-bottom: .1rem }
+    .panel td a { font-weight: 610 }
+    .panel td:first-child a { font-size: 1rem }
+    .excerpt,td small:not(.badge) { display: block; margin-top: .4rem; font-size: .91rem; color: var(--soft) }
+    .panel td code { display: block; font-size: .85rem; padding-top: .5rem }
+    .pager { display: flex; justify-content: flex-end; align-items: center; gap: .65rem; flex-wrap: wrap; margin-top: 1.3rem; font-size: .94rem }
+    .pager span { margin-right: auto }
+    .pager select { padding: .45rem .55rem }
+    @media (max-width: 34.99rem) {
+      .pager span { width: 100% }
+      .pager { justify-content: flex-start }
+      .pager button { padding: .5rem .68rem }
+    }
+    @media (min-width: 35rem) {
+      .panel td { display: grid; grid-template-columns: min(32%, 8rem) minmax(0,1fr); column-gap: .6rem }
+      .filters { grid-template-columns: minmax(0, 26rem) }
+      :is(#faults,#bills) .filters { grid-template-columns: minmax(12rem,1fr) minmax(0,2fr) }
+      .filters label { grid-row: 1 }
+      .filters input,.filters select { grid-row: 2 }
+      .filters a { grid-column: 1/-1 }
+      .tabs { grid-template-columns: repeat(3,minmax(0,1fr)) }
+    }
+    @media (min-width: 48rem) {
+      .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0; border-bottom: 1px solid var(--line) }
+      .tab { padding-block: 1rem; border: 0; border-radius: 0; border-bottom: 3px solid transparent }
+      .tab[aria-selected=true],.tab[aria-selected=true]:hover { background: transparent; color: var(--link); border-bottom-color: var(--link) }
+      :is(#faults,#bills) .filters { grid-template-columns: minmax(15rem,17rem) minmax(0,1fr) auto; align-items: center }
+      .filters a { grid-column: 3; grid-row: 2; justify-self: end; padding-inline: .65rem }
+    }
+    @media (min-width: 56rem) {
+      .panel table { display: table; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden }
+      .panel thead { display: table-header-group; position: static; clip-path: none; width: auto; height: auto }
+      .panel tbody { display: table-row-group }
+      .panel tr { display: table-row }
+      .panel :is(td,th) { display: table-cell; padding: 1.05rem; vertical-align: top; min-width: 6rem }
+      .panel th { background: var(--wash); color: var(--ink); font-weight: 650 }
+      .panel td { border-top: 1px solid var(--line) }
+      .panel td::before { display: none }
+      .panel td:has(details) { width: 19% }
+      .panel tbody tr:hover { background: var(--paper) }
+      #faults-table { table-layout: fixed }
+      #faults th:nth-child(1) { width: 21% }
+      #faults th:nth-child(2) { width: 23% }
+      #faults th:nth-child(3) { width: 16% }
+    }
+
+    /* Reading notes and source */
+    #why { background: var(--wash) var(--texture) }
+    .reasons { display: grid; gap: 1.6rem }
+    .reasons > div { padding-top: 1.6rem; border-top: 1px solid var(--line) }
+    #method { border-bottom: 1px solid var(--line); padding-block: clamp(1.75rem,4vw,3rem) }
+    #method > summary { font: 480 clamp(1.6rem,2.7vw,2.4rem)/1.2 var(--serif); color: var(--ink); letter-spacing: -.025em; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none }
+    #method > summary::-webkit-details-marker { display: none }
+    #method > summary::after { content: "+"; font: 350 2rem/1 var(--sans) }
+    #method[open] > summary::after { content: "−" }
+    .limits { margin-block: 1.7rem 2.6rem; max-width: 78ch; padding-left: 1.25rem }
+    .limits li+li { margin-top: .6rem }
+    .method { display: grid; gap: 2rem 4rem }
+    .counts { margin-block: .8rem; font-variant-numeric: tabular-nums }
+    .counts div { border-bottom: 1px solid var(--line); padding-block: .55rem; flex-wrap: nowrap; gap: 1.25rem }
+    .counts dd { flex: none }
+    #source .button { margin-top: 1.65rem }
+    pre { white-space: pre-wrap; margin: 1.15rem 0; padding: 1.15rem; background: #082d24; border: 1px solid #5b8074; border-radius: .7rem; color: #ffda96; font-size: clamp(.91rem,1.1vw,1rem) }
+    footer { padding-block: 2.3rem }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .94rem }
+    footer .out { align-self: center }
+    @media (min-width: 48rem) {
+      #why .grid > div:first-child,#source > div:first-child { grid-column: span 5 }
+      .reasons,#source > div+div { grid-column: 7/-1 }
+      .reasons > div:first-child { border: 0; padding-top: 0 }
+      .method { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    }
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to main content</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="book-mark" viewBox="0 0 42 38">
+        <path fill="currentColor" d="M1 7q11 0 19 7v21Q12 28 1 28zm40 0q-11 0-19 7v21q8-7 19-7z"/>
+        <path stroke="var(--paper)" stroke-width="1.5" fill="none" d="M5 11q8 1 12 5m-12 0q8 1 12 5m-12 0q8 1 12 5"/>
+        <path fill="#f2b24c" d="M26 10q4-3 10-5v16l-5-1-5 5z"/>
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="north-east" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    </defs>
+  </svg>
   <header>
     <div class="wrap">
-      <a href="#top" class="brand">
-        <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M18 10Q12 5 2 6v22q10-1 16 3 6-4 16-3V6Q24 5 18 10v21"/><path d="m8 17 6 1m-6 4 6 1m9-7 3 3 5-7"/></svg>
-        Irish law in Lean
-      </a>
-      <nav aria-label="Report">
-        <a href="#findings">Findings</a><a href="#examples">Examples</a><a href="#coverage">Coverage</a><a href="#evidence">Evidence</a><a href="#method">Method</a>
+      <a href="#top" class="brand"><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#book-mark"/></svg>Irish law in Lean</a>
+      <nav id="nav" aria-label="Report">
+        <a href="#findings">Findings</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#method">Method</a>
+        <a class="out" href="https://github.com/SeanC818/lean-irish-law">GitHub <svg class="icon" aria-hidden="true"><use href="#north-east"/></svg></a>
       </nav>
-      <button id="theme" type="button" aria-label="Change colour scheme">
-        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
-          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
-        </svg>
-      </button>
+      <div class="controls">
+        <a class="out" href="https://github.com/SeanC818/lean-irish-law">GitHub <svg class="icon" aria-hidden="true"><use href="#north-east"/></svg></a>
+        <button id="theme" type="button" aria-label="Change colour scheme">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+            <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+          </svg>
+        </button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="open-menu" d="M3 6h18M3 12h18M3 18h18"/><path class="close-menu" d="M5 5 19 19M5 19 19 5"/></svg>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="notice"><div class="wrap">Independent project. Not a government website.</div></div>
   <main id="main">
-    <div class="hero">
-      <div class="wrap">
-        <h1>Irish law as <span>open-source code</span></h1>
-        <p>Lean checks proofs about selected Irish laws, including rules from {{constitution_articles_formalized_in_lean}} of {{constitution_articles_indexed}} constitutional articles. We also checked cross-references across {{revised_acts_ingested}} Revised Acts.</p>
-        <div class="actions">
-          <a class="cta" href="#findings">See what we found <span aria-hidden="true">↓</span></a>
-          <a class="repo" href="https://github.com/SeanC818/lean-irish-law">Read the code on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="translation">
-          <figcaption class="visually-hidden">The presidential age requirement in the Irish text and in Lean</figcaption>
-          <div class="law">
-            <div class="kicker">The Constitution</div>
-            <blockquote lang="ga">“{{age_ga}}”</blockquote>
-            <blockquote class="english">“{{age_en}}”</blockquote>
-            <a href="#presidency">Article 12.4.1°</a>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap grid">
+        <div class="pitch">
+          <h1 id="headline">Irish law as<br>open-source code</h1>
+          <p>We turn parts of Irish law into rules anyone can test, down to the last cent.</p>
+          <div class="actions">
+            <a class="button" href="#findings">See the findings <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
+            <a class="out" href="#how">How it works</a>
           </div>
-          <div class="code">
-            <div class="kicker">The Lean rule</div>
-            <pre><code>{{age_code}}</code></pre>
-            <a href="{{age_rule}}">Presidential age rule</a>
+          <small class="independent">Independent project. Not a government website.</small>
+        </div>
+        <figure class="book">
+          <figcaption class="visually-hidden">The presidential age requirement in the Irish and English texts of the Constitution, followed by the age test in Lean.</figcaption>
+          <div class="cover">
+            <i aria-hidden="true" class="ribbon"></i>
+            <div class="foil">Article 12.4.1°</div>
+            <blockquote lang="ga">{{age_ga}}</blockquote>
+            <blockquote class="english">{{age_en}}</blockquote>
+            <svg class="join" aria-hidden="true" viewBox="0 0 280 38" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path pathLength="1" d="M8 3Q8 14 21 14H121Q140 14 140 32M272 3Q272 14 259 14H159Q140 14 140 32"/>
+              <circle cx="8" cy="3" r="2" fill="currentColor"/><circle cx="272" cy="3" r="2" fill="currentColor"/>
+              <path d="m134 27 6 7 6-7" pathLength="1"/>
+            </svg>
+            <a class="formula" href="{{age_rule}}" aria-label="{{age_code}}. View the Lean rule for 35 or more completed years on GitHub"><code>{{age_code}}</code><svg aria-hidden="true" class="icon"><use href="#check"/></svg></a>
           </div>
         </figure>
       </div>
-    </div>
-    <div class="wrap">
-      <section class="findings" id="findings" aria-labelledby="findings-h">
-        <h2 class="visually-hidden" id="findings-h">What we found</h2>
-        <article class="finding">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7l21-4v7M4 10h24v17H4z"/><path d="M28 15h-7a3.5 3.5 0 0 0 0 7h7"/><circle cx="22" cy="18.5" r=".7"/></svg>
-          <h3><a href="#prsi">One cent over €352 a week</a></h3>
-          <p>At October 2026 rates, that extra cent leaves a Class A employee {{weekly_loss}} worse off after PRSI.</p>
-        </article>
-        <article class="finding">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28H5V4h15l5 5v4M18 4v7h7M10 12h4m-4 5h4"/><circle cx="21" cy="21" r="6"/><path d="m25.5 25.5 4 4"/></svg>
-          <h3><a href="#evidence" data-panel="crossact">Section 61 or section 6I?</a></h3>
-          <p>Section 8J of the Consumer Credit Act 1995 cites a rule about coins for an annual report.</p>
-        </article>
-        <article class="finding">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 18a6 6 0 0 1 0-8l5-5a6.4 6.4 0 0 1 9 9l-5 5M19 14a6 6 0 0 1 0 8l-5 5a6.4 6.4 0 0 1-9-9l5-5"/></svg>
-          <h3><a href="#evidence" data-panel="faults">{{flagged_two_endpoint_repealed_candidates}} references to repealed sections</a></h3>
-          <p>These references come from sections still in force and need individual review.</p>
-        </article>
-      </section>
-      <section id="examples" class="block">
-        <h2>Worked examples</h2>
-        <p>Fictional workers. Figures calculated in Lean.</p>
-        <div class="examples">
-          <article class="case" id="usc">
-            <h3>Why does Ben take home less?</h3>
-            {{usc_table}}
-            <p>Above €13,000, <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">USC applies to all earnings</a> under section 531AM(2) of the Taxes Consolidation Act 1997.</p>
-            <p class="links"><a href="{{usc_proof}}">€1 rise</a><a href="{{recovery_proof}}">Break-even proof</a></p>
-          </article>
-          <article class="case" id="prsi">
-            <h3>What does a one-cent rise cost?</h3>
-            {{prsi_table}}
-            <p>Above €352, the 4.35% Class A rate applies to all pay before credits (Social Welfare Consolidation Act 2005, section 13).</p>
-            <p class="links"><a href="{{prsi_proof}}">{{weekly_loss}} weekly loss · {{annual_loss}} over 52 weeks</a><a href="{{credit_proof}}">€377 example</a></p>
-          </article>
-          <article class="case leave" id="leave">
-            <h3>Can one extra hour earn a week of leave?</h3>
-            {{leave_table}}
-            <p>At 1,365 hours both get four weeks, but the part-timer already qualifies under the 8% rule (Organisation of Working Time Act 1997, section 19).</p>
-            <p class="links"><a href="{{months_proof}}">Full-time proof</a><a href="{{leave_proof}}">Part-time proof</a></p>
-          </article>
-          <article class="case" id="presidency">
-            <h3>Is 34 old enough to be President?</h3>
-            <div class="quotes">
-              <div><b>Irish</b><blockquote lang="ga">“{{age_ga_phrase}}”</blockquote></div>
-              <div><b>English</b><blockquote>“{{age_en_phrase}}”</blockquote></div>
-            </div>
-            <p>The Irish text requires 35 completed years and prevails in a conflict (Articles 12.4.1° and 25.5.4°).</p>
-            <p class="links"><a href="{{age_proof}}">Age proof</a></p>
-          </article>
-          <article class="case" id="referendum">
-            <h3>Can a Bill pass with 90% voting No?</h3>
-            <p>Hypothetical vote · 3 million registered, 900,000 No, 100,000 Yes.</p>
-            <p><strong>Amendment rejected.</strong> A Yes majority is required (Article 47.1).</p>
-            <p><strong>Ordinary Bill approved.</strong> No reached 30% of the register, 100,000 votes short of one third (Articles 27 and 47.2).</p>
-            <p class="links"><a href="{{vote_proof}}">Referendum proof</a></p>
-          </article>
+
+      <!-- A coastal engraving. Reused hatch patterns follow the cuts in the cliffs. -->
+      <svg class="land" aria-hidden="true" viewBox="0 0 1440 228" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <pattern id="crags" width="23" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-11)">
+            <path opacity=".58" d="M1 0v9m0 5v14M5 1l.5 19M9 10v17M12 3v13m0 3v4M16 0v6m0 3v19m3-20v17M22 0v6"/>
+            <path opacity=".36" d="M3 10v12M8 1v5M14 2v9m4 8v8M21 7v9"/>
+          </pattern>
+          <pattern id="grass" width="29" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+            <path d="M0 1h16m5 0h8M3 4h6m4 0h9M0 7h3m5 0h15m3 0h3" opacity=".58"/>
+          </pattern>
+          <pattern id="sea" width="168" height="26" patternUnits="userSpaceOnUse">
+            <path opacity=".34" d="M14 1h38m12 0h6m14 4h44M5 7h9m11 1h34m9 0h11m42 2h34M3 13h26m28 0h42m4 0h8m-99 4h7m11 1h24m11-1h17m13 2h52m-31 4h36m6-7h9M0 24h38m17-2h10m8 1h21"/>
+          </pattern>
+          <linearGradient id="tide" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".07"/><stop offset="1" stop-color="currentColor" stop-opacity=".19"/></linearGradient>
+          <path id="gull" d="M0 0q7-2 12 4 3-7 14-7-10 2-13 9Q7 1 0 0Z" fill="currentColor" stroke-width=".7"/>
+          <path id="stack" d="m461 193 8-9 5-28 3-1 6-27 4-2 6 20 4 1 5 36 7 5 4 6Z"/>
+          <path id="near" d="M-5 94Q52 106 88 122l49 9 33 4 9 10 28 3 10 5 65 6 1 13 14 3 3 15 15 11 33 7-15 5H-5Z"/>
+          <path id="headland" d="m1445 82-41 22-41 2-12 11-27 8-30 4-21 7-55 1-25 7-15 2-4 18-21 1-5 19-23 3-12 4-41 4-40 12 3 9h410Z"/>
+        </defs>
+        <g opacity=".85">
+          <circle cx="632" cy="143" r="49" fill="#f2b24c" fill-opacity=".7" stroke="none"/>
+          <g opacity=".46" fill="var(--paper)">
+            <path d="M-4 120c90-46 171-9 215-3 33 4 48-5 77-1 50 7 98 18 153 38l54 4 14 18H-4Z"/>
+            <path d="m360 178 107-20 21-1 36-9 13 1 28-5 97 14 42-11 14-1 42-13 33 2 50-16 40 7 54-19 81 13 18-2 51 9 135-29 236 28v53Z"/>
+            <path fill="url(#grass)" d="m360 178 107-20 21-1 36-9 13 1 28-5 97 14 42-11 14-1 42-13 33 2 50-16 40 7 54-19 81 13 18-2 51 9 135-29 236 28v53Z"/>
+            <path d="M586 178q88-21 184-11 85-24 164-25l107-7q94-20 132-28l105-8 177-12v93Z"/>
+          </g>
+          <path d="M0 177h1440v51H0z" fill="var(--paper)" stroke="none"/>
+          <path d="M0 177h1440v51H0z" fill="url(#tide)"/>
+          <path d="M0 177h1440v51H0z" fill="url(#sea)" stroke="none"/>
+          <path d="M575 180h93m-64 4h50m-72 3h42m7 1h46m-65 3h36m-60 5h26m8 1h21m-32 6h34m-16 7h29m-65 5h40" stroke="#f2b24c" opacity=".65" stroke-width="2"/>
+          <g opacity=".65">
+            <path fill="var(--paper)" d="M0 65q64-1 98 8l51 5 63 17 74 5 57 16 67 18 2 9 18 3 2 16 6 8 21 5-3 6H0Z"/>
+            <path fill="url(#crags)" d="m0 85 167 6 48 10 82 15 20-2 32 12 13 10 48-2 2 9 18 3 2 16 6 8 21 5-3 6H0Z"/>
+            <path fill="url(#grass)" d="M0 65q64-1 98 8l51 5 63 17 74 5 57 16 67 18-48 2-13-10-32-12-20 2-82-15-48-10L0 85Z"/>
+          </g>
+          <use href="#stack" fill="var(--paper)"/><use href="#stack" fill="url(#crags)"/>
+          <path d="m485 131-10 53m14-46 4 29-8 21m8-31 3 24m-27 10h10m-15 6h53m-28 3h27m-62-8h-51"/>
+          <g>
+            <path fill="var(--paper)" d="M-4 54Q45 57 62 68l51 8 15 8 22 3 36 13 50 9 59 3 49 12 1 14 16 3 4 29 11 11 21 4 8 6-49 5H-4Z"/>
+            <path fill="url(#crags)" d="M-4 84q70-11 114 4l46 14 32 6 19 13 52 3 29-6 28 11 28-5 1 14 16 3 4 29 11 11 21 4 8 6-49 5H-4Z"/>
+            <path fill="url(#grass)" d="M-4 54Q45 57 62 68l51 8 15 8 22 3 36 13 50 9 59 3 49 12-28 5-28-11-29 6-52-3-19-13-32-6-46-14Q66 73-4 84Z"/>
+            <path d="m316 131-7 28-8 14m22-40-4 20m12-21-1 18 6 24 1 15m5-45 3 15-1 16 9 7m7-39-5 23 10 16m-77-61-5 23m-40-16-3 20m-56-35-2 15m111 54 18 9 29 3 20-2 42-1"/>
+          </g>
+          <use href="#near" fill="var(--paper)"/><use href="#near" fill="url(#crags)"/>
+          <path fill="url(#grass)" d="M-5 94Q52 106 88 122l49 9 33 4 9 10 28 3 10 5 65 6-55 8-19-7-46 4-30-13-89-5-48-10Z"/>
+          <path d="m33 145-6 32-16 21m40-46-9 20-1 27m89-44-11 28m45-14-6 26-9 10m57-40-6 13-4 27m28-36 5 15 15 18m10-37 12 15 6 23m7-32 7 22 11 6M-3 197l37-6 17 8 50-11 63 20 40 4 24-5 18 7h50l37 8H-3Z" fill="currentColor" opacity=".47"/>
+          <path fill="var(--paper)" d="M118 79V58l-2-2v-8h4v4h5v-4h5v4h5v-4h5v8l-2 2v29zm20-16h10v-4h5v28h-15Z"/>
+          <path d="M118 57h20m-18 2h16m-13 5v4m9-4v4m11 2v5m-16-2v7m-6-9v7m13-5v9m16-13v13M98 76l40 11 31 5" stroke-width="2"/>
+          <use href="#headland" fill="var(--paper)"/><use href="#headland" fill="url(#crags)"/>
+          <path fill="url(#grass)" d="m1445 82-41 22-41 2-12 11-27 8-30 4-21 7-55 1-25 7-15 2 40 9 59-4 68-14 40-12 60-9Z"/>
+          <path d="m1194 151 4 18-7 9m26-21-4 23-19 11m83-36 7 13-13 26m90-55-3 21 27 9m-64-23-8 25-16 8m-59-18 2 16-7 8-17 8m-53-24 9 10-6 9m-32 2 34 3 34-4m-98 13 52-3"/>
+          <g transform="translate(43 -6)"><path fill="var(--paper)" d="m1294 129 6-51-3-5h22l-3 5 5 48zM1301 73V61h14v12zm-3-12 10-8 10 8zm10-8v-6m12 74v-16h17l6 8v8z"/>
+          <path d="m1302 82-3 40m3-60v10m4-10v10m5-10v10m-10 6h15m-9 9v5m2 19v11m13-10h19m-13 3v4" stroke-width="2"/></g>
+          <path fill="var(--paper)" d="m1443 152-29 7-19-4-31 12-72 13-27 1-18 12-24 3-16 11-68-2-15 8-33 4-24 11h376Z"/>
+          <path fill="url(#grass)" d="m1443 152-29 7-19-4-31 12-72 13-27 1-18 12-24 3-16 11-68-2-15 8-33 4-24 11h376Z"/>
+          <path d="M0 220h244m36 4h109m-69-5h22m70-28h18m-70 9h75m-97 5h16m649 9h111m-135-5h46m-11 14h41M305 217h89m62 1h47"/>
+          <use href="#gull" transform="translate(378 67) rotate(10)"/><use href="#gull" transform="translate(429 42) scale(.83) rotate(-12)"/>
+          <use href="#gull" transform="translate(466 74) scale(.57)"/><use href="#gull" transform="translate(1240 85) scale(.7)"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="block wrap" id="how">
+      <h2 class="center">What does that mean?</h2>
+      <ol class="steps grid">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 160 110">
+            <g transform="rotate(-8 76 54)">
+              <path class="shade" d="M37 18h73v81H37z"/>
+              <path class="sheet" d="M44 11h56l16 16v66H44Z"/>
+              <path class="yellow" d="M99 11v17h17Z"/>
+              <path d="M57 27h25m-25 9h33m-33 9h47M57 65h44m-44 9h25m8 0h10"/>
+              <path stroke="#f2b24c" stroke-width="8" stroke-linecap="square" d="M59 55h37"/><path d="M57 55h41"/>
+            </g>
+            <g transform="rotate(32 111 71)">
+              <path class="yellow" d="M108 38h9v50l-4.5 13-4.5-13Z"/>
+              <path d="M108 46h9m-9 42h9m-4-42v42"/>
+            </g>
+          </svg>
+          <div><h3>Read the law</h3><p>Start with a question. How old must a citizen be to run for President?</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 160 110">
+            <path class="shade" d="M36 21h97v76H36z"/>
+            <rect class="sheet" x="29" y="13" width="97" height="76" rx="5"/>
+            <path d="M29 30h97M39 21h2m5 0h2m5 0h2" stroke-width="2.6"/>
+            <path d="M65 45 50 58l15 13m26-26 15 13-15 13" stroke-width="3.3"/>
+            <path stroke="#f2b24c" stroke-width="5" d="M83 42 73 74"/>
+            <path class="yellow" d="M126 65q2 13 14 15-12 1-14 14-2-13-14-14 12-2 14-15Z"/>
+          </svg>
+          <div><h3>Write a rule</h3><p>We use a language called Lean to capture the Irish wording. The test asks if you’ve turned 35.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 160 110">
+            <path class="shade" d="M48 22h68v77H48z"/>
+            <rect class="sheet" x="41" y="14" width="68" height="79" rx="3"/>
+            <path d="M67 33h28m-28 17h28M67 67h12M53 80h20M51 31l4 4 6-7m-10 20 4 4 6-7m-10 20 4 4 6-7"/>
+            <circle class="yellow" cx="106" cy="76" r="23"/><circle cx="106" cy="76" r="18" stroke-width="1"/>
+            <path stroke-width="3" d="m97 76 6 6 12-13"/>
+          </svg>
+          <div><h3>Check every case</h3><p>A computer checks the logic of a proof that covers every possible age under the rule.</p></div>
+        </li>
+      </ol>
+      <figure id="demo" data-available="{{has_demo}}" hidden>
+        <template id="demo-player">
+          <video controls playsinline preload="metadata" aria-label="Irish law in Lean demonstration" poster="media/demo-poster.jpg" src="media/demo.mp4"></video>
+        </template>
+      </figure>
+    </section>
+
+    <section id="findings" class="pay block">
+      <div class="wrap">
+        <div class="center" id="usc">
+          <h2>The €1 pay rise that costs {{usc_loss}}</h2>
+          <p class="intro">Ben earns just €1 more than Aoife. That takes him over the €13,000 exemption, so the Universal Social Charge (USC) applies to his entire income.</p>
         </div>
-      </section>
-      <section id="coverage" class="block">
-        <h2>What did we check?</h2>
-        <div class="charts">
-          <figure>
-            <h3>Which articles have rules in Lean?</h3>
-            <p class="visually-hidden">Articles with rules in Lean are {{article_list}}. All other articles are indexed only.</p>
-            <ol class="map" aria-hidden="true">{{article_cells}}</ol>
-            <div class="map-key"><span>Rules in Lean ({{constitution_articles_formalized_in_lean}})</span><span>Indexed only ({{indexed_only}})</span></div>
-            <figcaption>Coverage may be as little as one clause.</figcaption>
-          </figure>
-          <figure>
-            <h3>How many sections are in force?</h3>
-            <p class="visually-hidden">{{in_force}} sections are in force, {{revised_repealed_sections}} are repealed and {{revised_uncommenced_sections}} have yet to come into force.</p>
-            <div class="status-chart" aria-hidden="true">
-              <div class="status-bar" style="grid-template-columns:{{status_widths}}"><i></i><i></i><i></i></div>
-              <div class="status-key">
-                <span>In force <b>{{in_force}}</b></span>
-                <span>Repealed <b>{{revised_repealed_sections}}</b></span>
-                <span>Yet to start <b>{{revised_uncommenced_sections}}</b></span>
-              </div>
+        <div class="slips grid" role="group" aria-label="Annual payslips for three fictional employees, standard USC rates for 2026">{{usc_slips}}</div>
+        <p class="caption center">Annual pay for three fictional employees. Standard 2026 USC rates only.</p>
+        <div class="center">
+          <p class="intro">Ben pays <strong>{{usc_charge}}</strong> in USC. To take home as much as Aoife, he’d need to earn at least <strong>{{break_even}}</strong> under the model’s rounding rules.</p>
+          <div class="links">
+            <a href="https://www.revenue.ie/en/jobs-and-pensions/usc/calculating-usc.aspx">Revenue’s USC rules</a>
+            <a href="{{usc_proof}}">€1 pay rise proof</a><a href="{{recovery_proof}}">Break-even proof</a>
+          </div>
+        </div>
+        <article class="grid" id="prsi">
+          <div>
+            <h3>A cent more can cost {{weekly_loss}} a week</h3>
+            <p>Going from €352.00 to €352.01 a week triggers employee social insurance (PRSI). The Class A rate applies to all reckonable earnings before credits. Hold the October 2026 rate of 4.35% for 52 weeks and the loss comes to <strong>{{annual_loss}}</strong>.</p>
+            <div class="links"><a href="{{prsi_proof}}">One-cent proof</a><a href="{{credit_proof}}">€377 example</a></div>
+          </div>
+          <div>
+            <table class="prsi">
+              <caption class="visually-hidden">Weekly employee PRSI at the October 2026 Class A rate</caption>
+              <thead><tr><th scope="col">Gross pay</th><th scope="col">PRSI</th><th scope="col">After PRSI</th></tr></thead>
+              <tbody>{{prsi_rows}}</tbody>
+            </table>
+            <p class="caption">At €377 the model matches the <a href="https://www.gov.ie/en/department-of-social-protection/collections/prsi-contribution-rates-and-user-guide-sw14/">Department’s example</a> of {{prsi_example}}.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block" id="examples">
+      <h2>Three more questions</h2>
+      <div class="grid examples">
+        <article id="leave">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="22" rx="3"/><path d="M10 4v6m12-6v6M4 13h24m-18 5h1m4 0h1m4 0h1M10 23h1m4 0h1"/><path d="M20 23h2" stroke="var(--ochre)" stroke-width="3"/></svg>
+          <h3>Can one hour earn a week of leave?</h3>
+          <p>A part-year employee works a 40-hour week in the same job, with nine months of at least 117 hours.</p>
+          <div class="comparison">
+            <dl class="answer">
+              <div><dt>1,364 hours worked</dt><dd>{{leave_before}}h leave</dd></div>
+              <div><dt>1,365 hours worked</dt><dd>{{leave_after}}h leave</dd></div>
+            </dl>
+            <p>A steady 26¼-hour week gives {{leave_steady}} hours of leave either way. The 8% rule already gives four weeks.</p>
+          </div>
+          <p class="caption">Organisation of Working Time Act 1997, section 19</p>
+          <div class="links"><a href="{{months_proof}}">40-hour proof</a><a href="{{leave_proof}}">26¼-hour proof</a></div>
+        </article>
+        <article id="presidency">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 32 32"><path d="M3 5q8-1 13 3 5-4 13-3v21q-8-1-13 3-5-4-13-3zm13 3v21M7 11l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/><path stroke="var(--ochre)" d="m20 22 5-1"/></svg>
+          <h3>Is 34 old enough to be President?</h3>
+          <p>At 34, you’ve entered your 35th year. The English text could be read that way.</p>
+          <div class="comparison">
+            <div class="answer quotes">
+              <blockquote lang="ga">“{{age_ga_phrase}}”</blockquote>
+              <blockquote>“{{age_en_phrase}}”</blockquote>
             </div>
-            <figcaption>{{revised_body_sections_verified}} sections, excluding schedules.</figcaption>
-          </figure>
+            <p>The Irish text requires 35 completed years. It prevails when the texts conflict.</p>
+          </div>
+          <p class="caption">Constitution, Articles 12.4.1° and 25.5.4°</p>
+          <div class="links"><a href="{{age_proof}}">Age proof</a><a href="#evidence" data-panel="bilingual">Compare texts</a></div>
+        </article>
+        <article id="referendum">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 32 32"><path d="m6 16-3 5v8h26v-8l-3-5M3 21h26m-21-5h16M15 16l-6-6 9-9 9 9-6 6"/><path stroke="var(--ochre)" d="m15 9 2 2 4-4"/></svg>
+          <h3>Can a Bill pass with {{vote_share}} voting No?</h3>
+          <p>Imagine {{vote_register}} registered voters. Of those, {{vote_no}} vote No and {{vote_yes}} vote Yes.</p>
+          <div class="comparison">
+            <dl class="answer">
+              <div><dt>Amendment</dt><dd>Rejected</dd></div>
+              <div><dt>Ordinary Bill</dt><dd>Approved</dd></div>
+            </dl>
+            <p>An amendment needs a Yes majority. To block an ordinary Bill, the No majority must also reach a third of the register. Here it reaches {{register_share}}.</p>
+          </div>
+          <p class="caption">Constitution, Articles 27 and 47</p>
+          <div class="links"><a href="{{vote_proof}}">Referendum proof</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="coverage" class="block">
+      <div class="wrap">
+        <h2>How much law did we check?</h2>
+        <p class="intro">We wrote rules for {{constitution_articles_formalized_in_lean}} of the {{constitution_articles_indexed}} articles in the Constitution and checked references across {{revised_acts_ingested}} Revised Acts.</p>
+        <div class="charts grid">
+          <div class="overview">
+            <figure>
+              <h3>Which articles have rules in Lean?</h3>
+              <p class="visually-hidden">Articles with rules in Lean are {{article_list}}. All other articles are indexed only.</p>
+              <ol class="map" aria-hidden="true">{{article_cells}}</ol>
+              <div class="map-key"><span>Rules in Lean ({{constitution_articles_formalized_in_lean}})</span><span>Indexed only ({{indexed_only}})</span></div>
+              <figcaption>An article counts if we modelled at least one of its rules.</figcaption>
+            </figure>
+            <figure>
+              <h3>How many sections are in force?</h3>
+              <p class="visually-hidden">{{in_force}} sections are in force, {{revised_repealed_sections}} are repealed and {{revised_uncommenced_sections}} have yet to come into force.</p>
+              <div class="status-chart" aria-hidden="true">
+                <div class="status-bar" style="grid-template-columns:{{status_widths}}"><i></i><i></i><i></i></div>
+                <div class="status-key">
+                  <span>In force <b>{{in_force}}</b></span>
+                  <span>Repealed <b>{{revised_repealed_sections}}</b></span>
+                  <span>Uncommenced <b>{{revised_uncommenced_sections}}</b></span>
+                </div>
+              </div>
+              <figcaption>{{revised_body_sections_verified}} body sections at revision. Schedules are excluded.</figcaption>
+            </figure>
+          </div>
           <figure class="ranking">
             <h3>Which Acts cite repealed sections most often?</h3>
             <p class="visually-hidden">Cross-references to repealed sections by citing Act. {{candidate_list}}.</p>
             <ol class="bars" aria-hidden="true">{{candidate_bars}}</ol>
-            <figcaption><a href="#evidence" data-panel="faults">Candidate counts</a> · Ties for tenth included.</figcaption>
+            <figcaption><a href="#evidence" data-panel="faults" data-family="repeals">All {{flagged_two_endpoint_repealed_candidates}} references</a> counted by citing Act, within and between Acts. Ties for tenth place included.</figcaption>
           </figure>
         </div>
-      </section>
-      <section class="block" id="why">
-        <h2>Why law as code?</h2>
-        <p>Check assumptions, flag possible errors and test Bills before enactment. See also <a href="https://book.catala-lang.org/en/index.html">Catala</a>.</p>
-      </section>
-      <section id="evidence" class="block">
-        <h2>Explore the evidence</h2>
-        <div class="tabs" role="tablist" aria-label="Evidence">
-          <button role="tab" class="tab active" aria-controls="faults" aria-selected="true">Candidates ({{flagged_candidates_total}})</button>
-          <button role="tab" class="tab" aria-controls="crossact">Between Acts ({{cross-act}})</button>
-          <button role="tab" class="tab" aria-controls="constitution">Proofs ({{handwritten_core_theorems}})</button>
-          <button role="tab" class="tab" aria-controls="bilingual">Bilingual ({{bilingual_examples}})</button>
-          <button role="tab" class="tab" aria-controls="revised">Revised Acts</button>
-          <button role="tab" class="tab" aria-controls="bills">Bills in 2026</button>
+        <aside class="lead">
+          <h3>Section 61 or section 6I?</h3>
+          <p>Section 8J of the Consumer Credit Act 1995 refers to an annual report but cites section 61 of the Central Bank Act 1942, a repealed provision on coins. It may be a typo for section 6I (capital i), which covered reports.</p>
+          <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check the reference</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="evidence" class="wrap block">
+      <h2>Explore the evidence</h2>
+      <p class="intro">Sections still in force cite repealed sections {{flagged_two_endpoint_repealed_candidates}} times. We found {{reference}} references within the same Act and {{cross-act}} between Acts. With {{wording}} possible wording slips, that makes <strong>{{flagged_candidates_total}} leads to check</strong>.</p>
+      <div class="tabs" role="tablist" aria-label="Evidence">
+        <button role="tab" class="tab" aria-controls="faults" aria-selected="true">Candidates ({{flagged_candidates_total}})</button>
+        <button role="tab" class="tab" aria-controls="crossact">Between Acts ({{cross-act}})</button>
+        <button role="tab" class="tab" aria-controls="constitution">Proofs ({{handwritten_core_theorems}})</button>
+        <button role="tab" class="tab" aria-controls="bilingual">Bilingual ({{bilingual_examples}})</button>
+        <button role="tab" class="tab" aria-controls="revised">Revised Acts</button>
+        <button role="tab" class="tab" aria-controls="bills">Bills in 2026</button>
+      </div>
+      <div id="faults" class="panel" role="tabpanel">
+        <p>Each candidate needs review. Some references still have legal effect. <a href="#savings">What survives repeal?</a></p>
+        <div class="filters">
+          <label for="fam">Category</label>
+          <select id="fam">
+            <option value="all">All ({{flagged_candidates_total}})</option>
+            <option value="repeals">All repeal references ({{flagged_two_endpoint_repealed_candidates}})</option>
+            <option value="cross-act">Another Act ({{cross-act}})</option>
+            <option value="reference">Same Act ({{reference}})</option>
+            <option value="wording">Repeated words ({{wording}})</option>
+          </select>
+          <label for="q">Search</label>
+          <input id="q" type="search" placeholder="Act, section or wording">
+          <a href="faults.csv" download>Download all (CSV)</a>
         </div>
-        <div id="faults" class="panel active" role="tabpanel">
-          <p>{{flagged_two_endpoint_repealed_candidates}} references to repealed sections · {{wording}} possible repetitions · <a href="#savings">What survives repeal?</a></p>
-          <div class="filters">
-            <label for="fam">Category</label>
-            <select id="fam" onchange="filterFaults()">
-              <option value="all">All ({{flagged_candidates_total}})</option>
-              <option value="cross-act">Another Act ({{cross-act}})</option>
-              <option value="reference">Same Act ({{reference}})</option>
-              <option value="wording">Repeated words ({{wording}})</option>
-            </select>
-            <label for="q">Search</label>
-            <input id="q" type="search" placeholder="Act or section" oninput="filterFaults()">
-            <a href="faults.csv" download>Download all candidates (CSV)</a>
-          </div>
-          {{faults_table}}
-          <div class="pager">
-            <span id="visibleCount" role="status"></span>
-            <button id="prev">Previous</button><button id="next">Next</button>
-          </div>
+        {{faults_table}}
+        <div class="pager">
+          <span id="visibleCount" role="status"></span>
+          <button id="prev">Previous</button><button id="next">Next</button>
         </div>
-        <div id="crossact" class="panel" role="tabpanel" hidden>
-          <p><a href="https://revisedacts.lawreform.ie/eli/1995/act/24/revised/en/html#SEC8J">Consumer Credit Act 1995, section 8J(2)</a> cites the Central Bank Act 1942’s <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC61">section 61</a> (coins, repealed 1951), possibly intending <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC6I">6I</a> (reports, repealed 2010).</p>
-          {{cross_table}}
+      </div>
+      <div id="crossact" class="panel" role="tabpanel" hidden>
+        <p><a href="https://revisedacts.lawreform.ie/eli/1995/act/24/revised/en/html#SEC8J">Consumer Credit Act 1995, section 8J(2)</a> cites the Central Bank Act 1942’s <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC61">section 61</a> (coins, repealed 1951), possibly intending <a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC6I">6I</a> (reports, repealed 2010).</p>
+        {{cross_table}}
+      </div>
+      <div id="constitution" class="panel" role="tabpanel" hidden>
+        <p>These proofs use only standard Lean axioms.</p>
+        {{proof_table}}
+      </div>
+      <div id="bilingual" class="panel" role="tabpanel" hidden>
+        <p>Numbered clause counts match in {{constitution_degree_parity_python_stat}} of {{constitution_articles_indexed}} <a href="https://www.irishstatutebook.ie/eli/cons/en/html">articles</a>. Meanings can differ.</p>
+        {{languages_table}}
+      </div>
+      <div id="revised" class="panel" role="tabpanel" hidden>
+        <p>{{acts_shown}} of {{revised_acts_ingested}} Acts, ranked by candidate count, then by size. This table counts only references to repealed sections within the same Act.</p>
+        {{acts_table}}
+      </div>
+      <div id="bills" class="panel" role="tabpanel" hidden>
+        <p>Bill types are estimates from titles, without Money Bill certificates.</p>
+        <div class="filters">
+          <label for="bill-check">Check</label>
+          <select id="bill-check">
+            <option value="all">All checks</option>
+            <option value="target">Citations and amendments</option>
+            <option value="internal">Internal references</option>
+            <option value="origin">House and referral</option>
+          </select>
+          <label for="search-bills">Search</label>
+          <input id="search-bills" type="search" placeholder="Bill or section">
         </div>
-        <div id="constitution" class="panel" role="tabpanel" hidden>
-          <p>These proofs use only standard Lean axioms.</p>
-          {{proof_table}}
-        </div>
-        <div id="bilingual" class="panel" role="tabpanel" hidden>
-          <p>Numbered clause counts match in {{constitution_degree_parity_python_stat}} of {{constitution_articles_indexed}} <a href="https://www.irishstatutebook.ie/eli/cons/en/html">articles</a>. Meanings can differ.</p>
-          {{languages_table}}
-        </div>
-        <div id="revised" class="panel" role="tabpanel" hidden>
-          <p>{{acts_shown}} of {{revised_acts_ingested}} Acts, ranked by internal references to repealed sections, then by size.</p>
-          {{acts_table}}
-        </div>
-        <div id="bills" class="panel" role="tabpanel" hidden>
-          <p>Bill types are estimates from titles, without Money Bill certificates.</p>
+        <div class="bill-group" data-check="target">
           <h3>{{live_bill_in_corpus_targets_target_only}} references to sections in force</h3>
           <div class="bill-counts">{{live_bill_amendment_directives}} proposed amendments · {{live_bill_plain_citations}} citations · {{live_bill_out_of_corpus_targets}} further references outside the collection · {{bill_status}}</div>
           {{amendments_table}}
+        </div>
+        <div class="bill-group" data-check="internal">
           <h3>Internal cross-references in {{live_bill_pdfs_linted}} Bills</h3>
           {{pdf_table}}
-          <h3>House of origin and Article 26 · {{live_bills_procedure_linted_snapshot}} Bills</h3>
+        </div>
+        <div class="bill-group" data-check="origin">
+          <h3>House of origin and Article 26 for {{live_bills_procedure_linted_snapshot}} Bills</h3>
           {{bills_table}}
         </div>
-      </section>
-      <details id="method" class="block">
-        <summary>How this works</summary>
-        <ul class="limits">
-          <li>Lean checks proofs about our models and data. It cannot certify the statute or our interpretation.</li>
-          <li>Separate software parses the legal text outside Lean’s trusted proof checker, the kernel.</li>
-          <li>Candidates need review. A flag alone cannot establish an error.</li>
-          <li id="savings">Interpretation Act 2005, sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a>. Replacement provisions can inherit references. Rights, liabilities and proceedings can survive repeal.</li>
-        </ul>
-        <div class="method">
-          <div>
-            <h3>Cross-reference checks</h3>
-            <dl class="counts">
-              <div><dt>Revised Acts with proofs</dt><dd>{{revised_acts_with_ref_theorems}} of {{revised_acts_ingested}}</dd></div>
-              <div><dt>Matches within Acts</dt><dd>{{revised_valid_refs_both_endpoints}}</dd></div>
-              <div><dt>Matches between Acts</dt><dd>{{cross_act_valid_edges_both_endpoints}}</dd></div>
-              <div><dt>Matches within Bills</dt><dd>{{live_bill_pdf_unique_internal_refs_both_endpoints}}</dd></div>
-              <div><dt>Total matches</dt><dd>{{valid_two_endpoint_refs_non_overlapping}}</dd></div>
-              <div><dt>Separate matches in {{enacted_xml_acts_verified_separately}} original Acts</dt><dd>{{enacted_xml_valid_refs_both_endpoints_separate}}</dd></div>
-            </dl>
-            <a href="summary.json">All figures (JSON)</a>
-          </div>
-          <div>
-            <h3>Excluded records (CSV)</h3>
-            <dl class="counts">
-              <div><dt><a href="transitional_savings.csv" download>Transitional savings</a></dt><dd>{{transitional_savings_excluded}}</dd></div>
-              <div><dt><a href="resolved_by_reenactment.csv" download>Replacements in editorial notes (section 26(2)(f))</a></dt><dd>{{resolved_by_lrc_enote_excluded}}</dd></div>
-              <div><dt><a href="uncommenced_references.csv" download>Sections yet to come into force (references)</a></dt><dd>{{uncommenced_target_refs_excluded}}</dd></div>
-              <div><dt><a href="missing_section_candidates.csv" download>Possible missing sections</a></dt><dd>{{unverified_missing_candidates_separate}}</dd></div>
-              <div><dt><a href="unconverted_punt_text.csv" download>Irish pound amounts</a></dt><dd>{{historical_punt_text_separate}}</dd></div>
-            </dl>
-            <p>Between Acts only · {{cross_savings}} savings, {{cross_replacements}} replacements, {{cross_uncommenced}} reference to a section yet to start.</p>
-          </div>
-          <div>
-            <h3>Scope and sources</h3>
-            <p>Section status at revision, from the Law Reform Commission’s Revised Acts. Repeated words occur at amendment boundaries ({{lrc_splice_repeated_word}}) or elsewhere ({{lrc_text_repeated_word}}).</p>
-            <p>Irish pound amounts follow the Economic and Monetary Union Act 1998 or Fines Act 2010.</p>
-          </div>
-          <div>
-            <h3>Pay assumptions</h3>
-            <p>USC · Single employee, even pay, each band rounded down to cents. Below €13,000 net from €13,000.01 to €13,081.43 gross.</p>
-            <p>PRSI · Weekly credits of €12 at €352.01 and €7.83 in the Department of Social Protection’s €377 example. The comparison holds October’s rate constant for 52 weeks.</p>
-          </div>
+      </div>
+    </section>
+
+    <section id="why" class="block">
+      <div class="wrap grid">
+        <div>
+          <h2>Why law as code?</h2>
+          <p class="intro">This project is part of a wider idea called Rules as Code. <a href="https://book.catala-lang.org/en/index.html">Catala</a> is another language built to express legislation.</p>
         </div>
-      </details>
-    </div>
+        <div class="reasons">
+          <div><h3>Anyone can check the reasoning</h3><p>Read the original clause beside its rule. If you disagree with an assumption, change it and run the proof again.</p></div>
+          <div><h3>Small mistakes surface</h3><p>A letter that looks like a number can send readers to the wrong section. A reference check gives an editor a place to look.</p></div>
+          <div><h3>Bills can be tested before they pass</h3><p>Move a threshold in a draft Bill and see whose take-home pay would fall. <a href="#evidence" data-panel="bills">See our checks on 2026 Bills.</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <details id="method" class="wrap">
+      <summary>How this works and where it stops</summary>
+      <ul class="limits">
+        <li>The Lean model is not the statute. A proof can establish what follows from our assumptions. It cannot settle an interpretation of the law.</li>
+        <li>Separate software parses the legal text outside Lean’s trusted proof checker, the kernel.</li>
+        <li>Candidates need review. A flag alone cannot establish an error.</li>
+        <li id="savings">Interpretation Act 2005, sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a>. Replacement provisions can inherit references. Transitional savings can preserve rights, liabilities and proceedings after repeal.</li>
+      </ul>
+      <div class="method">
+        <div>
+          <h3>Cross-reference checks</h3>
+          <dl class="counts">
+            <div><dt>Revised Acts with proofs</dt><dd>{{revised_acts_with_ref_theorems}} of {{revised_acts_ingested}}</dd></div>
+            <div><dt>Matches within Acts</dt><dd>{{revised_valid_refs_both_endpoints}}</dd></div>
+            <div><dt>Matches between Acts</dt><dd>{{cross_act_valid_edges_both_endpoints}}</dd></div>
+            <div><dt>Matches within Bills</dt><dd>{{live_bill_pdf_unique_internal_refs_both_endpoints}}</dd></div>
+            <div><dt>Total matches</dt><dd>{{valid_two_endpoint_refs_non_overlapping}}</dd></div>
+            <div><dt>Separate matches in {{enacted_xml_acts_verified_separately}} original Acts</dt><dd>{{enacted_xml_valid_refs_both_endpoints_separate}}</dd></div>
+          </dl>
+          <a href="summary.json">Download summary (JSON)</a>
+        </div>
+        <div>
+          <h3>Excluded records (CSV)</h3>
+          <dl class="counts">
+            <div><dt><a href="transitional_savings.csv" download>Transitional savings</a></dt><dd>{{transitional_savings_excluded}}</dd></div>
+            <div><dt><a href="resolved_by_reenactment.csv" download>Replacements in editorial notes (section 26(2)(f))</a></dt><dd>{{resolved_by_lrc_enote_excluded}}</dd></div>
+            <div><dt><a href="uncommenced_references.csv" download>Sections yet to come into force (references)</a></dt><dd>{{uncommenced_target_refs_excluded}}</dd></div>
+            <div><dt><a href="missing_section_candidates.csv" download>Possible missing sections</a></dt><dd>{{unverified_missing_candidates_separate}}</dd></div>
+            <div><dt><a href="unconverted_punt_text.csv" download>Irish pound amounts</a></dt><dd>{{historical_punt_text_separate}}</dd></div>
+          </dl>
+          <p>Between Acts only · {{cross_savings}} savings, {{cross_replacements}} replacements, {{cross_uncommenced}} reference to a section yet to start.</p>
+        </div>
+        <div>
+          <h3>Scope and sources</h3>
+          <p>Section status at revision, from the Law Reform Commission’s Revised Acts. Repeated words occur at amendment boundaries ({{lrc_splice_repeated_word}}) or elsewhere ({{lrc_text_repeated_word}}).</p>
+          <p>Irish pound amounts follow the Economic and Monetary Union Act 1998 or Fines Act 2010.</p>
+        </div>
+        <div>
+          <h3>Pay assumptions</h3>
+          <p>USC assumes a single employee paid evenly. It excludes reduced rates for medical card holders and people aged 70 or over. The model rounds each band down to cents. Every gross salary from €13,000.01 to €13,081.43 leaves net pay below €13,000 (Taxes Consolidation Act 1997, section 531AM).</p>
+          <p>The PRSI model applies weekly credits of €12 at €352.01 and €7.83 in the Department of Social Protection’s €377 example. The comparison holds October’s rate constant for 52 weeks (Social Welfare Consolidation Act 2005, section 13).</p>
+        </div>
+      </div>
+    </details>
+
+    <section class="wrap grid block" id="source">
+      <div>
+        <h2>Run it yourself</h2>
+        <p class="intro">The rules, proofs and checks are open source.</p>
+        <a class="button" href="https://github.com/SeanC818/lean-irish-law">View on GitHub <svg class="icon" aria-hidden="true"><use href="#north-east"/></svg></a>
+      </div>
+      <div>
+        <p>Install <a href="https://elan.lean-lang.org/">Lean via elan</a> and <a href="https://docs.astral.sh/uv/">uv</a>, then run these commands to rebuild the report from source.</p>
+        <pre><code>git clone https://github.com/SeanC818/lean-irish-law
+cd lean-irish-law
+./bin/dev</code></pre>
+        <p>Open <code>results/index.html</code> in your browser.</p>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
       <p>Irish law in Lean is an independent research project. It is not affiliated with the Government of Ireland, the Oireachtas or the Law Reform Commission. This report is not legal advice.</p>
-      <a href="#top">Back to top</a>
+      <a class="out" href="#top">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
     </div>
   </footer>
   <script>
@@ -499,26 +852,136 @@
       try { localStorage.setItem(themeKey, savedTheme); } catch {}
     };
 
+    const menu = byId('menu');
+    const header = menu.closest('header');
+    function openMenu(open) {
+      header.classList.toggle('expanded', open);
+      menu.setAttribute('aria-expanded', open);
+    }
+    menu.onclick = () => {
+      const open = menu.getAttribute('aria-expanded') === 'false';
+      openMenu(open);
+      if (open) byId('nav').querySelector('a').focus();
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && header.classList.contains('expanded')) {
+        openMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', e => {
+      if (!header.contains(e.target) || e.target.closest('a')) openMenu(false);
+    });
+    header.addEventListener('focusout', e => {
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) openMenu(false);
+    });
+
+    // The generator only instantiates the player if the optional file exists.
+    const demo = byId('demo');
+    if (demo.dataset.available === 'true') {
+      const player = byId('demo-player').content.querySelector('video').cloneNode(true);
+      player.addEventListener('loadedmetadata', () => { demo.hidden = false; });
+      player.addEventListener('error', () => { demo.hidden = true; });
+      demo.append(player);
+    }
+
     document.querySelectorAll('a[href="#method"], a[href="#savings"]').forEach(link => {
       link.addEventListener('click', () => { byId('method').open = true; });
     });
+    if (['#method', '#savings'].includes(location.hash)) byId('method').open = true;
+
     const tabs = [...document.querySelectorAll('.tab')];
     function showTab(id) {
       for (const tab of tabs) {
         const panel = byId(tab.getAttribute('aria-controls'));
         const on = panel.id === id;
-        tab.classList.toggle('active', on);
         tab.setAttribute('aria-selected', on);
         tab.tabIndex = on ? 0 : -1;
         panel.hidden = !on;
-        panel.classList.toggle('active', on);
       }
+    }
+
+    // One search and page position per tab. The three Bill tables share a result set.
+    function enableSearch(panel, title) {
+      const candidates = panel.id === 'faults';
+      const fields = panel.querySelector('.filters') || document.createElement('div');
+      const pager = panel.querySelector('.pager') || document.createElement('div');
+      if (!fields.isConnected) {
+        fields.className = 'filters';
+        fields.innerHTML = '<label>Search</label><input type="search">';
+        fields.querySelector('label').htmlFor = fields.querySelector('input').id = 'search-' + panel.id;
+        fields.querySelector('input').placeholder = 'Search ' + title.replace(/ \(\d+\)$/, '');
+        panel.querySelector('p').after(fields);
+      }
+      if (!pager.isConnected) {
+        pager.className = 'pager';
+        pager.innerHTML = '<span role="status"></span><button>Previous</button><button>Next</button>';
+        panel.append(pager);
+      }
+      const search = fields.querySelector('input');
+      const category = fields.querySelector('select');
+      const count = pager.querySelector('span');
+      const [prev, next] = pager.querySelectorAll('button');
+      const jump = document.createElement('select');
+      jump.setAttribute('aria-label', 'Page in ' + title);
+      prev.after(jump);
+      const tables = [...panel.querySelectorAll('table')];
+      const rows = [...panel.querySelectorAll('tbody tr')];
+      const normalise = text => text.trim().toLocaleLowerCase('en-IE').normalize('NFD').replace(/\p{M}/gu,'');
+      const index = rows.map(row => normalise([...row.cells].map(cell => cell.textContent).join(' ')));
+      const kinds = rows.map(row => row.dataset.family || row.closest('.bill-group')?.dataset.check);
+      const size = candidates ? 6 : 10;
+      let page = 0;
+      function update(n = 0) {
+        const query = normalise(search.value);
+        const family = category?.value || 'all';
+        const start = n * size;
+        let found = 0;
+        rows.forEach((row, i) => {
+          const kind = kinds[i];
+          const included = family === 'all' || kind === family ||
+            (family === 'repeals' && (kind === 'reference' || kind === 'cross-act'));
+          const match = included && index[i].includes(query);
+          row.hidden = !match || found < start || found >= start + size;
+          if (match) found++;
+        });
+        for (const table of tables) {
+          const group = table.closest('.bill-group') || table;
+          group.hidden = !table.querySelector('tbody tr:not([hidden])');
+        }
+        count.textContent = found
+          ? 'Showing ' + (start + 1) + ' to ' + Math.min(found, start + size) + ' of ' + found
+          : 'No matches. Try another phrase' + (category ? ' or category.' : '.');
+        page = n;
+        const pages = Math.ceil(found / size);
+        if (jump.length !== pages) {
+          jump.replaceChildren(...Array.from({ length: pages }, (_, i) => new Option('Page ' + (i + 1), i)));
+        }
+        jump.selectedIndex = page;
+        jump.hidden = prev.hidden = next.hidden = pages < 2;
+        prev.disabled = page === 0;
+        next.disabled = page + 1 >= pages;
+      }
+      function changePage(n) {
+        update(n);
+        const target = tables.find(table => !table.closest('[hidden]'));
+        target.tabIndex = -1;
+        target.focus({preventScroll: true});
+        target.scrollIntoView({block: 'start'});
+      }
+      search.oninput = () => update();
+      if (category) category.onchange = () => update();
+      prev.onclick = () => changePage(page - 1);
+      next.onclick = () => changePage(page + 1);
+      jump.onchange = () => changePage(jump.selectedIndex);
+      update();
     }
     tabs.forEach((tab, i) => {
       const id = tab.getAttribute('aria-controls');
+      const panel = byId(id);
       tab.id = 'tab-' + id;
-      byId(id).setAttribute('aria-labelledby', tab.id);
-      byId(id).tabIndex = 0;
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
       tab.onclick = () => showTab(id);
       tab.onkeydown = e => {
         const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1}[e.key];
@@ -528,45 +991,20 @@
         target.click();
         target.focus();
       };
+      enableSearch(panel, tab.textContent);
     });
+    showTab('faults');
     document.querySelectorAll('[data-panel]').forEach(a => {
       a.onclick = () => {
         showTab(a.dataset.panel);
-        if (a.dataset.panel === 'faults') {
-          byId('fam').value = 'all';
-          byId('q').value = '';
-          filterFaults();
-        }
+        const panel = byId(a.dataset.panel);
+        const input = panel.querySelector('input');
+        input.value = a.dataset.query || '';
+        const filter = panel.querySelector('.filters select');
+        if (filter) filter.value = a.dataset.family || 'all';
+        input.dispatchEvent(new Event('input'));
       };
     });
-    const rows = [...byId('faults-table').tBodies[0].rows];
-    const pageSize = 20;
-    function filterFaults(page = 0) {
-      const fam = byId('fam').value;
-      const q = byId('q').value.trim().toLowerCase();
-      let count = 0;
-      const start = page * pageSize;
-      for (const row of rows) {
-        const matches = (fam === 'all' || row.dataset.family === fam) && (!q || row.textContent.toLowerCase().includes(q));
-        row.hidden = !matches || count < start || count >= start + pageSize;
-        if (matches) count++;
-      }
-      byId('visibleCount').textContent = count
-        ? 'Showing ' + (start + 1) + ' to ' + Math.min(count, start + pageSize) + ' of ' + count.toLocaleString('en-IE')
-        : 'No matches. Try another phrase or category.';
-      byId('prev').disabled = page === 0;
-      byId('next').disabled = start + pageSize >= count;
-      function changePage(n) {
-        filterFaults(n);
-        const table = byId('faults-table');
-        table.focus({preventScroll: true});
-        table.scrollIntoView({block: 'start'});
-      }
-      byId('prev').onclick = () => changePage(page - 1);
-      byId('next').onclick = () => changePage(page + 1);
-    }
-    showTab('faults');
-    filterFaults();
   </script>
 </body>
 </html>

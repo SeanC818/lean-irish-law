@@ -13,6 +13,7 @@ non-overlapping results/ artifacts:
 
 from __future__ import annotations
 
+import base64
 import csv
 import html
 import json
@@ -238,9 +239,15 @@ def worked_examples() -> dict:
     output = run_lean("""
 import Lean.Data.Json
 import IeLaw
-open IeLaw.Tax.IncomeTax2026 IeLaw.Statutes.WorkingTime1997 IeLaw.Constitution.Registry
+open IeLaw.Tax.IncomeTax2026 IeLaw.Statutes.WorkingTime1997 IeLaw.Constitution.Registry IeLaw.Constitution
 #eval IO.println (Lean.Json.mkObj [
   ("articles", Lean.toJson (entries.filter (fun e => e.tier != .tierD_indexedOnly) |>.map (·.articleId))),
+  ("referendum", let vote : ReferendumTally := ⟨100000, 900000, 3000000⟩
+    Lean.Json.mkObj [
+      ("yes", Lean.toJson vote.inFavour), ("no", Lean.toJson vote.against),
+      ("registered", Lean.toJson vote.register),
+      ("ordinary_bill_approved", Lean.toJson (decide (ordinaryBillApproved vote))),
+      ("amendment_approved", Lean.toJson (decide (amendmentApproved vote)))]),
   ("usc", Lean.toJson ([1300000, 1300100, 1308144].map (fun n => [n, uscAnnualCents n, netAnnualCents n]))),
   ("prsi", Lean.toJson ([35200, 35201, 37700].map (fun n =>
     let charge := prsiWeeklyCents n 435
@@ -259,46 +266,53 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
     def difference(cents):
         return ("−" if cents < 0 else "+" if cents else "") + money(abs(cents))
 
-    def payslip(caption, headings, rows):
-        head = "".join(f'<th scope="col">{label}</th>' for label in headings)
-        body = []
-        for row in rows:
-            cells = "".join(
-                f'<td data-label="{label}">{html.escape(value)}</td>'
-                for label, value in zip(headings, row, strict=True)
-            )
-            body.append(f"<tr>{cells}</tr>")
-        return (f'<table class="slip"><caption>{caption}</caption><thead><tr>{head}</tr></thead>'
-                f'<tbody>{"".join(body)}</tbody></table>')
-
-    usc, prsi = data["usc"], data["prsi"]
+    usc, prsi, leave = data["usc"], data["prsi"], data["leave"]
+    slips = []
+    for name, note, (gross, charge, net) in zip(
+        ("Aoife", "Ben", "Ciara"), ("At the threshold", "€1 more", "Break-even"), usc, strict=True
+    ):
+        change = difference(net - usc[0][2])
+        slips.append(
+            f'<div class="slip"><h3>{name} <span>{note}</span></h3><dl>'
+            f'<div><dt>Gross pay</dt><dd>{money(gross)}</dd></div>'
+            f'<div><dt>USC</dt><dd>{money(charge)}</dd></div>'
+            f'<div class="net"><dt>Take-home pay</dt><dd>{money(net)}</dd></div>'
+            f'<div><dt>Compared with Aoife</dt><dd>{change}</dd></div></dl></div>'
+        )
+    vote = data["referendum"]
+    if vote["amendment_approved"] or not vote["ordinary_bill_approved"]:
+        raise ValueError("Referendum outcome no longer matches the worked example")
     values = {
-        "usc_table": payslip(
-            "Annual pay · Standard Universal Social Charge, 2026",
-            ["Worker", "Gross", "USC", "Net", "Net change from Aoife"],
-            [(name, money(gross), money(charge), money(net), difference(net - usc[0][2]))
-             for name, (gross, charge, net) in zip(("Aoife", "Ben", "Ciara"), usc, strict=True)],
-        ),
-        "prsi_table": payslip(
-            "Employee PRSI · October 2026 rate held constant",
-            ["Weekly gross", "PRSI", "Weekly pay after PRSI", "Over 52 weeks"],
-            [[money(cents) for cents in row] for row in prsi],
-        ),
+        "vote_yes": f'{vote["yes"]:,}',
+        "vote_no": f'{vote["no"]:,}',
+        "vote_register": f'{vote["registered"]:,}',
+        "vote_share": f'{100 * vote["no"] // (vote["yes"] + vote["no"])}%',
+        "register_share": f'{100 * vote["no"] // vote["registered"]}%',
+        "usc_slips": "".join(slips),
+        "usc_loss": money(usc[0][2] - usc[1][2]),
+        "usc_charge": money(usc[1][1]),
+        "break_even": money(usc[2][0]),
         "weekly_loss": money(prsi[0][2] - prsi[1][2]),
         "annual_loss": money(prsi[0][3] - prsi[1][3]),
-        "leave_table": payslip(
-            "Annual leave · Same job, nine months of at least 117 hours",
-            ["Normal week", "At 1,364 hours", "At 1,365 hours", "Extra leave"],
-            [(week, f"{before // 60} hours", f"{after // 60} hours", f"{(after - before) // 60} hours")
-             for week, (before, after) in zip(("40 hours", "26 hours 15 minutes"), data["leave"], strict=True)],
+        "prsi_rows": "".join(
+            f'<tr><th scope="row">{money(gross)}</th><td>{money(charge)}</td><td>{money(net)}</td></tr>'
+            for gross, charge, net, _ in prsi
         ),
+        "prsi_example": money(prsi[2][1]),
+        "leave_before": str(leave[0][0] // 60),
+        "leave_after": str(leave[0][1] // 60),
+        "leave_steady": str(leave[1][1] // 60),
     }
     age = next(a for a in articles if a["id"] == "12")
     for lang in ("ga", "en"):
         clause = re.search(r"4 1° (.*?) 2°", " ".join(age[lang].split()))
         if not clause:
             raise ValueError(f"Missing Article 12.4.1° in {lang}")
-        values[f"age_{lang}"] = html.escape(clause[1])
+        phrase = "cúig bliana tríochad slán" if lang == "ga" else "reached his thirty-fifth year"
+        before, match, after = clause[1].partition(phrase)
+        if not match:
+            raise ValueError(f"Missing age phrase in {lang}")
+        values[f"age_{lang}"] = f"{html.escape(before)}<mark>{match}</mark>{html.escape(after)}"
 
     # Locate declarations by name so GitHub links follow line changes.
     sources = {
@@ -319,7 +333,7 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
             end = lines.index("", first)
             values[key] = f"https://github.com/SeanC818/lean-irish-law/blob/main/{path}#L{first + 1}-L{end}"
             if key == "age_rule":
-                values["age_code"] = html.escape("\n".join(lines[first:end]))
+                values["age_code"] = html.escape(lines[end - 1].strip())
     return values
 
 
@@ -538,6 +552,26 @@ def export_results(
         "historical_punt_text_separate": len(unconverted_punt),
         "flagged_by_family": by_family,
         "flagged_by_kind": by_kind,
+        "articles_with_rules": examples["articles"],
+        "bilingual_examples": len(bilingual_audit["known_divergences"]),
+        "cross_savings": cross_act["saving_cross_act_edges"],
+        "cross_replacements": cross_act["reenactment_resolved_cross_act_edges"],
+        "cross_uncommenced": cross_act["uncommenced_cross_act_edges"],
+        "worked_examples": {
+            "referendum": examples["referendum"],
+            "annual_usc": [
+                {"gross_cents": gross, "usc_cents": charge, "net_cents": net}
+                for gross, charge, net in examples["usc"]
+            ],
+            "weekly_prsi_october_2026": [
+                {"gross_cents": gross, "prsi_cents": charge, "net_cents": net, "net_52_weeks_cents": annual}
+                for gross, charge, net, annual in examples["prsi"]
+            ],
+            "annual_leave_nine_qualifying_months": [
+                {"week_minutes": week, "hours_at_1364": before // 60, "hours_at_1365": after // 60}
+                for week, (before, after) in zip((2400, 1575), examples["leave"], strict=True)
+            ],
+        },
     }
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -639,11 +673,7 @@ def export_results(
               "Yes" if b["origin_rule_ok"] else "Check") for b in bills_summary["bills"]],
         ),
     }
-    counts = {**summary, **{k: by_family.get(k, 0) for k in categories}, **by_kind, "acts_shown": len(rev_sorted),
-              "bilingual_examples": len(bilingual_audit["known_divergences"]),
-              "cross_savings": cross_act["saving_cross_act_edges"],
-              "cross_replacements": cross_act["reenactment_resolved_cross_act_edges"],
-              "cross_uncommenced": cross_act["uncommenced_cross_act_edges"]}
+    counts = {**summary, **{k: by_family.get(k, 0) for k in categories}, **by_kind, "acts_shown": len(rev_sorted)}
     for kind in ("lrc_text_repeated_word", "lrc_splice_repeated_word"):
         counts.setdefault(kind, 0)
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
@@ -653,6 +683,13 @@ def export_results(
         values[f"age_{lang}_phrase"] = html.escape(age[f"{lang}_phrase"])
     values.update(example_content(examples, cons_data["articles"]))
     values.update(coverage_content(summary, cons_data["articles"], examples["articles"]))
+    # Keep the report portable. The OFL notices travel with the embedded Latin subsets.
+    fonts = Path(__file__).with_name("fonts")
+    for key, name in (("display", "newsreader-latin-wght-normal"), ("italic", "newsreader-latin-400-italic"),
+                      ("sans", "dm-sans-latin-wght-normal")):
+        values[f"font_{key}"] = base64.b64encode((fonts / f"{name}.woff2").read_bytes()).decode("ascii")
+    values["font_licences"] = "\n".join(p.read_text(encoding="utf-8") for p in sorted(fonts.glob("*-OFL.txt")))
+    values["has_demo"] = json.dumps((RESULTS_DIR / "media" / "demo.mp4").is_file())
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
     (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")

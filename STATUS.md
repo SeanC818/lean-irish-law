@@ -1,6 +1,8 @@
 # Project Status — lean-irish-law
 
 ## What's done
+- Design A on `site-a` opens with the bilingual presidential age rule, then explains Lean through payslips, worked examples and coverage charts. The offline report embeds the fonts and illustrations. Each evidence tab has search, with category filters for candidates and Bills. The summary adds the article IDs and the worked examples. All previous summary fields and CSV records are unchanged.
+- Checked all six tabs, filters, pagination, keyboard controls and both themes in Chromium at 320, 390, 768, 1024 and 1440 px. Also checked the optional demo in a separate build with the MP4 and poster present.
 - Halved the report copy, paired the Irish and English texts of Article 12.4.1° and moved the method, assumptions and exclusions into “How this works”. All table bodies and link destinations are preserved.
 - Replaced the sliders and pay chart with five worked examples. The report generator now evaluates pay, leave and article coverage directly in Lean. The charts use the constitutional registry, the section counts and the candidate CSV. The hero pairs Article 12.4.1° with its Irish age rule and links to the repository.
 - Applied the design review to the report template and generator. The 419 references count citations, including repeated targets. The 61 wording candidates bring the total to 480. Verified the six evidence tabs at 12 widths from 320 to 1,440 pixels in both themes.
@@ -18,6 +20,7 @@
   - **CI & Pages**: `.github/workflows/pages.yml` now requires `verify` (`lake build` + axiom gate) and uses manual `workflow_dispatch` while private so pushes stop turning red.
 
 ## What's next
+- For integration, place the video and poster in `results/media/` as `demo.mp4` and `demo-poster.jpg` before regenerating. With cached data and an existing Lean build, run `python3 tools/audit.py`. The player stays hidden when the video is absent.
 - Ready to flip `SeanC818/lean-irish-law` public & enable GitHub Pages (`Settings → Pages → Source: GitHub Actions`, then trigger `Deploy Interactive Report to GitHub Pages`) whenever you want to publish.
 
 ## How to run
