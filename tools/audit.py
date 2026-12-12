@@ -6,7 +6,7 @@ non-overlapping results/ artifacts:
 - results/resolved_by_reenactment.csv (LRC Editorial Notes resolving re-enactments via s. 26(2)(f))
 - results/uncommenced_references.csv (live sections citing uncommenced provisions)
 - results/missing_section_candidates.csv (unresolved missing-section candidates)
-- results/unconverted_punt_text.csv (historical £ text — legally converted by EMU Act 1998 / Fines Act 2010)
+- results/unconverted_punt_text.csv (pre-euro £ amounts, converted in law by the EMU Act 1998 or the Fines Act 2010)
 - results/summary.json
 - results/index.html
 """
@@ -230,7 +230,7 @@ def format_extract(text: str) -> str:
 def bill_status(repealed: int, uncommenced: int) -> str:
     if not repealed and not uncommenced:
         return "None repealed or awaiting commencement"
-    return f"{repealed:,} repealed · {uncommenced:,} awaiting commencement"
+    return f"{repealed:,} repealed and {uncommenced:,} awaiting commencement"
 
 
 def worked_examples() -> dict:
