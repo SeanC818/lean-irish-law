@@ -20,7 +20,6 @@ import json
 import os
 import re
 import subprocess
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -263,22 +262,7 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
     def money(cents):
         return f"€{cents // 100:,}.{cents % 100:02d}"
 
-    def difference(cents):
-        return ("−" if cents < 0 else "+" if cents else "") + money(abs(cents))
-
     usc, prsi, leave = data["usc"], data["prsi"], data["leave"]
-    slips = []
-    for name, note, (gross, charge, net) in zip(
-        ("Aoife", "Ben", "Ciara"), ("At the threshold", "€1 more", "Break-even"), usc, strict=True
-    ):
-        change = difference(net - usc[0][2])
-        slips.append(
-            f'<div class="slip"><h3>{name} <span>{note}</span></h3><dl>'
-            f'<div><dt>Gross pay</dt><dd>{money(gross)}</dd></div>'
-            f'<div><dt>USC</dt><dd>{money(charge)}</dd></div>'
-            f'<div class="net"><dt>Take-home pay</dt><dd>{money(net)}</dd></div>'
-            f'<div><dt>Compared with Aoife</dt><dd>{change}</dd></div></dl></div>'
-        )
     vote = data["referendum"]
     if vote["amendment_approved"] or not vote["ordinary_bill_approved"]:
         raise ValueError("Referendum outcome no longer matches the worked example")
@@ -288,20 +272,18 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
         "vote_register": f'{vote["registered"]:,}',
         "vote_share": f'{100 * vote["no"] // (vote["yes"] + vote["no"])}%',
         "register_share": f'{100 * vote["no"] // vote["registered"]}%',
-        "usc_slips": "".join(slips),
-        "usc_loss": money(usc[0][2] - usc[1][2]),
-        "usc_charge": money(usc[1][1]),
-        "break_even": money(usc[2][0]),
-        "weekly_loss": money(prsi[0][2] - prsi[1][2]),
-        "annual_loss": money(prsi[0][3] - prsi[1][3]),
-        "prsi_rows": "".join(
-            f'<tr><th scope="row">{money(gross)}</th><td>{money(charge)}</td><td>{money(net)}</td></tr>'
-            for gross, charge, net, _ in prsi
+        "usc_rows": "".join(
+            f'<tr{" class=\"cliff\"" if i == 1 else ""}><th scope="row">{money(gross)}</th>'
+            f'<td>{money(charge)}</td><td>{money(net)}</td></tr>'
+            for i, (gross, charge, net) in enumerate(usc)
         ),
-        "prsi_example": money(prsi[2][1]),
+        "usc_loss": money(usc[0][2] - usc[1][2]),
+        "break_even": money(usc[2][0]),
+        "prsi_before": money(prsi[0][0]),
+        "prsi_after": money(prsi[1][0]),
+        "weekly_loss": money(prsi[0][2] - prsi[1][2]),
         "leave_before": str(leave[0][0] // 60),
         "leave_after": str(leave[0][1] // 60),
-        "leave_steady": str(leave[1][1] // 60),
     }
     age = next(a for a in articles if a["id"] == "12")
     for lang in ("ga", "en"):
@@ -319,7 +301,7 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
 
     # Locate declarations by name so GitHub links follow line changes.
     sources = {
-        "Constitution/Bilingual": {"age_rule": "eligiblePresidentGa", "age_proof": "art12_4_1_primacy_requires_35"},
+        "Constitution/Bilingual": {"age_rule": "eligiblePresidentGa", "age_proof": "art12_4_1_primacy_excludes_34"},
         "Constitution/Referendum": {"vote_proof": "majority_no_can_still_approve_ordinary_bill"},
         "Statutes/WorkingTime1997": {"leave_proof": "s19_no_cliff_for_steady_part_timer",
                                     "months_proof": "s19_method_b_beats_c_for_9_months"},
@@ -328,6 +310,8 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
                               "prsi_proof": "prsi_352_cliff_edge_oct2026",
                               "credit_proof": "prsi_dept_worked_example_377"},
     }
+    # The hero shows the age rule and its proof exactly as they appear in the Lean source.
+    shown = []
     for module, names in sources.items():
         path = f"IeLaw/{module}.lean"
         lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
@@ -335,8 +319,9 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
             first = next(i for i, line in enumerate(lines) if re.match(rf"^(?:def|theorem) {name}\b", line))
             end = lines.index("", first)
             values[key] = f"https://github.com/SeanC818/lean-irish-law/blob/main/{path}#L{first + 1}-L{end}"
-            if key == "age_rule":
-                values["age_code"] = html.escape(lines[end - 1].strip())
+            if key in ("age_rule", "age_proof"):
+                shown.append("\n".join(lines[first:end]))
+    values["age_source"] = html.escape("\n\n".join(shown))
     return values
 
 
@@ -345,34 +330,10 @@ def coverage_content(summary: dict, articles: list[dict], formalised: list[str])
     if len(ids) != summary["constitution_articles_indexed"] or [a for a in ids if a in formalised] != formalised:
         raise ValueError("Lean registry and extracted Constitution disagree")
     cells = "".join(
-        f'<li class="{"modelled" if a in formalised else "indexed"}">{html.escape(a.upper())}</li>'
+        f'<li{" class=\"modelled\"" if a in formalised else ""}>{html.escape(a.upper())}</li>'
         for a in ids
     )
-    total = summary["revised_body_sections_verified"]
-    repealed = summary["revised_repealed_sections"]
-    pending = summary["revised_uncommenced_sections"]
-    in_force = total - repealed - pending
-    with (RESULTS_DIR / "faults.csv").open(newline="", encoding="utf-8") as file:
-        citations = Counter(r["title"] for r in csv.DictReader(file) if r["family"] in {"reference", "cross-act"})
-    if sum(citations.values()) != summary["flagged_two_endpoint_repealed_candidates"]:
-        raise ValueError("Candidate counts do not match faults.csv")
-    # Use the ten highest counts, including every Act tied for tenth place.
-    ranked = sorted(citations.items(), key=lambda pair: (-pair[1], pair[0]))
-    cutoff = ranked[min(10, len(ranked)) - 1][1] if ranked else 0
-    leaders = [(act_title(title), n) for title, n in ranked if n >= cutoff]
-    bars = "".join(
-        f'<li><span>{html.escape(title)}</span><div><i style="width:{n / leaders[0][1]:.5%}"></i>{n}</div></li>'
-        for title, n in leaders
-    )
-    return {
-        "article_cells": cells,
-        "article_list": ", ".join(a.upper() for a in formalised),
-        "indexed_only": str(len(ids) - len(formalised)),
-        "in_force": f"{in_force:,}",
-        "status_widths": f"{in_force}fr {repealed}fr {pending}fr",
-        "candidate_bars": bars,
-        "candidate_list": ". ".join(f"{html.escape(title)}, {n}" for title, n in leaders),
-    }
+    return {"article_cells": cells, "article_list": ", ".join(a.upper() for a in formalised)}
 
 
 def export_results(
@@ -629,7 +590,7 @@ def export_results(
         "faults_table": table(
             ["Act", "Section", "Category", "Finding and extract"],
             [(link(r["url"], act_title(r["title"])), html.escape(provision_label(r["provision"])),
-              categories[r["family"]] + (' <small class="badge">Text search</small>' if r["certainty"] != "graph_verified" else ""),
+              categories[r["family"]] + (" <small>Text search</small>" if r["certainty"] != "graph_verified" else ""),
               detail(r) + excerpt(r["quote"])) for r in verified_findings],
             table_id="faults-table", families=[r["family"] for r in verified_findings],
         ),
@@ -648,7 +609,7 @@ def export_results(
             ["Article", "Subject", "English and Irish texts", "What to look for"],
             [(html.escape(d["article"]), html.escape(d["title"]),
               f'“{html.escape(d["en_phrase"])}”<br><span lang="ga">“{html.escape(d["ga_phrase"])}”</span>',
-              ('<span class="badge">Texts agree</span> ' if d["article_id"] in {"28", "34"} else "")
+              ("Texts agree. " if d["article_id"] in {"28", "34"} else "")
               + html.escape(d["impact"])) for d in bilingual_audit["known_divergences"]],
         ),
         "acts_table": table(
@@ -681,18 +642,13 @@ def export_results(
         counts.setdefault(kind, 0)
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
     values["bill_status"] = bill_status(amendment_lint["repealed_targets"], amendment_lint["uncommenced_targets"])
-    age = next(d for d in bilingual_audit["known_divergences"] if d["article"] == "12.4.1°")
-    for lang in ("ga", "en"):
-        values[f"age_{lang}_phrase"] = html.escape(age[f"{lang}_phrase"])
     values.update(example_content(examples, cons_data["articles"]))
     values.update(coverage_content(summary, cons_data["articles"], examples["articles"]))
     # Keep the report portable. The OFL notices travel with the embedded Latin subsets.
     fonts = Path(__file__).with_name("fonts")
-    for key, name in (("display", "newsreader-latin-wght-normal"), ("italic", "newsreader-latin-400-italic"),
-                      ("sans", "dm-sans-latin-wght-normal")):
+    for key, name in (("display", "newsreader-latin-wght-normal"), ("sans", "dm-sans-latin-wght-normal")):
         values[f"font_{key}"] = base64.b64encode((fonts / f"{name}.woff2").read_bytes()).decode("ascii")
     values["font_licences"] = "\n".join(p.read_text(encoding="utf-8") for p in sorted(fonts.glob("*-OFL.txt")))
-    values["has_demo"] = json.dumps((RESULTS_DIR / "media" / "demo.mp4").is_file())
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
     (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")
