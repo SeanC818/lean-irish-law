@@ -84,7 +84,6 @@
     #theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round }
     [data-theme=dark] .moon,[data-theme=light] .sun { display: none }
 
-    /* Hero: the clause and the Lean it becomes */
     #intro { padding-top: clamp(2rem, 6vw, 4.5rem) }
     .lede { font-size: var(--mid); line-height: 1.4; color: var(--text); margin-top: 1rem; max-width: 32ch }
     #intro .links { margin-top: 1.5rem }
@@ -104,7 +103,6 @@
       pre { padding: .75rem 1.25rem }
     }
 
-    /* Pay */
     .usc { max-width: 30rem; margin-block: 1.5rem }
     .usc th,.usc td { padding: .625rem .75rem; border-bottom: 1px solid var(--line); text-align: right }
     .usc th:first-child { text-align: left; padding-left: 0 }
@@ -112,19 +110,16 @@
     .usc tbody th { font-weight: 400; color: var(--text) }
     .usc .cliff > * { font-weight: 600; color: var(--ink) }
 
-    /* Findings */
     .findings { padding: 0; list-style: none; max-width: 65ch }
     .findings li { padding-block: 1rem; border-top: 1px solid var(--line) }
     .findings li:last-child { border-bottom: 1px solid var(--line) }
     .findings a { white-space: nowrap; font-weight: 600 }
 
-    /* Coverage */
     .map { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 40rem; font-size: var(--small); font-variant-numeric: tabular-nums }
     .map li { text-align: center; padding: .5rem 0; color: var(--muted); border: 1px solid var(--line); border-radius: 3px }
     .map .modelled { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600 }
     @media (min-width: 35rem) { .map { grid-template-columns: repeat(13, minmax(0, 1fr)) } }
 
-    /* Evidence */
     details { margin-top: 1rem; max-width: 65ch }
     summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center }
     details ul { padding-left: 1.25rem; margin-top: .5rem }
@@ -361,7 +356,6 @@ cd lean-irish-law
       }
     }
 
-    // One search and page position per tab. The three Bill tables share a result set.
     function enableSearch(panel, title) {
       let fields = panel.querySelector('.filters');
       if (!fields) {

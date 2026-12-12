@@ -267,11 +267,7 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
     if vote["amendment_approved"] or not vote["ordinary_bill_approved"]:
         raise ValueError("Referendum outcome no longer matches the worked example")
     values = {
-        "vote_yes": f'{vote["yes"]:,}',
-        "vote_no": f'{vote["no"]:,}',
-        "vote_register": f'{vote["registered"]:,}',
         "vote_share": f'{100 * vote["no"] // (vote["yes"] + vote["no"])}%',
-        "register_share": f'{100 * vote["no"] // vote["registered"]}%',
         "usc_rows": "".join(
             f'<tr{" class=\"cliff\"" if i == 1 else ""}><th scope="row">{money(gross)}</th>'
             f'<td>{money(charge)}</td><td>{money(net)}</td></tr>'
