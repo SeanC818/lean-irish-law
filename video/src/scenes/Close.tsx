@@ -10,7 +10,7 @@ export const Honesty: React.FC = () => {
     <Stage tone="paper">
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: vertical ? "0 88px" : "0 160px" }}>
         <Fade at={0}>
-          <Kicker tone="paper">A note on what this is</Kicker>
+          <Kicker tone="paper">A caveat</Kicker>
         </Fade>
         <div style={{ fontFamily: fonts.serif, fontSize: vertical ? 96 : 116, lineHeight: 1.06, letterSpacing: "-0.025em", marginTop: 40 }}>
           <Line at={6}>The model isn’t</Line>
@@ -40,7 +40,7 @@ const Proofs: React.FC<{ width?: number }> = ({ width = 560 }) => {
   const t = useT();
   return (
     <div style={{ width, background: colors.greenDeep, borderRadius: 20, border: "1px solid rgba(244,239,228,0.12)", padding: "34px 38px", boxShadow: "0 40px 80px -40px rgba(0,0,0,0.7)", opacity: prog(t, 30, 56), transform: `translateY(${(1 - prog(t, 30, 56)) * 30}px)` }}>
-      <div style={{ fontFamily: fonts.mono, fontSize: 16, letterSpacing: "0.14em", color: "rgba(244,239,228,0.45)", textTransform: "uppercase" }}>lake build</div>
+      <div style={{ fontFamily: fonts.mono, fontSize: 16, color: "rgba(244,239,228,0.45)" }}>lake build</div>
       {theorems.map((name, i) => {
         const p = prog(t, 56 + i * 9, 70 + i * 9);
         return (
@@ -76,7 +76,7 @@ export const Cta: React.FC = () => {
           github.com/SeanC818/lean-irish-law
         </Fade>
         <Fade at={64} style={{ marginTop: 20, fontSize: vertical ? 28 : 28, color: "rgba(244,239,228,0.78)" }}>
-          Bunreacht na hÉireann · Revised Acts ·{vertical ? <br /> : " "}Tax and pay rules, checked in Lean 4
+          The Constitution, Revised Acts,{vertical ? <br /> : " "}and tax and pay rules, checked in Lean 4
         </Fade>
         {vertical ? (
           <div style={{ marginTop: 70 }}>

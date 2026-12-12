@@ -124,8 +124,8 @@ const TextCard: React.FC<{
           {lang}
         </Kicker>
         {win ? (
-          <span style={{ fontFamily: fonts.mono, fontSize: 16, letterSpacing: "0.12em", color: colors.greenDeep, background: colors.gold, padding: "4px 10px", borderRadius: 6, opacity: dim, textTransform: "uppercase" }}>
-            prevails
+          <span style={{ fontFamily: fonts.mono, fontSize: 16, letterSpacing: "0.12em", color: colors.greenDeep, background: colors.gold, padding: "4px 10px", borderRadius: 6, opacity: dim }}>
+            Prevails
           </span>
         ) : null}
       </div>
@@ -162,7 +162,7 @@ export const Align: React.FC = () => {
         before="… ag a bhfuil "
         key_="cúig bliana tríochad slán"
         after=" …"
-        gloss="35 completed years"
+        gloss="35 full years of age"
         at={40}
         hl={hlGa}
         dim={dim}
@@ -174,7 +174,7 @@ export const Align: React.FC = () => {
         before="… has "
         key_="reached his thirty-fifth year"
         after=" of age …"
-        gloss="read literally, admits age 34"
+        gloss="read literally, lets someone aged 34 stand"
         at={64}
         hl={hlEn}
         dim={dim}
@@ -185,7 +185,7 @@ export const Align: React.FC = () => {
 
   const rule = (
     <Fade at={190} style={{ display: "flex", alignItems: "center", gap: 18, fontSize: vertical ? 26 : 24, color: "rgba(244,239,228,0.82)" }}>
-      <span style={{ fontFamily: fonts.mono, color: colors.gold, fontWeight: 500 }}>Art. 25.5.4°</span>
+      <span style={{ fontFamily: fonts.mono, color: colors.gold, fontWeight: 500 }}>Article 25.5.4°</span>
       <span>Where the texts conflict, the Irish text prevails.</span>
     </Fade>
   );
@@ -206,7 +206,7 @@ export const Align: React.FC = () => {
         boxShadow: `0 30px 60px -30px rgba(0,0,0,0.6), 0 0 ${80 * glow}px ${-10 + 20 * glow}px rgba(242,178,76,${0.35 * glow})`,
       }}
     >
-      <div style={{ position: "absolute", top: 18, right: 24, fontSize: 16, letterSpacing: "0.12em", color: "rgba(244,239,228,0.4)", textTransform: "uppercase" }}>Bilingual.lean</div>
+      <div style={{ position: "absolute", top: 18, right: 24, fontSize: 16, color: "rgba(244,239,228,0.4)" }}>Bilingual.lean</div>
       <Typed lines={leanLines(vertical)} at={238} cps={vertical ? 2.6 : 2.4} />
       <div
         style={{
@@ -229,7 +229,7 @@ export const Align: React.FC = () => {
         }}
       >
         <Check size={vertical ? 34 : 32} color={colors.greenDeep} progress={checkDraw} />
-        checked by Lean
+        Checked by Lean
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ export const Align: React.FC = () => {
       <Stage tone="green">
         <div style={{ position: "absolute", left: 64, right: 64, top: 230 }}>
           <Fade at={0}>
-            <Kicker tone="green">Bunreacht na hÉireann · Art. 12.4.1°</Kicker>
+            <Kicker tone="green">Article 12.4.1° of the Constitution</Kicker>
           </Fade>
           <Fade at={8} style={{ fontFamily: fonts.serif, fontSize: 72, lineHeight: 1.08, marginTop: 26, letterSpacing: "-0.02em" }}>
             Who is old enough to be President?
@@ -260,7 +260,7 @@ export const Align: React.FC = () => {
             Who is old enough to be President?
           </Fade>
           <Fade at={0}>
-            <Kicker tone="green">Bunreacht na hÉireann · Art. 12.4.1°</Kicker>
+            <Kicker tone="green">Article 12.4.1° of the Constitution</Kicker>
           </Fade>
         </div>
         <div style={{ marginTop: 40 }}>{cards}</div>

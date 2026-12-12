@@ -169,8 +169,7 @@ export const Kicker: React.FC<{ children: React.ReactNode; tone: Tone; style?: R
       style={{
         fontFamily: fonts.mono,
         fontSize: 22,
-        letterSpacing: "0.14em",
-        textTransform: "uppercase",
+        letterSpacing: "0.01em",
         color: c.gold,
         fontWeight: 500,
         ...style,
@@ -220,16 +219,14 @@ export const Stage: React.FC<{ tone: Tone; children: React.ReactNode; folio?: bo
             justifyContent: "space-between",
             fontFamily: fonts.mono,
             fontSize: vertical ? 20 : 17,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
+            letterSpacing: "0.02em",
             color: c.soft,
             opacity: 0.85,
           }}
         >
           <span>lean-irish-law</span>
           <span>
-            {label ? `${label} · ` : ""}
-            {String(index).padStart(2, "0")}/{String(total).padStart(2, "0")}
+            Scene {index} of {total}
           </span>
         </div>
       ) : null}

@@ -19,7 +19,7 @@
 
 - Review `deslop` and merge it into `main`.
 - To publish, make `SeanC818/lean-irish-law` public, set GitHub Pages to deploy from GitHub Actions, then run the Pages workflow.
-- The film may still show a capital "Uachtaráin". It was not re-rendered.
+- The film was re-rendered with sentence-case text and no middle dots. It never quoted "Uachtaráin", so there was nothing to lowercase. The vertical cut renders to `video/out/demo-vertical.mp4`, which is not committed.
 
 ## How to run
 

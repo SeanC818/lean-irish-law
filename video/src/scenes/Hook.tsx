@@ -148,7 +148,7 @@ export const Hook: React.FC = () => {
 
   const caption = (
     <Fade at={226} style={{ fontSize: vertical ? 28 : 26, color: colors.inkSoft, lineHeight: 1.45, maxWidth: vertical ? 860 : 640 }}>
-      Single employee on 2026 rates. Every figure here is calculated by a Lean model of the tax rules.
+      A single employee on 2026 rates. A Lean model of the tax rules works out every figure.
     </Fade>
   );
 
@@ -157,7 +157,7 @@ export const Hook: React.FC = () => {
       <Stage tone="paper">
         <div style={{ position: "absolute", left: 88, right: 88, top: 170 }}>
           <Fade at={0}>
-            <Kicker tone="paper">Universal Social Charge · 2026</Kicker>
+            <Kicker tone="paper">Universal Social Charge, 2026</Kicker>
           </Fade>
           <div style={{ marginTop: 40 }}>{headline}</div>
         </div>
@@ -173,7 +173,7 @@ export const Hook: React.FC = () => {
     <Stage tone="paper">
       <div style={{ position: "absolute", left: 140, top: 250, width: 900 }}>
         <Fade at={0}>
-          <Kicker tone="paper">Universal Social Charge · 2026</Kicker>
+          <Kicker tone="paper">Universal Social Charge, 2026</Kicker>
         </Fade>
         <div style={{ marginTop: 44 }}>{headline}</div>
         <div style={{ marginTop: 56 }}>{caption}</div>

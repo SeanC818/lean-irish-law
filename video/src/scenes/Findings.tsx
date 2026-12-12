@@ -19,7 +19,7 @@ const Layout: React.FC<{
     <>
       <Fade at={0}>
         <Kicker tone="green">
-          Finding {n} of 3 · {topic}
+          Finding {n} of 3: {topic}
         </Kicker>
       </Fade>
       <div style={{ fontFamily: fonts.serif, fontSize: vertical ? 84 : 84, lineHeight: 1.04, letterSpacing: "-0.02em", marginTop: 30 }}>
@@ -76,11 +76,11 @@ const Week: React.FC<{ pay: number; label: string; value: string; at: number; lo
     >
       <div>
         <div style={{ fontFamily: fonts.mono, fontSize: 44, fontWeight: 500 }}>{euro(pay)}</div>
-        <div style={{ fontSize: 20, color: muted, marginTop: 6, letterSpacing: "0.08em", textTransform: "uppercase" }}>a week</div>
+        <div style={{ fontSize: 20, color: muted, marginTop: 6 }}>Weekly pay</div>
       </div>
       <div style={{ textAlign: "right" }}>
         <div style={{ fontFamily: fonts.mono, fontSize: 44, fontWeight: 700, color: loss ? colors.gold : colors.paper }}>{value}</div>
-        <div style={{ fontSize: 20, color: muted, marginTop: 6, letterSpacing: "0.08em", textTransform: "uppercase" }}>{label}</div>
+        <div style={{ fontSize: 20, color: muted, marginTop: 6 }}>{label}</div>
       </div>
     </div>
   );
@@ -101,17 +101,17 @@ export const Prsi: React.FC = () => {
       }
       visual={
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <Week pay={prsi.before} label="PRSI" value={euro(0)} at={40} />
-          <Week pay={prsi.after} label="take-home pay" value={`−${euro(prsi.weeklyLoss)}`} at={58} loss />
+          <Week pay={prsi.before} label="PRSI due" value={euro(0)} at={40} />
+          <Week pay={prsi.after} label="Change in take-home pay" value={`−${euro(prsi.weeklyLoss)}`} at={58} loss />
           <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 18, opacity: prog(t, 80, 100) }}>
             <span style={{ fontFamily: fonts.serif, fontSize: 76, color: colors.gold, letterSpacing: "-0.02em" }}>{euro(prsi.annualLoss)}</span>
-            <span style={{ fontSize: 26, color: muted }}>over 52 weeks</span>
+            <span style={{ fontSize: 26, color: muted }}>lost over 52 weeks</span>
           </div>
         </div>
       }
       note={
         <>
-          Class A rate {prsi.ratePct} from October 2026. The model matches the Department of Social Protection’s own €377 worked example ({euro(prsi.deptExampleCharge)}).
+          The Class A rate is {prsi.ratePct} from October 2026. On a €377 week the model charges {euro(prsi.deptExampleCharge)}, the same as the Department of Social Protection’s worked example.
         </>
       }
     />
@@ -132,7 +132,7 @@ export const Typo: React.FC = () => {
     border: `1px solid ${colors.ruleOnGreen}`,
     background: "rgba(244,239,228,0.06)",
   };
-  const small: React.CSSProperties = { fontFamily: fonts.mono, fontSize: 18, letterSpacing: "0.12em", textTransform: "uppercase", color: muted };
+  const small: React.CSSProperties = { fontFamily: fonts.mono, fontSize: 18, letterSpacing: "0.02em", color: muted };
   return (
     <Layout
       n={2}
@@ -147,7 +147,7 @@ export const Typo: React.FC = () => {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, height: 76, paddingLeft: 42 }}>
             <div style={{ width: 2, height: 76 * arrow, background: colors.gold, alignSelf: "flex-start" }} />
-            <span style={{ ...small, color: colors.gold, opacity: arrow }}>cites</span>
+            <span style={{ ...small, color: colors.gold, opacity: arrow }}>Cites</span>
           </div>
           <div style={{ ...box, borderColor: colors.gold, opacity: prog(t, 44, 56) }}>
             <div style={small}>Central Bank Act 1942</div>
@@ -167,17 +167,17 @@ export const Typo: React.FC = () => {
             <div style={{ ...box, padding: "20px 24px" }}>
               <div style={{ fontFamily: fonts.mono, fontSize: 30, fontWeight: 700 }}>s.61</div>
               <div style={{ fontSize: vertical ? 24 : 22, marginTop: 8, color: "rgba(244,239,228,0.86)" }}>Coins. Repealed 1951.</div>
-              <div style={{ ...small, fontSize: 15, marginTop: 10 }}>what it cites</div>
+              <div style={{ ...small, fontSize: 15, marginTop: 10 }}>What it cites</div>
             </div>
             <div style={{ ...box, padding: "20px 24px", borderColor: colors.gold }}>
               <div style={{ fontFamily: fonts.mono, fontSize: 30, fontWeight: 700, color: colors.gold }}>s.6I</div>
               <div style={{ fontSize: vertical ? 24 : 22, marginTop: 8, color: "rgba(244,239,228,0.86)" }}>Reports. Repealed 2010.</div>
-              <div style={{ ...small, fontSize: 15, marginTop: 10, color: colors.gold }}>possibly meant</div>
+              <div style={{ ...small, fontSize: 15, marginTop: 10, color: colors.gold }}>Possibly meant</div>
             </div>
           </div>
         </div>
       }
-      note={<>A possible typo and a lead to check, not a confirmed error. Found by checking a cross-reference against the status of its target.</>}
+      note={<>A lead to check, not a confirmed error. Found by checking whether the section a reference points to is still in force.</>}
     />
   );
 };
@@ -203,7 +203,7 @@ export const Repealed: React.FC = () => {
         </>,
         "to repealed law.",
       ]}
-      body={<>Sections still in force that cite sections which have been repealed.</>}
+      body={<>Sections in force that cite a repealed section.</>}
       visual={
         <div>
           <div style={{ display: "flex", width: W, height: 74, borderRadius: 12, overflow: "hidden" }}>
@@ -217,7 +217,7 @@ export const Repealed: React.FC = () => {
             </div>
             <div style={{ textAlign: "right", opacity: prog(t, 80, 96) }}>
               <div style={{ fontFamily: fonts.mono, fontSize: 48, fontWeight: 700, color: colors.gold }}>{int(across)}</div>
-              <div style={{ fontSize: 22, color: muted, marginTop: 4 }}>across Acts</div>
+              <div style={{ fontSize: 22, color: muted, marginTop: 4 }}>between Acts</div>
             </div>
           </div>
           <div
@@ -231,14 +231,16 @@ export const Repealed: React.FC = () => {
               color: "rgba(244,239,228,0.86)",
             }}
           >
-            With {summary.flagged_wording} possible wording slips, that’s{" "}
-            <span style={{ fontFamily: fonts.mono, fontWeight: 700, color: colors.gold }}>{int(summary.flagged_candidates_total)}</span> leads to check.
+            With {summary.flagged_wording} possible wording slips, that makes{" "}
+            <span style={{ whiteSpace: "nowrap" }}>
+              <span style={{ fontFamily: fonts.mono, fontWeight: 700, color: colors.gold }}>{int(summary.flagged_candidates_total)}</span> leads to check.
+            </span>
           </div>
         </div>
       }
       note={
         <>
-          Candidates, not confirmed errors. Some repealed references still have legal effect under the Interpretation Act 2005, ss.26–27, or transitional savings.
+          Leads to check, not confirmed errors. Some repealed references still have legal effect under sections 26 and 27 of the Interpretation Act 2005, or under transitional savings.
         </>
       }
     />

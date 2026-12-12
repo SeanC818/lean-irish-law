@@ -34,7 +34,7 @@ const Chart: React.FC<{ w: number; h: number }> = ({ w, h }) => {
       {/* €13,000 net reference */}
       <line x1={0} x2={w} y1={Y(1_300_000)} y2={Y(1_300_000)} stroke="rgba(244,239,228,0.28)" strokeDasharray="4 8" strokeWidth={2} opacity={prog(t, 80, 100)} />
       <text x={0} y={Y(1_300_000) - 14} style={label} opacity={prog(t, 80, 100)}>
-        net €13,000
+        €13,000 net pay
       </text>
       <path d={pre} stroke={colors.paper} strokeWidth={5} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - pPre} />
       <line
@@ -51,10 +51,10 @@ const Chart: React.FC<{ w: number; h: number }> = ({ w, h }) => {
       <circle cx={X(be)} cy={Y(net(be))} r={9} fill={colors.paper} opacity={showBe} />
       <g opacity={showBe}>
         <text x={X(be) + 18} y={Y(net(be)) + 50} style={{ ...label, fill: colors.paper }}>
-          break-even
+          back to €13,000 net
         </text>
         <text x={X(be) + 18} y={Y(net(be)) + 78} style={{ ...label, fill: colors.gold }}>
-          {euro(be)} gross
+          at {euro(be)} gross
         </text>
       </g>
       <g opacity={pDrop}>
@@ -77,25 +77,25 @@ export const Why: React.FC = () => {
   const vertical = useVertical();
   const head = (
     <div style={{ fontFamily: fonts.serif, fontSize: vertical ? 104 : 108, lineHeight: 1.04, letterSpacing: "-0.02em" }}>
-      <Line at={4}>
-        <span style={{ fontStyle: "italic", color: colors.gold }}>Why?</span>
+      <Line at={4}>The cause is</Line>
+      <Line at={22}>
+        a <span style={{ fontStyle: "italic", color: colors.gold }}>cliff edge</span>
       </Line>
-      <Line at={22}>Because of how</Line>
-      <Line at={34}>the law is written.</Line>
+      <Line at={34}>in the law.</Line>
     </div>
   );
   const statute = (
     <Fade at={58}>
       <div style={{ borderLeft: `3px solid ${colors.gold}`, paddingLeft: 32 }}>
         <Kicker tone="green" style={{ fontSize: 20 }}>
-          Taxes Consolidation Act 1997 · s.531AM(2)
+          Taxes Consolidation Act 1997, section 531AM(2)
         </Kicker>
         <div style={{ fontFamily: fonts.serif, fontSize: 40, lineHeight: 1.3, marginTop: 18, fontWeight: 300 }}>
           Income of €13,000 or less pays no USC.
           <br />
           One cent more, and USC is due on <em style={{ color: colors.gold }}>all</em> of it.
         </div>
-        <div style={{ fontSize: 20, marginTop: 14, color: "rgba(244,239,228,0.6)" }}>The USC exemption, in plain English.</div>
+        <div style={{ fontSize: 20, marginTop: 14, color: "rgba(244,239,228,0.6)" }}>Our plain-English summary of the USC exemption.</div>
       </div>
     </Fade>
   );

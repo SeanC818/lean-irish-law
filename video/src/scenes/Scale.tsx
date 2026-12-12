@@ -21,7 +21,7 @@ export const Corpus: React.FC = () => {
     <Stage tone="paper">
       <div style={{ position: "absolute", left: vertical ? 88 : 140, right: vertical ? 88 : 140, top: vertical ? 220 : 110 }}>
         <Fade at={0}>
-          <Kicker tone="paper">Statute book · Law Reform Commission Revised Acts</Kicker>
+          <Kicker tone="paper">Revised Acts from the Law Reform Commission</Kicker>
         </Fade>
         <div style={{ display: "flex", flexDirection: vertical ? "column" : "row", gap: vertical ? 56 : 160, marginTop: vertical ? 56 : 60 }}>
           <div>
@@ -37,7 +37,7 @@ export const Corpus: React.FC = () => {
               <Counter to={summary.revised_body_sections_verified} at={34} len={90} format={int} />
             </Big>
             <Line at={44} style={{ fontSize: 34, marginTop: 18, color: colors.ink, fontWeight: 500 }}>
-              sections
+              sections tracked
             </Line>
           </div>
         </div>
@@ -50,7 +50,7 @@ export const Corpus: React.FC = () => {
           })}
         </svg>
         <Fade at={104} style={{ fontSize: vertical ? 28 : 26, color: colors.inkSoft, marginTop: 30, maxWidth: 1100, lineHeight: 1.45 }}>
-          One dot per Act. Each section is tracked as in force, repealed or not yet commenced.
+          Each dot is one Act. Each section is marked in force, repealed or not yet commenced.
         </Fade>
       </div>
     </Stage>
@@ -74,7 +74,7 @@ export const Constitution: React.FC = () => {
     <Stage tone="paper">
       <div style={{ position: "absolute", left: vertical ? 88 : 140, right: vertical ? 88 : 140, top: vertical ? 230 : 130 }}>
         <Fade at={0}>
-          <Kicker tone="paper">Bunreacht na hÉireann</Kicker>
+          <Kicker tone="paper">The Constitution</Kicker>
         </Fade>
         <div style={{ display: "flex", flexDirection: vertical ? "column" : "row", alignItems: vertical ? "flex-start" : "flex-end", justifyContent: "space-between", marginTop: 30 }}>
           <div style={{ fontFamily: fonts.serif, fontSize: vertical ? 76 : 80, lineHeight: 1.04, letterSpacing: "-0.02em", maxWidth: 1000 }}>
@@ -123,7 +123,7 @@ export const Constitution: React.FC = () => {
           })}
         </div>
         <Fade at={150} style={{ fontSize: vertical ? 28 : 26, color: colors.inkSoft, marginTop: 30, lineHeight: 1.45 }}>
-          {Math.round(filled) >= formal ? `The other ${total - formal} are indexed with their text, not yet formalised.` : " "}
+          {Math.round(filled) >= formal ? `The other ${total - formal} articles have their text indexed but no rules in Lean yet.` : " "}
         </Fade>
       </div>
     </Stage>
