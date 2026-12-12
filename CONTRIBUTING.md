@@ -1,92 +1,88 @@
 # Contributing to `lean-irish-law`
 
-Thank you for helping improve open-source formalisations and structural checks of Irish law. Contributions are welcome from Lean developers, legal researchers, solicitors, barristers, students, and curious readers — you do not need to write Lean code to verify a candidate or report a false positive.
+You do not need to write Lean to help. You can check a candidate against the official text or report a false positive.
 
-> **Reminder:** This is an independent open-source research project. It is not a government website, is not affiliated with the Government of Ireland, the Oireachtas, or the Law Reform Commission, and does not provide legal advice.
+This is an independent open-source research project. It is not a government website. It is not affiliated with the Government of Ireland, the Oireachtas or the Law Reform Commission, and it does not give legal advice.
 
----
+## Add a statute module in Lean
 
-## 1. How to add a statute module in Lean
+Hand-written models live in `IeLaw/Statutes/`. Tax rules live in `IeLaw/Tax/` and constitutional rules in `IeLaw/Constitution/`. Use [`IeLaw/Statutes/TenancyNotice.lean`](IeLaw/Statutes/TenancyNotice.lean) and [`IeLaw/Statutes/WorkingTime1997.lean`](IeLaw/Statutes/WorkingTime1997.lean) as examples.
 
-Hand-written statutory models live under `IeLaw/Statutes/` (or `IeLaw/Tax/` and `IeLaw/Constitution/` for tax and constitutional rules). Follow [`IeLaw/Statutes/TenancyNotice.lean`](IeLaw/Statutes/TenancyNotice.lean) and [`IeLaw/Statutes/WorkingTime1997.lean`](IeLaw/Statutes/WorkingTime1997.lean) as templates.
+1. For a large module, open a [new statute issue](.github/ISSUE_TEMPLATE/new-statute.yml) first to agree the scope.
+2. Start the file with a `/-! ... -/` module docstring that cites:
+   - the short title, Act number and year, for example *Residential Tenancies Act 2004 (No. 27 of 2004)*
+   - the sections you model and their official ELI URL on `irishstatutebook.ie` or `revisedacts.lawreform.ie`
+   - the "updated to" date of the Revised Act or of the statutory figures
+   - every exception, subsection or statutory instrument you leave out
+3. Add `IeLaw/Statutes/<ShortName>.lean` inside `namespace IeLaw.Statutes.<ShortName>`.
+   - Store money, time and counts as whole numbers: `Nat` or `Int` cents, minutes, days or months. Do not use floating point.
+   - Prove worked examples and boundary cases with `by decide`. Prove general properties, such as caps, monotonicity and cliff edges, with `omega`, `simp` or structural tactics.
+4. Import the module in [`IeLaw/Statutes.lean`](IeLaw/Statutes.lean). [`IeLaw.lean`](IeLaw.lean) imports that file.
+5. Run the CI checks locally:
 
-### Step-by-step
-
-1. **Propose the statute (optional for small PRs):** Open a [New Statute issue](.github/ISSUE_TEMPLATE/new-statute.yml) so we avoid duplicate work and agree on scope.
-2. **Pin the primary source:** Start your file with a `/-! ... -/` module docstring citing:
-   - the full short title, Act number, and year (e.g., *Residential Tenancies Act 2004 (No. 27 of 2004)*),
-   - the exact sections modelled and the official ELI URL (`irishstatutebook.ie` or `revisedacts.lawreform.ie`),
-   - the "updated to" date of the Revised Act or statutory parameters, and
-   - **explicit scope exclusions** (every statutory exception, sub-section, or secondary S.I. not modelled).
-3. **Create the module:** Add `IeLaw/Statutes/<ShortName>.lean` inside `namespace IeLaw.Statutes.<ShortName>`.
-   - Represent currency, time, and counts with exact integer units (`Nat` or `Int` cents, minutes, days, whole months) — never floating-point arithmetic.
-   - Include both **concrete worked-example / boundary theorems** (discharged with `by decide`) and **universal structural theorems** (totality, monotonicity, caps, cliff-edge characterisations, discharged with `omega` / `simp` / structural tactics).
-4. **Register the module:** Import your module in [`IeLaw/Statutes.lean`](IeLaw/Statutes.lean) (which is imported by [`IeLaw.lean`](IeLaw.lean)).
-5. **Verify locally with the full CI gate:**
    ```bash
    lake build
    lake env lean --run tools/ci_check_all_axioms.lean
    ```
-   Your PR must compile cleanly with **zero custom axioms** and **zero `sorry`**. Do **not** use `native_decide` — it introduces `Lean.ofReduceBool`, which the CI axiom gate rejects.
 
----
+   The build must pass with no custom axioms and no `sorry`. Do not use `native_decide`. It adds the `Lean.ofReduceBool` axiom, and the axiom gate rejects it.
 
-## 2. How to report a false positive in `results/faults.csv`
+## Report a false positive in `results/faults.csv`
 
-Every row in [`results/faults.csv`](results/faults.csv) is a **candidate** (a lead to check), never a confirmed legal error. Because HTML/XML/PDF parsing happens in Python outside Lean's kernel, false positives can occur when:
-- a transitional saving clause or LRC Editorial Note was phrased in a way the parser did not recognise,
-- **Interpretation Act 2005 s.26(2)(f)** substitutes a re-enacted provision for the repealed target,
-- a section header, repeal banner, or amendment splice was misclassified by regex, or
-- the Law Reform Commission has published a newer revision since the last `./bin/dev` run.
+Every row in [`results/faults.csv`](results/faults.csv) is a candidate to check, not a confirmed error. Python parses the HTML, XML and PDF texts outside Lean's kernel, so a row can be wrong when:
 
-### How to report it
+- the parser did not recognise a transitional saving or an LRC editorial note
+- Interpretation Act 2005 s.26(2)(f) reads the reference onto a re-enacted provision
+- a regex misread a section header, a repeal banner or an amendment splice
+- the Law Reform Commission published a newer revision after the last `./bin/dev` run
 
-1. Open a [False Positive issue](.github/ISSUE_TEMPLATE/false-positive.yml).
-2. Paste the exact row from `results/faults.csv` (`corpus`, `title`, `provision`, `family`, `kind`, and `quote`).
-3. Include the official `revisedacts.lawreform.ie` or `irishstatutebook.ie` link and explain why the reference is legally effective or misparsed (e.g., citing the saving provision, E-note, or re-enacting section).
-4. If you also want to submit a parser fix in a PR, check:
-   - [`tools/law_patterns.py`](tools/law_patterns.py) — shared citation and repeal-note regexes,
-   - [`tools/fetch_revised.py`](tools/fetch_revised.py) — section extraction and 3-state status (`inForce` / `repealed` / `uncommenced`),
-   - [`tools/scan_logic.py`](tools/scan_logic.py) — intra-Act reference and wording-slip scanner,
-   - [`tools/scan_cross_act.py`](tools/scan_cross_act.py) — cross-Act citation graph scanner.
+To report one:
 
----
+1. Open a [false positive issue](.github/ISSUE_TEMPLATE/false-positive.yml).
+2. Paste the row from `results/faults.csv`, including `corpus`, `title`, `provision`, `family`, `kind` and `quote`.
+3. Link the official section on `revisedacts.lawreform.ie` or `irishstatutebook.ie`. Say why the reference still has effect or was misparsed, and cite the saving provision, editorial note or re-enacting section.
+4. To fix the parser as well, start with these files:
+   - [`tools/law_patterns.py`](tools/law_patterns.py) holds the shared citation and repeal-note patterns.
+   - [`tools/fetch_revised.py`](tools/fetch_revised.py) extracts sections and sets each status to `inForce`, `repealed` or `uncommenced`.
+   - [`tools/scan_logic.py`](tools/scan_logic.py) scans references and repeated words within an Act.
+   - [`tools/scan_cross_act.py`](tools/scan_cross_act.py) builds the graph of citations between Acts.
 
-## 3. How to verify a finding against official Irish sources
+## Check a finding against the official text
 
-Before citing any row from `results/faults.csv` or any theorem in public — or when reviewing an issue — check it directly against the official legislation:
+Before you cite a row or a theorem in public, or while you review an issue, check it against the official legislation.
 
-1. **Open the source section:** Follow the ELI URL in the `url` column of `results/faults.csv` (format: `https://revisedacts.lawreform.ie/eli/<year>/act/<num>/revised/en/html#SEC<N>`).
-2. **Confirm the citing section's text and status:**
-   - Verify the quoted phrase appears verbatim in the Revised Act.
-   - Check that the citing section itself is in force (not repealed, substituted in full, or marked uncommenced).
-   - Check whether the quote is inside an amendment-history footnote (`F-note`), an Editorial Note (`E-note`), or a `"Repeals"` schedule rather than operative statutory text.
-3. **Check the cited target section:**
-   - Navigate to the target section on `revisedacts.lawreform.ie` (or check the enacted text and Legislation Directory on `irishstatutebook.ie/eli/<year>/act/<num>/enacted/en/html`).
-   - Confirm whether the target was repealed, deleted, or never commenced, and note the repealing Act and commencement S.I.
-   - Look for **LRC Editorial Notes (`E-notes`)** explaining that references to the old section are construed as references to a replacement provision.
-   - Check whether **Interpretation Act 2005 s.26(2)(f)** (references to a repealed enactment read onto its re-enactment) or **s.27** (accrued rights, liabilities, or pending proceedings), or an express transitional saving in the repealing Act, keeps the reference operative.
-4. **Verify hand-written models against official guidance:**
-   - **Tax & PRSI:** Cross-check rates, bands, credits, and worked examples against `revenue.ie` (TCA 1997 / Finance Act 2025) and `gov.ie` (Department of Social Protection SW14 guide / SWCA 2005 s.13).
-   - **Employment & Housing:** Cross-check against the LRC Revised Acts for OWTA 1997 s.19 and RTA 2004 s.66.
-   - **Constitution:** Cross-check both English and Irish texts verbatim at `irishstatutebook.ie/eli/cons/`.
+1. Open the section at the ELI URL in the `url` column. The format is `https://revisedacts.lawreform.ie/eli/<year>/act/<num>/revised/en/html#SEC<N>`.
+2. Check the citing section:
+   - The quoted phrase appears word for word in the Revised Act.
+   - The citing section is in force, not repealed, wholly substituted or uncommenced.
+   - The quote is operative text, not an amendment footnote (`F-note`), an editorial note (`E-note`) or a repeals schedule.
+3. Check the cited section:
+   - Open it on `revisedacts.lawreform.ie`, or read the enacted text and the Legislation Directory at `irishstatutebook.ie/eli/<year>/act/<num>/enacted/en/html`.
+   - Confirm whether it was repealed, deleted or never commenced. Note the repealing Act and the commencement order.
+   - Look for an LRC editorial note that reads references to the old section as references to a new one.
+   - Check whether Interpretation Act 2005 s.26(2)(f), s.27 or a transitional saving in the repealing Act keeps the reference in effect. Section 26(2)(f) reads a reference onto the re-enacted provision. Section 27 preserves accrued rights, liabilities and pending proceedings.
+4. Check the hand-written models against official guidance:
+   - For tax and PRSI, compare rates, bands, credits and worked examples with `revenue.ie` (TCA 1997, Finance Act 2025) and the Department of Social Protection's SW14 guide on `gov.ie` (SWCA 2005 s.13).
+   - For leave and tenancy, compare with the Revised Acts for OWTA 1997 s.19 and RTA 2004 s.66.
+   - For the Constitution, compare both the English and the Irish text at `irishstatutebook.ie/eli/cons/`.
 
----
+## Code style
 
-## 4. Code style and editorial rules
+### Lean (`IeLaw/`)
 
-### Lean 4 (`IeLaw/`)
-- **Toolchain:** Match [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.36.0`).
-- **Formatting:** 2-space indentation; concise `/-! ... -/` module header and `/-- ... -/` docstrings on public definitions and theorems.
-- **Naming:** `camelCase` for definitions (`landlordNotice`, `netAnnualCents`), `snake_case` for theorems (`usc_13000_cliff_edge`, `s19_no_cliff_for_steady_part_timer`), `PascalCase` for types and namespaces.
-- **Soundness:** Zero custom `axiom`, zero `sorry`, zero `native_decide`. Every module under `IeLaw/` must pass `lake build` and `lake env lean --run tools/ci_check_all_axioms.lean`.
+- Use the toolchain in [`lean-toolchain`](lean-toolchain), `leanprover/lean4:v4.36.0`.
+- Indent with 2 spaces. Give each module a short `/-! ... -/` header and each public definition or theorem a `/-- ... -/` docstring.
+- Name definitions in `camelCase` (`landlordNotice`), theorems in `snake_case` (`usc_13000_cliff_edge`) and types and namespaces in `PascalCase`.
+- Do not add an `axiom`, a `sorry` or `native_decide`. Every module in `IeLaw/` must pass `lake build` and `lake env lean --run tools/ci_check_all_axioms.lean`.
 
 ### Python (`tools/`)
-- Managed with [`uv`](https://docs.astral.sh/uv/) (Python 3.12+, minimal dependencies in [`pyproject.toml`](pyproject.toml)).
-- Keep generated Lean files and CSV outputs **deterministic** (stable sort order, reproducible formatting) so diffs stay minimal.
-- Never commit downloaded legislative texts under `data/` (gitignored).
 
-### Documentation and public wording
-- **Exact numbers only:** Every public count must come from [`results/summary.json`](results/summary.json) or the CSVs in `results/`.
-- **Keep "candidate", never "error":** Always describe flagged rows in `results/faults.csv` as *candidates* or *leads to check*, and frame *Consumer Credit Act 1995* s.8J ("section 61" vs "6I") as a *possible typo*.
-- **No State branding:** Never include the Irish harp, State crest, `gov.ie` branding, or anything implying official status.
+- [`uv`](https://docs.astral.sh/uv/) manages Python 3.12 or later. Keep dependencies in [`pyproject.toml`](pyproject.toml) few.
+- Generate Lean files and CSVs in a stable order and format, so a rerun produces no diff.
+- Do not commit the downloaded texts in `data/`. Git ignores that folder.
+
+### Public wording
+
+- Take every public count from [`results/summary.json`](results/summary.json) or the CSVs in `results/`.
+- Call each row in `results/faults.csv` a candidate or a lead to check, never an error. Call Consumer Credit Act 1995 s.8J ("section 61" or "6I") a possible typo.
+- Do not use the Irish harp, the State crest, `gov.ie` branding or anything that suggests an official source.

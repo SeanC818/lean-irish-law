@@ -1,78 +1,57 @@
-# FAQ — public questions
+# FAQ
 
-Short answers safe to reuse on the site, in a video, or in a launch kit.
+Short answers you can reuse on the site, in the film or in launch posts.
 
-**Does this mean Irish law has bugs?**
-No. The 419 flagged cross-references are *candidates*, not confirmed errors. Many references to
-repealed sections still work because of savings rules and the Interpretation Act 2005 (ss.26–27),
-which the project excludes or lists separately. Each candidate needs a lawyer to review it
-individually.
+## Does this mean Irish law has bugs?
 
-**Is this official?**
-No. Irish law in Lean is an independent research project. It is not a government website and is not
-affiliated with the Government of Ireland, the Oireachtas or the Law Reform Commission. The underlying
-statute texts come from official sources (irishstatutebook.ie, revisedacts.lawreform.ie), but this
-site and its findings are not official.
+No. The 419 flagged cross-references are candidates, not confirmed errors. Many references to repealed sections still work because of savings rules and the Interpretation Act 2005 (ss.26 and 27). The project leaves those out or lists them separately. A lawyer needs to review each candidate.
 
-**Can I rely on this for legal advice?**
-No. Nothing here is legal advice. The Lean proofs check arithmetic and logic about our models of the
-law; parsing the legal text happens outside Lean's trusted kernel, and Lean cannot certify that a
-model matches the statute or how a court would interpret it. For anything that matters, talk to a
-solicitor or the relevant public body (Revenue, the DSP, the RTB).
+## Is this official?
 
-**What is Lean?**
-Lean is a proof assistant — software that verifies mathematical proofs step by step. This project
-writes Irish legal rules as precise definitions and theorems, and Lean's kernel re-checks every proof.
-The project uses no custom axioms and no `sorry` placeholders; a CI script verifies that on every
-build.
+No. Irish law in Lean is an independent research project. It is not a government website and is not affiliated with the Government of Ireland, the Oireachtas or the Law Reform Commission. The statute texts come from official sources (irishstatutebook.ie and revisedacts.lawreform.ie), but this site and its findings are not official.
 
-**How can I check a finding myself?**
-Every claim links to the exact Lean theorem (file and line) on GitHub, and every figure comes from
-`results/summary.json` or the CSVs in `results/`, which you can download from the Evidence section.
-The statutory text behind each finding is one click away at revisedacts.lawreform.ie or
-irishstatutebook.ie. You can also clone the repo and run `./bin/dev` to reproduce everything from the
-official sources.
+## Can I rely on this for legal advice?
 
-**Why does earning €1 more mean taking home less?**
-Above €13,000 a year, USC (2026 standard rates) is charged on the *whole* income, not just the excess
-(TCA 1997 s.531AM(2)). So €13,001 pays €79.84 of USC — €78.84 more than the €1 raise. Lean proves this
-holds for every cent from €13,000.01 to €13,081.43; net pay first catches back up at €13,081.44.
+No. Nothing here is legal advice. The Lean proofs check the arithmetic and logic of our models of the law. Python parses the legal text outside Lean's trusted kernel. Lean cannot show that a model matches the statute, or how a court would read it. For anything that matters, ask a solicitor or the public body concerned, such as Revenue, the Department of Social Protection or the Residential Tenancies Board.
 
-**What is the €352 PRSI cliff?**
-Employee PRSI (Class A) is zero up to €352.00 a week. From 1 October 2026 the rate above that is 4.35%
-on all reckonable earnings, before a weekly credit of up to €12. So €352.01 a week triggers €3.31 of
-PRSI after the credit — a €3.30 weekly loss — matching the Department of Social Protection's own
-published example (€377 a week → €8.57).
+## What is Lean?
 
-**Is a 34-year-old really barred from being President?**
-On the standard reading, yes. The English text of Article 12.4.1° ("has reached his thirty-fifth
-year") can be read as admitting someone aged 34, but the Irish text requires 35 *completed* years
-("cúig bliana tríochad slán"), and Article 25.5.4° says the Irish text prevails in a conflict. The
-project proves both readings differ at 34 and that the Irish reading excludes 34.
+Lean is a proof assistant, a program that checks mathematical proofs step by step. This project writes Irish legal rules as definitions and theorems, and Lean's kernel checks every proof. The project uses no custom axioms and no `sorry` placeholders, and a CI script confirms that on every build.
 
-**What is the "section 61 or 6I" finding?**
-Consumer Credit Act 1995 s.8J(2) attaches a report to "the report presented to the Minister under
-section 61 of the Central Bank Act 1942". Section 61 was "Copyright in coins", repealed in 1951 — an
-odd thing to attach an annual report to. Section 6I, the Central Bank's annual-report provision
-(repealed in 2010), looks like the intended reference. Both are repealed, so we present this only as a
-possible typo for reviewers, not a confirmed error.
+## How can I check a finding myself?
 
-**Are the 2026 tax and PRSI figures correct?**
-They match the official 2026 parameters: USC bands 0.5%/2%/3%/8% up to €12,012 / €28,700 / €70,044
-with a €13,000 exemption (revenue.ie); PAYE 20% to €44,000 then 40% with €2,000 + €2,000 credits
-(revenue.ie); PRSI 4.35% from 1 October 2026 above €352 a week with the €12 tapered credit
-(gov.ie / DSP). All euro amounts in the model are exact integer cents, and the Department's €377
-worked example (€8.57) is reproduced exactly.
+Each claim links to its Lean theorem, by file and line, on GitHub. Each figure comes from `results/summary.json` or the CSVs in `results/`, and the site's footer links to those files. The statute behind each finding is on revisedacts.lawreform.ie or irishstatutebook.ie. To reproduce everything from the official sources, clone the repository and run `./bin/dev`.
 
-**How many laws did you check, and what did you find?**
-587 Law Reform Commission Revised Acts (35,809 sections) with every cross-reference checked against
-section status; 28,863 verified references; 480 flagged candidate rows (419 references to repealed
-sections + 61 possible repeated-word slips in LRC text), each needing individual review. 24 of the 52
-constitutional articles have rules in Lean; the rest are indexed. A snapshot of 25 current 2026 Bills was
-also linted, with 22 in-scope targets all found in force.
+## Why does earning €1 more mean taking home less?
 
-**Who made this, and where does the data come from?**
-An independent open-source project (github.com/SeanC818/lean-irish-law). Legislative text is taken from
-the official open-data sources — the eISB (irishstatutebook.ie), the Law Reform Commission's Revised
-Acts (revisedacts.lawreform.ie) and the Oireachtas API (api.oireachtas.ie) — under the Oireachtas
-Open Data PSI licence and CC BY 4.0.
+Above €13,000 a year, USC at the 2026 standard rates applies to the whole income, not only the part above €13,000 (TCA 1997 s.531AM(2)). A salary of €13,001 pays €79.84 of USC, which is €78.84 more than the €1 rise. Lean proves this for every cent from €13,000.01 to €13,081.43. Net pay first catches up at €13,081.44.
+
+## What is the €352 PRSI cliff?
+
+Employee Class A PRSI is zero up to €352.00 a week. From 1 October 2026, pay above that is charged 4.35% on all reckonable earnings, before a weekly credit of up to €12. At €352.01 a week the employee pays €3.31 of PRSI after the credit, so they take home €3.30 less than at €352.00. The model also matches the Department of Social Protection's published example of €8.57 at €377 a week.
+
+## Is a 34-year-old really barred from being President?
+
+On the standard reading, yes. The English text of Article 12.4.1° ("has reached his thirty-fifth year") can be read to include someone aged 34. The Irish text requires 35 completed years ("cúig bliana tríochad slán"). Article 25.5.4° says the Irish text prevails when the two conflict. The project proves that the readings differ at 34 and that the Irish reading excludes 34.
+
+## What is the "section 61 or 6I" finding?
+
+Consumer Credit Act 1995 s.8J(2) refers to "the report presented to the Minister under section 61 of the Central Bank Act 1942". Section 61 was "Copyright in coins" and was repealed in 1951, which makes it an odd home for an annual report. Section 6I, the Central Bank's annual report provision, was repealed in 2010 and looks like the intended reference. Both sections are repealed, so the project calls this a possible typo for reviewers, not a confirmed error.
+
+## Are the 2026 tax and PRSI figures correct?
+
+They match the official 2026 figures:
+
+- USC bands of 0.5%, 2%, 3% and 8%, with band limits of €12,012, €28,700 and €70,044, and a €13,000 exemption (revenue.ie).
+- PAYE at 20% up to €44,000 and 40% above, with credits of €2,000 and €2,000 (revenue.ie).
+- PRSI at 4.35% from 1 October 2026 above €352 a week, with the tapered €12 credit (gov.ie, Department of Social Protection).
+
+The model stores every euro amount as whole cents, and it reproduces the Department's €377 worked example of €8.57 exactly.
+
+## How much law did you check, and what did you find?
+
+The project checks every cross-reference in 587 Law Reform Commission Revised Acts (35,809 sections) against section status. 28,863 references check out at both ends. 480 rows are flagged as candidates: 419 references to repealed sections and 61 possible repeated-word slips in the LRC text. Each needs review. 24 of the 52 articles of the Constitution have rules in Lean, and the others are indexed. A snapshot of 25 current 2026 Bills was also checked, and all 22 references to sections in the collection point at sections in force.
+
+## Who made this, and where does the data come from?
+
+It is an independent open-source project at github.com/SeanC818/lean-irish-law. The legislative text comes from official open data: the eISB (irishstatutebook.ie), the Law Reform Commission's Revised Acts (revisedacts.lawreform.ie) and the Oireachtas API (api.oireachtas.ie). Those sources use the Oireachtas Open Data PSI licence and CC BY 4.0.
