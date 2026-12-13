@@ -3,9 +3,8 @@ import IeLaw.Statutes.WorkingTime1997
 /-!
 # IeLaw.Statutes.Employment.WorkingTimeHolidaysAndWeeklyLimit
 
-Executable Lean 4 formalization extending `IeLaw.Statutes.WorkingTime1997` (without
-modifying it) to cover public holidays and the complete s. 15 reference-period
-averaging rules under the **Organisation of Working Time Act 1997** (No. 20 of 1997):
+Public holidays and the arithmetic of the s. 15 weekly average under the
+**Organisation of Working Time Act 1997** (No. 20 of 1997).
 - Organisation of Working Time Act 1997, Law Reform Commission Revised Act
   (updated to 20 January 2025):
   https://revisedacts.lawreform.ie/eli/1997/act/20/revised/en/html
@@ -25,11 +24,13 @@ Statutory provisions formalized:
   falls on an already non-working/paid-off day, the 21-day request / 14-day notice
   default rule, and the 40-hour-in-5-weeks qualification threshold for part-time
   employees.
-- **s. 15(1), (3), (4), (5)**: The 48-hour maximum average working week across all
-  three statutory reference period tiers (4 months general, 6 months for Article
-  17(2.1) / s. 5 sectors, and up to 12 months by Labour Court approved collective
-  agreement under s. 24), together with the s. 15(4) rule excluding statutory annual
-  leave, family/protective leave, and sick leave from the averaging denominator.
+- Sections 15(1), (3) to (5) and 24. The 48-hour average and the maximum
+  lengths of reference periods are separate calculations. The caller must
+  supply a valid consecutive period within the applicable calendar maximum
+  and identify the excluded days under s. 15(4). The caller also establishes
+  the qualifying activity or s. 5 impracticability for the six-month limit,
+  or the s. 15(5) circumstances and applicable Labour Court approved agreement
+  for a longer period up to twelve months. No dates or approvals are checked.
 
 Reuses `WorkingTime1997.within48hAvg` and `WorkingTime1997.s15MaxAvgWeekMin` directly.
 Zero custom axioms.
@@ -143,18 +144,15 @@ def maxReferencePeriodMonths (k : ReferencePeriodKind) : Nat :=
   | .extended6Months             => 6
   | .collectiveAgreement12Months => 12
 
-/-- Section 15(1) & s. 15(4): Average 48-hour weekly working time compliance over a
-    calendar span of `totalPeriodDays` days containing `excludedLeaveDays` days of
-    excluded statutory leave (minimum annual leave, maternity/adoptive/parental/carer's/
-    work-life leave, or sick leave under s. 15(4)).
-    Excluded leave days are removed from the averaging denominator so that leave cannot
-    be used to dilute excessive working hours. -/
-def s15CompliantWithExclusions (totalWorkMin totalPeriodDays excludedLeaveDays : Nat) : Prop :=
+/-- Test the 48-hour average on a positive number of days left after supplied
+    exclusions. Section 15(4) covers minimum statutory annual leave, the listed
+    absences and sick leave. The reference period must be validated separately. -/
+def s15AverageWithinLimit (totalWorkMin totalPeriodDays excludedLeaveDays : Nat) : Prop :=
   excludedLeaveDays < totalPeriodDays ∧
   within48hAvg totalWorkMin (totalPeriodDays - excludedLeaveDays)
 
-instance (w d e : Nat) : Decidable (s15CompliantWithExclusions w d e) := by
-  unfold s15CompliantWithExclusions
+instance (w d e : Nat) : Decidable (s15AverageWithinLimit w d e) := by
+  unfold s15AverageWithinLimit
   infer_instance
 
 /-! ### Machine-Checked Statutory Theorems -/
@@ -228,17 +226,16 @@ theorem s15_reference_period_hierarchy :
     averaging denominator and therefore tightens (never relaxes) the total work limit. -/
 theorem s15_excluded_leave_tightens_cap (workMin totalDays excl1 excl2 : Nat)
     (hMoreExcl : excl1 ≤ excl2)
-    (hComp2 : s15CompliantWithExclusions workMin totalDays excl2) :
-    s15CompliantWithExclusions workMin totalDays excl1 := by
+    (hComp2 : s15AverageWithinLimit workMin totalDays excl2) :
+    s15AverageWithinLimit workMin totalDays excl1 := by
   rcases hComp2 with ⟨hLt2, hAvg2⟩
-  unfold s15CompliantWithExclusions within48hAvg s15MaxAvgWeekMin at *
+  unfold s15AverageWithinLimit within48hAvg s15MaxAvgWeekMin at *
   constructor
   · omega
   · omega
 
-/-- T8 (Monotonicity and Additivity of the s. 15 48-Hour Average):
-    - Working fewer minutes or extending the reference period preserves compliance.
-    - Concatenating two s. 15-compliant reference periods yields a compliant combined period. -/
+/-- Fewer minutes, more counted days or adding two sets of passing totals
+    preserves the arithmetic inequality. A combined span needs its own legal checks. -/
 theorem s15_monotone_and_additive :
     (∀ w1 w2 d1 d2, w1 ≤ w2 → d1 ≤ d2 → within48hAvg w2 d1 → within48hAvg w1 d2) ∧
     (∀ w1 d1 w2 d2, within48hAvg w1 d1 → within48hAvg w2 d2 →
@@ -252,17 +249,16 @@ theorem s15_monotone_and_additive :
     omega
 
 /-- T9 (Peak-Week Averaging Under s. 15): Working four consecutive 60-hour weeks
-    exceeds 48h/week over those 28 days, yet satisfies s. 15 over a 17-week (119-day)
-    window inside a 4-month reference period when followed by thirteen 40-hour weeks
+    exceeds 48h/week over those 28 days, yet passes the average test over
+    17 counted weeks when followed by thirteen 40-hour weeks
     (760 hours total, average 44.7h/week). -/
 theorem s15_averaging_permits_60h_peak_weeks :
     ¬ within48hAvg (4 * 60 * 60) (4 * 7) ∧
     within48hAvg ((4 * 60 + 13 * 40) * 60) (17 * 7) := by
   decide
 
-/-- T10 (Exact Whole-Hour Maxima Across 4-Month, 6-Month, and 12-Month Reference Periods):
-    Verifies the exact tight integer hour thresholds for 120d (4m), 181d (6m),
-    365d (12m standard year), and 366d (12m leap year). -/
+/-- Whole-hour limits for four illustrative numbers of counted days.
+    Calendar months can have different lengths. -/
 theorem s15_exact_whole_hour_ceilings_across_periods :
     (within48hAvg (822 * 60) 120 ∧ ¬ within48hAvg (823 * 60) 120) ∧
     (within48hAvg (1241 * 60) 181 ∧ ¬ within48hAvg (1242 * 60) 181) ∧

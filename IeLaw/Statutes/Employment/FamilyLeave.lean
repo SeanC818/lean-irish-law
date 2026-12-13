@@ -10,7 +10,7 @@ Instruments:
   - s. 8(1): 26 consecutive weeks minimum maternity leave (day-one entitlement).
   - s. 8(1A)-(1B): Additional weeks equal to premature birth period when birth
     occurs more than 2 weeks before the expected week of confinement.
-  - s. 10(1): At least 2 weeks before and 4 weeks after expected week of confinement.
+  - s. 10(1): At least 2 weeks before and 4 weeks after the end of the expected week of confinement.
   - s. 14(1): Up to 16 consecutive weeks optional unpaid additional maternity leave
     (total 42 weeks standard maternity leave).
 - **Paternity Leave and Benefit Act 2016** (No. 11 of 2016, LRC Revised Act
@@ -18,7 +18,7 @@ Instruments:
   https://revisedacts.lawreform.ie/eli/2016/act/11/revised/en/html
   - s. 6(1)-(2): Single unbroken block of 2 weeks for one relevant parent per child
     (day-one entitlement).
-  - s. 8(1): Must commence within 26 weeks of birth or adoption placement.
+  - s. 8(1): Ordinary start from birth or placement through 26 weeks afterwards.
 - **Parent's Leave and Benefit Act 2019** (No. 35 of 2019, LRC Revised Act
   updated to 1 August 2024) and **Parent's Leave and Benefit Act 2019 (Extension
   of Periods of Leave) Order 2024** (S.I. No. 300 of 2024, effective 1 August 2024):
@@ -29,22 +29,28 @@ Instruments:
   - s. 5(4): Non-transferable between parents (save s. 16 death of other parent).
   - s. 5(5): Multiple births do not multiply the 9-week entitlement.
   - s. 5(8): Statutory cap of 9 weeks on ministerial extension orders.
-  - s. 7(1): Must end within 2 years (104 weeks) of birth or adoption placement.
+  - s. 7(1): Ordinary end by the second birthday or the expiry of two years
+    beginning on the day of placement. Section 7(2) to (5) adjustments are external.
 - **Parental Leave Act 1998** (No. 30 of 1998, LRC Revised Act updated to
   6 March 2024, as amended by Parental Leave (Amendment) Act 2019):
   https://revisedacts.lawreform.ie/eli/1998/act/30/revised/en/html
   - s. 6(1) & s. 6(1A): 26 working weeks unpaid per child per relevant parent
     (on and from 1 September 2020).
-  - s. 6(2): Child must be under age 12, or under age 16 if the child has a
-    disability or long-term illness, or within 2 years of an adoption order made
-    when the child was aged 10 or 11.
+  - s. 6(2): Leave ends by the 12th birthday, or by expiry of two years from an
+    adoption order at ages 10 or 11. Where the disability or long-term illness
+    provision applies, use the earlier of the 16th birthday and cessation of all
+    qualifying conditions. Sections 10(4) and 11(6) exceptions are outside scope.
   - s. 6(3) & s. 6(7): Requires 12 months' continuous service, except where the
-    child would age out before 12 months is completed and the employee has at
-    least 3 months' service (1 week per completed month pro-rata).
+    latest permissible start tests in s. 6(7)(a) and (b) apply. The pro-rata
+    allowance is one week per completed month at actual commencement.
   - s. 6(6A): Up to 14 working weeks may be transferred between two parents
     employed by the same employer, subject to employer consent.
 
-Note: Social Protection cash benefits (Maternity/Paternity/Parent's Benefit)
+All dates below are day numbers on the same calendar. Callers supply the
+applicable birthdays and period expiries. Totals assume unused entitlements
+and omit scheduling, notification, postponement and fixed-term adjustments.
+
+Social Protection cash benefits (Maternity/Paternity/Parent's Benefit)
 depend on PRSI contribution records and are governed by the Social Welfare
 Consolidation Act 2005 rather than these employment-leave statutes.
 Zero custom axioms.
@@ -64,11 +70,8 @@ def paternityWindowWeeks : Nat := 26             -- Paternity Leave and Benefit 
 
 def parentsLeaveWeeks : Nat := 9                 -- Parent's Leave and Benefit Act 2019, s. 5(1) & S.I. 300/2024
 def parentsLeaveMinisterialCapWeeks : Nat := 9   -- Parent's Leave and Benefit Act 2019, s. 5(8)
-def parentsLeaveWindowWeeks : Nat := 104         -- Parent's Leave and Benefit Act 2019, s. 7(1) (2 years)
 
 def parentalLeaveWeeksPerChild : Nat := 26       -- Parental Leave Act 1998, s. 6(1A)(b) (from 1 Sep 2020)
-def parentalLeaveMaxAgeStandard : Nat := 12      -- Parental Leave Act 1998, s. 6(2)(a)
-def parentalLeaveMaxAgeDisability : Nat := 16    -- Parental Leave Act 1998, s. 6(2)(c)
 def parentalLeaveServiceMonths : Nat := 12       -- Parental Leave Act 1998, s. 6(3)
 def parentalLeaveProRataMinMonths : Nat := 3     -- Parental Leave Act 1998, s. 6(7)(b)
 def parentalLeaveMaxTransferWeeks : Nat := 14    -- Parental Leave Act 1998, s. 6(6A)
@@ -77,14 +80,14 @@ def parentalLeaveMaxTransferWeeks : Nat := 14    -- Parental Leave Act 1998, s. 
 
 /-- Total statutory maternity leave in weeks (ordinary 26 weeks + optional up to 16
     unpaid additional weeks + premature birth extension under s. 8(1A)-(1B) when
-    birth occurs more than 2 weeks before expected confinement). -/
+    birth occurs more than 2 weeks before the expected week of confinement). -/
 def maternityTotalWeeks (takeAdditional : Bool) (prematureExtensionWeeks : Nat := 0) : Nat :=
   maternityOrdinaryWeeks +
   (if takeAdditional then maternityAdditionalUnpaidWeeks else 0) +
   prematureExtensionWeeks
 
 /-- Section 10(1): Validity of an employee's split of ordinary maternity leave
-    (`preWeeks` before expected confinement, `postWeeks` after expected confinement). -/
+    measured on each side of the end of the expected week of confinement. -/
 def maternityAllocationValid (preWeeks postWeeks : Nat) : Prop :=
   preWeeks ≥ maternityMinPreConfinementWeeks ∧
   postWeeks ≥ maternityMinPostConfinementWeeks ∧
@@ -97,13 +100,19 @@ instance (a b : Nat) : Decidable (maternityAllocationValid a b) := by
 /-! ### Paternity Leave and Benefit Act 2016 -/
 
 /-- Section 6(1) & s. 8(1): Whether paternity leave of `requestedWeeks` commencing
-    `weeksAfterBirth` weeks after birth/placement complies with statutory bounds. -/
-def paternityLeaveValid (requestedWeeks weeksAfterBirth : Nat) : Prop :=
-  requestedWeeks = paternityLeaveWeeks ∧ weeksAfterBirth ≤ paternityWindowWeeks
+    `daysAfterBirth` days after birth/placement meets the ordinary duration
+    and start limits. Sections 8(2), 10 and 12 to 14 are outside this test. -/
+def paternityLeaveValid (requestedWeeks daysAfterBirth : Nat) : Prop :=
+  requestedWeeks = paternityLeaveWeeks ∧ daysAfterBirth ≤ 7 * paternityWindowWeeks
 
-instance (r w : Nat) : Decidable (paternityLeaveValid r w) := by
+instance (r d : Nat) : Decidable (paternityLeaveValid r d) := by
   unfold paternityLeaveValid
   infer_instance
+
+/-- The two-week block may start exactly 26 weeks after birth or placement.
+    A start one day later misses the ordinary deadline. -/
+theorem paternity_start_deadline :
+    paternityLeaveValid 2 (26 * 7) ∧ ¬ paternityLeaveValid 2 (26 * 7 + 1) := by decide
 
 /-! ### Parent's Leave and Benefit Act 2019 -/
 
@@ -113,45 +122,55 @@ instance (r w : Nat) : Decidable (paternityLeaveValid r w) := by
 def parentsLeaveForBirthEvent (childrenInEvent : Nat) : Nat :=
   if childrenInEvent = 0 then 0 else parentsLeaveWeeks
 
-/-- Section 5(1) & s. 7(1): Whether a parent's leave period ending `endWeekAfterBirth`
-    weeks after birth/placement falls within the 2-year (104-week) statutory window. -/
-def parentsLeaveWithinWindow (endWeekAfterBirth : Nat) : Prop :=
-  endWeekAfterBirth ≤ parentsLeaveWindowWeeks
+/-- Section 7(1) end-date test. Supply the second birthday for a birth, or the
+    last day of the two-year placement period for an adoption. Apply any s. 7(2)
+    to (5) adjustment before passing the deadline. -/
+def parentsLeaveWithinWindow (endDay deadlineDay : Nat) : Prop :=
+  endDay ≤ deadlineDay
 
-instance (w : Nat) : Decidable (parentsLeaveWithinWindow w) := by
+instance (e d : Nat) : Decidable (parentsLeaveWithinWindow e d) := by
   unfold parentsLeaveWithinWindow
   infer_instance
 
+/-- The last day itself is available even when it falls after week 104. -/
+theorem parents_leave_includes_deadline (deadline : Nat) :
+    parentsLeaveWithinWindow deadline deadline ∧
+    ¬ parentsLeaveWithinWindow (deadline + 1) deadline := by
+  unfold parentsLeaveWithinWindow
+  omega
+
 /-! ### Parental Leave Act 1998 -/
 
-/-- Child eligibility profile under Parental Leave Act 1998, s. 6(2). -/
-structure ChildProfile where
-  ageYears : Nat
-  hasDisabilityOrLongTermIllness : Bool := false
-  adoptedBetween10And12 : Bool := false
-  yearsSinceAdoptionOrder : Nat := 0
+/-- Supply the applicable s. 6(2) case. Paragraph (c) takes priority over (b),
+    which takes priority over (a). The adoption period begins on the order date.
+    Cessation means the end of all qualifying disabilities and long-term illnesses. -/
+inductive ChildProfile where
+  | ordinary (twelfthBirthday : Nat)
+  | adoptionAt10Or11 (twoYearExpiry : Nat)
+  | disabilityOrLongTermIllness (sixteenthBirthday : Nat) (cessationDay : Option Nat)
   deriving DecidableEq, Repr
 
-/-- Section 6(2)(a)-(c): Whether a child is within the statutory age limit for
-    taking parental leave. -/
-def ChildProfile.isAgeEligible (c : ChildProfile) : Prop :=
-  c.ageYears < parentalLeaveMaxAgeStandard ∨
-  (c.hasDisabilityOrLongTermIllness = true ∧ c.ageYears < parentalLeaveMaxAgeDisability) ∨
-  (c.adoptedBetween10And12 = true ∧ c.yearsSinceAdoptionOrder < 2)
+/-- Last permissible end day under s. 6(2), before any exceptional postponement. -/
+def ChildProfile.deadline : ChildProfile → Nat
+  | .ordinary d | .adoptionAt10Or11 d | .disabilityOrLongTermIllness d none => d
+  | .disabilityOrLongTermIllness d (some stop) => min d stop
 
-instance (c : ChildProfile) : Decidable c.isAgeEligible := by
-  unfold ChildProfile.isAgeEligible
+/-- Section 6(2) tests the proposed last day of leave, including the deadline. -/
+def ChildProfile.endsInTime (c : ChildProfile) (endDay : Nat) : Prop :=
+  endDay ≤ c.deadline
+
+instance (c : ChildProfile) (d : Nat) : Decidable (c.endsInTime d) := by
+  unfold ChildProfile.endsInTime
   infer_instance
 
-/-- Section 6(1A), s. 6(3), and s. 6(7): Statutory parental leave entitlement in working
-    weeks per eligible child, given completed continuous service in whole months
-    (`serviceMonths`) and whether the child would age out before the employee reaches
-    12 months of service (`childAgesOutBefore12Months`). -/
+/-- Section 6(3) and (7). Supply completed continuous months at commencement,
+    whether service falls short of a year at the latest start under (7)(a), and
+    completed months at the latest start under (7)(b). These dates can differ. -/
 def parentalLeaveEntitlementWeeks (serviceMonths : Nat)
-    (childAgesOutBefore12Months : Bool) : Nat :=
+    (shortOfYearAtLatestStart : Bool) (monthsAtLatestProRataStart : Nat) : Nat :=
   if serviceMonths ≥ parentalLeaveServiceMonths then
     parentalLeaveWeeksPerChild
-  else if childAgesOutBefore12Months = true ∧ serviceMonths ≥ parentalLeaveProRataMinMonths then
+  else if shortOfYearAtLatestStart = true ∧ monthsAtLatestProRataStart ≥ parentalLeaveProRataMinMonths then
     serviceMonths
   else
     0
@@ -201,64 +220,47 @@ theorem parents_leave_at_ministerial_order_ceiling :
     parentsLeaveWeeks = parentsLeaveMinisterialCapWeeks := by
   decide
 
-/-- T4 (Parental Leave Age Cutoff Cliffs, s. 6(2)):
-    - Standard child: eligible at age 11, ineligible at age 12.
-    - Child with disability or long-term illness: eligible at ages 12 to 15,
-      ineligible at age 16.
-    - Adopted child aged 10-11 at order: eligible 1 year after adoption even at
-      age 12, ineligible 2 years after adoption. -/
-theorem parental_leave_age_cutoff_cliffs :
-    ChildProfile.isAgeEligible ⟨11, false, false, 0⟩ ∧
-    ¬ ChildProfile.isAgeEligible ⟨12, false, false, 0⟩ ∧
-    ChildProfile.isAgeEligible ⟨12, true, false, 0⟩ ∧
-    ChildProfile.isAgeEligible ⟨15, true, false, 0⟩ ∧
-    ¬ ChildProfile.isAgeEligible ⟨16, true, false, 0⟩ ∧
-    ChildProfile.isAgeEligible ⟨12, false, true, 1⟩ ∧
-    ¬ ChildProfile.isAgeEligible ⟨12, false, true, 2⟩ := by
-  decide
+/-- Ordinary, adoption and disability deadlines include their last day.
+    Earlier cessation can cut the disability period short. -/
+theorem parental_leave_age_cutoff_cliffs (birthday12 adoptionExpiry birthday16 stop : Nat)
+    (h : stop < birthday16) :
+    (ChildProfile.ordinary birthday12).endsInTime birthday12 ∧
+    ¬ (ChildProfile.ordinary birthday12).endsInTime (birthday12 + 1) ∧
+    (ChildProfile.adoptionAt10Or11 adoptionExpiry).endsInTime adoptionExpiry ∧
+    ¬ (ChildProfile.adoptionAt10Or11 adoptionExpiry).endsInTime (adoptionExpiry + 1) ∧
+    (ChildProfile.disabilityOrLongTermIllness birthday16 none).endsInTime birthday16 ∧
+    ¬ (ChildProfile.disabilityOrLongTermIllness birthday16 none).endsInTime (birthday16 + 1) ∧
+    (ChildProfile.disabilityOrLongTermIllness birthday16 (some stop)).endsInTime stop ∧
+    ¬ (ChildProfile.disabilityOrLongTermIllness birthday16 (some stop)).endsInTime (stop + 1) := by
+  simp [ChildProfile.endsInTime, ChildProfile.deadline, Nat.min_eq_right (Nat.le_of_lt h)]
 
-/-- T5 (Parental Leave Disability Extension Adds Four Full Years, s. 6(2)):
-    Every child with a disability or long-term illness aged 12 to 15 is eligible
-    where a non-disabled, non-late-adopted child of the same age is not. -/
-theorem parental_leave_disability_extends_window_12_to_15 (age : Nat)
-    (hLo : 12 ≤ age) (hHi : age < 16) :
-    ChildProfile.isAgeEligible ⟨age, true, false, 0⟩ ∧
-    ¬ ChildProfile.isAgeEligible ⟨age, false, false, 0⟩ := by
-  unfold ChildProfile.isAgeEligible parentalLeaveMaxAgeStandard parentalLeaveMaxAgeDisability
-  constructor
-  · exact Or.inr (Or.inl ⟨rfl, hHi⟩)
-  · intro h
-    dsimp only at h
-    rcases h with h1 | ⟨h2, _⟩ | ⟨h3, _⟩
-    · omega
-    · exact Bool.noConfusion h2
-    · exact Bool.noConfusion h3
+/-- If the qualifying condition persists, leave can end after the 12th birthday
+    through the 16th birthday, an extension of at most four years. -/
+theorem parental_leave_disability_through_sixteenth_birthday (birthday12 birthday16 endDay : Nat)
+    (hLo : birthday12 < endDay) (hHi : endDay ≤ birthday16) :
+    (ChildProfile.disabilityOrLongTermIllness birthday16 none).endsInTime endDay ∧
+    ¬ (ChildProfile.ordinary birthday12).endsInTime endDay :=
+  ⟨hHi, Nat.not_le_of_lt hLo⟩
 
-/-- T6 (Parental Leave Service Cliff and Pro-Rata Rule, s. 6(3) & s. 6(7)):
-    - Under 3 months service yields 0 weeks even if the child is aging out.
-    - Between 3 and 11 months service with aging-out child yields 1 week per
-      completed month (at most 11 weeks, strictly less than half the full 26 weeks).
-    - Crossing from month 11 to month 12 jumps entitlement from at most 11 weeks
-      to 26 weeks (a +15-week cliff even under the pro-rata saving, or +26 weeks
-      otherwise). -/
+/-- The three-month test is at the latest permissible pro-rata start.
+    The number of weeks uses service at the actual start. -/
 theorem parental_leave_service_cliff_and_prorata :
-    parentalLeaveEntitlementWeeks 2 true = 0 ∧
-    parentalLeaveEntitlementWeeks 3 true = 3 ∧
-    parentalLeaveEntitlementWeeks 11 true = 11 ∧
-    parentalLeaveEntitlementWeeks 11 false = 0 ∧
-    parentalLeaveEntitlementWeeks 12 true = 26 ∧
-    parentalLeaveEntitlementWeeks 12 false = 26 ∧
-    parentalLeaveEntitlementWeeks 12 true - parentalLeaveEntitlementWeeks 11 true = 15 := by
+    parentalLeaveEntitlementWeeks 2 true 2 = 0 ∧
+    parentalLeaveEntitlementWeeks 2 true 3 = 2 ∧
+    parentalLeaveEntitlementWeeks 3 true 3 = 3 ∧
+    parentalLeaveEntitlementWeeks 11 true 11 = 11 ∧
+    parentalLeaveEntitlementWeeks 11 false 11 = 0 ∧
+    parentalLeaveEntitlementWeeks 12 false 12 = 26 ∧
+    parentalLeaveEntitlementWeeks 12 false 12 - parentalLeaveEntitlementWeeks 11 true 11 = 15 := by
   decide
 
-/-- T7 (Parental Leave Monotonicity in Continuous Service): More completed months
-    of continuous service never reduces parental leave entitlement. -/
-theorem parental_leave_monotone_in_service (m1 m2 : Nat) (agesOut : Bool) (h : m1 ≤ m2) :
-    parentalLeaveEntitlementWeeks m1 agesOut ≤ parentalLeaveEntitlementWeeks m2 agesOut := by
-  unfold parentalLeaveEntitlementWeeks parentalLeaveServiceMonths
-    parentalLeaveProRataMinMonths parentalLeaveWeeksPerChild
-  cases agesOut <;> simp only [Bool.false_eq_true, false_and, true_and, ↓reduceIte] <;>
-    (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+/-- Holding the latest-start tests fixed, longer service does not reduce the allowance. -/
+theorem parental_leave_monotone_in_service (m1 m2 : Nat) (short : Bool) (latest : Nat)
+    (h : m1 ≤ m2) :
+    parentalLeaveEntitlementWeeks m1 short latest ≤ parentalLeaveEntitlementWeeks m2 short latest := by
+  unfold parentalLeaveEntitlementWeeks parentalLeaveServiceMonths parentalLeaveWeeksPerChild
+  repeat' split
+  all_goals omega
 
 /-- T8 (Same-Employer Transfer Conservation and Bounds, s. 6(6A)):
     Transferring leave between two parents employed by the same employer conserves
@@ -293,7 +295,8 @@ theorem multiple_birth_asymmetry_parents_vs_parental (n : Nat) (hn : 2 ≤ n) :
   omega
 
 /-- T10 (Combined Statutory Leave for a Single Child Across All Four Acts):
-    With 12+ months service, a birth mother has up to 77 weeks (26 + 16 + 9 + 26),
+    With a year of service, unused allowances, no transfers and no premature
+    extension, the birth mother has 77 weeks (26 + 16 + 9 + 26),
     the second relevant parent has up to 37 weeks (2 + 9 + 26), and both parents
     together have up to 114 weeks of statutory family leave. -/
 theorem combined_single_child_statutory_leave :

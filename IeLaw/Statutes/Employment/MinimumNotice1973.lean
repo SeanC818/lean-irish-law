@@ -18,141 +18,123 @@ Statutory provisions formalized:
 - **s. 4(5)**: A contractual term providing shorter notice than s. 4(2) takes effect
   as if it provided for the statutory minimum.
 - **s. 6**: Employee minimum notice to employer is 1 week once continuous service
-  reaches 13 weeks (and does not scale further with service).
+  reaches 13 weeks. This ordinary case excludes the employee's rights under
+  Redundancy Payments Act 1967 ss. 10 and 12 to give counter-notice or notice of
+  intention to claim for lay-off or short-time.
+  https://revisedacts.lawreform.ie/eli/1967/act/21/revised/en/html
 - **s. 8**: Misconduct preserves either party's right to terminate without notice
   (modeled honestly via a `misconduct : Bool` parameter rather than inventing a
   bright-line definition of misconduct).
 
-Continuous service is represented in whole weeks (`Nat`) with 1 year = 52 weeks
-(calendar-year leap-day differences and First Schedule continuity disputes are
-outside this whole-week arithmetic fragment). Zero custom axioms.
+Supply completed weeks for the 13-week test and completed calendar years
+for the anniversary tests, both for the same continuous service after any
+First Schedule adjustments. A 52-week interval can end before an anniversary.
 -/
 
 namespace IeLaw.Statutes.Employment.MinimumNotice1973
 
-def weeksPerYear : Nat := 52
 def qualifyingWeeks : Nat := 13
 def maxStatutoryNoticeWeeks : Nat := 8
 
-/-- Section 4(1)-(2): Statutory minimum notice in weeks required from an employer
-    to terminate the contract of an employee with `serviceWeeks` weeks of continuous
-    service (1 year = 52 weeks). -/
-def employerNoticeWeeks (serviceWeeks : Nat) : Nat :=
+/-- Section 4(1) and (2) employer notice in weeks, using completed anniversaries. -/
+def employerNoticeWeeks (serviceWeeks completedYears : Nat) : Nat :=
   if serviceWeeks < qualifyingWeeks then 0
-  else if serviceWeeks < 2 * weeksPerYear then 1
-  else if serviceWeeks < 5 * weeksPerYear then 2
-  else if serviceWeeks < 10 * weeksPerYear then 4
-  else if serviceWeeks < 15 * weeksPerYear then 6
+  else if completedYears < 2 then 1
+  else if completedYears < 5 then 2
+  else if completedYears < 10 then 4
+  else if completedYears < 15 then 6
   else 8
 
-/-- Section 6: Statutory minimum notice in weeks required from an employee with
-    `serviceWeeks` weeks of continuous service (1 week once service reaches 13 weeks). -/
+/-- Section 6 employee notice outside the redundancy exceptions described above. -/
 def employeeNoticeWeeks (serviceWeeks : Nat) : Nat :=
   if serviceWeeks < qualifyingWeeks then 0 else 1
 
-/-- Section 4(5): Effective employer notice combining a contractual notice period
-    (`contractualWeeks`) with the s. 4(2) statutory floor. -/
-def effectiveEmployerNoticeWeeks (serviceWeeks contractualWeeks : Nat) : Nat :=
-  Nat.max contractualWeeks (employerNoticeWeeks serviceWeeks)
+/-- Section 4(5) preserves a longer contractual period. -/
+def effectiveEmployerNoticeWeeks (serviceWeeks completedYears contractualWeeks : Nat) : Nat :=
+  Nat.max contractualWeeks (employerNoticeWeeks serviceWeeks completedYears)
 
-/-- Section 8: Employer notice required, accounting for the misconduct exception
-    (when `misconduct = true`, the Act does not affect termination without notice). -/
-def employerNoticeWithMisconduct (serviceWeeks : Nat) (misconduct : Bool) : Nat :=
-  if misconduct then 0 else employerNoticeWeeks serviceWeeks
+/-- Section 8 preserves an existing right to terminate for misconduct without notice. -/
+def employerNoticeWithMisconduct (serviceWeeks completedYears : Nat) (misconduct : Bool) : Nat :=
+  if misconduct then 0 else employerNoticeWeeks serviceWeeks completedYears
 
-/-- T1 (s. 4(1)-(2) Exact Boundary Table): Every threshold and immediately preceding
-    week matches the statutory table. -/
+/-- The same completed week count can straddle the second anniversary. -/
 theorem employer_notice_table_exact :
-    employerNoticeWeeks 0 = 0 ∧
-    employerNoticeWeeks 12 = 0 ∧
-    employerNoticeWeeks 13 = 1 ∧
-    employerNoticeWeeks 103 = 1 ∧
-    employerNoticeWeeks 104 = 2 ∧
-    employerNoticeWeeks 259 = 2 ∧
-    employerNoticeWeeks 260 = 4 ∧
-    employerNoticeWeeks 519 = 4 ∧
-    employerNoticeWeeks 520 = 6 ∧
-    employerNoticeWeeks 779 = 6 ∧
-    employerNoticeWeeks 780 = 8 := by
-  decide
+    employerNoticeWeeks 0 0 = 0 ∧
+    employerNoticeWeeks 12 0 = 0 ∧
+    employerNoticeWeeks 13 0 = 1 ∧
+    employerNoticeWeeks 104 1 = 1 ∧
+    employerNoticeWeeks 104 2 = 2 ∧
+    employerNoticeWeeks 260 4 = 2 ∧
+    employerNoticeWeeks 260 5 = 4 ∧
+    employerNoticeWeeks 521 9 = 4 ∧
+    employerNoticeWeeks 521 10 = 6 ∧
+    employerNoticeWeeks 782 14 = 6 ∧
+    employerNoticeWeeks 782 15 = 8 := by decide
 
-/-- T2 (s. 4(1)-(2) Exhaustive Band Classification): Every continuous service duration
-    falls into exactly one of the six statutory notice bands. -/
-theorem employer_notice_total (w : Nat) :
-    (w < 13 ∧ employerNoticeWeeks w = 0) ∨
-    (13 ≤ w ∧ w < 104 ∧ employerNoticeWeeks w = 1) ∨
-    (104 ≤ w ∧ w < 260 ∧ employerNoticeWeeks w = 2) ∨
-    (260 ≤ w ∧ w < 520 ∧ employerNoticeWeeks w = 4) ∨
-    (520 ≤ w ∧ w < 780 ∧ employerNoticeWeeks w = 6) ∨
-    (780 ≤ w ∧ employerNoticeWeeks w = 8) := by
-  unfold employerNoticeWeeks qualifyingWeeks weeksPerYear
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+/-- Every length of service falls into one of the six bands. -/
+theorem employer_notice_total (w y : Nat) :
+    (w < 13 ∧ employerNoticeWeeks w y = 0) ∨
+    (13 ≤ w ∧ y < 2 ∧ employerNoticeWeeks w y = 1) ∨
+    (13 ≤ w ∧ 2 ≤ y ∧ y < 5 ∧ employerNoticeWeeks w y = 2) ∨
+    (13 ≤ w ∧ 5 ≤ y ∧ y < 10 ∧ employerNoticeWeeks w y = 4) ∨
+    (13 ≤ w ∧ 10 ≤ y ∧ y < 15 ∧ employerNoticeWeeks w y = 6) ∨
+    (13 ≤ w ∧ 15 ≤ y ∧ employerNoticeWeeks w y = 8) := by
+  unfold employerNoticeWeeks qualifyingWeeks
+  repeat' split
+  all_goals omega
 
-/-- T3 (s. 4(1)-(2) Monotonicity): Employer statutory minimum notice is monotone
-    non-decreasing in length of continuous service. -/
-theorem employer_notice_monotone (a b : Nat) (h : a ≤ b) :
-    employerNoticeWeeks a ≤ employerNoticeWeeks b := by
-  unfold employerNoticeWeeks qualifyingWeeks weeksPerYear
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;>
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+/-- Employer notice cannot fall as continuous service grows. -/
+theorem employer_notice_monotone (a b y z : Nat) (hw : a ≤ b) (hy : y ≤ z) :
+    employerNoticeWeeks a y ≤ employerNoticeWeeks b z := by
+  unfold employerNoticeWeeks
+  repeat' split
+  all_goals omega
 
-/-- T4 (s. 6 Monotonicity): Employee statutory minimum notice is monotone
-    non-decreasing in length of continuous service. -/
+/-- Employee notice cannot fall as continuous service grows. -/
 theorem employee_notice_monotone (a b : Nat) (h : a ≤ b) :
     employeeNoticeWeeks a ≤ employeeNoticeWeeks b := by
-  unfold employeeNoticeWeeks qualifyingWeeks
+  unfold employeeNoticeWeeks
   split <;> split <;> omega
 
-/-- T5 (ss. 4 & 6 Asymmetry): For every service duration, the employer's statutory
-    minimum notice is at least the employee's statutory minimum notice. -/
-theorem employer_notice_ge_employee_notice (w : Nat) :
-    employeeNoticeWeeks w ≤ employerNoticeWeeks w := by
-  unfold employerNoticeWeeks employeeNoticeWeeks qualifyingWeeks weeksPerYear
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;>
-  (try split) <;> omega
+/-- Ordinary employer notice is at least ordinary employee notice. -/
+theorem employer_notice_ge_employee_notice (w y : Nat) :
+    employeeNoticeWeeks w ≤ employerNoticeWeeks w y := by
+  unfold employerNoticeWeeks employeeNoticeWeeks
+  repeat' split
+  all_goals omega
 
-/-- T6 (ss. 4 & 6 Strict Asymmetry from 2 Years): Once an employee reaches 2 years
-    (104 weeks) of continuous service, employer notice strictly exceeds employee notice. -/
-theorem employer_notice_strictly_exceeds_employee_from_2_years (w : Nat)
-    (h : 2 * weeksPerYear ≤ w) :
-    employeeNoticeWeeks w < employerNoticeWeeks w := by
-  unfold employerNoticeWeeks employeeNoticeWeeks qualifyingWeeks weeksPerYear at *
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;>
-  (try split) <;> omega
+/-- From the second anniversary the employer owes strictly more ordinary notice. -/
+theorem employer_notice_strictly_exceeds_employee_from_2_years (w y : Nat)
+    (hw : qualifyingWeeks ≤ w) (hy : 2 ≤ y) :
+    employeeNoticeWeeks w < employerNoticeWeeks w y := by
+  unfold employerNoticeWeeks employeeNoticeWeeks
+  repeat' split
+  all_goals omega
 
-/-- T7 (s. 4(5) Statutory Floor): No employment contract can reduce employer notice
-    below the s. 4(2) statutory minimum; any shorter contractual term is lifted to
-    the statutory minimum. -/
-theorem contract_cannot_undercut_statutory_minimum (w c : Nat) :
-    employerNoticeWeeks w ≤ effectiveEmployerNoticeWeeks w c ∧
-    (c < employerNoticeWeeks w → effectiveEmployerNoticeWeeks w c = employerNoticeWeeks w) := by
-  unfold effectiveEmployerNoticeWeeks
-  constructor
-  · exact Nat.le_max_right _ _
-  · intro hlt
-    exact Nat.max_eq_right (Nat.le_of_lt hlt)
+/-- A shorter contract cannot reduce the employer's statutory notice. -/
+theorem contract_cannot_undercut_statutory_minimum (w y c : Nat) :
+    employerNoticeWeeks w y ≤ effectiveEmployerNoticeWeeks w y c ∧
+    (c < employerNoticeWeeks w y → effectiveEmployerNoticeWeeks w y c = employerNoticeWeeks w y) :=
+  ⟨Nat.le_max_right _ _, fun h => Nat.max_eq_right (Nat.le_of_lt h)⟩
 
-/-- T8 (s. 4(1)-(2) Cap): Employer statutory minimum notice never exceeds 8 weeks. -/
-theorem employer_notice_bounded_by_8_weeks (w : Nat) :
-    employerNoticeWeeks w ≤ maxStatutoryNoticeWeeks := by
-  unfold employerNoticeWeeks maxStatutoryNoticeWeeks qualifyingWeeks weeksPerYear
-  (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+/-- The statutory table never requires more than eight weeks. -/
+theorem employer_notice_bounded_by_8_weeks (w y : Nat) :
+    employerNoticeWeeks w y ≤ maxStatutoryNoticeWeeks := by
+  unfold employerNoticeWeeks maxStatutoryNoticeWeeks
+  repeat' split
+  all_goals omega
 
-/-- T9 (13-Week Threshold Cliff): Crossing from 12 to 13 weeks of continuous service
-    moves both employer and employee statutory notice from 0 weeks to 1 week. -/
+/-- At 13 weeks the ordinary notice obligation starts for both parties. -/
 theorem service_cliff_at_13_weeks :
-    employerNoticeWeeks 12 = 0 ∧ employerNoticeWeeks 13 = 1 ∧
-    employeeNoticeWeeks 12 = 0 ∧ employeeNoticeWeeks 13 = 1 := by
-  decide
+    employerNoticeWeeks 12 0 = 0 ∧ employerNoticeWeeks 13 0 = 1 ∧
+    employeeNoticeWeeks 12 = 0 ∧ employeeNoticeWeeks 13 = 1 := by decide
 
-/-- T10 (Step Sizes at Year Thresholds): The step jumps double from +1 week at
-    13 weeks and 2 years to +2 weeks at 5, 10, and 15 years. -/
+/-- The first two increases are one week each. The next three add two weeks each. -/
 theorem notice_step_jumps :
-    employerNoticeWeeks 13 - employerNoticeWeeks 12 = 1 ∧
-    employerNoticeWeeks 104 - employerNoticeWeeks 103 = 1 ∧
-    employerNoticeWeeks 260 - employerNoticeWeeks 259 = 2 ∧
-    employerNoticeWeeks 520 - employerNoticeWeeks 519 = 2 ∧
-    employerNoticeWeeks 780 - employerNoticeWeeks 779 = 2 := by
-  decide
+    employerNoticeWeeks 13 0 - employerNoticeWeeks 12 0 = 1 ∧
+    employerNoticeWeeks 104 2 - employerNoticeWeeks 104 1 = 1 ∧
+    employerNoticeWeeks 260 5 - employerNoticeWeeks 260 4 = 2 ∧
+    employerNoticeWeeks 521 10 - employerNoticeWeeks 521 9 = 2 ∧
+    employerNoticeWeeks 782 15 - employerNoticeWeeks 782 14 = 2 := by decide
 
 end IeLaw.Statutes.Employment.MinimumNotice1973

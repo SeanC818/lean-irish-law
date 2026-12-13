@@ -10,7 +10,8 @@ namespace IeLaw.Statutes.Elections
 /-- The minimum voting age is eighteen.
     Electoral Act 1992, s. 8, sets the age for registration as a Dáil elector.
     Electoral Reform Act 2022, s. 84, provides for applicants who reach that age
-    by polling day, subject to receipt of the application by the closing date.
+    by polling day. Section 84(2) requires the registration authority to receive
+    the application before the closing date.
     https://www.irishstatutebook.ie/eli/1992/act/23/section/8/enacted/en/html
     https://www.irishstatutebook.ie/eli/2022/act/30/section/84/enacted/en/html
     https://www.gov.ie/en/department-of-housing-local-government-and-heritage/collections/voting-and-elections-in-ireland/ -/
