@@ -11,16 +11,19 @@ https://www.irishstatutebook.ie/eli/cons/ga/html, fetched in this session and id
 copies hashed in `Corpus.lean`.
 
 These Articles mostly protect values whose application is for the courts ("reasonable prospect",
-"proper provision", "common good", "public order and morality", "proportionate means"). Every such
+"such provision as the Court considers proper", "common good", "public order and morality",
+"proportionate means"). Every such
 standard is a `Prop` parameter here. What is proved is the structure the text fixes: which
 conditions are necessary, which bars are absolute and which are qualified, and which facts the
 text makes irrelevant.
 
 Current text notes:
 - Art. 41.3.2° as it now stands has three conditions and states no period of living apart. Any
-  such period is now a "further condition prescribed by law" (41.3.2°.iii), so it is a parameter
-  here. No statutory figure is used.
-- Art. 41.2 (woman in the home) is still in the current eISB text and is recorded as declaratory.
+  such period now comes from "any further conditions prescribed by law" (41.3.2°.iii), so it is a
+  parameter here. No statutory figure is used.
+- Art. 41.2 (woman in the home) is still in the current eISB text. Its first subsection, 41.2.1°,
+  is recorded verbatim as declaratory; 41.2.2° (the State's endeavour about mothers' economic
+  necessity) also remains in the text and is not modelled.
 -/
 
 namespace IeLaw.Constitution.Rights
@@ -53,8 +56,9 @@ structure DivorceFacts where
 structure DivorceFindings where
   /-- 41.3.2°.i: "there is no reasonable prospect of a reconciliation between the spouses" -/
   noReasonableProspectOfReconciliation : Prop
-  /-- 41.3.2°.ii: proper provision exists or will be made for the spouses, any children of either
-      or both, and any other person prescribed by law -/
+  /-- 41.3.2°.ii: "such provision as the Court considers proper having regard to the
+      circumstances exists or will be made for the spouses, any children of either or both of them
+      and any other person prescribed by law" -/
   properProvision : Prop
 
 /-- 41.3.2°.iii: "any further conditions prescribed by law". The law may look at any fact. -/
@@ -164,11 +168,16 @@ structure InterventionCase where
   parentsFailInDuty : Prop
   safetyOrWelfareLikelyPrejudiced : Prop
   meansProportionateAsProvidedByLaw : Prop
+  /-- "but always with due regard for the natural and imprescriptible rights of the child" -/
+  dueRegardForChildRights : Prop
   parentsMarried : Bool
 
+/-- Art. 42A.2.1°: the selected conditions under which the State "shall ... endeavour to supply
+    the place of the parents". This is a screen of necessary elements, not a full test of a lawful
+    intervention: the governing law's own conditions are outside the model. -/
 def stateMayIntervene (c : InterventionCase) : Prop :=
   c.exceptionalCase ∧ c.parentsFailInDuty ∧ c.safetyOrWelfareLikelyPrejudiced ∧
-  c.meansProportionateAsProvidedByLaw
+  c.meansProportionateAsProvidedByLaw ∧ c.dueRegardForChildRights
 
 /-- Art. 42A.2.1°: "regardless of their marital status". -/
 theorem art42A_2_1_marital_status_irrelevant (c : InterventionCase) (b : Bool) :
@@ -179,7 +188,13 @@ theorem art42A_2_1_marital_status_irrelevant (c : InterventionCase) (b : Bool) :
     the failure. -/
 theorem art42A_2_1_proportionality_necessary (c : InterventionCase)
     (h : ¬ c.meansProportionateAsProvidedByLaw) : ¬ stateMayIntervene c :=
-  fun ⟨_, _, _, hp⟩ => h hp
+  fun ⟨_, _, _, hp, _⟩ => h hp
+
+/-- Art. 42A.2.1°: an intervention without due regard for the child's own rights is not within
+    the Article, however serious the parents' failure. -/
+theorem art42A_2_1_due_regard_necessary (c : InterventionCase)
+    (h : ¬ c.dueRegardForChildRights) : ¬ stateMayIntervene c :=
+  fun ⟨_, _, _, _, hr⟩ => h hr
 
 /-- Art. 42A.2.2°: adoption where parents have failed for a period prescribed by law and the
     child's best interests require it. The period is a parameter set by law. -/
@@ -193,32 +208,74 @@ theorem art42A_2_2_monotone_in_failure (p m n : Nat) (bi : Prop) (hmn : m ≤ n)
 
 /-- Art. 42A.4.1°: kinds of proceedings. -/
 inductive ChildProceeding where
-  | stateChildProtection   -- 42A.4.1°.i
+  /-- 42A.4.1°.i: brought by the State, as guardian of the common good, "for the purpose of
+      preventing the safety and welfare of any child from being prejudicially affected". -/
+  | stateChildProtection
+  /-- Proceedings brought by the State for any other purpose: not within 42A.4.1°.i. -/
+  | stateOtherPurpose
   | adoption               -- 42A.4.1°.ii
-  | guardianship
-  | custody
-  | access
+  | guardianship           -- 42A.4.1°.ii
+  | custody                -- 42A.4.1°.ii
+  | access                 -- 42A.4.1°.ii
   | otherProceeding
   deriving DecidableEq, Repr
 
-/-- Art. 42A.4.1°: the best interests of the child are the paramount consideration. -/
+/-- Art. 42A.4.1°: the proceedings in which law must make the best interests of the child "the
+    paramount consideration". -/
 def bestInterestsParamount : ChildProceeding → Bool
-  | .otherProceeding => false
+  | .stateOtherPurpose | .otherProceeding => false
   | _ => true
 
-/-- Art. 42A.4.2°: the child's views are ascertained in those same proceedings, for a child
-    capable of forming views. -/
-def viewsMustBeAscertained (k : ChildProceeding) (capableOfFormingViews : Bool) : Bool :=
+/-- Art. 42A.4.2°: the duty about the child's views applies in the same proceedings, and only for
+    a child "capable of forming his or her own views". -/
+def viewsDutyApplies (k : ChildProceeding) (capableOfFormingViews : Bool) : Bool :=
   bestInterestsParamount k && capableOfFormingViews
+
+/-- How a proceeding handled the child's views. `practicable` is a judgment for the law and the
+    courts, so it is a parameter. -/
+structure ViewsHandling where
+  /-- Ascertaining the child's views is practicable in this proceeding. -/
+  practicable : Prop
+  ascertained : Prop
+  /-- The views were given "due weight having regard to the age and maturity of the child". -/
+  dueWeightByAgeAndMaturity : Prop
+
+/-- Art. 42A.4.2°: what law must secure "as far as practicable": where the duty applies and it is
+    practicable, the views are ascertained and given due weight by age and maturity. The Article
+    is a direction to make provision by law; this predicate records the result that law must aim
+    at, not a rule the Article applies directly to each case. -/
+def viewsDutyMet (k : ChildProceeding) (capable : Bool) (h : ViewsHandling) : Prop :=
+  viewsDutyApplies k capable = true → h.practicable →
+    h.ascertained ∧ h.dueWeightByAgeAndMaturity
 
 theorem art42A_4_listed_proceedings_paramount :
     [ChildProceeding.stateChildProtection, .adoption, .guardianship, .custody, .access].all
       bestInterestsParamount = true := by
   decide
 
+/-- Art. 42A.4.1°.i covers State proceedings only when brought for the protective purpose. -/
+theorem art42A_4_1_state_proceedings_need_protective_purpose :
+    bestInterestsParamount .stateOtherPurpose = false := rfl
+
 theorem art42A_4_2_views_only_where_capable (k : ChildProceeding) :
-    viewsMustBeAscertained k false = false := by
+    viewsDutyApplies k false = false := by
   cases k <;> rfl
+
+/-- Art. 42A.4.2° is qualified by "as far as practicable": where ascertaining the child's views
+    is not practicable, the duty does not require it, even for a capable child in a covered
+    proceeding. -/
+theorem art42A_4_2_qualified_by_practicability (k : ChildProceeding) (capable : Bool)
+    (h : ViewsHandling) (hNot : ¬ h.practicable) : viewsDutyMet k capable h :=
+  fun _ hp => absurd hp hNot
+
+/-- Art. 42A.4.2° asks for due weight by age and maturity, not only for the views to be heard:
+    ascertaining views without due weight fails the duty where it applies and is practicable. -/
+theorem art42A_4_2_hearing_without_due_weight_fails (k : ChildProceeding)
+    (hk : bestInterestsParamount k = true) (h : ViewsHandling) (hp : h.practicable)
+    (hNoWeight : ¬ h.dueWeightByAgeAndMaturity) : ¬ viewsDutyMet k true h := by
+  intro hm
+  have hApp : viewsDutyApplies k true = true := by simp [viewsDutyApplies, hk]
+  exact hNoWeight (hm hApp hp).2
 
 /-! ### Article 43: Private Property -/
 
