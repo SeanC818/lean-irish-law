@@ -9,6 +9,8 @@ import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
 import IeLaw.Constitution.Presidency
 import IeLaw.Constitution.Oireachtas
+import IeLaw.Constitution.Finance
+import IeLaw.Constitution.Seanad
 import IeLaw.Constitution.CourtsAndEU
 import IeLaw.Constitution.Amendments
 import IeLaw.Constitution.Theorems
