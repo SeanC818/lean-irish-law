@@ -12,6 +12,7 @@ import IeLaw.Constitution.Amendments
 import IeLaw.Constitution.Theorems
 import IeLaw.Constitution.Registry
 import IeLaw.Tax.IncomeTax2026
+import IeLaw.Tax.IncomeTaxStatus2026
 import IeLaw.Statutes
 import IeLaw.Acts
 import IeLaw.RevisedCorpus
