@@ -12,28 +12,24 @@ Sources, all read on 13 December 2026:
   (2026 column). Rate bands, each at 20% with the balance at 40%:
   single without qualifying children €44,000; single qualifying for the Single Person Child Carer
   Credit €48,000; married or civil partners, one income €53,000; married or civil partners,
-  two incomes €53,000 "with an increase of 35,000 max". The note under the table: "The increase in
-  the rate band is capped at the lower of €35,000 or the income of the lower earner."
+  two incomes €53,000 plus the lower of €35,000 or the lower earner's income.
   Credits for 2026: single person €2,000; married person or civil partner €4,000; Single Person
   Child Carer Credit €1,900; Home Carer's Tax Credit (max.) €1,950; Employee PAYE Tax Credit
   €2,000; Earned Income Tax Credit (max.) €2,000.
 * Employee tax credit: Revenue, "Employee Tax Credit",
   https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/income-and-employment/employee-tax-credit/index.aspx
-  "If your PAYE income is below €10,000, then the amount of the credit is capped at 20% of this
-  income." and "The sum of these credits cannot be more than €2,000, if you have income that
-  qualifies for: Earned Income Credit and Employee Tax Credit."
+  The credit is capped at 20% of PAYE income below €10,000. The combined
+  employee and earned income credits cannot exceed €2,000 per person.
 * Earned income credit: Revenue, "Earned Income Credit",
   https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/income-and-employment/earned-income-credit/index.aspx
-  "The credit available is the lower of: €2,000 or 20% of your qualifying earned income."
+  Use the lower of €2,000 or 20% of qualifying earned income.
 * Single Person Child Carer Credit: Revenue,
   https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/children/single-person-child-carer-credit/index.aspx
-  "€1,900 for 2025 and subsequent years" and "If you are due the SPCCC, then you are
-  automatically due the increased rate band."
+  The €1,900 credit from 2025 carries a €4,000 increase in the standard rate band.
 * Home Carer Tax Credit: Revenue, "Home Carer Tax Credit rates",
   https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/home-carer-credit/home-carer-tax-credit-rates.aspx
-  "€1,950 for 2026"; "If you earn more than €7,200 ... the total tax credits available will be
-  reduced by one half of the difference between your income and €7,200"; "If your income is
-  €11,100 or more during 2026, you cannot claim the tax credit."
+  For 2026 the €1,950 credit falls by half the excess over €7,200 and reaches
+  zero at €11,100. Exclude Carer's Allowance and Carer's Benefit from income.
 
 Modelling choices:
 
@@ -71,7 +67,8 @@ def earnedIncomeCreditCents (earned : Nat) : Nat :=
 def employeeAndEarnedCreditCents (payeIncome earned : Nat) : Nat :=
   min 200_000 (employeeCreditCents payeIncome + earnedIncomeCreditCents earned)
 
-/-- Home Carer Tax Credit for 2026 by the home carer's own income: €1,950 in full up to €7,200,
+/-- Home Carer Tax Credit for 2026 by qualifying income excluding Carer's Allowance and
+    Carer's Benefit. The full €1,950 applies up to €7,200. The credit is then
     reduced by half of the excess over €7,200, and nil at €11,100 or more. The half is floored
     to whole cents, in the claimant's favour. -/
 def homeCarerCreditCents (carerIncome : Nat) : Nat :=
@@ -246,7 +243,7 @@ theorem band_increase_worth_at_most_7000 (a b : Nat) :
   repeat' split
   all_goals omega
 
-/-- Above €48,000, the Single Person Child Carer Credit is worth exactly €2,700 a year to a PAYE
+/-- From €48,000, the Single Person Child Carer Credit is worth exactly €2,700 a year to a PAYE
     employee: the €1,900 credit plus €4,000 more taxed at 20% instead of 40%. -/
 theorem singleChildCarer_saving_above_48000 (g : Nat) (h : 4_800_000 ≤ g) :
     taxSinglePAYE g = taxSingleChildCarerPAYE g + 270_000 := by

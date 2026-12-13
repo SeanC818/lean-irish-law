@@ -5,43 +5,43 @@ import IeLaw.Tax.USCReduced2026
 /-!
 # IeLaw.Tax.TakeHome2026
 
-Take-home pay for a single PAYE employee in 2026 (income tax, USC and Class A PRSI together), and
-the complete list of whole-euro gross incomes from €0 to €100,000 where a €1 raise lowers
-take-home pay.
+One weekly pay model for a single PAYE employee eligible for Class A throughout
+2026, with standard USC except in the final medical-card example. Assume the
+income and credits in `IncomeTaxStatus2026.taxSinglePAYE_eq_payeAnnualCents`.
 
-The three charges are the ones already in `IeLaw.Tax.IncomeTax2026`:
+* Revenue's 2026 tax bands, credits and USC schedules
+  https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx
+  https://www.revenue.ie/en/jobs-and-pensions/usc/standard-rates-thresholds.aspx
+  https://www.revenue.ie/en/jobs-and-pensions/usc/reduced-rates.aspx
+* Social Welfare Consolidation Act 2005 ss. 12 and 13(2)(a), (b) and (db).
+  No employee contribution through €352 per week. From €352.01 through €424
+  the €12 credit falls by one sixth of the excess over €352.01.
+  https://revisedacts.lawreform.ie/eli/2005/act/26/section/12/revised/en/html
+  https://revisedacts.lawreform.ie/eli/2005/act/26/section/13/revised/en/html
+* Social Welfare (Miscellaneous Provisions) Act 2024 s. 3(2) and (3), table
+  items 1 and 4. Class A is 4.2% through September and 4.35% from 1 October.
+  https://www.irishstatutebook.ie/eli/2024/act/24/section/3/enacted/en/html
+* Department of Social Protection, advance notice for January 2027, p. 8.
+  The €377 weekly example rounds the credit reduction to €4.17.
+  https://assets.gov.ie/static/documents/7a9ac225/202610019_Advance_notice_for_January_2027_CON_final_obs.docx_FINAL.pdf#page=8
 
-* income tax: `payeAnnualCents`, which `IeLaw.Tax.IncomeTaxStatus2026.taxSinglePAYE_eq_payeAnnualCents`
-  shows equal to the single PAYE model built from Revenue's 2026 rate bands and credits;
-* USC: `uscAnnualCents` (Revenue, https://www.revenue.ie/en/jobs-and-pensions/usc/standard-rates-thresholds.aspx);
-* Class A PRSI: `prsiWeeklyCents`, with the €352 weekly threshold and the tapered €12 weekly
-  PRSI credit.
+Assume 52 weekly payments, 39 before October and 13 afterwards. For PRSI
+use annual cents divided by 52 and floored, then round the weekly percentage
+charge and credit reduction separately, half up. Gross pay, tax and USC use
+the full annual amount including any remainder. The split and rounding are
+model choices. Actual pay dates, a 53rd payment or different rounding can
+change the result.
 
-The 2026 PRSI rate change is applied by date. Revenue states for Class S that the rate is 4.2% up
-to 30 September 2026 and 4.35% from 1 October 2026
-(https://revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/prsi-need-pay.aspx);
-gov.ie's "PRSI Class A Rates" page (https://www.gov.ie/en/publication/ffa563-prsi-class-a-rates)
-gives the same change for Class A employees. 1 January to 30 September 2026 is exactly 273 days,
-or 39 weeks, so the model charges 39 weekly pay periods at 4.2% and 13 at 4.35%.
+## Results for this schedule
 
-Modelling choices:
-
-* Pay is 52 equal weekly amounts of `gross / 52` cents (floored), and PRSI is worked out each
-  week with the half-up cent rounding of the existing model.
-* All amounts are whole euro cents.
-
-## Result
-
-In whole euro from €0 to €100,000, a €1 raise lowers take-home pay at exactly 61 incomes
-(`cliffList`). Two are structural:
-
-* €13,000 → €13,001: the USC exemption ends and USC is charged on all income, a loss of €78.84;
-* €18,304 → €18,305: weekly pay passes €352 and PRSI starts, a loss of €150.47. This is the worst
-  one (`worst_raise_loss`).
+At exactly 61 whole-euro incomes from €0 through €100,000, a €1 raise lowers
+take-home pay in the standard USC model. The two largest drops are €78.84 at
+€13,000 when the USC exemption ends, and €150.47 at €18,304 when weekly pay
+passes €352 and the employee PRSI charge starts.
 
 The other 59 lie between €18,714 and €21,834, inside the PRSI credit taper (weekly pay €352.01 to
 about €424). There the credit falls by one sixth of each extra euro, so PRSI rises by about 21%
-of each extra euro, and the per-week rounding of both the 4.2% or 4.35% charge and the credit
+of each extra euro, and rounding the 4.2% or 4.35% charge and the credit
 sometimes adds a cent in the same week. A €1 raise adds 1 or 2 cents to weekly pay; when both
 roundings tick in all 52 weeks, PRSI rises by €1.04. Those losses are 6, 13 or 26 cents. Above
 €22,100 PRSI rises by at most 52 cents per €1, and with 40% tax and 8% USC that still never
@@ -52,11 +52,11 @@ namespace IeLaw.Tax.TakeHome2026
 
 open IeLaw.Tax.IncomeTax2026
 
-/-- Annual Class A employee PRSI for 2026 on gross `g`: 39 weeks at 4.2% and 13 at 4.35%. -/
+/-- Class A model on annual gross `g`, assuming 39 weeks at 4.2% and 13 at 4.35%. -/
 def prsiClassA2026Cents (g : Nat) : Nat :=
   39 * prsiWeeklyCents (g / 52) 420 + 13 * prsiWeeklyCents (g / 52) 435
 
-/-- Take-home pay in cents for a single PAYE employee on gross `g` cents in 2026. -/
+/-- Single Class A PAYE employee on standard USC and the assumed 39/13 weekly schedule. -/
 def takeHomeCents (g : Nat) : Nat :=
   g - payeAnnualCents g - uscAnnualCents g - prsiClassA2026Cents g
 
@@ -64,7 +64,7 @@ def takeHomeCents (g : Nat) : Nat :=
 abbrev raiseLowersTakeHome (e : Nat) : Prop :=
   takeHomeCents ((e + 1) * 100) < takeHomeCents (e * 100)
 
-/-- Every whole-euro gross income from €0 to €100,000 where a €1 raise lowers take-home pay. -/
+/-- The 39/13 weekly model’s whole-euro incomes through €100,000 where a €1 raise cuts net pay. -/
 def cliffList : List Nat :=
   [13_000, 18_304, 18_714, 19_073, 19_407, 19_419, 19_766, 19_778, 20_100, 20_125, 20_149,
    20_162, 20_174, 20_187, 20_199, 20_212, 20_224, 20_249, 20_274, 20_496, 20_521, 20_546,
@@ -129,7 +129,7 @@ theorem usc_step (g : Nat) (hm : g % 100 = 0) (hne : g ≠ 1_300_000) :
     · rw [usc_d (g + 100) (by omega)]; omega
   · rw [usc_d g (by omega), usc_d (g + 100) (by omega)]; omega
 
-/-- Below €352 a week there is no Class A PRSI. -/
+/-- Through €352 a week there is no employee Class A PRSI. -/
 theorem prsi_zero (g : Nat) (h : g / 52 ≤ 35_200) : prsiClassA2026Cents g = 0 := by
   simp [prsiClassA2026Cents, prsiWeeklyCents, h]
 
@@ -156,7 +156,7 @@ theorem takeHome_step_of (g : Nat)
   simp only [takeHomeCents]
   omega
 
-/-- Above €22,100 a €1 raise never lowers take-home pay. -/
+/-- From €22,100 in whole euros a €1 raise never lowers take-home pay in this model. -/
 theorem takeHome_monotone_above_22100 (e : Nat) (h : 22_100 ≤ e) :
     takeHomeCents (e * 100) ≤ takeHomeCents ((e + 1) * 100) := by
   have := paye_step (e * 100)
@@ -207,8 +207,8 @@ theorem cliff_13000 :
     takeHomeCents (13_000 * 100) = 1_300_000 ∧ takeHomeCents ((13_000 + 1) * 100) = 1_292_116 := by
   decide +kernel
 
-/-- The complete list. For every whole-euro gross income `e` from €0 to €100,000, a €1 raise
-    lowers take-home pay if and only if `e` is in `cliffList` (61 incomes). -/
+/-- For standard USC and the 39/13 weekly model, a €1 raise from a whole-euro income
+    through €100,000 cuts take-home pay exactly at the 61 incomes in `cliffList`. -/
 theorem raise_lowers_iff_mem_cliffList (e : Nat) (he : e ≤ 100_000) :
     raiseLowersTakeHome e ↔ e ∈ cliffList := by
   by_cases hT : 18_300 ≤ e ∧ e < 22_100
@@ -232,8 +232,8 @@ theorem raise_lowers_iff_mem_cliffList (e : Nat) (he : e ≤ 100_000) :
       have := cliff_13000
       omega
 
-/-- The worst cliff. From €0 to €100,000, no €1 raise costs more than €150.47 of take-home pay,
-    and the raise from €18,304 to €18,305 costs exactly that. -/
+/-- In this weekly model the worst €1 raise from a whole-euro income through €100,000
+    is from €18,304 to €18,305. Take-home pay falls by €150.47. -/
 theorem worst_raise_loss :
     (∀ e, e ≤ 100_000 → takeHomeCents (e * 100) - takeHomeCents ((e + 1) * 100) ≤ 15_047) ∧
     takeHomeCents 1_830_400 - takeHomeCents 1_830_500 = 15_047 := by
@@ -253,7 +253,11 @@ theorem worst_raise_loss :
       · have := takeHome_monotone_above_22100 e (by omega)
         omega
 
+/-- The list for the assumed weekly pay schedule has 61 entries. -/
 theorem cliff_count : cliffList.length = 61 := rfl
+
+/-- Each starting income occurs only once, so the 61 entries count distinct drops. -/
+theorem cliff_list_nodup : cliffList.Nodup := by decide +kernel
 
 /-- What a €1 raise from `e` euro costs in take-home pay, in cents (0 if it does not lower it). -/
 def raiseLoss (e : Nat) : Nat := takeHomeCents (e * 100) - takeHomeCents ((e + 1) * 100)
@@ -268,19 +272,39 @@ theorem cliff_sizes :
        13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 26] := by
   decide +kernel
 
-/-! ### People on the reduced USC rates -/
+/-! ### Full medical card and Class A eligibility throughout 2026 -/
 
-/-- Take-home pay for a single PAYE employee aged 70 or over or holding a full medical card. -/
+/-- Single PAYE employee holding a full medical card and eligible for Class A
+    throughout the 39/13 weekly model. Section 12 excludes workers aged 70 or
+    more from this example. The separate USC-only model covers the age route. -/
 def takeHomeReducedUscCents (g : Nat) : Nat :=
   g - payeAnnualCents g - IeLaw.Tax.USCReduced2026.usc2026Cents true g - prsiClassA2026Cents g
 
-/-- For someone on the reduced USC rates, a €1 raise from €60,000 to €60,001 cuts take-home pay by
-    €312.43 (the €1 raise, less €313.03 more USC and 40 cents more income tax; PRSI is unchanged),
-    and take-home pay does not get back to its €60,000 level until €60,594. -/
+/-- For this Class A medical-card holder a €1 raise from €60,000 cuts take-home
+    pay by €312.43. USC rises by €313.03, income tax by €0.40 and PRSI is
+    unchanged. At €60,593 net pay is still lower and at €60,594 it recovers. -/
 theorem reduced_usc_60000_take_home_cliff :
     takeHomeReducedUscCents 6_000_000 - takeHomeReducedUscCents 6_000_100 = 31_243 ∧
     takeHomeReducedUscCents 6_059_300 < takeHomeReducedUscCents 6_000_000 ∧
     takeHomeReducedUscCents 6_000_000 ≤ takeHomeReducedUscCents 6_059_400 := by
   decide +kernel
+
+/-- No earlier whole-euro income above €60,000 restores this medical-card
+    holder's net pay. Above the USC ceiling the standard model applies. -/
+theorem reduced_usc_no_earlier_recovery (e : Nat) (lo : 60_000 < e) (hi : e < 60_594) :
+    takeHomeReducedUscCents (e * 100) < takeHomeReducedUscCents 6_000_000 := by
+  have standard (n : Nat) (hn : 60_000 < n) :
+      takeHomeReducedUscCents (n * 100) = takeHomeCents (n * 100) := by
+    simp [takeHomeReducedUscCents, takeHomeCents, IeLaw.Tax.USCReduced2026.usc2026Cents,
+      show ¬ (n * 100 ≤ 6_000_000) by omega]
+  have mono (n : Nat) (h : e ≤ n) : takeHomeCents (e * 100) ≤ takeHomeCents (n * 100) := by
+    induction h with
+    | refl => exact Nat.le_refl _
+    | step h ih =>
+      exact Nat.le_trans ih (takeHome_monotone_above_22100 _ (Nat.le_trans (by omega : 22_100 ≤ e) h))
+  rw [standard e lo]
+  apply Nat.lt_of_le_of_lt (mono 60_593 (by omega))
+  rw [← standard 60_593 (by decide)]
+  exact reduced_usc_60000_take_home_cliff.2.1
 
 end IeLaw.Tax.TakeHome2026

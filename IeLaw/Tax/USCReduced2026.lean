@@ -10,27 +10,27 @@ Sources, read on 13 December 2026:
 
 * Revenue, "Reduced rates of USC",
   https://www.revenue.ie/en/jobs-and-pensions/usc/reduced-rates.aspx :
-  "Reduced rates of USC will apply if your income is €60,000 or less and: you are aged 70 or
-  older, or hold a full Medical Card (not a GP visit card)." "If your income is more than
-  €60,000, the standard rates of USC apply." "The reduced rates for 2026 are: 0.5% on the first
-  €12,012 and 2% on the balance."
+  The income ceiling is €60,000 inclusive. The person must reach age 70 by
+  year-end or hold a full medical card at some point in the year. A GP visit
+  card alone does not qualify. The reduced rates are 0.5% on the first €12,012
+  and 2% on the balance.
 * Revenue, "Standard rates and thresholds",
   https://www.revenue.ie/en/jobs-and-pensions/usc/standard-rates-thresholds.aspx :
   2026 standard rates 0.5% on the first €12,012, 2% on the next €16,688, 3% on the next €41,344
   and 8% on the balance. These are `IeLaw.Tax.IncomeTax2026.uscAnnualCents`.
 * Revenue, "Exempt payments and income",
   https://www.revenue.ie/en/jobs-and-pensions/usc/exempt-payments-income.aspx :
-  "The exemption limit for 2026 is €13,000." The reduced rates sit inside that exemption, so an
-  eligible person on €13,000 or less pays no USC, as with the standard rates. (The page says
-  "less than the exemption limit"; the existing standard-rate model exempts exactly €13,000,
-  and this file follows it. The statute, TCA 1997 s. 531AN, could not be fetched to settle it.)
+  Revenue gives €13,000 as the 2026 exemption limit. Taxes Consolidation Act
+  1997 s. 531AM(2) includes equality. See Finance Act 2011 s. 3 inserting
+  s. 531AM and Finance Act 2015 s. 2 amending the limit to €13,000.
+  https://www.irishstatutebook.ie/eli/2011/act/6/section/3/enacted/en/html
+  https://www.irishstatutebook.ie/eli/2015/act/52/section/2/enacted/en/html
 
 Modelling choices:
 
-* Eligibility (aged 70 or over, or a full medical card holder) is a `Bool` the caller supplies.
-* The €60,000 test is applied to the same income figure that USC is charged on. Revenue's page
-  says only "your income"; for a single person whose income is all chargeable to USC these are
-  the same.
+* The caller supplies the age or medical card condition as a `Bool`.
+* The same income is used for both thresholds and the charge. This assumes
+  a single person whose entire income is chargeable to USC.
 * Each rate slice is floored to whole cents, as in the standard-rate model.
 -/
 
@@ -38,13 +38,13 @@ namespace IeLaw.Tax.USCReduced2026
 
 open IeLaw.Tax.IncomeTax2026 (uscAnnualCents)
 
-/-- USC at the 2026 reduced rates: nil up to €13,000, otherwise 0.5% on the first €12,012 and
-    2% on the balance. -/
+/-- Reduced schedule alone, assuming eligibility and the €60,000 ceiling.
+    Use `usc2026Cents` to apply the ceiling and switch to the standard rates. -/
 def uscReducedAnnualCents (g : Nat) : Nat :=
   if g ≤ 1_300_000 then 0
   else min g 1_201_200 * 5 / 1000 + (g - 1_201_200) * 20 / 1000
 
-/-- USC for 2026 for a person who is or is not aged 70 or over or a full medical card holder. -/
+/-- USC for 2026 given the age or full medical card condition and income in cents. -/
 def usc2026Cents (eligible : Bool) (g : Nat) : Nat :=
   if eligible && decide (g ≤ 6_000_000) then uscReducedAnnualCents g else uscAnnualCents g
 
@@ -68,7 +68,7 @@ theorem usc_60000_cliff :
     netOfUscCents true 6_000_000 - netOfUscCents true 6_000_100 = 31_203 := by
   decide +kernel
 
-/-- Up to €60,000 the reduced rates never cost more than the standard rates. -/
+/-- The reduced schedule alone never exceeds the standard schedule. -/
 theorem reduced_le_standard (g : Nat) : uscReducedAnnualCents g ≤ uscAnnualCents g := by
   simp only [uscReducedAnnualCents, uscAnnualCents]
   repeat' split
