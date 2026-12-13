@@ -163,8 +163,9 @@ inductive TrialMode where
   | jury              -- Art. 38.5
   deriving DecidableEq, Repr
 
-/-- Art. 38.4.2°: the bar on trying an off-duty soldier by military tribunal for a civil
-    offence outside military discipline law. -/
+/-- Art. 38.4.2°: the bar on trying "a member of the Defence Forces not on active service" by
+    military tribunal for an offence cognisable by the civil courts, unless the offence is within
+    military tribunal jurisdiction under a law for the enforcement of military discipline. -/
 def art38_4_2_bars (c : Charge) : Bool :=
   c.defenceForcesNotOnActiveService && c.cognisableByCivilCourts && !c.withinMilitaryDisciplineLaw
 
@@ -201,9 +202,10 @@ theorem art38_5_non_minor_ordinary_offence_requires_jury (c : Charge) (m : Trial
     permittedMode c m = true ↔ m = .jury := by
   cases m <;> simp [permittedMode, hMinor, hSpecial, hMil]
 
-/-- Art. 38.4.2°: an off-duty member of the Defence Forces charged with a civil offence outside
-    military discipline law cannot be tried by military tribunal, even in a state of war. -/
-theorem art38_4_2_off_duty_soldier_not_court_martialled (c : Charge)
+/-- Art. 38.4.2°: a member of the Defence Forces not on active service, charged with an offence
+    cognisable by the civil courts and outside military discipline law, cannot be tried by
+    military tribunal, even in a state of war. -/
+theorem art38_4_2_not_on_active_service_not_court_martialled (c : Charge)
     (h1 : c.defenceForcesNotOnActiveService = true)
     (h2 : c.cognisableByCivilCourts = true)
     (h3 : c.withinMilitaryDisciplineLaw = false) :

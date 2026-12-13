@@ -66,9 +66,9 @@ def entries : List ArticleEntry :=
   , ⟨"26",  "Reference of Bills to Supreme Court (7-day refer, 60-day decision)", .tierA_exact, "Legislation"⟩
   , ⟨"27",  "Reference of Bills to the People (joint petition, 60-seat Seanad)", .tierA_exact, "Legislation"⟩
   , ⟨"28",  "The Government: 7–15 members, min 5 TDs, caretaker continuity, Art. 28.3.3° emergency", .tierA_exact, "Government"⟩
-  , ⟨"28a", "Local Government: elections by end of fifth year (28A.3), Dáil voters keep local vote (28A.4)", .tierA_exact, "LocalGovernment"⟩
+  , ⟨"28a", "Local Government: elections by end of fifth year (28A.3), citizens with a Dáil vote keep a local vote (28A.4)", .tierA_exact, "LocalGovernment"⟩
   , ⟨"29",  "International Relations, Treaty Dualism (29.6) & EU Necessity Shield (29.4.6°)", .tierB_parameterized, "CourtsAndEU"⟩
-  , ⟨"30",  "The Attorney General: prosecution title (30.3), not in Government (30.4), tenure (30.5)", .tierA_exact, "Officers"⟩
+  , ⟨"30",  "The Attorney General: prosecution title (30.3), tenure and reappointment (30.2, 30.5)", .tierA_exact, "Officers"⟩
   , ⟨"31",  "The Council of State: 8 ex officio + able and willing former holders + at most 7 appointees", .tierA_exact, "Officers"⟩
   , ⟨"32",  "Consultation of Council of State (guarded in Art. 26 & Art. 27 steps)", .tierA_exact, "Legislation"⟩
   , ⟨"33",  "Comptroller and Auditor General: removal needs stated cause and both Houses (33.5)", .tierA_exact, "Officers"⟩
@@ -81,7 +81,7 @@ def entries : List ArticleEntry :=
   , ⟨"40",  "Personal rights (open-world catalogue & Heaney proportionality schema)", .tierB_parameterized, "CourtsAndEU"⟩
   , ⟨"41",  "The Family: divorce conditions (41.3.2°, no constitutional separation period), marriage without distinction of sex (41.4)", .tierB_parameterized, "Rights"⟩
   , ⟨"42",  "Education: no compelled school type (42.3.1°), mandatory minimum education (42.3.2°), free primary (42.4)", .tierB_parameterized, "Rights"⟩
-  , ⟨"42a", "Children: proportionate intervention regardless of marital status (42A.2), best interests paramount (42A.4)", .tierB_parameterized, "Rights"⟩
+  , ⟨"42a", "Children: proportionate intervention regardless of marital status (42A.2), best interests paramount and child's views as far as practicable (42A.4)", .tierB_parameterized, "Rights"⟩
   , ⟨"43",  "Private Property: abolition barred absolutely (43.1.2°), delimitation for common good (43.2.2°)", .tierB_parameterized, "Rights"⟩
   , ⟨"44",  "Religion: no endowment (44.2.2°, absolute), practice subject to public order (44.2.1°), school aid (44.2.4°)", .tierB_parameterized, "Rights"⟩
   , ⟨"45",  "Directive Principles of Social Policy (non-justiciable quarantine)", .tierC_declaratory, "Theorems"⟩
@@ -89,7 +89,7 @@ def entries : List ArticleEntry :=
   , ⟨"47",  "The Referendum (Art. 47.1 vs 47.2 asymmetry)", .tierA_exact, "Referendum"⟩
   , ⟨"48",  "Repeal of Constitution of Saorstát Éireann and 1922 Act from commencement", .tierB_parameterized, "Transitory"⟩
   , ⟨"49",  "Saorstát executive powers vest in the people, exercised by or on authority of the Government (49.2)", .tierB_parameterized, "Transitory"⟩
-  , ⟨"50",  "Continuance of pre-1937 laws iff consistent with Constitution & unrepealed", .tierB_parameterized, "CourtsAndEU"⟩
+  , ⟨"50",  "Continuance of earlier laws provision by provision, to the extent consistent, until repealed or amended (50.1); later-start laws (50.2)", .tierB_parameterized, "Transitory"⟩
   ]
 
 /-- Lean kernel check: the registry's 52 article IDs match the ingested `Corpus.articles` IDs in order. -/
