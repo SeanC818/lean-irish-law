@@ -5,6 +5,11 @@ import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
 import IeLaw.Constitution.CourtsAndEU
 import IeLaw.Constitution.Theorems
+import IeLaw.Constitution.LocalGovernment
+import IeLaw.Constitution.Officers
+import IeLaw.Constitution.Courts
+import IeLaw.Constitution.Rights
+import IeLaw.Constitution.Transitory
 
 /-!
 # IeLaw.Constitution.Registry
@@ -61,29 +66,29 @@ def entries : List ArticleEntry :=
   , ⟨"26",  "Reference of Bills to Supreme Court (7-day refer, 60-day decision)", .tierA_exact, "Legislation"⟩
   , ⟨"27",  "Reference of Bills to the People (joint petition, 60-seat Seanad)", .tierA_exact, "Legislation"⟩
   , ⟨"28",  "The Government: 7–15 members, min 5 TDs, caretaker continuity, Art. 28.3.3° emergency", .tierA_exact, "Government"⟩
-  , ⟨"28a", "Local Government", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"28a", "Local Government: elections by end of fifth year (28A.3), Dáil voters keep local vote (28A.4)", .tierA_exact, "LocalGovernment"⟩
   , ⟨"29",  "International Relations, Treaty Dualism (29.6) & EU Necessity Shield (29.4.6°)", .tierB_parameterized, "CourtsAndEU"⟩
-  , ⟨"30",  "The Attorney General", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"31",  "The Council of State", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"30",  "The Attorney General: prosecution title (30.3), not in Government (30.4), tenure (30.5)", .tierA_exact, "Officers"⟩
+  , ⟨"31",  "The Council of State: 8 ex officio + able and willing former holders + at most 7 appointees", .tierA_exact, "Officers"⟩
   , ⟨"32",  "Consultation of Council of State (guarded in Art. 26 & Art. 27 steps)", .tierA_exact, "Legislation"⟩
-  , ⟨"33",  "Comptroller and Auditor General", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"33",  "Comptroller and Auditor General: removal needs stated cause and both Houses (33.5)", .tierA_exact, "Officers"⟩
   , ⟨"34",  "The Courts: validity jurisdiction (34.3.2°) & Art. 26 immunity (34.3.3°)", .tierA_exact, "CourtsAndEU"⟩
   , ⟨"35",  "Judges: independence & removal by both Houses for stated misbehaviour/incapacity (35.4)", .tierA_exact, "CourtsAndEU"⟩
-  , ⟨"36",  "Regulation of courts by law", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"37",  "Limited functions and powers of a judicial nature", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"38",  "Trial of offences (jury, minor offences, special courts)", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"39",  "Treason definition", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"36",  "Regulation of courts by law, subject to Art. 35.5 judicial pay rule", .tierB_parameterized, "Courts"⟩
+  , ⟨"37",  "Limited judicial functions only in non-criminal matters (37.1); adoption saver (37.2)", .tierB_parameterized, "Courts"⟩
+  , ⟨"38",  "Trial of offences: summary, special court, military tribunal, otherwise jury (38.2–38.6)", .tierB_parameterized, "Courts"⟩
+  , ⟨"39",  "Treason: closed list of five limbs, no citizenship element", .tierA_exact, "Courts"⟩
   , ⟨"40",  "Personal rights (open-world catalogue & Heaney proportionality schema)", .tierB_parameterized, "CourtsAndEU"⟩
-  , ⟨"41",  "The Family & Marriage", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"42",  "Education", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"42a", "Children", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"43",  "Private Property", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"44",  "Religion", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"41",  "The Family: divorce conditions (41.3.2°, no constitutional separation period), marriage without distinction of sex (41.4)", .tierB_parameterized, "Rights"⟩
+  , ⟨"42",  "Education: no compelled school type (42.3.1°), mandatory minimum education (42.3.2°), free primary (42.4)", .tierB_parameterized, "Rights"⟩
+  , ⟨"42a", "Children: proportionate intervention regardless of marital status (42A.2), best interests paramount (42A.4)", .tierB_parameterized, "Rights"⟩
+  , ⟨"43",  "Private Property: abolition barred absolutely (43.1.2°), delimitation for common good (43.2.2°)", .tierB_parameterized, "Rights"⟩
+  , ⟨"44",  "Religion: no endowment (44.2.2°, absolute), practice subject to public order (44.2.1°), school aid (44.2.4°)", .tierB_parameterized, "Rights"⟩
   , ⟨"45",  "Directive Principles of Social Policy (non-justiciable quarantine)", .tierC_declaratory, "Theorems"⟩
   , ⟨"46",  "Amendment of the Constitution (Dáil initiation + both Houses + referendum before signature)", .tierA_exact, "Legislation"⟩
   , ⟨"47",  "The Referendum (Art. 47.1 vs 47.2 asymmetry)", .tierA_exact, "Referendum"⟩
-  , ⟨"48",  "Repeal of Constitution of Saorstát Éireann", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"49",  "Succession of State powers to the Government", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"48",  "Repeal of Constitution of Saorstát Éireann and 1922 Act from commencement", .tierB_parameterized, "Transitory"⟩
+  , ⟨"49",  "Saorstát executive powers vest in the people, exercised by or on authority of the Government (49.2)", .tierB_parameterized, "Transitory"⟩
   , ⟨"50",  "Continuance of pre-1937 laws iff consistent with Constitution & unrepealed", .tierB_parameterized, "CourtsAndEU"⟩
   ]
 
@@ -97,7 +102,22 @@ theorem registry_total_is_52 : entries.length = 52 := by
 
 /-- Honest count of articles with active executable/parameterized formalization (vs. indexed-only). -/
 theorem registry_formalized_article_count :
-    (entries.filter (fun e => e.tier != .tierD_indexedOnly)).length = 24 := by
+    (entries.filter (fun e => e.tier != .tierD_indexedOnly)).length = 39 := by
+  decide
+
+/-- The entries after the first nineteen are exactly the Articles numbered 20 and above,
+    including 28A and 42A. -/
+theorem registry_articles_20_and_above_ids :
+    (entries.drop 19).map (·.articleId) =
+      [ "20", "21", "22", "23", "24", "25", "26", "27", "28", "28a", "29", "30", "31", "32", "33",
+        "34", "35", "36", "37", "38", "39", "40", "41", "42", "42a", "43", "44", "45", "46", "47",
+        "48", "49", "50" ] := by
+  decide
+
+/-- Every Article numbered 20 and above, including 28A and 42A, has a Lean model: none of the 33
+    is indexed only. -/
+theorem registry_articles_20_and_above_all_formalized :
+    (entries.drop 19).all (fun e => e.tier != .tierD_indexedOnly) = true := by
   decide
 
 end IeLaw.Constitution.Registry
