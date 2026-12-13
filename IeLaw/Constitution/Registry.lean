@@ -33,25 +33,25 @@ structure ArticleEntry where
   deriving DecidableEq, Repr
 
 def entries : List ArticleEntry :=
-  [ ⟨"1",   "The Nation: right to choose form of Government", .tierD_indexedOnly,   "Corpus"⟩
-  , ⟨"2",   "Birthright entitlement to be part of the Irish Nation", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"3",   "Firm will for united Ireland by peaceful consent", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"4",   "Name of the State: Éire / Ireland", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"5",   "Sovereign, independent, democratic state", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"6",   "All powers of government derive from the people", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"7",   "National flag", .tierD_indexedOnly, "Corpus"⟩
+  [ ⟨"1",   "The Nation: right to choose form of Government", .tierC_declaratory, "Nation"⟩
+  , ⟨"2",   "Birthright entitlement to be part of the Irish Nation", .tierA_exact, "Nation"⟩
+  , ⟨"3",   "Firm will for united Ireland by peaceful consent", .tierA_exact, "Nation"⟩
+  , ⟨"4",   "Name of the State: Éire / Ireland", .tierC_declaratory, "State"⟩
+  , ⟨"5",   "Sovereign, independent, democratic state", .tierC_declaratory, "State"⟩
+  , ⟨"6",   "All powers of government derive from the people", .tierB_parameterized, "State"⟩
+  , ⟨"7",   "National flag", .tierC_declaratory, "State"⟩
   , ⟨"8",   "Official languages (Irish first, English second)", .tierA_exact, "Bilingual"⟩
-  , ⟨"9",   "Citizenship", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"10",  "Natural resources and State property", .tierD_indexedOnly, "Corpus"⟩
-  , ⟨"11",  "Central Fund", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"9",   "Citizenship", .tierA_exact, "Nation"⟩
+  , ⟨"10",  "Natural resources and State property", .tierB_parameterized, "State"⟩
+  , ⟨"11",  "Central Fund", .tierA_exact, "Finance"⟩
   , ⟨"12",  "The President: election, term, two-term cap, age 35, impeachment", .tierA_exact, "Presidency"⟩
-  , ⟨"13",  "Powers and functions of the President", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"13",  "Powers and functions of the President", .tierA_exact, "PresidentPowers"⟩
   , ⟨"14",  "Presidential Commission & failover", .tierA_exact, "Legislation"⟩
   , ⟨"15",  "The National Parliament (Oireachtas), voting, Art. 15.5.2° death penalty ban", .tierA_exact, "Oireachtas"⟩
   , ⟨"16",  "Dáil Éireann: 20k–30k ratio, min 3 seats, 30-day election/assembly", .tierA_exact, "Oireachtas"⟩
-  , ⟨"17",  "Financial estimates and appropriation message", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"17",  "Financial estimates and appropriation message", .tierA_exact, "Finance"⟩
   , ⟨"18",  "Seanad Éireann: 60-seat composition (11+6+43)", .tierA_exact, "Oireachtas"⟩
-  , ⟨"19",  "Direct functional/vocational election provision", .tierD_indexedOnly, "Corpus"⟩
+  , ⟨"19",  "Direct functional/vocational election provision", .tierA_exact, "Seanad"⟩
   , ⟨"20",  "Initiation and passage of Bills", .tierA_exact, "Legislation"⟩
   , ⟨"21",  "Money Bills: Dáil initiation & 21-day Seanad rule", .tierA_exact, "Legislation"⟩
   , ⟨"22",  "Money Bill definition, certificate vs substance", .tierB_parameterized, "Legislation"⟩
@@ -95,9 +95,14 @@ theorem registry_matches_ingested_corpus_ids :
 theorem registry_total_is_52 : entries.length = 52 := by
   decide
 
-/-- Honest count of articles with active executable/parameterized formalization (vs. indexed-only). -/
+/-- All Articles 1 to 19 have coverage beyond the corpus index. -/
+theorem registry_first_nineteen_formalized :
+    ((entries.take 19).filter (fun e => e.tier != .tierD_indexedOnly)).length = 19 := by
+  decide
+
+/-- Count articles with executable, parameterised or declaratory coverage. -/
 theorem registry_formalized_article_count :
-    (entries.filter (fun e => e.tier != .tierD_indexedOnly)).length = 24 := by
+    (entries.filter (fun e => e.tier != .tierD_indexedOnly)).length = 37 := by
   decide
 
 end IeLaw.Constitution.Registry

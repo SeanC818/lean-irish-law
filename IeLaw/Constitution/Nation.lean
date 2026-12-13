@@ -148,6 +148,14 @@ def article9Bars (place : Birthplace) (born : Std.Time.PlainDate)
   place.onIsland && (compare born article9Enactment != .lt) &&
     !(parents.any ParentAtBirth.qualifies) && !providedByLaw
 
+/-- Article 9.2. The bar applies exactly when all four conditions hold. Every
+parent must lack both citizenship and entitlement at the time of birth. -/
+theorem citizenship_bar_iff (p : Birthplace) (d : Std.Time.PlainDate)
+    (ps : List ParentAtBirth) (law : Bool) :
+    article9Bars p d ps law = true ↔ p.onIsland = true ∧ compare d article9Enactment ≠ .lt ∧
+      (∀ parent ∈ ps, parent.citizen = false ∧ parent.entitled = false) ∧ law = false := by
+  simp [article9Bars, List.any_eq_false, ParentAtBirth.qualifies, and_assoc]
+
 /-- Article 9.2.2° exempts every earlier birth, regardless of parental status. -/
 theorem earlier_birth_exempt (p : Birthplace) (d : Std.Time.PlainDate)
     (ps : List ParentAtBirth) (law : Bool) (h : compare d article9Enactment = .lt) :
