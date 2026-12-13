@@ -21,3 +21,5 @@ import IeLaw.Statutes.Constitutional.Referendum1994
 import IeLaw.Statutes.Rights.Bail1997
 import IeLaw.Statutes.Rights.Divorce1996
 import IeLaw.Statutes.Rights.ChildCare1991
+import IeLaw.Statutes.Succession1965
+import IeLaw.Statutes.SocialWelfare2026

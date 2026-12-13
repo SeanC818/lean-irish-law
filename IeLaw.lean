@@ -37,3 +37,4 @@ import IeLaw.Bills.PdfLint
 import IeLaw.Bills.AmendmentLint
 import IeLaw.Sim
 import IeLaw.Constitution.Liberty
+import IeLaw.Tax.CapitalTaxes2026
