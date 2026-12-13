@@ -50,7 +50,7 @@ The model stores every euro amount as whole cents, and it reproduces the Departm
 
 ## How much law did you check, and what did you find?
 
-The project checks every cross-reference in 587 Law Reform Commission Revised Acts (35,809 sections) against section status. 28,863 references check out at both ends. 480 rows are flagged as candidates: 419 references to repealed sections and 61 possible repeated-word slips in the LRC text. Each needs review. 24 of the 52 articles of the Constitution have rules in Lean, and the others are indexed. A snapshot of 25 current 2026 Bills was also checked, and all 22 references to sections in the collection point at sections in force.
+The project checks every cross-reference in 587 Law Reform Commission Revised Acts (35,809 sections) against section status. 28,863 references check out at both ends. 480 rows are flagged as candidates: 419 references to repealed sections and 61 possible repeated-word slips in the LRC text. Each needs review. All 52 Articles of the Constitution have a Lean model, and the 2026 tax, employment and housing rules have their own modules. A snapshot of 25 current 2026 Bills was also checked, and all 22 references to sections in the collection point at sections in force.
 
 ## Who made this, and where does the data come from?
 

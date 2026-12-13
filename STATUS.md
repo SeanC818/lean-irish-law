@@ -2,24 +2,18 @@
 
 ## Done
 
-- On `deslop`, the report in `results/index.html` is one plain column with six sections:
-  1. Article 12.4.1° in Irish and English, on the same rows as the Lean declarations they become.
-  2. The USC table, with one line on PRSI.
-  3. A list of other findings.
-  4. The grid of articles with rules in Lean.
-  5. The evidence explorer.
-  6. The commands to run it.
-- The page has 247 visible words outside the explorer, the code, the footer and the article grid. The design detector and axe both report 0 issues, and nothing overflows from 320 to 1440 px in either theme.
-- On narrow screens each candidate is two lines and the extract is hidden. That brings the 390 px page from 5,895 px to about 4,800 px tall.
-- README, CONTRIBUTING, docs/TECHNICAL.md, FAQ, GLOSSARY and LAUNCH are rewritten in plain sentences. docs/FACTS.md only lost its long dashes. A script compared every number in each doc before and after, and none was added or changed.
-- `overnight-final` merged site-a with the video, launch-kit and fact-check branches. The film is in `results/media/demo.mp4`, and its Remotion source is in `video/`.
-- An earlier audit of the Lean code checks 2,372 theorems and 3,975 definitions in `IeLaw.*`. It found no custom axioms and no `sorryAx`. `lake build` runs 104 jobs.
+- Branch `complete` merges the six "complete the lot" branches into `deslop`. Every one of the 52 Articles now has a Lean model: 31 exact rules, 16 with court-decided tests as inputs and 5 declaratory.
+- New statute and tax modules cover 2026 income tax by status, reduced USC, Class S PRSI, take-home pay, Local Property Tax, minimum notice, redundancy, minimum wage, family leave, unfair dismissal, public holidays and the 48-hour week, the 2026 rent cap, rent reviews, deposits, termination grounds and tenant notice, court limits, limitation periods, counting days and election quotas.
+- `lake build` runs 164 jobs. The axiom gate checks 3,712 theorems and 5,704 definitions with no custom axioms and no `sorryAx`. `tools/audit.py` now runs the gate and writes its counts, the Article tiers and the module list to `results/summary.json`.
+- The report keeps one plain column. The 52-article grid is now a coverage list by area that says what is not covered. "Other findings" has five lines with proof links. The page has about 310 visible words outside the explorer, the code and the footer, counting the quoted Article 12.4.1° text. The design detector and axe report 0 issues, and nothing overflows from 320 to 1440 px in either theme.
+- README, docs/FACTS.md (new sections 11 to 16), docs/TECHNICAL.md, FAQ and LAUNCH carry the new counts. The social card says all 52 Articles and 3,712 theorems.
 
 ## Next
 
-- Review `deslop` and merge it into `main`.
+- Read the separate fact-check of the new figures (`COMPLETE-FACTCHECK.md` in the overnight folder) and fix anything it finds.
+- Review `complete` and merge it into `main`.
 - To publish, make `SeanC818/lean-irish-law` public, set GitHub Pages to deploy from GitHub Actions, then run the Pages workflow.
-- The film now uses the site's look: the same off-white page, Newsreader and DM Sans, one green accent, and the hero's pale-green marks tying law text to Lean code. Each scene has one sentence plus its numbers or code. The film drops the PRSI 4.35% rate note, the €377 worked example and the Interpretation Act sections 26 and 27 caveat; the site's limits list still covers the last. The vertical cut renders to `video/out/demo-vertical.mp4`, which is not committed.
+- The film in `results/media/demo.mp4` still shows the earlier coverage. Re-render it if it should mention all 52 Articles.
 
 ## How to run
 
@@ -34,11 +28,13 @@ uv run --python 3.12 python tools/audit_bilingual.py
 uv run --python 3.12 python tools/audit.py
 ```
 
-Running `tools/audit.py` rewrites the CSVs in `results/` with CRLF line endings and no content change. Revert them with `git checkout results/*.csv`.
+Running `tools/audit.py` rewrites the CSVs in `results/` with CRLF line endings and no content change. Revert them with `git checkout results/*.csv`. It also runs the axiom gate, which takes about 40 seconds.
 
 ## Decisions
 
 - `tools/report.html` is the page template and `tools/audit.py` fills it in. Edit those files, not `results/index.html`.
 - The hero code comes from the Lean source by declaration name, so it stays correct when line numbers change.
 - The page counts flagged rows as leads to check, never as errors. Section 61 or 6I is a possible typo.
+- Every figure on the page is quoted from a Lean theorem. The computed ones, such as €150.47 and the 61 cliffs, are evaluated by `tools/audit.py` from the same definitions the theorems use, so a change in the Lean model changes the page.
+- Where an Article or section turns on a judgment, the model takes it as an input instead of inventing a bright line.
 - The page has one accent colour, Newsreader for headings and quoted law, DM Sans for the rest, and monospace only for code.
