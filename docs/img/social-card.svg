@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Irish law as open-source code</title>
-  <desc id="desc">587 Acts, 35,809 sections, and 24 constitutional articles checked in Lean 4.</desc>
+  <desc id="desc">587 Acts, 35,809 sections and all 52 constitutional articles checked in Lean 4.</desc>
 
   <defs>
     <radialGradient id="bgGlow" cx="18%" cy="14%" r="82%">
@@ -47,7 +47,7 @@
   <rect x="80" y="224" width="92" height="4" rx="2" fill="url(#goldRule)"/>
 
   <text x="80" y="268" fill="#e5ece8" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="23.5" font-weight="400" letter-spacing="-0.1">
-    587 Acts · 35,809 sections · 24 constitutional articles checked in Lean
+    587 Acts · 35,809 sections · all 52 constitutional articles in Lean
   </text>
 
   <!-- Lower 2-column evidence & proof strip -->
@@ -95,9 +95,9 @@
     <text x="264" y="57" fill="#f6f4ee" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">480</text>
     <text x="264" y="81" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Flagged candidates to check</text>
 
-    <!-- Cell 3: Hand-written theorems -->
-    <text x="26" y="152" fill="#f6f4ee" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">82</text>
-    <text x="26" y="176" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Hand-written core theorems</text>
+    <!-- Cell 3: theorems in the axiom gate -->
+    <text x="26" y="152" fill="#f6f4ee" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">3,712</text>
+    <text x="26" y="176" fill="#c9d8d2" font-family="'Inter', -apple-system, sans-serif" font-size="13.5" font-weight="500">Theorems checked by the kernel</text>
 
     <!-- Cell 4: Custom axioms -->
     <text x="264" y="152" fill="#f2b24c" font-family="'Newsreader', Georgia, serif" font-size="34" font-weight="600">0</text>

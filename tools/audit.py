@@ -41,6 +41,34 @@ HANDWRITTEN_CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.Tax.IncomeTax2026.prsi_352_cliff_edge_jan2026", "Class A PRSI, January to September 2026", "At 4.20%, a rise from €352 to €352.01 a week leaves the employee €2.77 worse off after PRSI."),
     ("IeLaw.Tax.IncomeTax2026.prsi_credit_first_exhausted_at_42398", "Class A PRSI", "The weekly credit starts at €12. With half cents rounded up, it falls to one cent at €423.97 and disappears at €423.98."),
     ("IeLaw.Tax.IncomeTax2026.paye_net_is_globally_monotonic", "Income tax, 2026", "For a single PAYE employee, a pay rise never reduces income after income tax alone."),
+    ("IeLaw.Tax.TakeHome2026.raise_lowers_iff_mem_cliffList", "Take-home pay, 2026", "From €0 to €100,000, a €1 raise lowers a single employee's take-home pay after income tax, USC and PRSI at exactly 61 whole-euro incomes."),
+    ("IeLaw.Tax.TakeHome2026.worst_raise_loss", "Take-home pay, 2026", "The worst of those raises is €18,304 to €18,305, where PRSI starts. It costs €150.47."),
+    ("IeLaw.Tax.TakeHome2026.takeHome_monotone_above_22100", "Take-home pay, 2026", "From €22,100 up, at any income, a €1 raise never lowers take-home pay."),
+    ("IeLaw.Tax.TakeHome2026.reduced_usc_60000_take_home_cliff", "Reduced USC, 2026", "For someone aged 70 or over or with a full medical card, a raise from €60,000 to €60,001 cuts take-home pay by €312.43. It recovers at €60,594."),
+    ("IeLaw.Tax.USCReduced2026.usc_60000_cliff", "Reduced USC, 2026", "At €60,001 the reduced rates stop and USC rises by €313.03, cutting income after USC by €312.03."),
+    ("IeLaw.Tax.PRSIClassS2026.classS_5000_cliff_euro", "Class S PRSI, 2026", "A self-employed person going from €4,999 to €5,000 pays the €650 minimum and keeps €4,350, a loss of €649."),
+    ("IeLaw.Tax.IncomeTaxStatus2026.one_income_penalty_at_88000", "Income tax, 2026", "A married couple on €88,000 pays €9,600 of income tax as two equal earners and €18,600 on one income."),
+    ("IeLaw.Tax.LPT2026.largest_jump", "Local Property Tax, 2026", "The largest one-euro jump in the basic charge is €263, from a valuation of €1,365,000 to €1,365,001."),
+    ("IeLaw.Statutes.Employment.RedundancyPayments.cliff_at_104_vs_marginal_week_at_cap", "Redundancy Payments Acts", "At the €600 weekly cap, 103 weeks of service give €0 and 104 weeks give €3,000. Week 105 adds €23.07."),
+    ("IeLaw.Statutes.Employment.RedundancyPayments.official_worked_examples", "Redundancy Payments Acts", "At €600 a week or more, 2, 5 and 10 years give €3,000, €6,600 and €12,600, matching the official examples."),
+    ("IeLaw.Statutes.Employment.MinimumNotice1973.employer_notice_strictly_exceeds_employee_from_2_years", "Minimum Notice Act 1973", "From two years of service, an employer must give more notice than an employee."),
+    ("IeLaw.Statutes.Employment.NationalMinimumWage2000.min_wage_2026_published_table_exact", "Minimum wage, 2026", "The hourly rates are €9.91 at 16 and 17, €11.32 at 18, €12.74 at 19 and €14.15 from 20."),
+    ("IeLaw.Statutes.Employment.UnfairDismissals1977.service_cliff_at_52_weeks_ordinary_dismissal", "Unfair Dismissals Act 1977", "For an ordinary dismissal, 51 weeks of service is not enough to claim and 52 weeks is."),
+    ("IeLaw.Statutes.Employment.UnfairDismissals1977.protected_disclosure_cap_is_260_weeks_and_2_5x_standard", "Unfair Dismissals Act 1977, s.7(1A)", "Dismissal for a protected disclosure caps compensation at 260 weeks' pay, 2.5 times the usual 104 weeks."),
+    ("IeLaw.Statutes.Employment.FamilyLeave.combined_single_child_statutory_leave", "Family leave", "For one child, a birth mother can take up to 77 weeks of statutory leave and the other parent up to 37."),
+    ("IeLaw.Statutes.Employment.WorkingTimeHolidaysAndWeeklyLimit.s21_part_time_cliff_at_40_hours", "Public holidays, OWTA 1997 s.21", "A part-time employee with 39 hours in the previous five weeks gets no public holiday benefit. At 40 hours they do."),
+    ("IeLaw.Statutes.Housing.RentCap2026.example_two_percent_binds_when_cpi_high", "Rent cap, RTA 2004 s.19", "With inflation at 3%, a €2,000 rent can rise to €2,040 after a year and not one cent more."),
+    ("IeLaw.Statutes.Housing.RentCap2026.six_year_reset_cliff", "Rent cap, RTA 2004 s.19(5)(aa)", "For a tenancy from 1 March 2026, the market-rent reset needs 72 months. 71 is not enough."),
+    ("IeLaw.Statutes.Housing.DepositCap.deposit_cap_boundary", "Deposits, RTA 2004 s.19B", "A deposit of one month's rent is allowed. One cent more is not."),
+    ("IeLaw.Statutes.Housing.TerminationGrounds.large_landlord_no_fault_banned", "Termination, RTA 2004 s.35B", "On a tenancy from 1 March 2026, a landlord with four or more tenancies cannot end it on a no-fault ground."),
+    ("IeLaw.Statutes.CourtsJurisdiction.different_routes_between_circuit_limits", "Courts and Civil Law Act 2013", "Above €60,000 and up to €75,000, a personal injury claim goes to the High Court and other claims go to the Circuit Court."),
+    ("IeLaw.Statutes.Limitations.barred_between_six_and_twelve_years", "Statute of Limitations 1957", "From six to under twelve years, contract, tort and personal injury claims are out of time, while deed and land claims are not."),
+    ("IeLaw.Constitution.Nation.pooled_majority_cannot_cure_tie", "Article 3.1", "Unity needs a majority in each jurisdiction. A large majority in one cannot make up for a tie in the other."),
+    ("IeLaw.Constitution.PresidentPowers.refusal_iff", "Article 13.2.2°", "The President can refuse a dissolution only when a Taoiseach who has lost majority support in the Dáil asks for one."),
+    ("IeLaw.Constitution.Officers.art31_3_eighth_appointee_unlawful", "Article 31.3", "The President cannot appoint an eighth member to the Council of State at the same time."),
+    ("IeLaw.Constitution.Courts.art39_no_citizenship_element", "Article 39", "Treason has no citizenship test. Changing citizenship never changes whether conduct is treason."),
+    ("IeLaw.Constitution.LocalGovernment.art28A_3_almost_six_years", "Article 28A.3", "The deadline is the end of the fifth year after the last local election, so elections can be almost six years apart."),
+    ("IeLaw.Constitution.Rights.art41_3_2_no_constitutional_separation_period", "Article 41.3.2°", "The Constitution sets no minimum time living apart before a divorce. Any period comes from ordinary law."),
     ("IeLaw.Statutes.WorkingTime1997.s19_no_cliff_for_steady_part_timer", "Working time, section 19", "For a normal week of 26 hours and 15 minutes, annual leave stays at 105 hours as total hours reach 1,365."),
     ("IeLaw.Statutes.WorkingTime1997.s19_method_b_beats_c_for_9_months", "Working time, section 19(1)(b)", "For a 40-hour week and nine months of at least 117 hours each, leave rises from 120 to 160 hours at 1,365 hours."),
     ("IeLaw.Statutes.WorkingTime1997.s19_cliff_when_at_most_8_qualifying_months", "Working time, section 19", "For a 40-hour week and eight qualifying months in the same job, the last minute up to 1,365 hours adds 50 hours and 49 minutes of leave."),
@@ -55,7 +83,7 @@ HANDWRITTEN_CORE_THEOREMS: list[tuple[str, str, str]] = [
     ("IeLaw.Statutes.TenancyNotice.tenant_notice_monotone", "Tenancies, section 66, table 2", "A longer tenancy never shortens the tenant’s standard notice period. It ranges from 28 to 112 days."),
     ("IeLaw.Statutes.TenancyNotice.at_8_years_landlord_notice_is_double_tenant", "Tenancies, section 66", "After eight years the standard notice is 224 days for a landlord and 112 days for a tenant."),
     ("IeLaw.Constitution.Registry.registry_matches_ingested_corpus_ids", "Constitutional index", "All 52 article numbers appear in the same order as in the source text."),
-    ("IeLaw.Constitution.Registry.registry_formalized_article_count", "Constitutional index", "The project models rules from 24 of the 52 articles. The other 28 have index entries only."),
+    ("IeLaw.Constitution.Registry.registry_all_articles_formalized", "Constitutional index", "Every one of the 52 Articles, 1 to 50 with 28A and 42A, has a Lean model. None is indexed only."),
     ("IeLaw.Constitution.Amendments.historical_progression_1937_to_current", "Constitutional amendments", "The historical examples trace changes made by the Second, Third, Nineteenth, Twenty-first and Thirty-third Amendments."),
     ("IeLaw.Constitution.Amendments.seanad_abolition_impact_diff", "Seanad referendum, 2013", "Under the rejected proposal to abolish the Seanad, removing a judge would have required a two-thirds Dáil majority."),
     ("IeLaw.Constitution.art12_4_1_texts_diverge_at_34", "Article 12.4.1°", "At 34, a person has entered their 35th year. One reading of the English text accepts this. The Irish text requires 35 completed years."),
@@ -239,8 +267,15 @@ def worked_examples() -> dict:
 import Lean.Data.Json
 import IeLaw
 open IeLaw.Tax.IncomeTax2026 IeLaw.Statutes.WorkingTime1997 IeLaw.Constitution.Registry IeLaw.Constitution
+open IeLaw.Tax.TakeHome2026 IeLaw.Tax.PRSIClassS2026 IeLaw.Statutes.Employment.RedundancyPayments
 #eval IO.println (Lean.Json.mkObj [
   ("articles", Lean.toJson (entries.filter (fun e => e.tier != .tierD_indexedOnly) |>.map (·.articleId))),
+  ("tiers", Lean.toJson ([FormalTier.tierA_exact, .tierB_parameterized, .tierC_declaratory, .tierD_indexedOnly].map
+    (fun t => (entries.filter (·.tier == t)).length))),
+  ("take_home", Lean.toJson [cliffList.length, raiseLoss 18_304, raiseLoss 13_000,
+    takeHomeReducedUscCents 6_000_000 - takeHomeReducedUscCents 6_000_100]),
+  ("class_s", Lean.toJson [netOfClassSCents 435 499_900, netOfClassSCents 435 500_000]),
+  ("redundancy", Lean.toJson [statutoryLumpSumCents 103 60_000, statutoryLumpSumCents 104 60_000]),
   ("referendum", let vote : ReferendumTally := ⟨100000, 900000, 3000000⟩
     Lean.Json.mkObj [
       ("yes", Lean.toJson vote.inFavour), ("no", Lean.toJson vote.against),
@@ -280,7 +315,14 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
         "weekly_loss": money(prsi[0][2] - prsi[1][2]),
         "leave_before": str(leave[0][0] // 60),
         "leave_after": str(leave[0][1] // 60),
+        "cliff_count": str(data["take_home"][0]),
+        "prsi_cliff_loss": money(data["take_home"][1]),
+        "reduced_usc_loss": money(data["take_home"][3]),
+        "class_s_loss": money(data["class_s"][0] - data["class_s"][1]).removesuffix(".00"),
+        "redundancy_jump": money(data["redundancy"][1] - data["redundancy"][0]).removesuffix(".00"),
     }
+    if data["take_home"][2] != usc[0][2] - usc[1][2]:
+        raise ValueError("The take-home model and the USC table disagree at €13,000")
     age = next(a for a in articles if a["id"] == "12")
     for lang in ("ga", "en"):
         clause = re.search(r"4 1° (.*?) 2°", " ".join(age[lang].split()))
@@ -303,7 +345,11 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
         "vote_proof": ("Constitution/Referendum", "majority_no_can_still_approve_ordinary_bill", None),
         "months_proof": ("Statutes/WorkingTime1997", "s19_method_b_beats_c_for_9_months", None),
         "usc_proof": ("Tax/IncomeTax2026", "usc_13000_cliff_edge", None),
-        "prsi_proof": ("Tax/IncomeTax2026", "prsi_352_cliff_edge_oct2026", None),
+        "take_home_proof": ("Tax/TakeHome2026", "worst_raise_loss", None),
+        "reduced_usc_proof": ("Tax/TakeHome2026", "reduced_usc_60000_take_home_cliff", None),
+        "class_s_proof": ("Tax/PRSIClassS2026", "classS_5000_cliff_euro", None),
+        "redundancy_proof": ("Statutes/Employment/RedundancyPayments", "cliff_at_104_vs_marginal_week_at_cap", None),
+        "unity_proof": ("Constitution/Nation", "pooled_majority_cannot_cure_tie", None),
     }
     for key, (module, name, highlight) in declarations.items():
         path = f"IeLaw/{module}.lean"
@@ -319,15 +365,38 @@ def example_content(data: dict, articles: list[dict]) -> dict[str, str]:
     return values
 
 
-def coverage_content(summary: dict, articles: list[dict], formalised: list[str]) -> dict[str, str]:
+def coverage_content(summary: dict, articles: list[dict], formalised: list[str], tiers: list[int]) -> dict[str, str]:
     ids = [a["id"] for a in articles]
     if len(ids) != summary["constitution_articles_indexed"] or [a for a in ids if a in formalised] != formalised:
         raise ValueError("Lean registry and extracted Constitution disagree")
-    cells = "".join(
-        f'<li{" class=\"modelled\"" if a in formalised else ""}>{html.escape(a.upper())}</li>'
-        for a in ids
-    )
-    return {"article_cells": cells, "article_list": ", ".join(a.upper() for a in formalised)}
+    exact, parameterised, declaratory, indexed_only = tiers
+    if indexed_only or len(formalised) != len(ids):
+        raise ValueError("The coverage copy says every Article has a Lean model")
+    return {"tier_exact": str(exact), "tier_parameterised": str(parameterised), "tier_declaratory": str(declaratory)}
+
+
+def axiom_gate() -> dict[str, int]:
+    """Run the CI gate over every IeLaw declaration and keep its counts."""
+    env = os.environ.copy()
+    env["PATH"] = f"{Path.home() / '.elan' / 'bin'}:{env.get('PATH', '')}"
+    out = subprocess.run(["lake", "env", "lean", "--run", "tools/ci_check_all_axioms.lean"],
+                         text=True, capture_output=True, cwd=ROOT, env=env, check=True).stdout
+    match = re.search(r"audited ALL (\d+) theorems \((\d+) public, (\d+) private, (\d+) compiler-aux\) \+ (\d+) definitions", out)
+    if not match or "PASS" not in out:
+        raise RuntimeError("Axiom gate did not pass:\n" + out[-2000:])
+    total, public, private, aux, definitions = map(int, match.groups())
+    return {"theorems": total, "public_theorems": public, "private_theorems": private,
+            "compiler_aux_theorems": aux, "definitions": definitions}
+
+
+def statute_modules() -> dict[str, list[str]]:
+    """Hand-written statute and tax modules, grouped by folder."""
+    groups: dict[str, list[str]] = {}
+    for path in sorted((ROOT / "IeLaw").glob("Tax/*.lean")) + sorted((ROOT / "IeLaw").glob("Statutes/**/*.lean")):
+        rel = path.relative_to(ROOT / "IeLaw").with_suffix("")
+        area = rel.parts[1] if rel.parts[0] == "Statutes" and len(rel.parts) > 2 else rel.parts[0]
+        groups.setdefault(area, []).append("IeLaw." + ".".join(rel.parts))
+    return groups
 
 
 def export_results(
@@ -481,6 +550,9 @@ def export_results(
         "summary_theorems_checked_by_audit": len(axiom_map),
         "constitution_articles_indexed": cons_data["article_count"],
         "constitution_articles_formalized_in_lean": len(examples["articles"]),
+        "constitution_articles_by_tier": dict(zip(("exact", "parameterised", "declaratory", "indexed_only"), examples["tiers"])),
+        "statute_modules": statute_modules(),
+        "axiom_gate": axiom_gate(),
         "constitution_degree_parity_python_stat": bilingual_audit["exact_degree_parity_count"],
         "revised_acts_ingested": len(revised_corpus),
         "revised_acts_with_ref_theorems": acts_with_ref_thms,
@@ -637,7 +709,8 @@ def export_results(
     values = {**tables, **{k: f"{v:,}" for k, v in counts.items() if isinstance(v, int)}}
     values["bill_status"] = bill_status(amendment_lint["repealed_targets"], amendment_lint["uncommenced_targets"])
     values.update(example_content(examples, cons_data["articles"]))
-    values.update(coverage_content(summary, cons_data["articles"], examples["articles"]))
+    values.update(coverage_content(summary, cons_data["articles"], examples["articles"], examples["tiers"]))
+    values.update({f"gate_{k}": f"{v:,}" for k, v in summary["axiom_gate"].items()})
     # Keep the report portable. The OFL notices travel with the embedded Latin subsets.
     fonts = Path(__file__).with_name("fonts")
     for key, name in (("display", "newsreader-latin-wght-normal"), ("sans", "dm-sans-latin-wght-normal")):
