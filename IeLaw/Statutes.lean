@@ -5,3 +5,4 @@ import IeLaw.Statutes.Employment.RedundancyPayments
 import IeLaw.Statutes.Employment.NationalMinimumWage2000
 import IeLaw.Statutes.Employment.FamilyLeave
 import IeLaw.Statutes.Employment.UnfairDismissals1977
+import IeLaw.Statutes.Employment.WorkingTimeHolidaysAndWeeklyLimit
