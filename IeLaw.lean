@@ -1,12 +1,17 @@
 import IeLaw.Kernel
 import IeLaw.Constitution.Bilingual
 import IeLaw.Constitution.Corpus
+import IeLaw.Constitution.Nation
+import IeLaw.Constitution.State
 import IeLaw.Constitution.Referendum
 import IeLaw.Constitution.Legislation
 import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
 import IeLaw.Constitution.Presidency
+import IeLaw.Constitution.PresidentPowers
 import IeLaw.Constitution.Oireachtas
+import IeLaw.Constitution.Finance
+import IeLaw.Constitution.Seanad
 import IeLaw.Constitution.CourtsAndEU
 import IeLaw.Constitution.Amendments
 import IeLaw.Constitution.Theorems
