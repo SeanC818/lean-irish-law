@@ -14,6 +14,7 @@ import IeLaw.Constitution.Registry
 import IeLaw.Tax.IncomeTax2026
 import IeLaw.Tax.IncomeTaxStatus2026
 import IeLaw.Tax.USCReduced2026
+import IeLaw.Tax.PRSIClassS2026
 import IeLaw.Statutes
 import IeLaw.Acts
 import IeLaw.RevisedCorpus
