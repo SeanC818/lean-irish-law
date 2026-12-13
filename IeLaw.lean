@@ -2,6 +2,7 @@ import IeLaw.Kernel
 import IeLaw.Constitution.Bilingual
 import IeLaw.Constitution.Corpus
 import IeLaw.Constitution.Nation
+import IeLaw.Constitution.State
 import IeLaw.Constitution.Referendum
 import IeLaw.Constitution.Legislation
 import IeLaw.Constitution.Emergency
