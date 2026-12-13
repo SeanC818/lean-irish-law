@@ -1,3 +1,5 @@
+import IeLaw.Statutes.Interpretation
+
 /-!
 # IeLaw.Statutes.TenancyNotice
 
@@ -91,5 +93,16 @@ theorem landlord_jump_at_6_months :
 theorem at_8_years_landlord_notice_is_double_tenant :
     landlordNotice (8 * monthsPerYear) = 2 * tenantNotice (8 * monthsPerYear) := by
   decide
+
+/-- Link to Interpretation Act 2005 s. 18(h) (`IeLaw.Statutes.Interpretation.InPeriod`):
+    an inclusive notice window of `n` days starting on `firstDay` runs through
+    `firstDay + n - 1` when `n > 0`. Every day inside the tenant's notice window
+    also lies inside the landlord's notice window for the same tenancy duration. -/
+theorem tenant_notice_window_subset_landlord_window (m firstDay day : Nat)
+    (h : IeLaw.Statutes.Interpretation.InPeriod firstDay (firstDay + tenantNotice m - 1) day) :
+    IeLaw.Statutes.Interpretation.InPeriod firstDay (firstDay + landlordNotice m - 1) day := by
+  have hLt := landlord_notice_strictly_exceeds_tenant m
+  unfold IeLaw.Statutes.Interpretation.InPeriod at h ⊢
+  omega
 
 end IeLaw.Statutes.TenancyNotice

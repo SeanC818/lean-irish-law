@@ -1,3 +1,5 @@
+import IeLaw.Statutes.Interpretation
+
 /-!
 # Ordinary civil limitation periods
 
@@ -94,5 +96,32 @@ theorem personal_injury_later_knowledge_boundary (lastDayOfPeriod : Nat → Nat 
     BarredOn lastDayOfPeriod .personalInjury accrualDay knowledgeDay
       (lastDayOfPeriod knowledgeDay 2 + 1) := by
   simp [BarredOn, periodStart, limitYears, Nat.max_eq_right h]
+
+/-- Link to Interpretation Act 2005 s. 18(h) (`IeLaw.Statutes.Interpretation.InPeriod`):
+    for any filing on or after the limitation start day, the filing falls within
+    the inclusive statutory window iff the claim is not barred. -/
+theorem within_interpretation_period_iff_not_barred
+    (lastDayOfPeriod : Nat → Nat → Nat) (kind : ClaimKind)
+    (accrualDay knowledgeDay filingDay : Nat)
+    (hAfterStart : periodStart kind accrualDay knowledgeDay ≤ filingDay) :
+    IeLaw.Statutes.Interpretation.InPeriod
+      (periodStart kind accrualDay knowledgeDay)
+      (lastDayOfPeriod (periodStart kind accrualDay knowledgeDay) (limitYears kind))
+      filingDay ↔
+      ¬ BarredOn lastDayOfPeriod kind accrualDay knowledgeDay filingDay := by
+  unfold IeLaw.Statutes.Interpretation.InPeriod BarredOn
+  omega
+
+/-- Link to Rules of the Superior Courts O. 122 r. 3 (`TimelyOnNextOpenDay`):
+    a filing saved by the closed-office extension occurs strictly after the ordinary
+    calendar expiry day, so the ordinary bar would otherwise have bitten. -/
+theorem closed_office_extension_rescues_post_expiry_filing
+    (lastDayOfPeriod : Nat → Nat → Nat) (kind : ClaimKind)
+    (accrualDay knowledgeDay actDay : Nat)
+    (isOpen : Nat → Prop) (closurePreventsAct : Prop)
+    (hExt : IeLaw.Statutes.Interpretation.TimelyOnNextOpenDay isOpen closurePreventsAct
+      (lastDayOfPeriod (periodStart kind accrualDay knowledgeDay) (limitYears kind)) actDay) :
+    BarredOn lastDayOfPeriod kind accrualDay knowledgeDay actDay := by
+  exact hExt.2.2.1
 
 end IeLaw.Statutes.Limitations

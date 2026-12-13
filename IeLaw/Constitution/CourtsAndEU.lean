@@ -138,13 +138,33 @@ def HeaneyProportionality.satisfied (h : HeaneyProportionality) : Prop :=
   h.impairsRightAsLittleAsPossible ∧
   h.effectsProportionateToObjective
 
-/-! ### Article 50.1: Continuity of Pre-1937 Laws -/
+/-! ### Article 50.1: Continuity of Pre-1937 Laws (Provision by Provision) -/
 
+/-- One provision of a pre-1937 law evaluated under Article 50.1 ("to the extent to
+    which they are not inconsistent therewith" and until repealed or amended by the Oireachtas). -/
+structure Pre1937ProvisionState where
+  consistentWithConstitution : Bool
+  repealedOrAmended          : Bool
+  deriving DecidableEq, Repr
+
+/-- Article 50.1 evaluated for a single provision of a pre-1937 law. -/
 def pre1937LawContinuesInForce (consistentWithConstitution repealed : Bool) : Bool :=
   consistentWithConstitution && !repealed
+
+/-- Filter a pre-1937 statute to the individual provisions that continue under Article 50.1. -/
+def pre1937ContinuingProvisions (provisions : List Pre1937ProvisionState) :
+    List Pre1937ProvisionState :=
+  provisions.filter fun p => pre1937LawContinuesInForce p.consistentWithConstitution p.repealedOrAmended
 
 theorem inconsistent_pre1937_law_does_not_continue (rep : Bool) :
     pre1937LawContinuesInForce false rep = false := by
   rfl
+
+/-- Article 50.1 operates provision by provision: an inconsistent provision drops out
+    while a consistent, unrepealed provision in the same statute continues in force. -/
+theorem pre1937_partial_continuance_provision_by_provision :
+    pre1937ContinuingProvisions [⟨true, false⟩, ⟨false, false⟩, ⟨true, true⟩] =
+      [⟨true, false⟩] := by
+  decide
 
 end IeLaw.Constitution

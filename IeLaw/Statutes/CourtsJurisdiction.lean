@@ -1,3 +1,6 @@
+import IeLaw.Constitution.CourtsAndEU
+import IeLaw.Constitution.Courts
+
 /-!
 # Monetary jurisdiction in ordinary civil claims
 
@@ -85,5 +88,40 @@ theorem different_routes_between_circuit_limits (amountCents : Nat)
   · exact (select_court_iff_in_first_instance_band _ _ _).mpr hInjury
   · exact (select_court_iff_in_first_instance_band _ _ _).mpr
       ⟨Nat.lt_trans (district_limit_lt_circuit_limit .personalInjury) hInjury, hOther⟩
+
+/-- Map statutory civil court selection to the constitutional court hierarchy
+    in `IeLaw.Constitution.IrishCourt`. -/
+def CivilCourt.toIrishCourt : CivilCourt → IeLaw.Constitution.IrishCourt
+  | .district => .districtCourt
+  | .circuit  => .circuitCourt
+  | .high     => .highCourt
+
+/-- Link to Article 34.3.2° (`IeLaw.Constitution.mayDecideConstitutionalValidity`):
+    any ordinary civil claim within the Circuit Court ceiling is routed to a lower
+    court that cannot decide the constitutional validity of a law, while claims
+    above the ceiling route to the High Court, which can. -/
+theorem statutory_court_constitutional_validity_boundary
+    (kind : CivilClaimKind) (amountCents : Nat) :
+    IeLaw.Constitution.mayDecideConstitutionalValidity
+      (selectCourt kind amountCents).toIrishCourt =
+      decide (circuitLimitCents kind < amountCents) := by
+  have hLimits := district_limit_lt_circuit_limit kind
+  unfold selectCourt
+  split
+  · have hLe : ¬ circuitLimitCents kind < amountCents := by omega
+    simp [CivilCourt.toIrishCourt, IeLaw.Constitution.mayDecideConstitutionalValidity, hLe]
+  · split
+    · have hLe : ¬ circuitLimitCents kind < amountCents := by omega
+      simp [CivilCourt.toIrishCourt, IeLaw.Constitution.mayDecideConstitutionalValidity, hLe]
+    · have hGt : circuitLimitCents kind < amountCents := by omega
+      simp [CivilCourt.toIrishCourt, IeLaw.Constitution.mayDecideConstitutionalValidity, hGt]
+
+/-- Link to Article 36.iii (`IeLaw.Constitution.Courts.art36Matters`):
+    the distribution of jurisdiction between courts is one of the matters Article 36
+    commits to regulation by law. -/
+theorem jurisdiction_distribution_regulated_under_art36 :
+    IeLaw.Constitution.Courts.CourtMatter.distributionOfJurisdiction ∈
+      IeLaw.Constitution.Courts.art36Matters := by
+  decide
 
 end IeLaw.Statutes.CourtsJurisdiction

@@ -1,3 +1,5 @@
+import IeLaw.Statutes.Interpretation
+
 /-!
 # IeLaw.Statutes.Employment.MinimumNotice1973
 
@@ -136,5 +138,17 @@ theorem notice_step_jumps :
     employerNoticeWeeks 260 5 - employerNoticeWeeks 260 4 = 2 ∧
     employerNoticeWeeks 521 10 - employerNoticeWeeks 521 9 = 2 ∧
     employerNoticeWeeks 782 15 - employerNoticeWeeks 782 14 = 2 := by decide
+
+/-- Link to Interpretation Act 2005 s. 18(h) (`IeLaw.Statutes.Interpretation.InPeriod`):
+    expressing statutory notice in days (`7 * weeks`), every day inside the employee's
+    minimum notice window also falls within the employer's minimum notice window. -/
+theorem employee_notice_days_subset_employer_days (w y firstDay day : Nat)
+    (h : IeLaw.Statutes.Interpretation.InPeriod firstDay
+      (firstDay + 7 * employeeNoticeWeeks w) day) :
+    IeLaw.Statutes.Interpretation.InPeriod firstDay
+      (firstDay + 7 * employerNoticeWeeks w y) day := by
+  have hGe := employer_notice_ge_employee_notice w y
+  unfold IeLaw.Statutes.Interpretation.InPeriod at h ⊢
+  omega
 
 end IeLaw.Statutes.Employment.MinimumNotice1973

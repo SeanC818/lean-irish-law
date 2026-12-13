@@ -1,3 +1,5 @@
+import IeLaw.Constitution.Oireachtas
+
 /-!
 # Dáil voting age, candidate age and quota
 
@@ -74,6 +76,18 @@ theorem at_most_seats_reach_quota (validVotes seats : Nat) (tallies : List Nat)
   have hQuota : validVotes < quota * (seats + 1) :=
     (droop_quota_le_iff validVotes seats quota).mp (Nat.le_refl quota)
   rw [Nat.mul_comm] at hAffordable
+  omega
+
+/-- Link to Article 16.2.6° (`IeLaw.Constitution.validConstituencySizes`):
+    in any constitutionally valid constituency (at least 3 seats), the Droop quota
+    is strictly smaller than one-quarter of the valid votes plus one. -/
+theorem valid_constituency_droop_quota_upper_bound (validVotes seats : Nat)
+    (hConst : IeLaw.Constitution.validConstituencySizes [seats]) :
+    droopQuota validVotes seats ≤ validVotes / 4 + 1 := by
+  have hSeats : seats ≥ 3 := hConst seats (by simp)
+  unfold droopQuota
+  have hDiv : validVotes / (seats + 1) ≤ validVotes / 4 :=
+    Nat.div_le_div_left (by omega) (by omega)
   omega
 
 end IeLaw.Statutes.Elections
