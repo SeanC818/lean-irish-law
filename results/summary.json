@@ -11,6 +11,8 @@
   },
   "statute_modules": {
     "Tax": [
+      "IeLaw.Tax.CapitalTaxes2026",
+      "IeLaw.Tax.CrossDomain2026",
       "IeLaw.Tax.IncomeTax2026",
       "IeLaw.Tax.IncomeTaxStatus2026",
       "IeLaw.Tax.LPT2026",
@@ -18,11 +20,18 @@
       "IeLaw.Tax.TakeHome2026",
       "IeLaw.Tax.USCReduced2026"
     ],
+    "Constitutional": [
+      "IeLaw.Statutes.Constitutional.Citizenship1956",
+      "IeLaw.Statutes.Constitutional.PresidentialElections1993",
+      "IeLaw.Statutes.Constitutional.Referendum1994"
+    ],
     "Statutes": [
       "IeLaw.Statutes.CourtsJurisdiction",
       "IeLaw.Statutes.Elections",
       "IeLaw.Statutes.Interpretation",
       "IeLaw.Statutes.Limitations",
+      "IeLaw.Statutes.SocialWelfare2026",
+      "IeLaw.Statutes.Succession1965",
       "IeLaw.Statutes.TenancyNotice",
       "IeLaw.Statutes.WorkingTime1997"
     ],
@@ -40,14 +49,19 @@
       "IeLaw.Statutes.Housing.RentReviewFrequency",
       "IeLaw.Statutes.Housing.TenantTermination",
       "IeLaw.Statutes.Housing.TerminationGrounds"
+    ],
+    "Rights": [
+      "IeLaw.Statutes.Rights.Bail1997",
+      "IeLaw.Statutes.Rights.ChildCare1991",
+      "IeLaw.Statutes.Rights.Divorce1996"
     ]
   },
   "axiom_gate": {
-    "theorems": 3712,
-    "public_theorems": 1134,
-    "private_theorems": 853,
-    "compiler_aux_theorems": 1725,
-    "definitions": 5704
+    "theorems": 4493,
+    "public_theorems": 1339,
+    "private_theorems": 875,
+    "compiler_aux_theorems": 2279,
+    "definitions": 6773
   },
   "constitution_degree_parity_python_stat": 52,
   "revised_acts_ingested": 587,
