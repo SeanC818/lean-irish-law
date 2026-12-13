@@ -15,3 +15,6 @@ import IeLaw.Statutes.Housing.RentCap2026
 import IeLaw.Statutes.Housing.RentReviewFrequency
 import IeLaw.Statutes.Housing.DepositCap
 import IeLaw.Statutes.Housing.TenantTermination
+import IeLaw.Statutes.Rights.Bail1997
+import IeLaw.Statutes.Rights.Divorce1996
+import IeLaw.Statutes.Rights.ChildCare1991
