@@ -11,6 +11,11 @@ import IeLaw.Constitution.CourtsAndEU
 import IeLaw.Constitution.Amendments
 import IeLaw.Constitution.Theorems
 import IeLaw.Constitution.Registry
+import IeLaw.Constitution.LocalGovernment
+import IeLaw.Constitution.Officers
+import IeLaw.Constitution.Courts
+import IeLaw.Constitution.Rights
+import IeLaw.Constitution.Transitory
 import IeLaw.Tax.IncomeTax2026
 import IeLaw.Statutes
 import IeLaw.Acts
