@@ -18,3 +18,6 @@ import IeLaw.Statutes.Housing.TenantTermination
 import IeLaw.Statutes.Constitutional.Citizenship1956
 import IeLaw.Statutes.Constitutional.PresidentialElections1993
 import IeLaw.Statutes.Constitutional.Referendum1994
+import IeLaw.Statutes.Rights.Bail1997
+import IeLaw.Statutes.Rights.Divorce1996
+import IeLaw.Statutes.Rights.ChildCare1991
