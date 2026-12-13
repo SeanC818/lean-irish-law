@@ -8,6 +8,7 @@ import IeLaw.Constitution.Legislation
 import IeLaw.Constitution.Emergency
 import IeLaw.Constitution.Government
 import IeLaw.Constitution.Presidency
+import IeLaw.Constitution.PresidentPowers
 import IeLaw.Constitution.Oireachtas
 import IeLaw.Constitution.Finance
 import IeLaw.Constitution.Seanad
