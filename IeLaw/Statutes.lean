@@ -15,3 +15,6 @@ import IeLaw.Statutes.Housing.RentCap2026
 import IeLaw.Statutes.Housing.RentReviewFrequency
 import IeLaw.Statutes.Housing.DepositCap
 import IeLaw.Statutes.Housing.TenantTermination
+import IeLaw.Statutes.Constitutional.Citizenship1956
+import IeLaw.Statutes.Constitutional.PresidentialElections1993
+import IeLaw.Statutes.Constitutional.Referendum1994
