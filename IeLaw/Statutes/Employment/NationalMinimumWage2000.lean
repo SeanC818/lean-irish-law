@@ -13,6 +13,8 @@ Exact integer-cent Lean 4 formalization of the **National Minimum Wage Act 2000*
 - National Minimum Wage (Prescription of percentages of hourly rates of pay) Order 2019
   (S.I. No. 72 of 2019, effective 4 March 2019):
   https://www.irishstatutebook.ie/eli/2019/si/72/made/en/print
+- Workplace Relations Commission 2026 minimum wage poster
+  https://workplacerelations.ie/en/what_you_should_know/hours-and-wages/national%20minimum%20wage/national-minimum-wage-poster.pdf
 
 Statutory provisions formalized:
 - **s. 10D & S.I. No. 472 of 2025, art. 2**: National minimum hourly rate of pay
@@ -66,8 +68,8 @@ def agePercentage (age : Nat) : Nat :=
 def exactHourlyRateHundredthsCent (baseRateCents age : Nat) : Nat :=
   baseRateCents * agePercentage age
 
-/-- Statutory minimum hourly rate rounded half-up to the nearest Euro cent,
-    matching the published gov.ie and citizensinformation.ie tables. -/
+/-- Half-up display convention matching the WRC table for 2026.
+    The orders prescribe rates and percentages without directing this rounding. -/
 def roundedHourlyRateCents (baseRateCents age : Nat) : Nat :=
   divRoundHalfUp (exactHourlyRateHundredthsCent baseRateCents age) 100
 
@@ -92,10 +94,9 @@ instance (b a m p : Nat) : Decidable (payReferenceCompliant b a m p) := by
 def satisfiesS15Floor (pctForAge : Nat → Nat) : Prop :=
   (∀ a, a < 18 → 70 ≤ pctForAge a) ∧
   (80 ≤ pctForAge 18) ∧
-  (90 ≤ pctForAge 19) ∧
-  (∀ a, 20 ≤ a → 100 ≤ pctForAge a)
+  (90 ≤ pctForAge 19)
 
-/-- T1 (S.I. No. 72 of 2019 Exact Age-Percentage Table): Verifies all four age brackets. -/
+/-- T1 (Section 14 adult rule and S.I. No. 72 of 2019 youth percentages): Verifies all four age brackets. -/
 theorem age_percentage_table_exact :
     agePercentage 16 = 70 ∧
     agePercentage 17 = 70 ∧
@@ -135,8 +136,8 @@ theorem min_wage_2026_monotone_in_age (a b : Nat) (h : a ≤ b) :
     minWage2026Cents a ≤ minWage2026Cents b :=
   rounded_rate_monotone_in_age adultRate2026Cents a b h
 
-/-- T6 (2026 Published Rates Conformance): Matches the official gov.ie and
-    citizensinformation.ie 2026 rate schedule (EUR 9.91, 11.32, 12.74, 14.15). -/
+/-- T6 (2026 Published Rates Conformance): Matches the WRC poster
+    for 2026 (EUR 9.91, 11.32, 12.74, 14.15). -/
 theorem min_wage_2026_published_table_exact :
     minWage2026Cents 16 = 991 ∧
     minWage2026Cents 17 = 991 ∧
@@ -162,14 +163,15 @@ theorem min_wage_2026_strict_birthday_steps :
 theorem si_72_2019_satisfies_s15_floor :
     satisfiesS15Floor agePercentage := by
   unfold satisfiesS15Floor agePercentage
-  refine ⟨?_, by decide, by decide, ?_⟩
-  · intro a ha
-    simp [ha]
-  · intro a ha
-    have h1 : ¬ a < 18 := by omega
-    have h2 : ¬ a = 18 := by omega
-    have h3 : ¬ a = 19 := by omega
-    simp [h1, h2, h3]
+  refine ⟨?_, by decide, by decide⟩
+  intro a ha
+  simp [ha]
+
+/-- Section 14 gives the full national minimum from age 20 in the covered cases. -/
+theorem s14_full_rate_from_20 (age : Nat) (ha : 20 ≤ age) :
+    agePercentage age = 100 := by
+  unfold agePercentage
+  simp [show ¬ age < 18 by omega, show age ≠ 18 by omega, show age ≠ 19 by omega]
 
 /-- T9 (Published 2026 Cent Rates Never Underpay Exact Statutory Percentages):
     Because 70% (990.5c) and 90% (1,273.5c) of EUR 14.15 round up by half a cent
@@ -208,9 +210,9 @@ theorem published_2026_rate_satisfies_exact_floor (age hours : Nat) :
 /-- T10 (Cross-Statute Finding: 2026 Minimum Wage vs 2005 Redundancy Cap):
     An adult employee earning the 2026 national minimum wage (EUR 14.15/hr) stays
     below the EUR 600/week statutory redundancy cap at 42 hours/week (EUR 594.30),
-    but breaches the frozen 2005 cap at 43 hours/week (EUR 608.45, still below
-    the 48-hour average limit under OWTA 1997 s. 15). -/
-theorem adult_min_wage_2026_43h_breaches_redundancy_cap :
+    and earns more than the cap at 43 hours (€608.45). The cap limits the
+    redundancy calculation only. -/
+theorem adult_min_wage_2026_43h_exceeds_redundancy_cap :
     42 * adultRate2026Cents < RedundancyPayments.weeklyPayCapCents ∧
     RedundancyPayments.weeklyPayCapCents < 43 * adultRate2026Cents ∧
     RedundancyPayments.cappedWeeklyPayCents (43 * adultRate2026Cents) =
