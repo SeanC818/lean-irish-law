@@ -212,7 +212,7 @@ theorem published_2026_rate_satisfies_exact_floor (age hours : Nat) :
     below the EUR 600/week statutory redundancy cap at 42 hours/week (EUR 594.30),
     and earns more than the cap at 43 hours (€608.45). The cap limits the
     redundancy calculation only. -/
-theorem adult_min_wage_2026_43h_breaches_redundancy_cap :
+theorem adult_min_wage_2026_43h_exceeds_redundancy_cap :
     42 * adultRate2026Cents < RedundancyPayments.weeklyPayCapCents ∧
     RedundancyPayments.weeklyPayCapCents < 43 * adultRate2026Cents ∧
     RedundancyPayments.cappedWeeklyPayCents (43 * adultRate2026Cents) =

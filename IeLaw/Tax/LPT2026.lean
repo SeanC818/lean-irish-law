@@ -197,8 +197,10 @@ theorem statutory_monotone (v₁ v₂ : Nat) (h : v₁ ≤ v₂) :
     · simpa only [statutoryMicro, hz, Nat.succ_ne_zero, ↓reduceIte] using
         (stepFn_step 262_500_000 aboveTopMicro ht statutoryBandTable (by decide) v).1
 
-/-- Section 20(5) bounds a rational percentage, including fractional changes.
-    For example a 7.5% reduction uses numerator −15 and denominator 2. -/
+/-- Section 20(5) allows at most a 25% increase or a 15% decrease. The Act
+    does not say whether the percentage must be whole. Revenue's 2027 table
+    lists −7.5%, so the factor here is a fraction: numerator −15 and
+    denominator 2 give −7.5%. -/
 structure LocalAdjustment where
   numerator : Int
   denominator : Int
@@ -212,8 +214,8 @@ def lptAdjustedCents (laf : LocalAdjustment) (v : Nat) : Int :=
   (statutoryMicro v : Int) * (100 * laf.denominator + laf.numerator) /
     (1_000_000 * laf.denominator)
 
-/-- Revenue lists −7.5% for South Dublin for 2027. Applying that illustrative
-    factor to band 3 gives €307.98 after the model's cent floor. -/
+/-- Revenue lists −7.5% for South Dublin County Council for 2027. Applying
+    that factor to band 3 as an illustration gives €307.98 after the model's cent floor. -/
 theorem fractional_adjustment_example :
     lptAdjustedCents ⟨-15, 2, by decide, by decide, by decide⟩ 315_001 = 30_798 := by decide
 

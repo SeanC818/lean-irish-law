@@ -6,7 +6,9 @@ import IeLaw.Tax.USCReduced2026
 # IeLaw.Tax.TakeHome2026
 
 One weekly pay model for a single PAYE employee eligible for Class A throughout
-2026, with standard USC except in the final medical-card example. Assume the
+2026, with standard USC except in the final example. That example covers only
+a full medical-card holder aged 16 to 64, never someone on reduced USC because
+they are 70 or over. Assume the
 income and credits in `IncomeTaxStatus2026.taxSinglePAYE_eq_payeAnnualCents`.
 
 * Revenue's 2026 tax bands, credits and USC schedules
@@ -274,13 +276,39 @@ theorem cliff_sizes :
 
 /-! ### Full medical card and Class A eligibility throughout 2026 -/
 
-/-- Single PAYE employee holding a full medical card and eligible for Class A
-    throughout the 39/13 weekly model. Section 12 excludes workers aged 70 or
-    more from this example. The separate USC-only model covers the age route. -/
+/-- The person in the medical-card example, with age in completed years on
+    31 December 2026. -/
+structure MedicalCardEmployee where
+  ageAtYearEnd : Nat
+  fullMedicalCard : Bool
+  classAEmploymentAllYear : Bool
+  deriving DecidableEq, Repr
+
+/-- Who `takeHomeReducedUscCents` describes. Aged 16 to 64 throughout 2026,
+    the employee is over 16 and under pensionable age, so Social Welfare
+    Consolidation Act 2005 s. 12(1)(a)(i) makes them a Class A contributor.
+    Below 65 no Age Tax Credit or age exemption applies, so `payeAnnualCents`
+    is the right income tax. The route to reduced USC is the full medical card.
+    The age-70 route is out of scope: at 70 s. 12(1)(a) no longer applies, so
+    Class A would be wrong. -/
+def MedicalCardEmployee.inScope (p : MedicalCardEmployee) : Bool :=
+  p.fullMedicalCard && p.classAEmploymentAllYear &&
+    decide (17 ≤ p.ageAtYearEnd) && decide (p.ageAtYearEnd < 65)
+
+/-- Nobody aged 65 or over, and so nobody on the age-70 USC route, is in scope.
+    Everyone in scope holds a full medical card. -/
+theorem medical_card_example_scope (p : MedicalCardEmployee) (h : p.inScope = true) :
+    p.fullMedicalCard = true ∧ p.classAEmploymentAllYear = true ∧ p.ageAtYearEnd < 65 := by
+  simp only [MedicalCardEmployee.inScope, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.1.1.1, h.1.1.2, h.2⟩
+
+/-- Take-home pay for a single PAYE employee for whom
+    `MedicalCardEmployee.inScope` holds, on the 39/13 weekly model. USC uses
+    the reduced rates up to €60,000 and the standard rates above it. -/
 def takeHomeReducedUscCents (g : Nat) : Nat :=
   g - payeAnnualCents g - IeLaw.Tax.USCReduced2026.usc2026Cents true g - prsiClassA2026Cents g
 
-/-- For this Class A medical-card holder a €1 raise from €60,000 cuts take-home
+/-- For a Class A medical-card holder aged 16 to 64, a €1 raise from €60,000 cuts take-home
     pay by €312.43. USC rises by €313.03, income tax by €0.40 and PRSI is
     unchanged. At €60,593 net pay is still lower and at €60,594 it recovers. -/
 theorem reduced_usc_60000_take_home_cliff :
