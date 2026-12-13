@@ -13,8 +13,11 @@ copies hashed in `Corpus.lean`.
 What is modelled:
 - Art. 30.3: prosecutions outside courts of summary jurisdiction are in the name of the People at
   the suit of the Attorney General or another person authorised by law.
-- Art. 30.4 and 30.5: the Attorney General is not a member of the Government, and the office ends
-  by resignation, by termination after a refused request, or on the Taoiseach's resignation.
+- Art. 30.2, 30.4 and 30.5: the Attorney General is appointed by the President on the Taoiseach's
+  nomination and is not a member of the Government. The office ends by resignation, by the
+  President's termination after a request is not complied with and the Taoiseach so advises, or by
+  retirement on the Taoiseach's resignation (with an option to carry on duties until a successor
+  Taoiseach is appointed). Nothing in Article 30 bars a later fresh appointment of the same person.
 - Art. 31.2 and 31.3: the Council of State has eight ex officio members, every qualifying former
   office holder who is able and willing, and at most seven Presidential appointees at once.
 - Art. 33.3 and 33.5: the Comptroller and Auditor General sits in neither House and is removed only
@@ -45,49 +48,121 @@ theorem art30_3_indictable_prosecution_in_name_of_people (t : ProsecutionTitle)
     t = .peopleAtSuitOfAttorneyGeneral ∨ t = .peopleAtSuitOfAuthorisedPerson := by
   cases t <;> simp_all [art30_3_titleValid]
 
-/-- Status of the Attorney General under Art. 30.5. -/
+/-- Status of the Attorney General under Art. 30.2 and 30.5. -/
 inductive AGStatus where
+  /-- In office, no outstanding request to resign. -/
   | inOffice
-  /-- Art. 30.5.4°: retired on the Taoiseach's resignation, carrying on until a successor
-      Taoiseach is appointed. -/
+  /-- Art. 30.5.2°: in office, the Taoiseach has requested resignation and it has not been given. -/
+  | resignationRequested
+  /-- Art. 30.5.3°: in office, the request was not complied with and the Taoiseach has advised the
+      President to terminate the appointment. The appointment has not yet been terminated. -/
+  | terminationAdvised
+  /-- Art. 30.5.4°: retired on the Taoiseach's resignation, but choosing to carry on duties until a
+      successor Taoiseach is appointed. -/
   | carryingOnDuties
   | outOfOffice
   deriving DecidableEq, Repr
 
+/-- Holds the office of Attorney General (as opposed to having retired or left). -/
+def AGStatus.holdsOffice : AGStatus → Bool
+  | .inOffice | .resignationRequested | .terminationAdvised => true
+  | .carryingOnDuties | .outOfOffice => false
+
 inductive AGEvent where
+  | appointedOnTaoiseachNomination     -- Art. 30.2
   | agResigns                          -- Art. 30.5.1°
   | taoiseachRequestsResignation       -- Art. 30.5.2°
-  | refusalThenTaoiseachAdvisesPresident -- Art. 30.5.3°
+  /-- Art. 30.5.3°: after failure to comply with the request, the Taoiseach advises termination. -/
+  | taoiseachAdvisesTermination
+  /-- Art. 30.5.3°: the President terminates the appointment on that advice. -/
+  | presidentTerminates
   | taoiseachResigns                   -- Art. 30.5.4°
+  /-- Art. 30.5.4°: the retired Attorney General stops carrying on duties ("may continue", so
+      this is their choice, and it may happen at once). -/
+  | stopsCarryingOn
   | successorTaoiseachAppointed        -- Art. 30.5.4°
   deriving DecidableEq, Repr
 
-/-- Lawful transitions of the Attorney General's office under Art. 30.5. -/
+/-- Lawful transitions of the Attorney General's office under Art. 30.2 and 30.5. An outstanding
+    request that the Attorney General has not complied with is the state `resignationRequested`;
+    the model does not time how long non-compliance must last, because Art. 30.5.3° sets no
+    period. -/
 inductive AGStep : AGStatus → AGEvent → AGStatus → Prop where
-  | resign : AGStep .inOffice .agResigns .outOfOffice
-  | terminated : AGStep .inOffice .refusalThenTaoiseachAdvisesPresident .outOfOffice
-  | taoiseachGoes : AGStep .inOffice .taoiseachResigns .carryingOnDuties
+  /-- Art. 30.2: a fresh appointment by the President on the Taoiseach's nomination. No bar on
+      reappointing a former holder is stated. -/
+  | appoint : AGStep .outOfOffice .appointedOnTaoiseachNomination .inOffice
+  /-- Art. 30.5.1°: resignation "at any time", including after a request. -/
+  | resign {s : AGStatus} (h : s.holdsOffice = true) : AGStep s .agResigns .outOfOffice
+  /-- Art. 30.5.2°: the request leaves the Attorney General in office. -/
+  | request : AGStep .inOffice .taoiseachRequestsResignation .resignationRequested
+  /-- Art. 30.5.3°: advice on failure to comply. The advice itself ends nothing. -/
+  | advise : AGStep .resignationRequested .taoiseachAdvisesTermination .terminationAdvised
+  /-- Art. 30.5.3°: "shall be terminated by the President if the Taoiseach so advises". -/
+  | terminate : AGStep .terminationAdvised .presidentTerminates .outOfOffice
+  /-- Art. 30.5.4°: retirement on the Taoiseach's resignation, carrying on duties. -/
+  | taoiseachGoesCarryOn {s : AGStatus} (h : s.holdsOffice = true) :
+      AGStep s .taoiseachResigns .carryingOnDuties
+  /-- Art. 30.5.4°: retirement on the Taoiseach's resignation, leaving at once. -/
+  | taoiseachGoesLeaveNow {s : AGStatus} (h : s.holdsOffice = true) :
+      AGStep s .taoiseachResigns .outOfOffice
+  | stopCarryingOn : AGStep .carryingOnDuties .stopsCarryingOn .outOfOffice
   | successorArrives : AGStep .carryingOnDuties .successorTaoiseachAppointed .outOfOffice
 
 /-- Art. 30.5.2° and 30.5.3°: a request by the Taoiseach does not by itself end the office. The
-    President terminates the appointment only after a failure to comply and on the Taoiseach's
-    advice. -/
-theorem art30_5_request_alone_does_not_remove (s s' : AGStatus) :
-    ¬ AGStep s .taoiseachRequestsResignation s' := by
-  intro h
+    Attorney General still holds office afterwards. -/
+theorem art30_5_request_alone_does_not_remove (s s' : AGStatus)
+    (h : AGStep s .taoiseachRequestsResignation s') : s'.holdsOffice = true := by
   cases h
+  rfl
+
+/-- Art. 30.5.3°: the Taoiseach's advice does not itself end the office; the President's
+    termination does. Advice is only possible once a request is outstanding and not complied
+    with. -/
+theorem art30_5_3_advice_alone_does_not_remove (s s' : AGStatus)
+    (h : AGStep s .taoiseachAdvisesTermination s') :
+    s = .resignationRequested ∧ s'.holdsOffice = true := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+/-- Art. 30.5.3°: the President terminates only an appointment the Taoiseach has advised
+    terminating after a request. -/
+theorem art30_5_3_termination_needs_request_and_advice (s s' : AGStatus)
+    (h : AGStep s .presidentTerminates s') : s = .terminationAdvised ∧ s' = .outOfOffice := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+/-- Art. 30.5.4°: retirement on the Taoiseach's resignation is mandatory. Whatever the Attorney
+    General chooses, they no longer hold office afterwards. -/
+theorem art30_5_4_retires_on_taoiseach_resignation (s s' : AGStatus)
+    (h : AGStep s .taoiseachResigns s') : s'.holdsOffice = false := by
+  cases h <;> rfl
+
+/-- Art. 30.5.4°: carrying on is optional. The Attorney General may leave at once when the
+    Taoiseach resigns, without waiting for a successor. -/
+theorem art30_5_4_immediate_exit_allowed :
+    AGStep .inOffice .taoiseachResigns .outOfOffice :=
+  .taoiseachGoesLeaveNow rfl
 
 /-- Art. 30.5.4°: once a successor Taoiseach is appointed, an Attorney General who was carrying
-    on duties is out of office, and no lawful event returns them to office. -/
+    on duties stops carrying on. -/
 theorem art30_5_4_carry_on_ends_with_successor (s : AGStatus)
     (h : AGStep .carryingOnDuties .successorTaoiseachAppointed s) : s = .outOfOffice := by
   cases h
   rfl
 
-theorem art30_out_of_office_is_terminal (e : AGEvent) (s : AGStatus) :
-    ¬ AGStep .outOfOffice e s := by
-  intro h
+/-- Leaving office is final only for that appointment: the one lawful way back is a fresh
+    appointment under Art. 30.2, by the President on the Taoiseach's nomination. -/
+theorem art30_out_of_office_only_by_new_appointment (e : AGEvent) (s : AGStatus)
+    (h : AGStep .outOfOffice e s) : e = .appointedOnTaoiseachNomination ∧ s = .inOffice := by
   cases h
+  · exact ⟨rfl, rfl⟩
+  all_goals contradiction
+
+/-- Art. 30.2 states no bar on reappointment: a former Attorney General, however they left, can
+    be appointed again. -/
+theorem art30_2_reappointment_not_barred :
+    AGStep .outOfOffice .appointedOnTaoiseachNomination .inOffice :=
+  .appoint
 
 /-! ### Article 31: the Council of State -/
 
@@ -181,8 +256,9 @@ theorem art31_2_unwilling_former_holder_not_counted (o : FormerOffice) (able : B
     FormerHolder.qualifies ⟨o, able, false⟩ = false := by
   cases able <;> rfl
 
-/-- Art. 30.4 against Art. 31.2.i: the Attorney General may not be a member of the Government
-    but is always an ex officio member of the Council of State. -/
+/-- Art. 31.2.i: the Attorney General is always an ex officio member of the Council of State,
+    although Art. 30.4 keeps them out of the Government. Only the Council membership is proved
+    here; Government membership is not modelled in this file. -/
 theorem art30_4_ag_in_council_not_government :
     ExOfficioMember.attorneyGeneral ∈ exOfficioMembers := by
   simp [exOfficioMembers]
@@ -231,11 +307,14 @@ def presidentMustRemoveCAG (v : CAGRemovalVote) (notifiedWithCertifiedCopies : B
   validCAGRemoval v ∧ notifiedWithCertifiedCopies = true
 
 /-- Contrast between Art. 30.5 and Art. 33.5: the Attorney General can be put out of office with
-    no stated cause and no vote of either House, while the C&AG cannot be removed without both. -/
+    no stated cause and no vote of either House (request, advice on failure to comply, then the
+    President's termination), while the C&AG cannot be removed without both. -/
 theorem ag_removable_without_houses_cag_not :
-    AGStep .inOffice .refusalThenTaoiseachAdvisesPresident .outOfOffice ∧
+    (AGStep .inOffice .taoiseachRequestsResignation .resignationRequested ∧
+      AGStep .resignationRequested .taoiseachAdvisesTermination .terminationAdvised ∧
+      AGStep .terminationAdvised .presidentTerminates .outOfOffice) ∧
     (∀ v : CAGRemovalVote, v.dailResolutionPassed = false → ¬ validCAGRemoval v) := by
-  refine ⟨AGStep.terminated, ?_⟩
+  refine ⟨⟨.request, .advise, .terminate⟩, ?_⟩
   intro v hD hV
   rw [hV.2.1] at hD
   contradiction
