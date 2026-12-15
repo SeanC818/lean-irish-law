@@ -189,6 +189,70 @@
 
     footer { margin-top: clamp(3rem, 7vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size: var(--small); color: var(--muted) }
     footer .links { font-weight: 400; gap: .25rem 1rem; margin-top: .75rem }
+
+    /* Hero: one clause, three readings */
+    .clause { margin-top: 2.5rem; border-top: 1px solid var(--ink) }
+    .clause-head { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-block: .75rem; font-size: var(--small); color: var(--muted) }
+    .clause-head strong { color: var(--ink) }
+    .reading { display: grid; gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+    .reading dt { font-size: var(--small); color: var(--muted) }
+    .reading dd { margin: 0; font: 400 1.125rem/1.5 var(--serif); color: var(--ink) }
+    .reading .age { font: 600 var(--small)/1.4 var(--sans); color: var(--ink); white-space: nowrap }
+    .reading .age span { display: block; font-weight: 400; color: var(--muted); white-space: normal }
+    .reading.wins .age { color: var(--accent) }
+    @media (min-width: 48rem) { .reading { grid-template-columns: 11rem minmax(0, 1fr) 9rem; align-items: baseline } }
+    .lean-label { margin-top: 1.5rem; font-size: var(--small); color: var(--muted) }
+    .lean-label + pre { margin-top: .5rem }
+    .comment { color: var(--muted) }
+    /* Findings: one format for every finding */
+    .finding { border-top: 1px solid var(--ink); padding-top: 1rem; margin-top: clamp(3rem, 7vw, 4.5rem); padding-block-start: 1rem }
+    .finding + .finding { padding-top: 1rem }
+    .kicker { font-size: var(--small); color: var(--muted); margin-bottom: .5rem }
+    .finding > p { margin-bottom: 1.25rem }
+    .rule { border-left: 2px solid var(--accent); padding: .25rem 0 .25rem 1rem; max-width: 65ch }
+    .rule cite { display: block; font: 400 var(--small)/1.4 var(--sans); color: var(--muted); font-style: normal; margin-bottom: .25rem }
+    .rule p { font: 400 var(--body)/1.5 var(--serif); color: var(--ink) }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; max-width: 40rem; border: 1px solid var(--line) }
+    .compare > div { padding: .875rem 1rem }
+    .compare > div + div { border-left: 1px solid var(--line) }
+    .compare dt { font-size: var(--small); color: var(--muted) }
+    .compare dd { margin: .125rem 0 0; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums }
+    .compare .after dd { color: var(--accent) }
+    .compare small { display: block; margin-top: .25rem }
+    .checked { margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    .checked code { color: var(--ink) }
+    .more { list-style: none; padding: 0; margin-top: 1rem; max-width: 70ch }
+    .more li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+    .more li:last-child { border-bottom: 1px solid var(--line) }
+    .more .fig { font: 400 1.25rem/1.3 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums }
+    .more cite { display: block; font-style: normal; font-size: var(--small); color: var(--muted); margin-top: .25rem }
+    /* Coverage: the Constitution by Part, then the Acts */
+    .cmap { display: grid; gap: 1rem 2rem; margin-top: 1.5rem }
+    @media (min-width: 48rem) { .cmap { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    .part h3 { margin: 0 0 .375rem; font-size: var(--small); font-weight: 600 }
+    .part-cells { display: flex; flex-wrap: wrap; gap: 4px }
+    .cell { min-width: 44px; min-height: 36px; padding: .2rem .4rem; font: 500 .8125rem/1 var(--mono); border-radius: 2px; border: 1px solid var(--line); background: var(--bg); color: var(--ink) }
+    .cell.A { background: var(--accent); border-color: var(--accent); color: var(--bg) }
+    .cell.B { border-color: var(--accent); color: var(--accent) }
+    .cell.act::after { content: "•"; margin-left: 3px }
+    .cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; border: 1px solid var(--line); vertical-align: -2px; margin-right: .375rem }
+    .legend .A { background: var(--accent); border-color: var(--accent) }
+    .legend .B { border-color: var(--accent) }
+    .legend .act { border: 0; width: auto; height: auto }
+    .legend .act::before { content: "•" }
+    .art-detail { margin-top: 1rem; padding: .875rem 1rem; background: var(--code); max-width: 70ch; font-size: var(--small); min-height: 6.5rem }
+    .art-detail strong { display: block; font-size: var(--body) }
+    .areas { margin-top: 2.5rem; max-width: 70ch; font-size: var(--small) }
+    .areas th,.areas td { padding: .625rem .75rem .625rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+    .areas th[scope=row] { white-space: nowrap; padding-right: 1.5rem }
+    /* Evidence: list on the left, one panel on the right */
+    .ev { display: grid; gap: 1rem 2rem; margin-top: 1.5rem }
+    @media (min-width: 60rem) { .ev { grid-template-columns: 14rem minmax(0, 1fr) } .ev .tabs { flex-direction: column; border: 0; margin: 0; align-self: start } .ev .tab { text-align: left; border-bottom: 0; border-left: 2px solid transparent; padding: .5rem .75rem; margin: 0 } .ev .tab[aria-selected=true] { border-left-color: var(--ink) } }
+    .tab span { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted) }
+    .ev .panel { padding-top: 0; min-height: 44rem }
+    @media (max-width: 59.99rem) { .ev .tabs { margin-top: 0 } .ev .tab span { display: none } .ev .panel { min-height: 0 } }
   </style>
 </head>
 <body>
@@ -208,107 +272,140 @@
   <main id="main">
     <section id="intro" aria-labelledby="headline">
       <h1 id="headline">Irish law as <span style="white-space:nowrap">open-source</span> code</h1>
-      <p class="lede">The Constitution and core tax, employment and housing rules, checked by computer.</p>
-      <p class="links"><a href="#findings">Findings</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
+      <p class="lede">The Constitution and everyday Irish tax, work and housing rules, written as code so a computer can check them.</p>
+      <p class="links"><a href="#findings">What it found</a><a href="#coverage">What it covers</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
       <p class="small">Independent project. Not a government website.</p>
-      <div class="law" role="group" aria-label="Article 12.4.1° beside its Lean source">
-        <p class="law-head"><span>Article 12.4.1°</span><a href="{{age_ga_url}}">IeLaw/Constitution/Bilingual.lean</a></p>
-        <blockquote class="ga" lang="ga">{{age_ga_text}}</blockquote>
-        <pre class="ga"><code>{{age_ga_code}}</code></pre>
-        <blockquote class="en">{{age_en_text}}</blockquote>
-        <pre class="en"><code>{{age_en_code}}</code></pre>
-        <p>Article 25.5.4° says the Irish text prevails, so 34 is too young. <a href="{{age_proof_url}}">Proof</a></p>
-        <pre><code>{{age_proof_code}}</code></pre>
-      </div>
-    </section>
 
-    <section id="findings" aria-labelledby="usc-title">
-      <h2 id="usc-title">The €1 pay rise that costs {{usc_loss}}</h2>
-      <p>Above €13,000 a year, USC taxes the whole salary. Take-home pay recovers at {{break_even}}. Adding income tax and PRSI, Lean finds {{cliff_count}} such raises up to €100,000 and proves there are no others above €22,100. The worst, at €18,304, costs {{prsi_cliff_loss}}. <a href="{{take_home_proof_url}}">Proof</a></p>
-      <div class="ex-nav" role="group" aria-label="Worked examples">
-        <button type="button" class="ex-btn" id="ex0" aria-pressed="true">PRSI cliff (€18,305)</button>
-        <button type="button" class="ex-btn" id="ex1" aria-pressed="false">USC cliff (€13,001)</button>
-        <button type="button" class="ex-btn" id="ex2" aria-pressed="false">Annual leave (1,365h)</button>
-        <button type="button" class="ex-btn" id="ex3" aria-pressed="false">Referendum (90% No)</button>
-      </div>
-      <div class="ex-box">
-        <div class="ex-clause">
-          <div class="ex-cite" id="exCite"></div>
-          <div class="ex-quote" id="exQuote"></div>
-        </div>
-        <div class="ex-switch-row">
-          <div class="ex-toggle">
-            <button type="button" class="ex-state" id="exL" aria-pressed="false"></button>
-            <button type="button" class="ex-state" id="exR" aria-pressed="true"></button>
+      <div class="clause" role="group" aria-labelledby="clause-title">
+        <p class="clause-head"><strong id="clause-title">How old must you be to run for President?</strong><a href="https://www.irishstatutebook.ie/eli/cons/en/html#article12">Bunreacht na hÉireann, Article 12.4.1°</a></p>
+        <dl>
+          <div class="reading">
+            <dt>Irish text</dt>
+            <dd lang="ga">{{age_ga_text}}</dd>
+            <dd class="age">Age 35</dd>
           </div>
-          <div class="ex-res" id="exRes"></div>
-        </div>
-        <div class="ex-foot">
-          <span id="exNote"></span>
-          <a id="exProof" href="{{take_home_proof_url}}">Proof</a>
-        </div>
+          <div class="reading">
+            <dt>Literal translation of the Irish</dt>
+            <dd>Every citizen who has <mark>thirty-five full years</mark> is electable to the office of President.</dd>
+            <dd class="age">Age 35</dd>
+          </div>
+          <div class="reading">
+            <dt>Official English text</dt>
+            <dd>{{age_en_text}}</dd>
+            <dd class="age">Age 34<span>Your 35th year starts on your 34th birthday</span></dd>
+          </div>
+          <div class="reading wins">
+            <dt>Article 25.5.4°</dt>
+            <dd>Where the two texts conflict, “the text in the national language shall prevail.”</dd>
+            <dd class="age">Age 35</dd>
+          </div>
+        </dl>
+        <p class="lean-label">The same rules in Lean. The computer checks the last line.</p>
+        <pre><code><span class="line comment">-- Irish text: thirty-five full years</span>{{age_ga_code}}
+<span class="line comment">-- English text, read literally: from the 34th birthday</span>{{age_en_code}}
+<span class="line comment">-- Irish wins (Article 25.5.4°), so a 34-year-old cannot run</span>{{age_proof_code}}</code></pre>
+        <p class="checked"><a href="{{age_proof_url}}">See the proof</a></p>
       </div>
-      <table class="usc">
-        <caption class="visually-hidden">Annual USC for a single employee at standard 2026 rates</caption>
-        <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
-        <tbody>{{usc_rows}}</tbody>
-      </table>
     </section>
 
-    <section aria-labelledby="other-title">
-      <h2 id="other-title">Other findings</h2>
-      <ul class="findings">
-        <li>An employee under 65 with a full medical card takes home {{reduced_usc_loss}} less on €60,001 than on €60,000, because reduced USC stops. <a href="{{reduced_usc_proof_url}}">Proof</a></li>
-        <li>A self-employed person on €5,000 keeps {{class_s_loss}} less than on €4,999, after Class S PRSI. <a href="{{class_s_proof_url}}">Proof</a></li>
-        <li>Redundancy pay jumps from €0 at 103 weeks of service to {{redundancy_jump}} at 104, tax-free under TCA 1997 s. 203. <a href="{{redundancy_proof_url}}">Proof</a></li>
-        <li>Jobseeker’s Pay-Related Benefit jumps by €150 a week (from a €300 cap to €450) at 260 PRSI weeks instead of 259. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/SocialWelfare2026.lean">Proof</a></li>
-        <li>Under Article 3, a landslide in one jurisdiction cannot outweigh a tie in the other. <a href="{{unity_proof_url}}">Proof</a></li>
-        <li>Consumer Credit Act 1995 section 8J still cites Central Bank Act 1942 section 61, repealed in 1951. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What it found</h2>
+      <p>Lean runs the rules on every case, not a few examples. These are the edges where a tiny change gives a big jump.</p>
+
+      <article class="finding" aria-labelledby="f1">
+        <p class="kicker">Finding 1 · PRSI</p>
+        <h2 id="f1">A €1 pay rise that costs {{prsi_cliff_loss}}</h2>
+        <p>Once weekly pay goes over €352, Class A PRSI is charged on the whole wage, not just the extra. Lean checks every whole-euro salary from €0 to €100,000 and finds {{cliff_count}} raises that lower take-home pay. This is the worst.</p>
+        <div class="rule"><cite>The rule, in short · Social Welfare Consolidation Act 2005, s. 13, 2026 Class A rates</cite><p>No employee PRSI up to €352 a week. Above that, PRSI is due on all of it, less a small credit that tapers away.</p></div>
+        <dl class="compare">
+          <div><dt>Salary</dt><dd>€18,304</dd><small>Weekly €352.00: no PRSI</small></div>
+          <div class="after"><dt>Salary +€1</dt><dd>−{{prsi_cliff_loss}}</dd><small>take-home for the year</small></div>
+        </dl>
+        <p class="checked">Single PAYE employee paid weekly, 2026. <a href="{{take_home_proof_url}}">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f2">
+        <p class="kicker">Finding 2 · USC</p>
+        <h2 id="f2">Earn €1 more, keep {{usc_loss}} less</h2>
+        <p>Income up to €13,000 pays no USC. One euro over, and the whole income is charged. Take-home pay only catches up at {{break_even}}.</p>
+        <div class="rule"><cite>The rule, in short · Taxes Consolidation Act 1997, s. 531AM, 2026 USC</cite><p>No USC if income for the year is €13,000 or less. Above that, USC is due on the whole income.</p></div>
+        <table class="usc">
+          <caption class="visually-hidden">Annual USC for a single employee at 2026 rates</caption>
+          <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
+          <tbody>{{usc_rows}}</tbody>
+        </table>
+        <p class="checked">USC only, before income tax and PRSI. <a href="{{usc_proof_url}}">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f3">
+        <p class="kicker">Finding 3 · Annual leave</p>
+        <h2 id="f3">One more hour of work, 40 more hours of leave</h2>
+        <p>Leave is either 8% of hours worked or four working weeks, whichever is more. Four weeks only counts once you work 1,365 hours in the leave year.</p>
+        <div class="rule"><cite>The rule, in short · Organisation of Working Time Act 1997, s. 19(1)</cite><p>Four working weeks of leave in a year with at least 1,365 hours worked. Otherwise, 8% of hours worked or a third of a week per qualifying month.</p></div>
+        <dl class="compare">
+          <div><dt>1,364 hours worked</dt><dd>{{leave_before}} hours leave</dd><small>8% method</small></div>
+          <div class="after"><dt>1,365 hours worked</dt><dd>{{leave_after}} hours leave</dd><small>four working weeks</small></div>
+        </dl>
+        <p class="checked">A 40-hour week, in a year with at most 8 qualifying months. <a href="{{months_proof_url}}">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f4">
+        <p class="kicker">Finding 4 · Referendum</p>
+        <h2 id="f4">{{vote_share}} vote No, and the Bill still passes</h2>
+        <p>When the President refers an ordinary Bill to the people, a No vote only stops it if No wins and reaches one third of everyone on the register.</p>
+        <div class="rule"><cite>Bunreacht na hÉireann, Article 47.2.1°</cite><p>“… vetoed by the people if a majority of the votes cast at such Referendum shall have been cast against its enactment into law and if the votes so cast against its enactment into law shall have amounted to not less than thirty-three and one-third per cent. of the voters on the register.”</p></div>
+        <dl class="compare">
+          <div><dt>Register of 3,000,000</dt><dd>900,000 No</dd><small>against 100,000 Yes</small></div>
+          <div class="after"><dt>Result</dt><dd>Bill approved</dd><small>No is short of 1,000,000</small></div>
+        </dl>
+        <p class="checked">Constitutional amendments only need a simple majority (Article 47.1). <a href="{{vote_proof_url}}">See the proof</a></p>
+      </article>
+
+      <h3>More findings</h3>
+      <ul class="more">
+        <li><span class="fig">−{{reduced_usc_loss}}</span><div>An employee under 65 with a full medical card takes home less on €60,001 than on €60,000, because the reduced USC rate stops. <a href="{{reduced_usc_proof_url}}">Proof</a><cite>Taxes Consolidation Act 1997, Part 18D</cite></div></li>
+        <li><span class="fig">−{{class_s_loss}}</span><div>A self-employed person on €5,000 keeps less than on €4,999, once Class S PRSI applies. <a href="{{class_s_proof_url}}">Proof</a><cite>Social Welfare Consolidation Act 2005, s. 20</cite></div></li>
+        <li><span class="fig">+{{redundancy_jump}}</span><div>Statutory redundancy goes from nothing at 103 weeks of service to a lump sum at 104, and it is tax-free. <a href="{{redundancy_proof_url}}">Proof</a><cite>Redundancy Payments Act 1967, s. 7 · Taxes Consolidation Act 1997, s. 203</cite></div></li>
+        <li><span class="fig">+€150/wk</span><div>Jobseeker’s Pay-Related Benefit rises from a €300 cap to €450 at 260 weeks of PRSI, not 259. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/SocialWelfare2026.lean">Proof</a><cite>Social Welfare Consolidation Act 2005, ss. 68KB to 68KD</cite></div></li>
+        <li><span class="fig">Art. 3</span><div>A landslide for unity in one jurisdiction cannot outweigh a tie in the other. Both must say yes. <a href="{{unity_proof_url}}">Proof</a><cite>Bunreacht na hÉireann, Article 3.1</cite></div></li>
+        <li><span class="fig">1951</span><div>Consumer Credit Act 1995, section 8J still cites section 61 of the Central Bank Act 1942, repealed in 1951. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a><cite>One of {{flagged_candidates_total}} leads below</cite></div></li>
       </ul>
     </section>
 
-    <section aria-labelledby="coverage-title">
-      <h2 id="coverage-title">Coverage</h2>
-      <dl class="coverage">
-        <dt>Constitution</dt><dd>All {{constitution_articles_formalized_in_lean}} Articles ({{tier_exact}} exact rules, {{tier_parameterised}} with court tests as inputs, {{tier_declaratory}} declaratory), linked to implementing Acts for citizenship, presidential elections, referendums, bail, divorce and child care.</dd>
-        <dt>Tax &amp; welfare, 2026</dt><dd>Income tax, USC, Class A &amp; Class S PRSI, take-home pay, Rent Tax Credit, Local Property Tax, CGT, CAT, Stamp Duty and 2026 social welfare rates.</dd>
-        <dt>Employment</dt><dd>Minimum notice, redundancy, minimum wage, annual leave, public holidays, family leave and unfair dismissal.</dd>
-        <dt>Housing &amp; succession</dt><dd>Rent caps, deposits, notice periods, eviction grounds and Succession Act 1965 intestacy and legal right share.</dd>
-        <dt>Courts &amp; time</dt><dd>Money limits, limitation periods, Interpretation Act time rules and Dáil election quotas.</dd>
-        <dt>Cross-references</dt><dd>All {{revised_acts_ingested}} Revised Acts ({{gate_theorems}} verified theorems, 0 sorry).</dd>
-        <dt>Not covered</dt><dd>EU law, case law, statutory instruments and most other Acts.</dd>
-      </dl>
-      <div class="art-wrap">
-        <p class="small">All 52 Articles of Bunreacht na hÉireann — select an Article to see its topic and linked module:</p>
-        <div class="art-grid" id="artGrid"></div>
-        <div class="art-info" id="artInfo">
-          <span><strong>Article 12</strong> — The President (age 35+ in Irish, nominations, two-term limit)</span>
-          <code>PresidentialElections1993.lean</code>
-        </div>
-      </div>
+    <section id="coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">What it covers</h2>
+      <p>All 52 Articles of the Constitution have a Lean model. Select one to see what it covers.</p>
+      <div class="cmap" id="cmap"></div>
+      <p class="legend"><span><i class="A"></i>Exact rules ({{tier_exact}})</span><span><i class="B"></i>Court tests left as inputs ({{tier_parameterised}})</span><span><i></i>Declaratory ({{tier_declaratory}})</span><span><i class="act"></i>Linked to an Act</span></p>
+      <div class="art-detail" id="artDetail" aria-live="polite"></div>
+      <table class="areas">
+        <caption class="visually-hidden">Statute law covered</caption>
+        <tbody>
+          <tr><th scope="row">Tax, 2026</th><td>Income tax, USC, Class A and Class S PRSI, take-home pay, Rent Tax Credit, Local Property Tax, CGT, CAT and stamp duty</td></tr>
+          <tr><th scope="row">Welfare, 2026</th><td>State Pension, Jobseeker’s Benefit and Pay-Related Benefit, Child Benefit</td></tr>
+          <tr><th scope="row">Work</th><td>Minimum wage, minimum notice, redundancy, annual leave and public holidays, family leave, unfair dismissal</td></tr>
+          <tr><th scope="row">Housing</th><td>Rent caps, rent reviews, deposits, grounds for ending a tenancy, notice periods</td></tr>
+          <tr><th scope="row">Family</th><td>Divorce, child care orders, succession and the legal right share</td></tr>
+          <tr><th scope="row">Courts and votes</th><td>Bail, court money limits, limitation periods, time rules, Dáil seats, citizenship, presidential elections, referendums</td></tr>
+          <tr><th scope="row">Every Act in force</th><td>Cross-references in all {{revised_acts_ingested}} Revised Acts</td></tr>
+          <tr><th scope="row">Not covered</th><td>EU law, case law, statutory instruments and most of the detail in other Acts</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Evidence</h2>
-      <p>Sections in force cite a repealed section {{flagged_two_endpoint_repealed_candidates}} times. With {{wording}} possible wording slips, there are {{flagged_candidates_total}} leads to check.</p>
-      <details id="limits">
-        <summary>Limits</summary>
-        <ul>
-          <li>The Lean model is not the statute. A proof shows what follows from its assumptions, not how a court would read the law.</li>
-          <li>Python scripts parse the legal text outside the Lean kernel.</li>
-          <li id="savings">Under sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a> of the Interpretation Act 2005 and transitional savings, some references to repealed sections still have legal effect.</li>
-          <li>Take-home pay is for a single PAYE employee paid weekly. USC rounds down to the cent in each band. PRSI is 4.2% for 39 weeks and 4.35% for 13.</li>
-          <li>Section status comes from the Law Reform Commission’s Revised Acts at their revision date.</li>
-        </ul>
-      </details>
-      <div class="tabs" role="tablist" aria-label="Evidence">
-        <button role="tab" class="tab" aria-controls="faults" aria-selected="true">Candidates</button>
-        <button role="tab" class="tab" aria-controls="crossact">Between Acts</button>
-        <button role="tab" class="tab" aria-controls="constitution">Proofs</button>
-        <button role="tab" class="tab" aria-controls="bilingual">Irish and English</button>
-        <button role="tab" class="tab" aria-controls="revised">Revised Acts</button>
-        <button role="tab" class="tab" aria-controls="bills">2026 Bills</button>
-      </div>
+      <h2 id="evidence-title">Leads in the statute book</h2>
+      <p>Lean also checked {{valid_two_endpoint_refs_non_overlapping}} cross-references across all {{revised_acts_ingested}} Revised Acts. In {{flagged_two_endpoint_repealed_candidates}} places a section in force still points to a repealed one, and there are {{wording}} possible wording slips. Some are harmless (see <a href="#savings">limits</a>), so treat these as leads, not errors. <a href="faults.csv" download>Download all {{flagged_candidates_total}} (CSV)</a></p>
+      <div class="ev">
+        <div class="tabs" role="tablist" aria-label="Evidence">
+          <button role="tab" class="tab" aria-controls="faults" aria-selected="true">Leads to check<span>{{flagged_candidates_total}} sections</span></button>
+          <button role="tab" class="tab" aria-controls="crossact">Between Acts<span>{{cross-act}} leads across two Acts</span></button>
+          <button role="tab" class="tab" aria-controls="constitution">Proofs<span>{{handwritten_core_theorems}} headline theorems</span></button>
+          <button role="tab" class="tab" aria-controls="bilingual">Irish and English<span>52 Articles compared</span></button>
+          <button role="tab" class="tab" aria-controls="revised">Acts scanned<span>{{revised_acts_ingested}} Revised Acts</span></button>
+          <button role="tab" class="tab" aria-controls="bills">2026 Bills<span>Bills before the Oireachtas</span></button>
+        </div>
+        <div>
       <div id="faults" class="panel" role="tabpanel">
         <div class="filters">
           <label class="visually-hidden" for="q">Search candidates</label>
@@ -324,22 +421,22 @@
         </div>
         {{faults_table}}
       </div>
-      <div id="crossact" class="panel" role="tabpanel" hidden>
+          <div id="crossact" class="panel" role="tabpanel" hidden>
         {{cross_table}}
       </div>
-      <div id="constitution" class="panel" role="tabpanel" hidden>
+          <div id="constitution" class="panel" role="tabpanel" hidden>
         <p>{{handwritten_core_theorems}} of the {{gate_theorems}} theorems the kernel checks. All use only the standard Lean axioms.</p>
         {{proof_table}}
       </div>
-      <div id="bilingual" class="panel" role="tabpanel" hidden>
+          <div id="bilingual" class="panel" role="tabpanel" hidden>
         <p>Clause counts match in {{constitution_degree_parity_python_stat}} of {{constitution_articles_indexed}} articles. Meanings can still differ.</p>
         {{languages_table}}
       </div>
-      <div id="revised" class="panel" role="tabpanel" hidden>
+          <div id="revised" class="panel" role="tabpanel" hidden>
         <p>{{acts_shown}} of {{revised_acts_ingested}} Acts, ranked by candidates within the same Act, then by size.</p>
         {{acts_table}}
       </div>
-      <div id="bills" class="panel" role="tabpanel" hidden>
+          <div id="bills" class="panel" role="tabpanel" hidden>
         <p>Bill types are estimated from titles.</p>
         <div class="filters">
           <label class="visually-hidden" for="search-bills">Search Bills</label>
@@ -366,6 +463,18 @@
           {{bills_table}}
         </div>
       </div>
+        </div>
+      </div>
+      <details id="limits">
+        <summary>Limits</summary>
+        <ul>
+          <li>The Lean model is not the statute. A proof shows what follows from its assumptions, not how a court would read the law.</li>
+          <li>Python scripts parse the legal text outside the Lean kernel.</li>
+          <li id="savings">Under sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a> of the Interpretation Act 2005 and transitional savings, some references to repealed sections still have legal effect.</li>
+          <li>Take-home pay is for a single PAYE employee paid weekly. USC rounds down to the cent in each band. PRSI is 4.2% for 39 weeks and 4.35% for 13.</li>
+          <li>Section status comes from the Law Reform Commission’s Revised Acts at their revision date.</li>
+        </ul>
+      </details>
     </section>
 
     <section aria-labelledby="run-title">
@@ -382,9 +491,6 @@ cd lean-irish-law
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/FAQ.md">FAQ</a>
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/GLOSSARY.md">Glossary</a>
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/FACTS.md">Fact sheet</a>
-      <a href="media/demo.mp4">Film, 1:26, silent</a>
-      <a href="summary.json">Summary (JSON)</a>
-      <a href="faults.csv" download>Candidates (CSV)</a>
     </p>
     <p>Excluded from the candidates:
       <a href="transitional_savings.csv" download>{{transitional_savings_excluded}} transitional savings</a>,
@@ -478,7 +584,8 @@ cd lean-irish-law
         const target = tables.find(table => !table.closest('[hidden]'));
         target.tabIndex = -1;
         target.focus({preventScroll: true});
-        target.scrollIntoView({block: 'start'});
+        // Only scroll when the top of the list is off screen, so paging does not jump.
+        if (target.getBoundingClientRect().top < 0) target.scrollIntoView({block: 'start'});
       }
       search.oninput = () => update();
       if (category) category.onchange = () => update();
@@ -516,107 +623,33 @@ cd lean-irish-law
       };
     });
 
-    /* Interactive worked examples */
-    const EX = [
-      {
-        cite: 'Social Welfare Consolidation Act 2005, s. 13 · 2026 Class A PRSI',
-        quote: 'Once weekly earnings <mark>exceed €352</mark> (€18,304/year), Class A PRSI applies to the whole wage, not only the extra euro.',
-        l: '€18,304 / year', r: '€18,305 / year (+€1)',
-        resL: 'PRSI: <strong>€0.00</strong> · no drop',
-        resR: 'Take-home drops <strong>−{{prsi_cliff_loss}}</strong>',
-        note: 'Worst €1 pay rise across every whole euro from €0 to €100,000.',
-        url: '{{take_home_proof_url}}'
-      },
-      {
-        cite: 'Taxes Consolidation Act 1997, s. 531AM · 2026 USC',
-        quote: 'USC is zero if annual income <mark>does not exceed €13,000</mark>; one cent above brings the entire income into charge.',
-        l: '€13,000 / year', r: '€13,001 / year (+€1)',
-        resL: 'USC: <strong>€0.00</strong> · net €13,000.00',
-        resR: 'Take-home drops <strong>−{{usc_loss}}</strong>',
-        note: 'Take-home pay does not recover until {{break_even}}.',
-        url: '{{usc_proof_url}}'
-      },
-      {
-        cite: 'Organisation of Working Time Act 1997, s. 19(1)(a)–(c)',
-        quote: 'An employee working <mark>at least 1,365 hours</mark> in a leave year (without changing employer) receives four full working weeks of paid leave.',
-        l: '1,364 hours', r: '1,365 hours (+1h)',
-        resL: 'Leave: <strong>{{leave_before}} hours</strong> (8% method)',
-        resR: 'Leave jumps to <strong>{{leave_after}} hours</strong> (+40h)',
-        note: 'Applies to 40h/wk part-year workers with at most 8 qualifying months.',
-        url: '{{months_proof_url}}'
-      },
-      {
-        cite: 'Bunreacht na hÉireann · Article 47.2.1°',
-        quote: 'An ordinary Bill referred under Article 27 is vetoed only if “No” beats “Yes” <mark>and reaches one-third of the entire electoral register</mark>.',
-        l: '1,000,000 No (33.3% reg.)', r: '900,000 No (30% reg.)',
-        resL: '<strong>Vetoed</strong> (quorum met)',
-        resR: '<strong>Legally approved</strong> despite {{vote_share}} No',
-        note: 'Example: 100,000 Yes vs 900,000 No on a 3,000,000 electoral register.',
-        url: '{{vote_proof_url}}'
-      }
-    ];
-    let exIdx = 0, exOn = true;
-    function renderEx() {
-      const e = EX[exIdx];
-      byId('exCite').textContent = e.cite;
-      byId('exQuote').innerHTML = e.quote;
-      byId('exL').textContent = e.l;
-      byId('exR').textContent = e.r;
-      byId('exL').setAttribute('aria-pressed', String(!exOn));
-      byId('exR').setAttribute('aria-pressed', String(exOn));
-      byId('exRes').innerHTML = exOn ? e.resR : e.resL;
-      byId('exNote').textContent = e.note;
-      byId('exProof').href = e.url;
-      EX.forEach((_, i) => byId('ex' + i).setAttribute('aria-pressed', String(i === exIdx)));
+    /* The Constitution by Part */
+    const PARTS = {{constitution_json}};
+    const TIER = {A: 'Exact rules', B: 'Court tests left as inputs', C: 'Declaratory'};
+    const repo = 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/';
+    const cmap = byId('cmap'), detail = byId('artDetail');
+    function showArticle(a, cell) {
+      cmap.querySelectorAll('.cell').forEach(x => x.setAttribute('aria-pressed', String(x === cell)));
+      const acts = a.acts.map(x => `<a href="${repo}${x.module}.lean">${x.name}</a>`).join(', ');
+      detail.innerHTML = `<strong>Article ${a.id}</strong>${a.title}<br>${TIER[a.tier]} · <a href="${repo}${a.module}.lean">${a.module}.lean</a>` +
+        (acts ? `<br>Implemented by ${acts}` : '');
     }
-    EX.forEach((_, i) => { byId('ex' + i).onclick = () => { exIdx = i; exOn = true; renderEx(); }; });
-    byId('exL').onclick = () => { exOn = false; renderEx(); };
-    byId('exR').onclick = () => { exOn = true; renderEx(); };
-    renderEx();
-
-    /* 52-Article Constitution grid */
-    const ARTS = [
-      ["1","The Nation","Constitution/Nation.lean"],["2","Irish Nation & Birthright","Constitution/Nation.lean"],
-      ["3","United Ireland (Dual Majority)","Constitution/Nation.lean"],["4","Name of the State","Constitution/State.lean"],
-      ["5","Sovereign Independent State","Constitution/State.lean"],["6","Powers of Government","Constitution/State.lean"],
-      ["7","National Flag","Constitution/State.lean"],["8","Irish & English Languages","Constitution/Bilingual.lean"],
-      ["9","Citizenship","Citizenship1956.lean"],["10","Natural Resources","Constitution/State.lean"],
-      ["11","Central Fund","CapitalTaxes2026 & SocialWelfare2026"],["12","The President","PresidentialElections1993.lean"],
-      ["13","Presidential Powers","Constitution/PresidentPowers.lean"],["14","Presidential Commission","Constitution/Presidency.lean"],
-      ["15","National Parliament","Constitution/Oireachtas.lean"],["16","Dáil Éireann","Elections.lean"],
-      ["17","Money Messages","CapitalTaxes2026 & SocialWelfare2026"],["18","Seanad Éireann","Constitution/Seanad.lean"],
-      ["19","Vocational Representation","Constitution/Seanad.lean"],["20","Legislation Procedure","Constitution/Legislation.lean"],
-      ["21","Money Bills","Constitution/Legislation.lean"],["22","Money Bill Certification","Constitution/Legislation.lean"],
-      ["23","Deemed Passage","Constitution/Legislation.lean"],["24","Urgent Bills","Constitution/Legislation.lean"],
-      ["25","Signing & Irish Primacy","Constitution/Bilingual.lean"],["26","Supreme Court Referral","Constitution/Legislation.lean"],
-      ["27","Petition for Referendum","Referendum1994.lean"],["28","The Government & Emergency","Constitution/Emergency.lean"],
-      ["28A","Local Government Elections","Constitution/LocalGovernment.lean"],["29","International Relations & EU","Constitution/CourtsAndEU.lean"],
-      ["30","Attorney General","Constitution/Officers.lean"],["31","Council of State","Constitution/Officers.lean"],
-      ["32","Council of State Consultation","Constitution/Officers.lean"],["33","Comptroller & Auditor General","Constitution/Officers.lean"],
-      ["34","The Courts","CourtsJurisdiction.lean"],["35","Judges & Removal","Constitution/CourtsAndEU.lean"],
-      ["36","Court Organisation","CourtsJurisdiction.lean"],["37","Limited Judicial Functions","Constitution/Courts.lean"],
-      ["38","Trial of Offences & Juries","Constitution/Courts.lean"],["39","Treason (Closed List)","Constitution/Courts.lean"],
-      ["40","Personal Rights & Bail","Bail1997.lean"],["41","The Family & Divorce","Divorce1996.lean"],
-      ["42","Education","Constitution/Rights.lean"],["42A","Children","ChildCare1991.lean"],
-      ["43","Private Property","Succession1965 & CapitalTaxes2026"],["44","Religion","Constitution/Rights.lean"],
-      ["45","Directive Principles","SocialWelfare2026.lean"],["46","Amendment of Constitution","Referendum1994.lean"],
-      ["47","The Referendum","Referendum1994.lean"],["48","Repeal of 1922 Constitution","Constitution/Transitory.lean"],
-      ["49","Succession of Powers","Constitution/Transitory.lean"],["50","Continuance of Pre-1937 Laws","Constitution/Transitory.lean"]
-    ];
-    const ag = byId('artGrid');
-    ARTS.forEach(([id, title, mod]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'art-btn';
-      b.textContent = id;
-      b.setAttribute('aria-pressed', String(id === '12'));
-      b.onclick = () => {
-        ag.querySelectorAll('.art-btn').forEach(x => x.setAttribute('aria-pressed', 'false'));
-        b.setAttribute('aria-pressed', 'true');
-        byId('artInfo').innerHTML = `<span><strong>Article ${id}</strong> — ${title}</span><code>${mod}</code>`;
-      };
-      ag.appendChild(b);
+    PARTS.forEach(part => {
+      const box = document.createElement('div');
+      box.className = 'part';
+      box.innerHTML = `<h3>${part.name}</h3><div class="part-cells"></div>`;
+      part.articles.forEach(a => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cell ' + a.tier + (a.acts.length ? ' act' : '');
+        cell.textContent = a.id;
+        cell.setAttribute('aria-label', 'Article ' + a.id);
+        cell.onclick = () => showArticle(a, cell);
+        box.lastChild.append(cell);
+      });
+      cmap.append(box);
     });
+    showArticle(PARTS[2].articles[0], cmap.querySelector('[aria-label="Article 12"]'));
   </script>
 </body>
 </html>

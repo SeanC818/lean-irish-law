@@ -376,6 +376,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     footer { margin-top: clamp(3rem, 7vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size: var(--small); color: var(--muted) }
     footer .links { font-weight: 400; gap: .25rem 1rem; margin-top: .75rem }
+
+    /* Hero: one clause, three readings */
+    .clause { margin-top: 2.5rem; border-top: 1px solid var(--ink) }
+    .clause-head { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-block: .75rem; font-size: var(--small); color: var(--muted) }
+    .clause-head strong { color: var(--ink) }
+    .reading { display: grid; gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+    .reading dt { font-size: var(--small); color: var(--muted) }
+    .reading dd { margin: 0; font: 400 1.125rem/1.5 var(--serif); color: var(--ink) }
+    .reading .age { font: 600 var(--small)/1.4 var(--sans); color: var(--ink); white-space: nowrap }
+    .reading .age span { display: block; font-weight: 400; color: var(--muted); white-space: normal }
+    .reading.wins .age { color: var(--accent) }
+    @media (min-width: 48rem) { .reading { grid-template-columns: 11rem minmax(0, 1fr) 9rem; align-items: baseline } }
+    .lean-label { margin-top: 1.5rem; font-size: var(--small); color: var(--muted) }
+    .lean-label + pre { margin-top: .5rem }
+    .comment { color: var(--muted) }
+    /* Findings: one format for every finding */
+    .finding { border-top: 1px solid var(--ink); padding-top: 1rem; margin-top: clamp(3rem, 7vw, 4.5rem); padding-block-start: 1rem }
+    .finding + .finding { padding-top: 1rem }
+    .kicker { font-size: var(--small); color: var(--muted); margin-bottom: .5rem }
+    .finding > p { margin-bottom: 1.25rem }
+    .rule { border-left: 2px solid var(--accent); padding: .25rem 0 .25rem 1rem; max-width: 65ch }
+    .rule cite { display: block; font: 400 var(--small)/1.4 var(--sans); color: var(--muted); font-style: normal; margin-bottom: .25rem }
+    .rule p { font: 400 var(--body)/1.5 var(--serif); color: var(--ink) }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; max-width: 40rem; border: 1px solid var(--line) }
+    .compare > div { padding: .875rem 1rem }
+    .compare > div + div { border-left: 1px solid var(--line) }
+    .compare dt { font-size: var(--small); color: var(--muted) }
+    .compare dd { margin: .125rem 0 0; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums }
+    .compare .after dd { color: var(--accent) }
+    .compare small { display: block; margin-top: .25rem }
+    .checked { margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    .checked code { color: var(--ink) }
+    .more { list-style: none; padding: 0; margin-top: 1rem; max-width: 70ch }
+    .more li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+    .more li:last-child { border-bottom: 1px solid var(--line) }
+    .more .fig { font: 400 1.25rem/1.3 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums }
+    .more cite { display: block; font-style: normal; font-size: var(--small); color: var(--muted); margin-top: .25rem }
+    /* Coverage: the Constitution by Part, then the Acts */
+    .cmap { display: grid; gap: 1rem 2rem; margin-top: 1.5rem }
+    @media (min-width: 48rem) { .cmap { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    .part h3 { margin: 0 0 .375rem; font-size: var(--small); font-weight: 600 }
+    .part-cells { display: flex; flex-wrap: wrap; gap: 4px }
+    .cell { min-width: 44px; min-height: 36px; padding: .2rem .4rem; font: 500 .8125rem/1 var(--mono); border-radius: 2px; border: 1px solid var(--line); background: var(--bg); color: var(--ink) }
+    .cell.A { background: var(--accent); border-color: var(--accent); color: var(--bg) }
+    .cell.B { border-color: var(--accent); color: var(--accent) }
+    .cell.act::after { content: "•"; margin-left: 3px }
+    .cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem; font-size: var(--small); color: var(--muted) }
+    .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; border: 1px solid var(--line); vertical-align: -2px; margin-right: .375rem }
+    .legend .A { background: var(--accent); border-color: var(--accent) }
+    .legend .B { border-color: var(--accent) }
+    .legend .act { border: 0; width: auto; height: auto }
+    .legend .act::before { content: "•" }
+    .art-detail { margin-top: 1rem; padding: .875rem 1rem; background: var(--code); max-width: 70ch; font-size: var(--small); min-height: 6.5rem }
+    .art-detail strong { display: block; font-size: var(--body) }
+    .areas { margin-top: 2.5rem; max-width: 70ch; font-size: var(--small) }
+    .areas th,.areas td { padding: .625rem .75rem .625rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+    .areas th[scope=row] { white-space: nowrap; padding-right: 1.5rem }
+    /* Evidence: list on the left, one panel on the right */
+    .ev { display: grid; gap: 1rem 2rem; margin-top: 1.5rem }
+    @media (min-width: 60rem) { .ev { grid-template-columns: 14rem minmax(0, 1fr) } .ev .tabs { flex-direction: column; border: 0; margin: 0; align-self: start } .ev .tab { text-align: left; border-bottom: 0; border-left: 2px solid transparent; padding: .5rem .75rem; margin: 0 } .ev .tab[aria-selected=true] { border-left-color: var(--ink) } }
+    .tab span { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted) }
+    .ev .panel { padding-top: 0; min-height: 44rem }
+    @media (max-width: 59.99rem) { .ev .tabs { margin-top: 0 } .ev .tab span { display: none } .ev .panel { min-height: 0 } }
   </style>
 </head>
 <body>
@@ -395,107 +459,140 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <main id="main">
     <section id="intro" aria-labelledby="headline">
       <h1 id="headline">Irish law as <span style="white-space:nowrap">open-source</span> code</h1>
-      <p class="lede">The Constitution and core tax, employment and housing rules, checked by computer.</p>
-      <p class="links"><a href="#findings">Findings</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
+      <p class="lede">The Constitution and everyday Irish tax, work and housing rules, written as code so a computer can check them.</p>
+      <p class="links"><a href="#findings">What it found</a><a href="#coverage">What it covers</a><a href="https://github.com/SeanC818/lean-irish-law">GitHub</a></p>
       <p class="small">Independent project. Not a government website.</p>
-      <div class="law" role="group" aria-label="Article 12.4.1° beside its Lean source">
-        <p class="law-head"><span>Article 12.4.1°</span><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L58-L59">IeLaw/Constitution/Bilingual.lean</a></p>
-        <blockquote class="ga" lang="ga">Gach saoránach ag a bhfuil <mark>cúig bliana tríochad slán</mark>, is intofa chun oifig an uachtaráin é.</blockquote>
-        <pre class="ga"><code><span class="line">def eligiblePresidentGa (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 35</mark></span></code></pre>
-        <blockquote class="en">Every citizen who has <mark>reached his thirty-fifth year</mark> of age is eligible for election to the office of President.</blockquote>
-        <pre class="en"><code><span class="line">def eligiblePresidentEnLiteral (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 34</mark></span></code></pre>
-        <p>Article 25.5.4° says the Irish text prevails, so 34 is too young. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L81-L83">Proof</a></p>
-        <pre><code><span class="line">theorem art12_4_1_primacy_excludes_34 : ¬ eligiblePresident 34 := by</span><span class="line">  unfold eligiblePresident resolveByArt25_5_4 eligiblePresidentGa</span><span class="line">  omega</span></code></pre>
-      </div>
-    </section>
 
-    <section id="findings" aria-labelledby="usc-title">
-      <h2 id="usc-title">The €1 pay rise that costs €78.84</h2>
-      <p>Above €13,000 a year, USC taxes the whole salary. Take-home pay recovers at €13,081.44. Adding income tax and PRSI, Lean finds 61 such raises up to €100,000 and proves there are no others above €22,100. The worst, at €18,304, costs €150.47. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L239-L256">Proof</a></p>
-      <div class="ex-nav" role="group" aria-label="Worked examples">
-        <button type="button" class="ex-btn" id="ex0" aria-pressed="true">PRSI cliff (€18,305)</button>
-        <button type="button" class="ex-btn" id="ex1" aria-pressed="false">USC cliff (€13,001)</button>
-        <button type="button" class="ex-btn" id="ex2" aria-pressed="false">Annual leave (1,365h)</button>
-        <button type="button" class="ex-btn" id="ex3" aria-pressed="false">Referendum (90% No)</button>
-      </div>
-      <div class="ex-box">
-        <div class="ex-clause">
-          <div class="ex-cite" id="exCite"></div>
-          <div class="ex-quote" id="exQuote"></div>
-        </div>
-        <div class="ex-switch-row">
-          <div class="ex-toggle">
-            <button type="button" class="ex-state" id="exL" aria-pressed="false"></button>
-            <button type="button" class="ex-state" id="exR" aria-pressed="true"></button>
+      <div class="clause" role="group" aria-labelledby="clause-title">
+        <p class="clause-head"><strong id="clause-title">How old must you be to run for President?</strong><a href="https://www.irishstatutebook.ie/eli/cons/en/html#article12">Bunreacht na hÉireann, Article 12.4.1°</a></p>
+        <dl>
+          <div class="reading">
+            <dt>Irish text</dt>
+            <dd lang="ga">Gach saoránach ag a bhfuil <mark>cúig bliana tríochad slán</mark>, is intofa chun oifig an uachtaráin é.</dd>
+            <dd class="age">Age 35</dd>
           </div>
-          <div class="ex-res" id="exRes"></div>
-        </div>
-        <div class="ex-foot">
-          <span id="exNote"></span>
-          <a id="exProof" href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L239-L256">Proof</a>
-        </div>
+          <div class="reading">
+            <dt>Literal translation of the Irish</dt>
+            <dd>Every citizen who has <mark>thirty-five full years</mark> is electable to the office of President.</dd>
+            <dd class="age">Age 35</dd>
+          </div>
+          <div class="reading">
+            <dt>Official English text</dt>
+            <dd>Every citizen who has <mark>reached his thirty-fifth year</mark> of age is eligible for election to the office of President.</dd>
+            <dd class="age">Age 34<span>Your 35th year starts on your 34th birthday</span></dd>
+          </div>
+          <div class="reading wins">
+            <dt>Article 25.5.4°</dt>
+            <dd>Where the two texts conflict, “the text in the national language shall prevail.”</dd>
+            <dd class="age">Age 35</dd>
+          </div>
+        </dl>
+        <p class="lean-label">The same rules in Lean. The computer checks the last line.</p>
+        <pre><code><span class="line comment">-- Irish text: thirty-five full years</span><span class="line">def eligiblePresidentGa (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 35</mark></span>
+<span class="line comment">-- English text, read literally: from the 34th birthday</span><span class="line">def eligiblePresidentEnLiteral (completedYears : Nat) : Prop :=</span><span class="line">  <mark>completedYears ≥ 34</mark></span>
+<span class="line comment">-- Irish wins (Article 25.5.4°), so a 34-year-old cannot run</span><span class="line">theorem art12_4_1_primacy_excludes_34 : ¬ eligiblePresident 34 := by</span><span class="line">  unfold eligiblePresident resolveByArt25_5_4 eligiblePresidentGa</span><span class="line">  omega</span></code></pre>
+        <p class="checked"><a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Bilingual.lean#L81-L83">See the proof</a></p>
       </div>
-      <table class="usc">
-        <caption class="visually-hidden">Annual USC for a single employee at standard 2026 rates</caption>
-        <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
-        <tbody><tr><th scope="row">€13,000.00</th><td>€0.00</td><td>€13,000.00</td></tr><tr class="cliff"><th scope="row">€13,001.00</th><td>€79.84</td><td>€12,921.16</td></tr><tr><th scope="row">€13,081.44</th><td>€81.44</td><td>€13,000.00</td></tr></tbody>
-      </table>
     </section>
 
-    <section aria-labelledby="other-title">
-      <h2 id="other-title">Other findings</h2>
-      <ul class="findings">
-        <li>An employee under 65 with a full medical card takes home €312.43 less on €60,001 than on €60,000, because reduced USC stops. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L314-L318">Proof</a></li>
-        <li>A self-employed person on €5,000 keeps €649 less than on €4,999, after Class S PRSI. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/PRSIClassS2026.lean#L92-L100">Proof</a></li>
-        <li>Redundancy pay jumps from €0 at 103 weeks of service to €3,000 at 104, tax-free under TCA 1997 s. 203. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/Employment/RedundancyPayments.lean#L121-L125">Proof</a></li>
-        <li>Jobseeker’s Pay-Related Benefit jumps by €150 a week (from a €300 cap to €450) at 260 PRSI weeks instead of 259. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/SocialWelfare2026.lean">Proof</a></li>
-        <li>Under Article 3, a landslide in one jurisdiction cannot outweigh a tie in the other. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Nation.lean#L87-L92">Proof</a></li>
-        <li>Consumer Credit Act 1995 section 8J still cites Central Bank Act 1942 section 61, repealed in 1951. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a></li>
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What it found</h2>
+      <p>Lean runs the rules on every case, not a few examples. These are the edges where a tiny change gives a big jump.</p>
+
+      <article class="finding" aria-labelledby="f1">
+        <p class="kicker">Finding 1 · PRSI</p>
+        <h2 id="f1">A €1 pay rise that costs €150.47</h2>
+        <p>Once weekly pay goes over €352, Class A PRSI is charged on the whole wage, not just the extra. Lean checks every whole-euro salary from €0 to €100,000 and finds 61 raises that lower take-home pay. This is the worst.</p>
+        <div class="rule"><cite>The rule, in short · Social Welfare Consolidation Act 2005, s. 13, 2026 Class A rates</cite><p>No employee PRSI up to €352 a week. Above that, PRSI is due on all of it, less a small credit that tapers away.</p></div>
+        <dl class="compare">
+          <div><dt>Salary</dt><dd>€18,304</dd><small>Weekly €352.00: no PRSI</small></div>
+          <div class="after"><dt>Salary +€1</dt><dd>−€150.47</dd><small>take-home for the year</small></div>
+        </dl>
+        <p class="checked">Single PAYE employee paid weekly, 2026. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L239-L256">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f2">
+        <p class="kicker">Finding 2 · USC</p>
+        <h2 id="f2">Earn €1 more, keep €78.84 less</h2>
+        <p>Income up to €13,000 pays no USC. One euro over, and the whole income is charged. Take-home pay only catches up at €13,081.44.</p>
+        <div class="rule"><cite>The rule, in short · Taxes Consolidation Act 1997, s. 531AM, 2026 USC</cite><p>No USC if income for the year is €13,000 or less. Above that, USC is due on the whole income.</p></div>
+        <table class="usc">
+          <caption class="visually-hidden">Annual USC for a single employee at 2026 rates</caption>
+          <thead><tr><th scope="col">Gross</th><th scope="col">USC</th><th scope="col">Take-home</th></tr></thead>
+          <tbody><tr><th scope="row">€13,000.00</th><td>€0.00</td><td>€13,000.00</td></tr><tr class="cliff"><th scope="row">€13,001.00</th><td>€79.84</td><td>€12,921.16</td></tr><tr><th scope="row">€13,081.44</th><td>€81.44</td><td>€13,000.00</td></tr></tbody>
+        </table>
+        <p class="checked">USC only, before income tax and PRSI. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f3">
+        <p class="kicker">Finding 3 · Annual leave</p>
+        <h2 id="f3">One more hour of work, 40 more hours of leave</h2>
+        <p>Leave is either 8% of hours worked or four working weeks, whichever is more. Four weeks only counts once you work 1,365 hours in the leave year.</p>
+        <div class="rule"><cite>The rule, in short · Organisation of Working Time Act 1997, s. 19(1)</cite><p>Four working weeks of leave in a year with at least 1,365 hours worked. Otherwise, 8% of hours worked or a third of a week per qualifying month.</p></div>
+        <dl class="compare">
+          <div><dt>1,364 hours worked</dt><dd>120 hours leave</dd><small>8% method</small></div>
+          <div class="after"><dt>1,365 hours worked</dt><dd>160 hours leave</dd><small>four working weeks</small></div>
+        </dl>
+        <p class="checked">A 40-hour week, in a year with at most 8 qualifying months. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144">See the proof</a></p>
+      </article>
+
+      <article class="finding" aria-labelledby="f4">
+        <p class="kicker">Finding 4 · Referendum</p>
+        <h2 id="f4">90% vote No, and the Bill still passes</h2>
+        <p>When the President refers an ordinary Bill to the people, a No vote only stops it if No wins and reaches one third of everyone on the register.</p>
+        <div class="rule"><cite>Bunreacht na hÉireann, Article 47.2.1°</cite><p>“… vetoed by the people if a majority of the votes cast at such Referendum shall have been cast against its enactment into law and if the votes so cast against its enactment into law shall have amounted to not less than thirty-three and one-third per cent. of the voters on the register.”</p></div>
+        <dl class="compare">
+          <div><dt>Register of 3,000,000</dt><dd>900,000 No</dd><small>against 100,000 Yes</small></div>
+          <div class="after"><dt>Result</dt><dd>Bill approved</dd><small>No is short of 1,000,000</small></div>
+        </dl>
+        <p class="checked">Constitutional amendments only need a simple majority (Article 47.1). <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63">See the proof</a></p>
+      </article>
+
+      <h3>More findings</h3>
+      <ul class="more">
+        <li><span class="fig">−€312.43</span><div>An employee under 65 with a full medical card takes home less on €60,001 than on €60,000, because the reduced USC rate stops. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L314-L318">Proof</a><cite>Taxes Consolidation Act 1997, Part 18D</cite></div></li>
+        <li><span class="fig">−€649</span><div>A self-employed person on €5,000 keeps less than on €4,999, once Class S PRSI applies. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/PRSIClassS2026.lean#L92-L100">Proof</a><cite>Social Welfare Consolidation Act 2005, s. 20</cite></div></li>
+        <li><span class="fig">+€3,000</span><div>Statutory redundancy goes from nothing at 103 weeks of service to a lump sum at 104, and it is tax-free. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/Employment/RedundancyPayments.lean#L121-L125">Proof</a><cite>Redundancy Payments Act 1967, s. 7 · Taxes Consolidation Act 1997, s. 203</cite></div></li>
+        <li><span class="fig">+€150/wk</span><div>Jobseeker’s Pay-Related Benefit rises from a €300 cap to €450 at 260 weeks of PRSI, not 259. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/SocialWelfare2026.lean">Proof</a><cite>Social Welfare Consolidation Act 2005, ss. 68KB to 68KD</cite></div></li>
+        <li><span class="fig">Art. 3</span><div>A landslide for unity in one jurisdiction cannot outweigh a tie in the other. Both must say yes. <a href="https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Nation.lean#L87-L92">Proof</a><cite>Bunreacht na hÉireann, Article 3.1</cite></div></li>
+        <li><span class="fig">1951</span><div>Consumer Credit Act 1995, section 8J still cites section 61 of the Central Bank Act 1942, repealed in 1951. <a href="#evidence" data-panel="crossact" data-query="Consumer Credit Act 1995, section 8J">Check</a><cite>One of 480 leads below</cite></div></li>
       </ul>
     </section>
 
-    <section aria-labelledby="coverage-title">
-      <h2 id="coverage-title">Coverage</h2>
-      <dl class="coverage">
-        <dt>Constitution</dt><dd>All 52 Articles (31 exact rules, 16 with court tests as inputs, 5 declaratory), linked to implementing Acts for citizenship, presidential elections, referendums, bail, divorce and child care.</dd>
-        <dt>Tax &amp; welfare, 2026</dt><dd>Income tax, USC, Class A &amp; Class S PRSI, take-home pay, Rent Tax Credit, Local Property Tax, CGT, CAT, Stamp Duty and 2026 social welfare rates.</dd>
-        <dt>Employment</dt><dd>Minimum notice, redundancy, minimum wage, annual leave, public holidays, family leave and unfair dismissal.</dd>
-        <dt>Housing &amp; succession</dt><dd>Rent caps, deposits, notice periods, eviction grounds and Succession Act 1965 intestacy and legal right share.</dd>
-        <dt>Courts &amp; time</dt><dd>Money limits, limitation periods, Interpretation Act time rules and Dáil election quotas.</dd>
-        <dt>Cross-references</dt><dd>All 587 Revised Acts (4,493 verified theorems, 0 sorry).</dd>
-        <dt>Not covered</dt><dd>EU law, case law, statutory instruments and most other Acts.</dd>
-      </dl>
-      <div class="art-wrap">
-        <p class="small">All 52 Articles of Bunreacht na hÉireann — select an Article to see its topic and linked module:</p>
-        <div class="art-grid" id="artGrid"></div>
-        <div class="art-info" id="artInfo">
-          <span><strong>Article 12</strong> — The President (age 35+ in Irish, nominations, two-term limit)</span>
-          <code>PresidentialElections1993.lean</code>
-        </div>
-      </div>
+    <section id="coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">What it covers</h2>
+      <p>All 52 Articles of the Constitution have a Lean model. Select one to see what it covers.</p>
+      <div class="cmap" id="cmap"></div>
+      <p class="legend"><span><i class="A"></i>Exact rules (31)</span><span><i class="B"></i>Court tests left as inputs (16)</span><span><i></i>Declaratory (5)</span><span><i class="act"></i>Linked to an Act</span></p>
+      <div class="art-detail" id="artDetail" aria-live="polite"></div>
+      <table class="areas">
+        <caption class="visually-hidden">Statute law covered</caption>
+        <tbody>
+          <tr><th scope="row">Tax, 2026</th><td>Income tax, USC, Class A and Class S PRSI, take-home pay, Rent Tax Credit, Local Property Tax, CGT, CAT and stamp duty</td></tr>
+          <tr><th scope="row">Welfare, 2026</th><td>State Pension, Jobseeker’s Benefit and Pay-Related Benefit, Child Benefit</td></tr>
+          <tr><th scope="row">Work</th><td>Minimum wage, minimum notice, redundancy, annual leave and public holidays, family leave, unfair dismissal</td></tr>
+          <tr><th scope="row">Housing</th><td>Rent caps, rent reviews, deposits, grounds for ending a tenancy, notice periods</td></tr>
+          <tr><th scope="row">Family</th><td>Divorce, child care orders, succession and the legal right share</td></tr>
+          <tr><th scope="row">Courts and votes</th><td>Bail, court money limits, limitation periods, time rules, Dáil seats, citizenship, presidential elections, referendums</td></tr>
+          <tr><th scope="row">Every Act in force</th><td>Cross-references in all 587 Revised Acts</td></tr>
+          <tr><th scope="row">Not covered</th><td>EU law, case law, statutory instruments and most of the detail in other Acts</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Evidence</h2>
-      <p>Sections in force cite a repealed section 419 times. With 61 possible wording slips, there are 480 leads to check.</p>
-      <details id="limits">
-        <summary>Limits</summary>
-        <ul>
-          <li>The Lean model is not the statute. A proof shows what follows from its assumptions, not how a court would read the law.</li>
-          <li>Python scripts parse the legal text outside the Lean kernel.</li>
-          <li id="savings">Under sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a> of the Interpretation Act 2005 and transitional savings, some references to repealed sections still have legal effect.</li>
-          <li>Take-home pay is for a single PAYE employee paid weekly. USC rounds down to the cent in each band. PRSI is 4.2% for 39 weeks and 4.35% for 13.</li>
-          <li>Section status comes from the Law Reform Commission’s Revised Acts at their revision date.</li>
-        </ul>
-      </details>
-      <div class="tabs" role="tablist" aria-label="Evidence">
-        <button role="tab" class="tab" aria-controls="faults" aria-selected="true">Candidates</button>
-        <button role="tab" class="tab" aria-controls="crossact">Between Acts</button>
-        <button role="tab" class="tab" aria-controls="constitution">Proofs</button>
-        <button role="tab" class="tab" aria-controls="bilingual">Irish and English</button>
-        <button role="tab" class="tab" aria-controls="revised">Revised Acts</button>
-        <button role="tab" class="tab" aria-controls="bills">2026 Bills</button>
-      </div>
+      <h2 id="evidence-title">Leads in the statute book</h2>
+      <p>Lean also checked 28,863 cross-references across all 587 Revised Acts. In 419 places a section in force still points to a repealed one, and there are 61 possible wording slips. Some are harmless (see <a href="#savings">limits</a>), so treat these as leads, not errors. <a href="faults.csv" download>Download all 480 (CSV)</a></p>
+      <div class="ev">
+        <div class="tabs" role="tablist" aria-label="Evidence">
+          <button role="tab" class="tab" aria-controls="faults" aria-selected="true">Leads to check<span>480 sections</span></button>
+          <button role="tab" class="tab" aria-controls="crossact">Between Acts<span>76 leads across two Acts</span></button>
+          <button role="tab" class="tab" aria-controls="constitution">Proofs<span>110 headline theorems</span></button>
+          <button role="tab" class="tab" aria-controls="bilingual">Irish and English<span>52 Articles compared</span></button>
+          <button role="tab" class="tab" aria-controls="revised">Acts scanned<span>587 Revised Acts</span></button>
+          <button role="tab" class="tab" aria-controls="bills">2026 Bills<span>Bills before the Oireachtas</span></button>
+        </div>
+        <div>
       <div id="faults" class="panel" role="tabpanel">
         <div class="filters">
           <label class="visually-hidden" for="q">Search candidates</label>
@@ -990,7 +1087,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <tr data-family="wording"><td data-label="Act"><div><a href="https://revisedacts.lawreform.ie/eli/2010/act/31/revised/en/html#SEC116A">Value-Added Tax Consolidation Act 2010</a></div></td><td data-label="Section"><div>s.116A</div></td><td data-label="Category"><div>Repeated word <small>Text search</small></div></td><td data-label="Finding and extract"><div>“and and” may repeat a word in the text.<span class="excerpt">…99C(6) of the Finance Act 2001, and and] (b) in relation to a penalty referred…</span></div></td></tr>
 <tr data-family="wording"><td data-label="Act"><div><a href="https://revisedacts.lawreform.ie/eli/1996/act/10/revised/en/html#SEC39A">Waste Management Act 1996</a></div></td><td data-label="Section"><div>s.39A</div></td><td data-label="Category"><div>Repeated word <small>Text search</small></div></td><td data-label="Finding and extract"><div>“or [or” may repeat a word where an amendment joins the text.<span class="excerpt">…licence under section 39(1) or [or a licence for an integrated pollution…</span></div></td></tr></tbody></table>
       </div>
-      <div id="crossact" class="panel" role="tabpanel" hidden>
+          <div id="crossact" class="panel" role="tabpanel" hidden>
         <table><thead><tr><th scope="col">Section in force</th><th scope="col">Repealed section</th><th scope="col">Repeal note and extract</th></tr></thead><tbody><tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1942/act/22/revised/en/html#SEC33AN">Central Bank Act 1942, section 33AN</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2006/act/41/revised/en/html#SEC20">Investment Funds, Companies and Miscellaneous Provisions Act 2006, section 20</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.06.2015) by Companies Act 2014 (38/2014)…<span class="excerpt">…time being in force under section 20 of the Investment Funds, Companies and Miscellaneous Provisions Act 2006, European Union (Securities…</span></div></td></tr>
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1946/act/26/revised/en/html#SEC41A">Industrial Relations Act 1946, section 41A</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/1990/act/19/revised/en/html#SEC39">Industrial Relations Act 1990, section 39</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.08.2012) by Industrial Relations (Amendment) Act 2012 (32/2012)…<span class="excerpt">…Commission made under section 39 of the Industrial Relations Act 1990 in respect of the joint labour…</span></div></td></tr>
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/1946/act/26/revised/en/html#SEC42A">Industrial Relations Act 1946, section 42A</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2000/act/5/revised/en/html#SEC16">National Minimum Wage Act 2000, section 16</a></div></td><td data-label="Repeal note and extract"><div>Repealed (4.03.2019) by Employment (Miscellaneous Provisions) Act 2018 (38/2019)…<span class="excerpt">…made by the Minister under section 16 of the National Minimum Wage Act 2000, shall be remunerated at an hourly…</span></div></td></tr>
@@ -1068,7 +1165,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2021/act/42/revised/en/html#SEC2">Criminal Justice (Smuggling of Persons) Act 2021, section 2</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2006/act/8/revised/en/html#SEC83">Sea-Fisheries and Maritime Jurisdiction Act 2006, section 83</a></div></td><td data-label="Repeal note and extract"><div>Repealed (22.11.2021) by Maritime Jurisdiction Act 2021 (28/2021)…<span class="excerpt">…meaning assigned to it in section 83 of the Sea-Fisheries and Maritime Jurisdiction Act 2006; “Protocol state” means a state…</span></div></td></tr>
 <tr><td data-label="Section in force"><div><a href="https://revisedacts.lawreform.ie/eli/2024/act/34/revised/en/html#SEC8">Planning and Development Act 2024, section 8</a></div></td><td data-label="Repealed section"><div><a href="https://revisedacts.lawreform.ie/eli/2004/act/27/revised/en/html#SEC24A">Residential Tenancies Act 2004, section 24A</a></div></td><td data-label="Repeal note and extract"><div>Repealed (1.03.2026) by Residential Tenancies (Miscellaneous Provisions) Act 2026 (3/2026)…<span class="excerpt">…for the time being under section 24A of the Residential Tenancies Act 2004, or (b) an administrative area…</span></div></td></tr></tbody></table>
       </div>
-      <div id="constitution" class="panel" role="tabpanel" hidden>
+          <div id="constitution" class="panel" role="tabpanel" hidden>
         <p>110 of the 4,493 theorems the kernel checks. All use only the standard Lean axioms.</p>
         <table><thead><tr><th scope="col">Rule</th><th scope="col">What the model shows</th><th scope="col">Proof</th></tr></thead><tbody><tr><td data-label="Rule"><div>Section checks</div></td><td data-label="What the model shows"><div>A cross-reference passes only if both sections are in force and any named subsection exists in the section cited.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.ActDoc.refValidWitnessed_sound</code></details></div></td></tr>
 <tr><td data-label="Rule"><div>Section checks</div></td><td data-label="What the model shows"><div>For Revised Acts, the check requires both the section making the cross-reference and the section it cites to be in force.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.CompactAct.refValid_sound</code></details></div></td></tr>
@@ -1181,13 +1278,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <tr><td data-label="Rule"><div>Article 40.3.1°</div></td><td data-label="What the model shows"><div>The model allows for personal rights beyond those expressly listed in the Constitution.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.Constitution.rights_catalogue_is_open</code></details></div></td></tr>
 <tr><td data-label="Rule"><div>Article 50.1</div></td><td data-label="What the model shows"><div>An earlier law continues in force only to the extent that it is consistent with the Constitution.</div></td><td data-label="Proof"><div><details><summary>Lean name</summary><code>IeLaw.Constitution.inconsistent_pre1937_law_does_not_continue</code></details></div></td></tr></tbody></table>
       </div>
-      <div id="bilingual" class="panel" role="tabpanel" hidden>
+          <div id="bilingual" class="panel" role="tabpanel" hidden>
         <p>Clause counts match in 52 of 52 articles. Meanings can still differ.</p>
         <table><thead><tr><th scope="col">Article</th><th scope="col">Subject</th><th scope="col">English and Irish texts</th><th scope="col">What to look for</th></tr></thead><tbody><tr><td data-label="Article"><div>12.4.1°</div></td><td data-label="Subject"><div>Minimum age for President</div></td><td data-label="English and Irish texts"><div>“has reached his thirty-fifth year of age”<br><span lang="ga">“ag a bhfuil cúig bliana tríochad slán”</span></div></td><td data-label="What to look for"><div>The Irish text requires 35 completed years. Someone aged 34 has entered their 35th year but has yet to complete it.</div></td></tr>
 <tr><td data-label="Article"><div>28.3.3°</div></td><td data-label="Subject"><div>Emergency laws</div></td><td data-label="English and Irish texts"><div>“expressed to be for the purpose of securing the public safety”<br><span lang="ga">“má luaitear ann gur dlí é chun slándáil an phobail a chur in áirithe”</span></div></td><td data-label="What to look for"><div>Texts agree. Both phrases draw attention to what the law itself says about its public safety purpose.</div></td></tr>
 <tr><td data-label="Article"><div>34.4.1°(ii)</div></td><td data-label="Subject"><div>Appeals from the High Court</div></td><td data-label="English and Irish texts"><div>“with such exceptions and subject to such regulations as may be prescribed by law”<br><span lang="ga">“taobh amuigh de cibé eisceachtaí agus faoi chuimsiú cibé rialacha a ordófar le dlí”</span></div></td><td data-label="What to look for"><div>Texts agree. The Court of Appeal can hear appeals from the High Court. Both texts allow legislation to set exceptions and rules for those appeals.</div></td></tr></tbody></table>
       </div>
-      <div id="revised" class="panel" role="tabpanel" hidden>
+          <div id="revised" class="panel" role="tabpanel" hidden>
         <p>200 of 587 Acts, ranked by candidates within the same Act, then by size.</p>
         <table><thead><tr><th scope="col">Revised Act</th><th scope="col">Sections</th><th scope="col">Repealed</th><th scope="col">Yet to start</th><th scope="col">Both in force</th><th scope="col">Candidates</th></tr></thead><tbody><tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2000/act/30/revised/en/html">Planning and Development Act 2000</a> <small>No. 30 of 2000</small></div></td><td data-label="Sections"><div>530</div></td><td data-label="Repealed"><div>123</div></td><td data-label="Yet to start"><div>1</div></td><td data-label="Both in force"><div>784</div></td><td data-label="Candidates"><div>88</div></td></tr>
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2015/act/66/revised/en/html">International Protection Act 2015</a> <small>No. 66 of 2015</small></div></td><td data-label="Sections"><div>89</div></td><td data-label="Repealed"><div>20</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>116</div></td><td data-label="Candidates"><div>23</div></td></tr>
@@ -1390,7 +1487,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2009/act/15/revised/en/html">Nursing Homes Support Scheme Act 2009</a> <small>No. 15 of 2009</small></div></td><td data-label="Sections"><div>73</div></td><td data-label="Repealed"><div>0</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>199</div></td><td data-label="Candidates"><div>0</div></td></tr>
 <tr><td data-label="Revised Act"><div><a href="https://revisedacts.lawreform.ie/eli/2013/act/11/revised/en/html">Education and Training Boards Act 2013</a> <small>No. 11 of 2013</small></div></td><td data-label="Sections"><div>73</div></td><td data-label="Repealed"><div>1</div></td><td data-label="Yet to start"><div>0</div></td><td data-label="Both in force"><div>67</div></td><td data-label="Candidates"><div>0</div></td></tr></tbody></table>
       </div>
-      <div id="bills" class="panel" role="tabpanel" hidden>
+          <div id="bills" class="panel" role="tabpanel" hidden>
         <p>Bill types are estimated from titles.</p>
         <div class="filters">
           <label class="visually-hidden" for="search-bills">Search Bills</label>
@@ -1471,6 +1568,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <tr><td data-label="Bill"><div>94/2026</div></td><td data-label="Title"><div>Local Government (Control of Horse-Drawn Carriages) Bill 2026</div></td><td data-label="Introduced in"><div>Dáil Éireann</div></td><td data-label="Likely type"><div>Ordinary</div></td><td data-label="Article 26 referral"><div>Possible</div></td><td data-label="Correct House?"><div>Yes</div></td></tr></tbody></table>
         </div>
       </div>
+        </div>
+      </div>
+      <details id="limits">
+        <summary>Limits</summary>
+        <ul>
+          <li>The Lean model is not the statute. A proof shows what follows from its assumptions, not how a court would read the law.</li>
+          <li>Python scripts parse the legal text outside the Lean kernel.</li>
+          <li id="savings">Under sections <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/26">26</a> and <a href="https://www.irishstatutebook.ie/eli/2005/act/23/section/27">27</a> of the Interpretation Act 2005 and transitional savings, some references to repealed sections still have legal effect.</li>
+          <li>Take-home pay is for a single PAYE employee paid weekly. USC rounds down to the cent in each band. PRSI is 4.2% for 39 weeks and 4.35% for 13.</li>
+          <li>Section status comes from the Law Reform Commission’s Revised Acts at their revision date.</li>
+        </ul>
+      </details>
     </section>
 
     <section aria-labelledby="run-title">
@@ -1487,9 +1596,6 @@ cd lean-irish-law
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/FAQ.md">FAQ</a>
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/GLOSSARY.md">Glossary</a>
       <a href="https://github.com/SeanC818/lean-irish-law/blob/main/docs/FACTS.md">Fact sheet</a>
-      <a href="media/demo.mp4">Film, 1:26, silent</a>
-      <a href="summary.json">Summary (JSON)</a>
-      <a href="faults.csv" download>Candidates (CSV)</a>
     </p>
     <p>Excluded from the candidates:
       <a href="transitional_savings.csv" download>49 transitional savings</a>,
@@ -1583,7 +1689,8 @@ cd lean-irish-law
         const target = tables.find(table => !table.closest('[hidden]'));
         target.tabIndex = -1;
         target.focus({preventScroll: true});
-        target.scrollIntoView({block: 'start'});
+        // Only scroll when the top of the list is off screen, so paging does not jump.
+        if (target.getBoundingClientRect().top < 0) target.scrollIntoView({block: 'start'});
       }
       search.oninput = () => update();
       if (category) category.onchange = () => update();
@@ -1621,107 +1728,33 @@ cd lean-irish-law
       };
     });
 
-    /* Interactive worked examples */
-    const EX = [
-      {
-        cite: 'Social Welfare Consolidation Act 2005, s. 13 · 2026 Class A PRSI',
-        quote: 'Once weekly earnings <mark>exceed €352</mark> (€18,304/year), Class A PRSI applies to the whole wage, not only the extra euro.',
-        l: '€18,304 / year', r: '€18,305 / year (+€1)',
-        resL: 'PRSI: <strong>€0.00</strong> · no drop',
-        resR: 'Take-home drops <strong>−€150.47</strong>',
-        note: 'Worst €1 pay rise across every whole euro from €0 to €100,000.',
-        url: 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/TakeHome2026.lean#L239-L256'
-      },
-      {
-        cite: 'Taxes Consolidation Act 1997, s. 531AM · 2026 USC',
-        quote: 'USC is zero if annual income <mark>does not exceed €13,000</mark>; one cent above brings the entire income into charge.',
-        l: '€13,000 / year', r: '€13,001 / year (+€1)',
-        resL: 'USC: <strong>€0.00</strong> · net €13,000.00',
-        resR: 'Take-home drops <strong>−€78.84</strong>',
-        note: 'Take-home pay does not recover until €13,081.44.',
-        url: 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Tax/IncomeTax2026.lean#L88-L92'
-      },
-      {
-        cite: 'Organisation of Working Time Act 1997, s. 19(1)(a)–(c)',
-        quote: 'An employee working <mark>at least 1,365 hours</mark> in a leave year (without changing employer) receives four full working weeks of paid leave.',
-        l: '1,364 hours', r: '1,365 hours (+1h)',
-        resL: 'Leave: <strong>120 hours</strong> (8% method)',
-        resR: 'Leave jumps to <strong>160 hours</strong> (+40h)',
-        note: 'Applies to 40h/wk part-year workers with at most 8 qualifying months.',
-        url: 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Statutes/WorkingTime1997.lean#L140-L144'
-      },
-      {
-        cite: 'Bunreacht na hÉireann · Article 47.2.1°',
-        quote: 'An ordinary Bill referred under Article 27 is vetoed only if “No” beats “Yes” <mark>and reaches one-third of the entire electoral register</mark>.',
-        l: '1,000,000 No (33.3% reg.)', r: '900,000 No (30% reg.)',
-        resL: '<strong>Vetoed</strong> (quorum met)',
-        resR: '<strong>Legally approved</strong> despite 90% No',
-        note: 'Example: 100,000 Yes vs 900,000 No on a 3,000,000 electoral register.',
-        url: 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/Constitution/Referendum.lean#L61-L63'
-      }
-    ];
-    let exIdx = 0, exOn = true;
-    function renderEx() {
-      const e = EX[exIdx];
-      byId('exCite').textContent = e.cite;
-      byId('exQuote').innerHTML = e.quote;
-      byId('exL').textContent = e.l;
-      byId('exR').textContent = e.r;
-      byId('exL').setAttribute('aria-pressed', String(!exOn));
-      byId('exR').setAttribute('aria-pressed', String(exOn));
-      byId('exRes').innerHTML = exOn ? e.resR : e.resL;
-      byId('exNote').textContent = e.note;
-      byId('exProof').href = e.url;
-      EX.forEach((_, i) => byId('ex' + i).setAttribute('aria-pressed', String(i === exIdx)));
+    /* The Constitution by Part */
+    const PARTS = [{"name": "The Nation", "articles": [{"id": "1", "title": "The Nation: right to choose form of Government", "tier": "C", "module": "Constitution/Nation", "acts": []}, {"id": "2", "title": "Birthright entitlement to be part of the Irish Nation", "tier": "A", "module": "Constitution/Nation", "acts": []}, {"id": "3", "title": "Firm will for united Ireland by peaceful consent", "tier": "A", "module": "Constitution/Nation", "acts": []}]}, {"name": "The State", "articles": [{"id": "4", "title": "Name of the State: Éire / Ireland", "tier": "C", "module": "Constitution/State", "acts": []}, {"id": "5", "title": "Sovereign, independent, democratic state", "tier": "C", "module": "Constitution/State", "acts": []}, {"id": "6", "title": "All powers of government derive from the people", "tier": "B", "module": "Constitution/State", "acts": []}, {"id": "7", "title": "National flag", "tier": "C", "module": "Constitution/State", "acts": []}, {"id": "8", "title": "Official languages (Irish first, English second)", "tier": "A", "module": "Constitution/Bilingual", "acts": []}, {"id": "9", "title": "Citizenship", "tier": "A", "module": "Constitution/Nation", "acts": [{"name": "Irish Nationality and Citizenship Act 1956", "module": "Statutes/Constitutional/Citizenship1956"}]}, {"id": "10", "title": "Natural resources and State property", "tier": "B", "module": "Constitution/State", "acts": []}, {"id": "11", "title": "Central Fund", "tier": "A", "module": "Constitution/Finance", "acts": []}]}, {"name": "The President", "articles": [{"id": "12", "title": "The President: election, term, two-term cap, age 35, impeachment", "tier": "A", "module": "Constitution/Presidency", "acts": [{"name": "Presidential Elections Act 1993", "module": "Statutes/Constitutional/PresidentialElections1993"}]}, {"id": "13", "title": "Powers and functions of the President", "tier": "A", "module": "Constitution/PresidentPowers", "acts": []}, {"id": "14", "title": "Presidential Commission & failover", "tier": "A", "module": "Constitution/Legislation", "acts": []}]}, {"name": "The Oireachtas", "articles": [{"id": "15", "title": "The National Parliament (Oireachtas), voting, Art. 15.5.2° death penalty ban", "tier": "A", "module": "Constitution/Oireachtas", "acts": []}, {"id": "16", "title": "Dáil Éireann: 20k–30k ratio, min 3 seats, 30-day election/assembly", "tier": "A", "module": "Constitution/Oireachtas", "acts": [{"name": "Electoral Act 1992", "module": "Statutes/Elections"}]}, {"id": "17", "title": "Financial estimates and appropriation message", "tier": "A", "module": "Constitution/Finance", "acts": []}, {"id": "18", "title": "Seanad Éireann: 60-seat composition (11+6+43)", "tier": "A", "module": "Constitution/Oireachtas", "acts": []}, {"id": "19", "title": "Direct functional/vocational election provision", "tier": "A", "module": "Constitution/Seanad", "acts": []}, {"id": "20", "title": "Initiation and passage of Bills", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "21", "title": "Money Bills: Dáil initiation & 21-day Seanad rule", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "22", "title": "Money Bill definition, certificate vs substance", "tier": "B", "module": "Constitution/Legislation", "acts": []}, {"id": "23", "title": "Non-Money Bills: 90-day period + 180-day Dáil override", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "24", "title": "Urgent Bills abridged time & 90-day sunset", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "25", "title": "Presidential signature (5–7 day window, Art. 25.3° same-day) & Art. 25.5.4° Irish primacy", "tier": "A", "module": "Constitution/Bilingual", "acts": []}, {"id": "26", "title": "Reference of Bills to Supreme Court (7-day refer, 60-day decision)", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "27", "title": "Reference of Bills to the People (joint petition, 60-seat Seanad)", "tier": "A", "module": "Constitution/Legislation", "acts": [{"name": "Referendum Act 1994", "module": "Statutes/Constitutional/Referendum1994"}]}]}, {"name": "The Government", "articles": [{"id": "28", "title": "The Government: 7–15 members, min 5 TDs, caretaker continuity, Art. 28.3.3° emergency", "tier": "A", "module": "Constitution/Government", "acts": []}]}, {"name": "Local Government", "articles": [{"id": "28A", "title": "Local Government: elections by end of fifth year (28A.3), citizens with a Dáil vote keep a local vote (28A.4)", "tier": "A", "module": "Constitution/LocalGovernment", "acts": []}]}, {"name": "International Relations", "articles": [{"id": "29", "title": "International Relations, Treaty Dualism (29.6) & EU Necessity Shield (29.4.6°)", "tier": "B", "module": "Constitution/CourtsAndEU", "acts": []}]}, {"name": "Officers of State", "articles": [{"id": "30", "title": "The Attorney General: prosecution title (30.3), tenure and reappointment (30.2, 30.5)", "tier": "A", "module": "Constitution/Officers", "acts": []}, {"id": "31", "title": "The Council of State: 8 ex officio + able and willing former holders + at most 7 appointees", "tier": "A", "module": "Constitution/Officers", "acts": []}, {"id": "32", "title": "Consultation of Council of State (guarded in Art. 26 & Art. 27 steps)", "tier": "A", "module": "Constitution/Legislation", "acts": []}, {"id": "33", "title": "Comptroller and Auditor General: removal needs stated cause and both Houses (33.5)", "tier": "A", "module": "Constitution/Officers", "acts": []}]}, {"name": "The Courts", "articles": [{"id": "34", "title": "The Courts: validity jurisdiction (34.3.2°) & Art. 26 immunity (34.3.3°)", "tier": "A", "module": "Constitution/CourtsAndEU", "acts": [{"name": "Courts Acts: jurisdiction limits", "module": "Statutes/CourtsJurisdiction"}]}, {"id": "35", "title": "Judges: independence & removal by both Houses for stated misbehaviour/incapacity (35.4)", "tier": "A", "module": "Constitution/CourtsAndEU", "acts": []}, {"id": "36", "title": "Regulation of courts by law, subject to Art. 35.5 judicial pay rule", "tier": "B", "module": "Constitution/Courts", "acts": [{"name": "Courts Acts: jurisdiction limits", "module": "Statutes/CourtsJurisdiction"}]}, {"id": "37", "title": "Limited judicial functions only in non-criminal matters (37.1); adoption saver (37.2)", "tier": "B", "module": "Constitution/Courts", "acts": []}, {"id": "38", "title": "Trial of offences: summary, special court, military tribunal, otherwise jury (38.2–38.6)", "tier": "B", "module": "Constitution/Courts", "acts": []}, {"id": "39", "title": "Treason: closed list of five limbs, no citizenship element", "tier": "A", "module": "Constitution/Courts", "acts": []}]}, {"name": "Fundamental Rights", "articles": [{"id": "40", "title": "Personal rights (open-world catalogue & Heaney proportionality schema)", "tier": "B", "module": "Constitution/CourtsAndEU", "acts": [{"name": "Bail Act 1997", "module": "Statutes/Rights/Bail1997"}]}, {"id": "41", "title": "The Family: divorce conditions (41.3.2°, no constitutional separation period), marriage without distinction of sex (41.4)", "tier": "B", "module": "Constitution/Rights", "acts": [{"name": "Family Law (Divorce) Act 1996", "module": "Statutes/Rights/Divorce1996"}]}, {"id": "42", "title": "Education: no compelled school type (42.3.1°), mandatory minimum education (42.3.2°), free primary (42.4)", "tier": "B", "module": "Constitution/Rights", "acts": []}, {"id": "42A", "title": "Children: proportionate intervention regardless of marital status (42A.2), best interests paramount and child's views as far as practicable (42A.4)", "tier": "B", "module": "Constitution/Rights", "acts": [{"name": "Child Care Act 1991", "module": "Statutes/Rights/ChildCare1991"}]}, {"id": "43", "title": "Private Property: abolition barred absolutely (43.1.2°), delimitation for common good (43.2.2°)", "tier": "B", "module": "Constitution/Rights", "acts": []}, {"id": "44", "title": "Religion: no endowment (44.2.2°, absolute), practice subject to public order (44.2.1°), school aid (44.2.4°)", "tier": "B", "module": "Constitution/Rights", "acts": []}]}, {"name": "Social Policy", "articles": [{"id": "45", "title": "Directive Principles of Social Policy (non-justiciable quarantine)", "tier": "C", "module": "Constitution/Theorems", "acts": []}]}, {"name": "Amendment and Referendum", "articles": [{"id": "46", "title": "Amendment of the Constitution (Dáil initiation + both Houses + referendum before signature)", "tier": "A", "module": "Constitution/Legislation", "acts": [{"name": "Referendum Act 1994", "module": "Statutes/Constitutional/Referendum1994"}]}, {"id": "47", "title": "The Referendum (Art. 47.1 vs 47.2 asymmetry)", "tier": "A", "module": "Constitution/Referendum", "acts": [{"name": "Referendum Act 1994", "module": "Statutes/Constitutional/Referendum1994"}]}]}, {"name": "Repeal and Continuance", "articles": [{"id": "48", "title": "Repeal of Constitution of Saorstát Éireann and 1922 Act from commencement", "tier": "B", "module": "Constitution/Transitory", "acts": []}, {"id": "49", "title": "Saorstát executive powers vest in the people, exercised by or on authority of the Government (49.2)", "tier": "B", "module": "Constitution/Transitory", "acts": []}, {"id": "50", "title": "Continuance of earlier laws provision by provision, to the extent consistent, until repealed or amended (50.1); later-start laws (50.2)", "tier": "B", "module": "Constitution/Transitory", "acts": []}]}];
+    const TIER = {A: 'Exact rules', B: 'Court tests left as inputs', C: 'Declaratory'};
+    const repo = 'https://github.com/SeanC818/lean-irish-law/blob/main/IeLaw/';
+    const cmap = byId('cmap'), detail = byId('artDetail');
+    function showArticle(a, cell) {
+      cmap.querySelectorAll('.cell').forEach(x => x.setAttribute('aria-pressed', String(x === cell)));
+      const acts = a.acts.map(x => `<a href="${repo}${x.module}.lean">${x.name}</a>`).join(', ');
+      detail.innerHTML = `<strong>Article ${a.id}</strong>${a.title}<br>${TIER[a.tier]} · <a href="${repo}${a.module}.lean">${a.module}.lean</a>` +
+        (acts ? `<br>Implemented by ${acts}` : '');
     }
-    EX.forEach((_, i) => { byId('ex' + i).onclick = () => { exIdx = i; exOn = true; renderEx(); }; });
-    byId('exL').onclick = () => { exOn = false; renderEx(); };
-    byId('exR').onclick = () => { exOn = true; renderEx(); };
-    renderEx();
-
-    /* 52-Article Constitution grid */
-    const ARTS = [
-      ["1","The Nation","Constitution/Nation.lean"],["2","Irish Nation & Birthright","Constitution/Nation.lean"],
-      ["3","United Ireland (Dual Majority)","Constitution/Nation.lean"],["4","Name of the State","Constitution/State.lean"],
-      ["5","Sovereign Independent State","Constitution/State.lean"],["6","Powers of Government","Constitution/State.lean"],
-      ["7","National Flag","Constitution/State.lean"],["8","Irish & English Languages","Constitution/Bilingual.lean"],
-      ["9","Citizenship","Citizenship1956.lean"],["10","Natural Resources","Constitution/State.lean"],
-      ["11","Central Fund","CapitalTaxes2026 & SocialWelfare2026"],["12","The President","PresidentialElections1993.lean"],
-      ["13","Presidential Powers","Constitution/PresidentPowers.lean"],["14","Presidential Commission","Constitution/Presidency.lean"],
-      ["15","National Parliament","Constitution/Oireachtas.lean"],["16","Dáil Éireann","Elections.lean"],
-      ["17","Money Messages","CapitalTaxes2026 & SocialWelfare2026"],["18","Seanad Éireann","Constitution/Seanad.lean"],
-      ["19","Vocational Representation","Constitution/Seanad.lean"],["20","Legislation Procedure","Constitution/Legislation.lean"],
-      ["21","Money Bills","Constitution/Legislation.lean"],["22","Money Bill Certification","Constitution/Legislation.lean"],
-      ["23","Deemed Passage","Constitution/Legislation.lean"],["24","Urgent Bills","Constitution/Legislation.lean"],
-      ["25","Signing & Irish Primacy","Constitution/Bilingual.lean"],["26","Supreme Court Referral","Constitution/Legislation.lean"],
-      ["27","Petition for Referendum","Referendum1994.lean"],["28","The Government & Emergency","Constitution/Emergency.lean"],
-      ["28A","Local Government Elections","Constitution/LocalGovernment.lean"],["29","International Relations & EU","Constitution/CourtsAndEU.lean"],
-      ["30","Attorney General","Constitution/Officers.lean"],["31","Council of State","Constitution/Officers.lean"],
-      ["32","Council of State Consultation","Constitution/Officers.lean"],["33","Comptroller & Auditor General","Constitution/Officers.lean"],
-      ["34","The Courts","CourtsJurisdiction.lean"],["35","Judges & Removal","Constitution/CourtsAndEU.lean"],
-      ["36","Court Organisation","CourtsJurisdiction.lean"],["37","Limited Judicial Functions","Constitution/Courts.lean"],
-      ["38","Trial of Offences & Juries","Constitution/Courts.lean"],["39","Treason (Closed List)","Constitution/Courts.lean"],
-      ["40","Personal Rights & Bail","Bail1997.lean"],["41","The Family & Divorce","Divorce1996.lean"],
-      ["42","Education","Constitution/Rights.lean"],["42A","Children","ChildCare1991.lean"],
-      ["43","Private Property","Succession1965 & CapitalTaxes2026"],["44","Religion","Constitution/Rights.lean"],
-      ["45","Directive Principles","SocialWelfare2026.lean"],["46","Amendment of Constitution","Referendum1994.lean"],
-      ["47","The Referendum","Referendum1994.lean"],["48","Repeal of 1922 Constitution","Constitution/Transitory.lean"],
-      ["49","Succession of Powers","Constitution/Transitory.lean"],["50","Continuance of Pre-1937 Laws","Constitution/Transitory.lean"]
-    ];
-    const ag = byId('artGrid');
-    ARTS.forEach(([id, title, mod]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'art-btn';
-      b.textContent = id;
-      b.setAttribute('aria-pressed', String(id === '12'));
-      b.onclick = () => {
-        ag.querySelectorAll('.art-btn').forEach(x => x.setAttribute('aria-pressed', 'false'));
-        b.setAttribute('aria-pressed', 'true');
-        byId('artInfo').innerHTML = `<span><strong>Article ${id}</strong> — ${title}</span><code>${mod}</code>`;
-      };
-      ag.appendChild(b);
+    PARTS.forEach(part => {
+      const box = document.createElement('div');
+      box.className = 'part';
+      box.innerHTML = `<h3>${part.name}</h3><div class="part-cells"></div>`;
+      part.articles.forEach(a => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cell ' + a.tier + (a.acts.length ? ' act' : '');
+        cell.textContent = a.id;
+        cell.setAttribute('aria-label', 'Article ' + a.id);
+        cell.onclick = () => showArticle(a, cell);
+        box.lastChild.append(cell);
+      });
+      cmap.append(box);
     });
+    showArticle(PARTS[2].articles[0], cmap.querySelector('[aria-label="Article 12"]'));
   </script>
 </body>
 </html>

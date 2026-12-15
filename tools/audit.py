@@ -376,6 +376,56 @@ def coverage_content(summary: dict, articles: list[dict], formalised: list[str],
     return {"tier_exact": str(exact), "tier_parameterised": str(parameterised), "tier_declaratory": str(declaratory)}
 
 
+# Parts of Bunreacht na hÉireann, by their headings, and the Acts in this repo that implement an Article.
+CONSTITUTION_PARTS = [
+    ("The Nation", ["1", "2", "3"]),
+    ("The State", ["4", "5", "6", "7", "8", "9", "10", "11"]),
+    ("The President", ["12", "13", "14"]),
+    ("The Oireachtas", [str(n) for n in range(15, 28)]),
+    ("The Government", ["28"]),
+    ("Local Government", ["28a"]),
+    ("International Relations", ["29"]),
+    ("Officers of State", ["30", "31", "32", "33"]),
+    ("The Courts", ["34", "35", "36", "37", "38", "39"]),
+    ("Fundamental Rights", ["40", "41", "42", "42a", "43", "44"]),
+    ("Social Policy", ["45"]),
+    ("Amendment and Referendum", ["46", "47"]),
+    ("Repeal and Continuance", ["48", "49", "50"]),
+]
+IMPLEMENTING_ACTS = {
+    "9": [("Irish Nationality and Citizenship Act 1956", "Statutes/Constitutional/Citizenship1956")],
+    "12": [("Presidential Elections Act 1993", "Statutes/Constitutional/PresidentialElections1993")],
+    "16": [("Electoral Act 1992", "Statutes/Elections")],
+    "27": [("Referendum Act 1994", "Statutes/Constitutional/Referendum1994")],
+    "34": [("Courts Acts: jurisdiction limits", "Statutes/CourtsJurisdiction")],
+    "36": [("Courts Acts: jurisdiction limits", "Statutes/CourtsJurisdiction")],
+    "40": [("Bail Act 1997", "Statutes/Rights/Bail1997")],
+    "41": [("Family Law (Divorce) Act 1996", "Statutes/Rights/Divorce1996")],
+    "42a": [("Child Care Act 1991", "Statutes/Rights/ChildCare1991")],
+    "46": [("Referendum Act 1994", "Statutes/Constitutional/Referendum1994")],
+    "47": [("Referendum Act 1994", "Statutes/Constitutional/Referendum1994")],
+}
+
+
+def constitution_map() -> str:
+    """Every Article from the Lean registry, grouped by Part, as JSON for the page."""
+    registry = (ROOT / "IeLaw" / "Constitution" / "Registry.lean").read_text(encoding="utf-8")
+    rows = re.findall(r'⟨"(\w+)",\s*"((?:[^"\\]|\\.)*)",\s*\.tier(\w)_\w+,\s*"(\w+)"⟩', registry)
+    entries = {aid: {"title": title, "tier": tier, "module": f"Constitution/{module}"} for aid, title, tier, module in rows}
+    listed = [aid for _, ids in CONSTITUTION_PARTS for aid in ids]
+    if sorted(listed) != sorted(entries) or len(listed) != 52:
+        raise ValueError("CONSTITUTION_PARTS and the Lean registry disagree")
+    for aid, acts in IMPLEMENTING_ACTS.items():
+        for _, module in acts:
+            source = (ROOT / "IeLaw" / f"{module}.lean").read_text(encoding="utf-8")
+            if "import IeLaw.Constitution." not in source:
+                raise ValueError(f"{module} is listed as implementing Article {aid} but imports no Constitution module")
+    parts = [{"name": name, "articles": [{"id": aid.upper(), **entries[aid], "acts": [
+        {"name": act, "module": module} for act, module in IMPLEMENTING_ACTS.get(aid, [])]} for aid in ids]}
+        for name, ids in CONSTITUTION_PARTS]
+    return json.dumps(parts, ensure_ascii=False).replace("</", "<\\/")
+
+
 def axiom_gate() -> dict[str, int]:
     """Run the CI gate over every IeLaw declaration and keep its counts."""
     env = os.environ.copy()
@@ -712,19 +762,26 @@ def export_results(
     values.update(example_content(examples, cons_data["articles"]))
     values.update(coverage_content(summary, cons_data["articles"], examples["articles"], examples["tiers"]))
     values.update({f"gate_{k}": f"{v:,}" for k, v in summary["axiom_gate"].items()})
+    values["constitution_json"] = constitution_map()
     # Keep the report portable. The OFL notices travel with the embedded Latin subsets.
     fonts = Path(__file__).with_name("fonts")
     for key, name in (("display", "newsreader-latin-wght-normal"), ("sans", "dm-sans-latin-wght-normal")):
         values[f"font_{key}"] = base64.b64encode((fonts / f"{name}.woff2").read_bytes()).decode("ascii")
     values["font_licences"] = "\n".join(p.read_text(encoding="utf-8") for p in sorted(fonts.glob("*-OFL.txt")))
-    template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
-    html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
-    (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")
+    # Cache the filled-in values so tools/render_report.py can redraw the page without rerunning Lean.
+    (DATA_DIR / "report_values.json").write_text(json.dumps(values), encoding="utf-8")
+    render_report(values)
     print(
         f"[audit] wrote faults.csv ({len(verified_findings):,}), transitional_savings.csv ({len(all_savings)}), "
         f"resolved_by_reenactment.csv ({len(all_reenact)}), uncommenced_references.csv ({len(all_uncomm)}), "
         f"missing_section_candidates.csv ({len(candidates)}), unconverted_punt_text.csv ({len(unconverted_punt)}), summary.json, index.html"
     )
+
+
+def render_report(values: dict[str, str]) -> None:
+    template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
+    html_doc = re.sub(r"{{([\w-]+)}}", lambda match: values[match[1]], template)
+    (RESULTS_DIR / "index.html").write_text(html_doc, encoding="utf-8")
 
 
 def main() -> None:
