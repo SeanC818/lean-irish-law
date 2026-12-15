@@ -7,12 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Irish law as open-source code">
   <meta property="og:description" content="All 52 Articles of the Constitution and core Irish tax, employment and housing rules written in Lean and checked by computer, with a check of cross-references in 587 Revised Acts.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/SeanC818/lean-irish-law/main/docs/img/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Irish law as open-source code: 587 Acts, 35,809 sections and all 52 constitutional articles in Lean">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/SeanC818/lean-irish-law/main/docs/img/social-card.png">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#fbfaf6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d6648'/%3E%3C/svg%3E">
   <title>Irish law as open-source code</title>
@@ -92,9 +87,8 @@
     .law-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: var(--small); color: var(--muted) }
     .law blockquote,.law > p { margin-top: 1rem }
     blockquote { font: 400 var(--body)/1.5 var(--serif); color: var(--ink); max-width: 46ch }
-    mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); border-radius: 2px; padding-inline: .125em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
-    .law:has(.ga:hover) .ga mark,.law:has(.en:hover) .en mark { background: color-mix(in srgb, var(--accent) 34%, transparent) }
-    pre { background: var(--code); color: var(--ink); border-radius: .375rem; padding: .75rem 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere }
+    mark { background: var(--code); color: var(--ink); border-bottom: 2px solid var(--accent); padding-inline: .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+    pre { background: var(--code); color: var(--ink); border-radius: 2px; padding: .75rem 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere }
     .line { display: block; padding-left: 4ch; text-indent: -4ch }
     @media (min-width: 48rem) {
       .law { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 2rem; align-items: start }
@@ -125,31 +119,28 @@
       .coverage :is(dt,dd) { padding-block: .625rem; border-top: 1px solid var(--line) }
     }
 
-    /* Interactive worked examples (restrained editorial style) */
+    /* Interactive worked examples (flat editorial style) */
     .ex-nav { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1.5rem }
-    .ex-btn { min-height: 36px; padding: .35rem .75rem; font-size: var(--small); border: 1px solid var(--line); border-radius: .25rem; background: transparent; color: var(--muted) }
+    .ex-btn { min-height: 36px; padding: .35rem .75rem; font-size: var(--small); border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--muted) }
     .ex-btn:hover { color: var(--ink); border-color: var(--ink) }
     .ex-btn[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600 }
-    .ex-box { margin-top: .75rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--code); max-width: 70ch }
-    .ex-clause { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line) }
+    .ex-box { margin-top: .75rem; border: 1px solid var(--line); background: var(--bg); max-width: 70ch }
+    .ex-clause { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--code) }
     .ex-cite { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-bottom: .35rem }
     .ex-quote { font: 400 var(--body)/1.55 var(--serif); color: var(--ink) }
-    .ex-switch-row { padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; background: var(--bg) }
-    .ex-toggle { display: inline-flex; align-items: center; gap: .65rem; flex-wrap: wrap }
-    .ex-lbl { font-size: var(--small); color: var(--muted); cursor: pointer }
-    .ex-lbl.on { color: var(--ink); font-weight: 600 }
-    .sw { width: 52px; min-height: 28px; height: 28px; padding: 3px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); display: inline-flex; align-items: center; transition: background .15s }
-    .sw-knob { width: 20px; height: 20px; border-radius: 999px; background: var(--bg); transition: transform .15s }
-    .sw[aria-checked=true] .sw-knob { transform: translateX(24px) }
+    .ex-switch-row { padding: .85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem }
+    .ex-toggle { display: inline-flex; align-items: center; gap: .375rem; flex-wrap: wrap }
+    .ex-state { min-height: 34px; padding: .3rem .7rem; font-size: var(--small); border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--muted) }
+    .ex-state[aria-pressed=true] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600 }
     .ex-res { font-size: var(--small); color: var(--ink); font-variant-numeric: tabular-nums }
     .ex-res strong { color: var(--accent) }
-    .ex-foot { padding: .75rem 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; font-size: var(--small); color: var(--muted) }
+    .ex-foot { padding: .7rem 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; font-size: var(--small); color: var(--muted) }
 
     /* 52-Article Constitution grid */
     .art-wrap { margin-top: 1.25rem; max-width: 70ch }
-    .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 5px; margin-top: .65rem }
-    .art-btn { min-height: 32px; padding: .2rem .25rem; font-family: var(--mono); font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line)); background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent); border-radius: .25rem; text-align: center }
-    .art-btn:hover { border-color: var(--accent) }
+    .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; margin-top: .65rem }
+    .art-btn { min-height: 32px; padding: .2rem .25rem; font-family: var(--mono); font-size: .75rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 2px; text-align: center }
+    .art-btn:hover { border-color: var(--accent); color: var(--accent) }
     .art-btn[aria-pressed=true] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600 }
     .art-info { margin-top: .65rem; padding: .6rem .85rem; border-left: 2px solid var(--accent); background: var(--code); font-size: var(--small); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem }
     .art-info code { color: var(--accent) }
@@ -247,9 +238,8 @@
         </div>
         <div class="ex-switch-row">
           <div class="ex-toggle">
-            <span class="ex-lbl" id="exL"></span>
-            <button type="button" class="sw" id="exSw" role="switch" aria-checked="true" aria-label="Toggle worked example state"><span class="sw-knob"></span></button>
-            <span class="ex-lbl on" id="exR"></span>
+            <button type="button" class="ex-state" id="exL" aria-pressed="false"></button>
+            <button type="button" class="ex-state" id="exR" aria-pressed="true"></button>
           </div>
           <div class="ex-res" id="exRes"></div>
         </div>
@@ -572,16 +562,14 @@ cd lean-irish-law
       byId('exQuote').innerHTML = e.quote;
       byId('exL').textContent = e.l;
       byId('exR').textContent = e.r;
-      byId('exL').classList.toggle('on', !exOn);
-      byId('exR').classList.toggle('on', exOn);
-      byId('exSw').setAttribute('aria-checked', String(exOn));
+      byId('exL').setAttribute('aria-pressed', String(!exOn));
+      byId('exR').setAttribute('aria-pressed', String(exOn));
       byId('exRes').innerHTML = exOn ? e.resR : e.resL;
       byId('exNote').textContent = e.note;
       byId('exProof').href = e.url;
       EX.forEach((_, i) => byId('ex' + i).setAttribute('aria-pressed', String(i === exIdx)));
     }
     EX.forEach((_, i) => { byId('ex' + i).onclick = () => { exIdx = i; exOn = true; renderEx(); }; });
-    byId('exSw').onclick = () => { exOn = !exOn; renderEx(); };
     byId('exL').onclick = () => { exOn = false; renderEx(); };
     byId('exR').onclick = () => { exOn = true; renderEx(); };
     renderEx();
